@@ -9,14 +9,18 @@
     <projectFile profileName="https">UI.MVC/UI.MVC.csproj</projectFile>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eb02d53a-d6ec-4439-bbff-284bb087e11b" name="Changes" comment="Refactoring of solution">
-      <change afterPath="$PROJECT_DIR$/.idea/.idea.Expected on line 5/.idea/.name" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/.idea.Expected on line 5/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Expected on line 5/.idea/.idea.Expected on line 5/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Expected on line 5/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Expected on line 5/.idea/.idea.Expected on line 5/.idea/indexLayout.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Expected on line 5/.idea/indexLayout.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Expected on line 5/.idea/.idea.Expected on line 5/.idea/projectSettingsUpdater.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Expected on line 5/.idea/projectSettingsUpdater.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Expected on line 5/.idea/.idea.Expected on line 5/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Expected on line 5/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Expected on line 5/UI.MVC/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/UI.MVC/appsettings.json" afterDir="false" />
+    <list default="true" id="eb02d53a-d6ec-4439-bbff-284bb087e11b" name="Changes" comment="refactoring">
+      <change afterPath="$PROJECT_DIR$/UI.MVC/ClientApp/package-lock.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/UI.MVC/ClientApp/package.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/UI.MVC/ClientApp/src/js/site.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/UI.MVC/ClientApp/webpack.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Expected on line 5/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Expected on line 5/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UI.MVC/UI.MVC.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/UI.MVC/UI.MVC.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UI.MVC/Views/Shared/_Layout.cshtml.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/UI.MVC/obj/Debug/net8.0/UI.MVC.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UI.MVC/obj/Debug/net8.0/UI.MVC.AssemblyInfo.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UI.MVC/obj/Debug/net8.0/UI.MVC.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/UI.MVC/obj/Debug/net8.0/UI.MVC.AssemblyInfoInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UI.MVC/wwwroot/css/site.css" beforeDir="false" afterPath="$PROJECT_DIR$/UI.MVC/ClientApp/src/css/site.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UI.MVC/wwwroot/js/site.js" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,10 +32,19 @@
       <option value="directory" />
     </option>
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="CSS File" />
+        <option value="JavaScript File" />
+      </list>
+    </option>
+  </component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/BL/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/DAL/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Domain/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/laram/OneDrive - Karel de Grote Hogeschool/Jaar 3/IP1/dotnet/UI.MVC/obj/Debug/net8.0/UI.MVC.AssemblyInfo.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
@@ -47,6 +60,7 @@
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "WebServerToolWindowFactoryState": "false",
+    "list.type.of.created.stylesheet": "CSS",
     "nodejs_package_manager_path": "npm",
     "vue.rearranger.settings.migration": "true"
   }
@@ -153,7 +167,7 @@
       <updated>1709893199122</updated>
       <workItem from="1709893204761" duration="1008000" />
       <workItem from="1709894320394" duration="356000" />
-      <workItem from="1709894961180" duration="609000" />
+      <workItem from="1709894961180" duration="1642000" />
     </task>
     <task id="LOCAL-00001" summary="BL, DAL, Domain created">
       <created>1709893583565</created>
@@ -169,7 +183,21 @@
       <option name="project" value="LOCAL" />
       <updated>1709895540877</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="urls added for different port">
+      <created>1709895679008</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1709895679008</updated>
+    </task>
+    <task id="LOCAL-00004" summary="refactoring">
+      <created>1709895708727</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1709895708727</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -192,6 +220,8 @@
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="BL, DAL, Domain created" />
     <MESSAGE value="Refactoring of solution" />
-    <option name="LAST_COMMIT_MESSAGE" value="Refactoring of solution" />
+    <MESSAGE value="urls added for different port" />
+    <MESSAGE value="refactoring" />
+    <option name="LAST_COMMIT_MESSAGE" value="refactoring" />
   </component>
 </project>

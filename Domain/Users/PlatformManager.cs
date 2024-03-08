@@ -1,6 +1,6 @@
 ﻿namespace Domain.Users;
 
-public class PlatformManager
+public class PlatformManager : Account
 {
     
 }

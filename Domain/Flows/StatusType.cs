@@ -2,5 +2,7 @@
 
 public enum StatusType
 {
-    
+    Inactive,
+    Active,
+    Draft
 }

@@ -1,6 +1,6 @@
 ﻿namespace Domain.Users;
 
-public class Guide
+public class Guide : Account
 {
     
 }

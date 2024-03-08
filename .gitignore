@@ -488,3 +488,4 @@ Domain/obj
 BL/obj
 DAL/obj
 UI.MVC/obj
+Domain/obj/Debug/

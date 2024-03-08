@@ -1,6 +1,6 @@
 ﻿namespace Domain.Users;
 
-public class Manager
+public class Manager : Account
 {
     
 }

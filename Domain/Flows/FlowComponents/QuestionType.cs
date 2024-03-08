@@ -2,5 +2,8 @@
 
 public enum QuestionType
 {
-    
+    Open = 1,
+    MultipleChoice,
+    SingleChoice,
+    Range
 }

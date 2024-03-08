@@ -1,6 +1,6 @@
 ﻿namespace Domain.Users;
 
-public class User
+public class User : Account
 {
     
 }

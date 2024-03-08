@@ -13,72 +13,26 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="eb02d53a-d6ec-4439-bbff-284bb087e11b" name="Changes" comment="refactoring">
-      <change afterPath="$PROJECT_DIR$/Domain/Flows/CircularFlow.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Flows/Flow.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Flows/FlowComponents/Answer.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Flows/FlowComponents/FlowNode.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Flows/FlowComponents/Information.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Flows/FlowComponents/Note.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Flows/FlowComponents/Question.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Flows/FlowComponents/QuestionType.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Flows/FlowComponents/Title.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Flows/LinearFlow.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Flows/Participation.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Flows/StatusType.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Platforms/Platform.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Platforms/PlatformStyle.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Platforms/SubPlatform.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Posts/ReactionPost.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Posts/ReactionType.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Projects/Project.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Projects/SubTheme.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Projects/Theme.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Util/Media.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Util/MediaType.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Expected on line 5/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Expected on line 5/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BL/obj/BL.csproj.nuget.dgspec.json" beforeDir="false" afterPath="$PROJECT_DIR$/BL/obj/BL.csproj.nuget.dgspec.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BL/obj/BL.csproj.nuget.g.props" beforeDir="false" afterPath="$PROJECT_DIR$/BL/obj/BL.csproj.nuget.g.props" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BL/obj/Debug/net8.0/BL.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BL/obj/Debug/net8.0/BL.AssemblyInfo.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BL/obj/Debug/net8.0/BL.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/BL/obj/Debug/net8.0/BL.AssemblyInfoInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BL/obj/Debug/net8.0/BL.GeneratedMSBuildEditorConfig.editorconfig" beforeDir="false" afterPath="$PROJECT_DIR$/BL/obj/Debug/net8.0/BL.GeneratedMSBuildEditorConfig.editorconfig" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BL/obj/Debug/net8.0/BL.assets.cache" beforeDir="false" afterPath="$PROJECT_DIR$/BL/obj/Debug/net8.0/BL.assets.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BL/obj/project.assets.json" beforeDir="false" afterPath="$PROJECT_DIR$/BL/obj/project.assets.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BL/obj/project.nuget.cache" beforeDir="false" afterPath="$PROJECT_DIR$/BL/obj/project.nuget.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BL/obj/project.packagespec.json" beforeDir="false" afterPath="$PROJECT_DIR$/BL/obj/project.packagespec.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BL/obj/rider.project.restore.info" beforeDir="false" afterPath="$PROJECT_DIR$/BL/obj/rider.project.restore.info" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/DAL/obj/DAL.csproj.nuget.dgspec.json" beforeDir="false" afterPath="$PROJECT_DIR$/DAL/obj/DAL.csproj.nuget.dgspec.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/DAL/obj/DAL.csproj.nuget.g.props" beforeDir="false" afterPath="$PROJECT_DIR$/DAL/obj/DAL.csproj.nuget.g.props" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/DAL/obj/Debug/net8.0/DAL.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/DAL/obj/Debug/net8.0/DAL.AssemblyInfo.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/DAL/obj/Debug/net8.0/DAL.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/DAL/obj/Debug/net8.0/DAL.AssemblyInfoInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/DAL/obj/Debug/net8.0/DAL.GeneratedMSBuildEditorConfig.editorconfig" beforeDir="false" afterPath="$PROJECT_DIR$/DAL/obj/Debug/net8.0/DAL.GeneratedMSBuildEditorConfig.editorconfig" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/DAL/obj/Debug/net8.0/DAL.assets.cache" beforeDir="false" afterPath="$PROJECT_DIR$/DAL/obj/Debug/net8.0/DAL.assets.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/DAL/obj/project.assets.json" beforeDir="false" afterPath="$PROJECT_DIR$/DAL/obj/project.assets.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/DAL/obj/project.nuget.cache" beforeDir="false" afterPath="$PROJECT_DIR$/DAL/obj/project.nuget.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/DAL/obj/project.packagespec.json" beforeDir="false" afterPath="$PROJECT_DIR$/DAL/obj/project.packagespec.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/DAL/obj/rider.project.restore.info" beforeDir="false" afterPath="$PROJECT_DIR$/DAL/obj/rider.project.restore.info" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Class1.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Domain.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Domain.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Flows/FlowComponents/QuestionType.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Flows/FlowComponents/QuestionType.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Flows/StatusType.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Flows/StatusType.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Posts/ReactionType.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Posts/ReactionType.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Users/Account.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Users/Account.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Users/Guide.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Users/Guide.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Users/Manager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Users/Manager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Users/PlatformManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Users/PlatformManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Users/User.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Users/User.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Util/Media.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Util/Media.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Util/MediaType.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Util/MediaType.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Domain/obj/Debug/net8.0/Domain.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/obj/Debug/net8.0/Domain.AssemblyInfo.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Domain/obj/Debug/net8.0/Domain.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/obj/Debug/net8.0/Domain.AssemblyInfoInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/obj/Debug/net8.0/Domain.GeneratedMSBuildEditorConfig.editorconfig" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/obj/Debug/net8.0/Domain.GeneratedMSBuildEditorConfig.editorconfig" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/obj/Debug/net8.0/Domain.assets.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/obj/Debug/net8.0/Domain.assets.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/obj/Domain.csproj.nuget.dgspec.json" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/obj/Domain.csproj.nuget.dgspec.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/obj/Domain.csproj.nuget.g.props" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/obj/Domain.csproj.nuget.g.props" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/obj/project.assets.json" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/obj/project.assets.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/obj/project.nuget.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/obj/project.nuget.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/obj/project.packagespec.json" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/obj/project.packagespec.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/obj/rider.project.restore.info" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/obj/rider.project.restore.info" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/UI.MVC/obj/Debug/net8.0/UI.MVC.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UI.MVC/obj/Debug/net8.0/UI.MVC.AssemblyInfo.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/UI.MVC/obj/Debug/net8.0/UI.MVC.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/UI.MVC/obj/Debug/net8.0/UI.MVC.AssemblyInfoInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UI.MVC/obj/Debug/net8.0/UI.MVC.GeneratedMSBuildEditorConfig.editorconfig" beforeDir="false" afterPath="$PROJECT_DIR$/UI.MVC/obj/Debug/net8.0/UI.MVC.GeneratedMSBuildEditorConfig.editorconfig" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UI.MVC/obj/Debug/net8.0/UI.MVC.assets.cache" beforeDir="false" afterPath="$PROJECT_DIR$/UI.MVC/obj/Debug/net8.0/UI.MVC.assets.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UI.MVC/obj/Debug/net8.0/UI.MVC.csproj.AssemblyReference.cache" beforeDir="false" afterPath="$PROJECT_DIR$/UI.MVC/obj/Debug/net8.0/UI.MVC.csproj.AssemblyReference.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UI.MVC/obj/UI.MVC.csproj.nuget.dgspec.json" beforeDir="false" afterPath="$PROJECT_DIR$/UI.MVC/obj/UI.MVC.csproj.nuget.dgspec.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UI.MVC/obj/UI.MVC.csproj.nuget.g.props" beforeDir="false" afterPath="$PROJECT_DIR$/UI.MVC/obj/UI.MVC.csproj.nuget.g.props" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UI.MVC/obj/project.assets.json" beforeDir="false" afterPath="$PROJECT_DIR$/UI.MVC/obj/project.assets.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UI.MVC/obj/project.nuget.cache" beforeDir="false" afterPath="$PROJECT_DIR$/UI.MVC/obj/project.nuget.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UI.MVC/obj/project.packagespec.json" beforeDir="false" afterPath="$PROJECT_DIR$/UI.MVC/obj/project.packagespec.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UI.MVC/obj/rider.project.restore.info" beforeDir="false" afterPath="$PROJECT_DIR$/UI.MVC/obj/rider.project.restore.info" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

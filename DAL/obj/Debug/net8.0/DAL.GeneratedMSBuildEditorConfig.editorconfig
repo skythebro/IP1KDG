@@ -8,6 +8,6 @@ build_property.PlatformNeutralAssembly =
 build_property.EnforceExtendedAnalyzerRules = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = DAL
-build_property.ProjectDir = C:\Users\laram\OneDrive - Karel de Grote Hogeschool\Jaar 3\IP1\dotnet\DAL\
+build_property.ProjectDir = C:\School\23-24\IP1\dotnet\DAL\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 

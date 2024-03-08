@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UI.MVC", "UI.MVC\UI.MVC.csproj", "{EE791FE1-BC16-49F4-B04A-8F250DE09F0F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EE791FE1-BC16-49F4-B04A-8F250DE09F0F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EE791FE1-BC16-49F4-B04A-8F250DE09F0F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EE791FE1-BC16-49F4-B04A-8F250DE09F0F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EE791FE1-BC16-49F4-B04A-8F250DE09F0F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

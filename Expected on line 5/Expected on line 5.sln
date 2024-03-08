@@ -2,6 +2,12 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UI.MVC", "UI.MVC\UI.MVC.csproj", "{EE791FE1-BC16-49F4-B04A-8F250DE09F0F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL", "DAL\DAL.csproj", "{43099039-D955-4D4E-8967-23DB806B488A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "Domain\Domain.csproj", "{EAC11892-8B52-407E-86E0-98286963752D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BL", "BL\BL.csproj", "{4E0A525B-F5A6-46D0-8606-A5CBC77391A1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +18,17 @@ Global
 		{EE791FE1-BC16-49F4-B04A-8F250DE09F0F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EE791FE1-BC16-49F4-B04A-8F250DE09F0F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EE791FE1-BC16-49F4-B04A-8F250DE09F0F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{43099039-D955-4D4E-8967-23DB806B488A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{43099039-D955-4D4E-8967-23DB806B488A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{43099039-D955-4D4E-8967-23DB806B488A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{43099039-D955-4D4E-8967-23DB806B488A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EAC11892-8B52-407E-86E0-98286963752D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EAC11892-8B52-407E-86E0-98286963752D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EAC11892-8B52-407E-86E0-98286963752D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EAC11892-8B52-407E-86E0-98286963752D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4E0A525B-F5A6-46D0-8606-A5CBC77391A1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4E0A525B-F5A6-46D0-8606-A5CBC77391A1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4E0A525B-F5A6-46D0-8606-A5CBC77391A1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4E0A525B-F5A6-46D0-8606-A5CBC77391A1}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

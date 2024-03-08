@@ -484,3 +484,7 @@ $RECYCLE.BIN/
 *.swp
 
 UI.MVC/wwwroot/dist/
+Domain/obj
+BL/obj
+DAL/obj
+UI.MVC/obj

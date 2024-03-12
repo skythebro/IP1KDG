@@ -2,5 +2,5 @@
 
 public class Manager : Account
 {
-    
+    private string organisation { get; set; }
 }

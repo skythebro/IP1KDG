@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UI.MVC")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8bdb1638f3d10cacc586d19c5f71bed7f2da7ee9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+47827d1789941e1a81b5f69b6dcbc66b90785529")]
 [assembly: System.Reflection.AssemblyProductAttribute("UI.MVC")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UI.MVC")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

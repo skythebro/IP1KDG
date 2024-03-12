@@ -2,5 +2,5 @@
 
 public class Reaction
 {
-    
+    private ReactionType reactionType;
 }

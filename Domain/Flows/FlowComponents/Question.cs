@@ -2,8 +2,8 @@
 
 public class Question : FlowNode
 {
-    public bool active { get; set; }
-    private QuestionType type { get; set; }
-    private string question { get; set; }
-    private Dictionary<Answer,FlowNode> answerNodes { get; set; }
+    public bool _active { get; set; }
+    private QuestionType _type { get; set; }
+    private string _question { get; set; }
+    private Dictionary<Answer,FlowNode> _answerNodes { get; set; }
 }

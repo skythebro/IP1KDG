@@ -1,6 +1,6 @@
 ﻿namespace Domain.Flows;
 
-public class CircularFlow
+public class CircularFlow : Flow
 {
     
 }

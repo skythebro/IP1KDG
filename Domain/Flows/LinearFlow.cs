@@ -1,6 +1,6 @@
 ﻿namespace Domain.Flows;
 
-public class LinearFlow
+public class LinearFlow : Flow
 {
     
 }

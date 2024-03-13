@@ -2,8 +2,8 @@
 
 public class Account
 {
-    private string name { get; set; }
-    private string password { get; set; }
-    private string email { get; set; }
-    private bool verified { get; set; }
+    private string _name { get; set; }
+    private string _password { get; set; }
+    private string _email { get; set; }
+    private bool _verified { get; set; }
 }

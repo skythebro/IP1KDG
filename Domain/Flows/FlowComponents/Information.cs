@@ -2,7 +2,7 @@
 
 public class Information : FlowNode
 {
-    private string text { get; set; }
-    private FlowNode nextNode { get; set; }
-    public bool active { get; set; }
+    private string _text { get; set; }
+    private FlowNode _nextNode { get; set; }
+    public bool _active { get; set; }
 }

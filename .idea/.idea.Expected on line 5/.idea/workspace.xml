@@ -18,12 +18,19 @@
       <change beforePath="$PROJECT_DIR$/BL/obj/Debug/net8.0/BL.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/BL/obj/Debug/net8.0/BL.AssemblyInfoInputs.cache" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/DAL/obj/Debug/net8.0/DAL.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/DAL/obj/Debug/net8.0/DAL.AssemblyInfo.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/DAL/obj/Debug/net8.0/DAL.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/DAL/obj/Debug/net8.0/DAL.AssemblyInfoInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Flows/FlowComponents/Answer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Flows/FlowComponents/Answer.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Flows/FlowComponents/FlowNode.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Flows/FlowComponents/FlowNode.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Flows/FlowComponents/Information.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Flows/FlowComponents/Information.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Flows/CircularFlow.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Flows/CircularFlow.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Flows/Flow.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Flows/Flow.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Domain/Flows/FlowComponents/Note.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Flows/FlowComponents/Note.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Flows/FlowComponents/Question.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Flows/FlowComponents/Question.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Flows/Participation.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Flows/Participation.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Flows/FlowComponents/Title.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Flows/FlowComponents/Title.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Flows/LinearFlow.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Flows/LinearFlow.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Platforms/Platform.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Platforms/Platform.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Platforms/PlatformStyle.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Platforms/PlatformStyle.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Platforms/SubPlatform.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Platforms/SubPlatform.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Posts/Reaction.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Posts/Reaction.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Posts/ReactionPost.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Posts/ReactionPost.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Projects/Project.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Projects/Project.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Projects/SubTheme.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Projects/SubTheme.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Projects/Theme.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Projects/Theme.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Domain/obj/Debug/net8.0/Domain.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/obj/Debug/net8.0/Domain.AssemblyInfo.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Domain/obj/Debug/net8.0/Domain.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/obj/Debug/net8.0/Domain.AssemblyInfoInputs.cache" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/UI.MVC/obj/Debug/net8.0/UI.MVC.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UI.MVC/obj/Debug/net8.0/UI.MVC.AssemblyInfo.cs" afterDir="false" />
@@ -208,6 +215,7 @@
       <workItem from="1709894961180" duration="1642000" />
       <workItem from="1710250852072" duration="865000" />
       <workItem from="1710326475923" duration="1180000" />
+      <workItem from="1710353966453" duration="842000" />
     </task>
     <task id="LOCAL-00001" summary="BL, DAL, Domain created">
       <created>1709893583565</created>

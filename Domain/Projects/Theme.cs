@@ -2,6 +2,6 @@
 
 public class Theme
 {
-    private string name { get; set; }
-    private string description { get; set; }
+    private string _name { get; set; }
+    private string _description { get; set; }
 }

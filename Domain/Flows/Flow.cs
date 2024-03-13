@@ -1,12 +1,11 @@
 ﻿namespace Domain.Flows;
 
-public interface Flow
+public abstract class Flow
 {
-    string name { get; set; }
-    string description { get; set; }
-
-    string createdBy { get; set; }
-    DateTime createdOn { get; set; }
-    StatusType status { get; set; }
-    bool paused { get; set; }
+    private string _name { get; set; }
+    private string _description { get; set; }
+    private string _createdBy { get; set; }
+    private DateTime _createdOn { get; set; }
+    private StatusType _status { get; set; }
+    private bool _paused { get; set; }
 }

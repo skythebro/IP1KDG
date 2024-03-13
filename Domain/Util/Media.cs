@@ -2,6 +2,6 @@
 
 public class Media
 {
-    private MediaType type;
-    private string source;
+    private MediaType _type;
+    private string _source;
 }

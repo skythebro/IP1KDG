@@ -2,5 +2,5 @@
 
 public class ReactionPost
 {
-    private string text { get; set; }
+    private string _text { get; set; }
 }

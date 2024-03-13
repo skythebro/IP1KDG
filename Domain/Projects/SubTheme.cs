@@ -2,7 +2,7 @@
 
 public class SubTheme
 {
-    private string name { get; set; }
-    private string description { get; set; }
-    private string content { get; set; }
+    private string _name { get; set; }
+    private string _description { get; set; }
+    private string _content { get; set; }
 }

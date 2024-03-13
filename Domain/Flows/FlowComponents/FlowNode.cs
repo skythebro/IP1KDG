@@ -3,5 +3,5 @@
 public interface FlowNode
 {
     //TODO: Check if change is needed in Domain Model (FlowNode became Interface)
-    bool active { get; set; }
+    bool _active { get; set; }
 }

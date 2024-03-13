@@ -2,6 +2,6 @@
 
 public class Answer
 {
-    private string text { get; set; }
-    private DateTime time { get; set; }
+    private string _text { get; set; }
+    private DateTime _time { get; set; }
 }

@@ -1,6 +1,7 @@
 ﻿namespace Domain.Flows.FlowComponents;
 
-public class FlowNode
+public interface FlowNode
 {
-    
+    //TODO: Check if change is needed in Domain Model (FlowNode became Interface)
+    bool active { get; set; }
 }

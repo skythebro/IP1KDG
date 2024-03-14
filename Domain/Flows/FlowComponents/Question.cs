@@ -14,17 +14,15 @@ public class Question : IFlowNode
     
     public Question(QuestionType type, string question)
     {
-        if (string.IsNullOrWhiteSpace(question))
-        {
-            throw new ArgumentException("Question text cannot be null or empty.");
-        }
-        _type = type;
-        _question = question;
+        SetQuestionType(type);
+        SetQuestionText(question);
         _answerNodes = new Dictionary<Answer, IFlowNode>();
     }
     
     public Question()
     {
+        SetQuestionType(QuestionType.Open);
+        SetQuestionText("Unknown Question");
         _answerNodes = new Dictionary<Answer, IFlowNode>();
     }
 
@@ -58,9 +56,9 @@ public class Question : IFlowNode
         _type = newType;
     }
     
-    public string GetQuestion() => _question;
+    public string GetQuestionText() => _question;
     
-    public void SetQuestion(string newQuestion)
+    public void SetQuestionText(string newQuestion)
     {
         if (string.IsNullOrWhiteSpace(newQuestion))
         {

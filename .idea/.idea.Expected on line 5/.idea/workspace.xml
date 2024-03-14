@@ -13,28 +13,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="eb02d53a-d6ec-4439-bbff-284bb087e11b" name="Changes" comment="refactoring">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.Expected on line 5/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Expected on line 5/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BL/obj/Debug/net8.0/BL.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/BL/obj/Debug/net8.0/BL.AssemblyInfo.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BL/obj/Debug/net8.0/BL.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/BL/obj/Debug/net8.0/BL.AssemblyInfoInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/DAL/obj/Debug/net8.0/DAL.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/DAL/obj/Debug/net8.0/DAL.AssemblyInfo.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/DAL/obj/Debug/net8.0/DAL.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/DAL/obj/Debug/net8.0/DAL.AssemblyInfoInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Flows/CircularFlow.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Flows/CircularFlow.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Flows/Flow.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Flows/Flow.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Flows/FlowComponents/Note.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Flows/FlowComponents/Note.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Flows/FlowComponents/Title.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Flows/FlowComponents/Title.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Flows/LinearFlow.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Flows/LinearFlow.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Platforms/Platform.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Platforms/Platform.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Platforms/PlatformStyle.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Platforms/PlatformStyle.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Platforms/SubPlatform.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Platforms/SubPlatform.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Posts/Reaction.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Posts/Reaction.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Posts/ReactionPost.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Posts/ReactionPost.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Projects/Project.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Projects/Project.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Projects/SubTheme.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Projects/SubTheme.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Projects/Theme.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Projects/Theme.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/obj/Debug/net8.0/Domain.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/obj/Debug/net8.0/Domain.AssemblyInfo.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/obj/Debug/net8.0/Domain.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/obj/Debug/net8.0/Domain.AssemblyInfoInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UI.MVC/obj/Debug/net8.0/UI.MVC.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UI.MVC/obj/Debug/net8.0/UI.MVC.AssemblyInfo.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UI.MVC/obj/Debug/net8.0/UI.MVC.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/UI.MVC/obj/Debug/net8.0/UI.MVC.AssemblyInfoInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Flows/FlowComponents/Question.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Flows/FlowComponents/Question.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -55,6 +34,11 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitLabMergeRequestFiltersHistory">{
@@ -76,6 +60,7 @@
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
+  <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="false" />
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 0
@@ -88,28 +73,28 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "WebServerToolWindowFactoryState": "false",
+    "git-widget-placeholder": "Issues-Joppe",
+    "list.type.of.created.stylesheet": "CSS",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.lookFeel",
+    "vue.rearranger.settings.migration": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;rider.external.source.directories&quot;: [
-      &quot;C:\\Users\\joppe\\AppData\\Roaming\\JetBrains\\Rider2023.3\\resharper-host\\DecompilerCache&quot;,
-      &quot;C:\\Users\\joppe\\AppData\\Roaming\\JetBrains\\Rider2023.3\\resharper-host\\SourcesCache&quot;,
-      &quot;C:\\Users\\joppe\\AppData\\Local\\Symbols\\src&quot;
+  "keyToStringList": {
+    "rider.external.source.directories": [
+      "C:\\Users\\joppe\\AppData\\Roaming\\JetBrains\\Rider2023.3\\resharper-host\\DecompilerCache",
+      "C:\\Users\\joppe\\AppData\\Roaming\\JetBrains\\Rider2023.3\\resharper-host\\SourcesCache",
+      "C:\\Users\\joppe\\AppData\\Local\\Symbols\\src"
     ]
   }
-}</component>
+}]]></component>
   <component name="RunManager" selected=".NET Launch Settings Profile.UI.MVC: http">
     <configuration name="Domain: IIS Express" type="LaunchSettings" factoryName=".NET Launch Settings Profile">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/Domain/Domain.csproj" />
@@ -258,7 +243,19 @@
       <map>
         <entry key="MAIN">
           <value>
-            <State />
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="Issues-Joppe" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
           </value>
         </entry>
       </map>

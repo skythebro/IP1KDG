@@ -13,11 +13,11 @@ public abstract class Flow
     private DateTime _createdOn { get; set; }
     private StatusType _status { get; set; }
     private bool _paused { get; set; }
-    // needs to be checked I'm not sure on how to get the current node from flow, so for now ill have a startnode and the currentnode the flow is on, so that I can get the current nodes answers and return it to participation
     private readonly IFlowNode _startNode; // Start node is readonly for now will prob need to be able to be edited.
     private IFlowNode _currentNode;
+
     private List<Participation> _participants = new List<Participation>();
-    
+
     protected Flow(string name, string description, string createdBy)
     {
         _name = name;
@@ -26,22 +26,25 @@ public abstract class Flow
         _createdOn = DateTime.Now;
         _status = StatusType.Draft;
         _paused = false;
-        _startNode = new Title("Start");
+        //_startNode = new Title("Start");
+        // needs to be checked I'm not sure on how to get the current node from IFlowNode, so for now ill have a startnode and the currentnode the flow is on, so that I can get the current nodes answers and return it to participation
+        _startNode = GetStartNode();
         _currentNode = _startNode;
     }
-    
+
+
     public string GetName() => _name;
-    
+
     public string GetDescription() => _description;
-    
+
     public string GetCreatedBy() => _createdBy;
-    
+
     public DateTime GetCreatedOn() => _createdOn;
-    
+
     public StatusType GetStatus() => _status;
-    
+
     public bool GetPaused() => _paused;
-    
+
     public IFlowNode GetStartNode()
     {
         return _startNode;
@@ -58,6 +61,7 @@ public abstract class Flow
         _currentNode = nextNode;
         _currentNode._active = true;
     }
+
     // creates a new flow node based on the type of node
     public IFlowNode CreateFlowNode(Flownode nodeType)
     {
@@ -79,27 +83,30 @@ public abstract class Flow
             default:
                 throw new ArgumentException("Invalid flow node type.");
         }
+
         return newNode;
     }
-    
+
     public void SetName(string newName)
     {
         _name = newName;
     }
-    
+
     public void SetDescription(string newDescription)
     {
         _description = newDescription;
     }
+
     public void AddParticipant(Participation participant)
     {
         _participants.Add(participant);
     }
+
     //this method gets the next node based on all participants answers to the current question
     public void GetAndMoveToNextNodeForSelectedAnswer()
     {
         IFlowNode currentNode = GetCurrentNode();
-    
+
         if (currentNode is Question questionNode)
         {
             // Retrieve everyone's answers to the current question
@@ -166,6 +173,4 @@ public abstract class Flow
         // If there isn't a tie, return the answer with the maximum count
         return maxCountAnswers.First();
     }
-    
-    
 }

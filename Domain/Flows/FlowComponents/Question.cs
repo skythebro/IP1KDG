@@ -39,7 +39,6 @@ public class Question : IFlowNode
         {
             throw new ArgumentNullException(nameof(nextNode), "Next node cannot be null.");
         }
-        //not sure if this is needed
         if (_answerNodes.ContainsKey(answer))
         {
             throw new ArgumentException("Answer already exists for this question.");

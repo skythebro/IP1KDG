@@ -8,7 +8,7 @@ public class Participation
 {
     private Dictionary<Question, List<Answer>> _answers { get; set; } // edited to allow multiple answers per user per question otherwise multiple choice isn't really possible?
     private DateTime _timeStarted { get; set; }
-    private DateTime _timeStopped { get; set; }
+    private DateTime _timeStopped { get; set; } //ToDo Get the end of the flow so that you can add the _timestopped to it.
     
     public Participation()
     {

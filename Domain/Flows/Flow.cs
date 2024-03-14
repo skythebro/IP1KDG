@@ -13,8 +13,7 @@ public abstract class Flow
     private DateTime _createdOn { get; set; }
     private StatusType _status { get; set; }
     private bool _paused { get; set; }
-    private readonly IFlowNode _startNode; // Start node is readonly for now will prob need to be able to be edited.
-    private IFlowNode _currentNode;
+    private IFlowNode? _currentNode;
 
     private List<Participation> _participants = new List<Participation>();
 
@@ -26,10 +25,7 @@ public abstract class Flow
         _createdOn = DateTime.Now;
         _status = StatusType.Draft;
         _paused = false;
-        //_startNode = new Title("Start");
-        // needs to be checked I'm not sure on how to get the current node from IFlowNode, so for now ill have a startnode and the currentnode the flow is on, so that I can get the current nodes answers and return it to participation
-        _startNode = GetStartNode();
-        _currentNode = _startNode;
+        _currentNode = GetCurrentNode();
     }
 
 
@@ -44,19 +40,15 @@ public abstract class Flow
     public StatusType GetStatus() => _status;
 
     public bool GetPaused() => _paused;
-
-    public IFlowNode GetStartNode()
-    {
-        return _startNode;
-    }
-
+    
     private IFlowNode GetCurrentNode()
     {
-        return _currentNode;
+        return _currentNode ??= CreateFlowNode(Flownode.Title);
     }
 
     private void MoveToNextNode(IFlowNode nextNode)
     {
+        if (_currentNode == null) return;
         _currentNode._active = false;
         _currentNode = nextNode;
         _currentNode._active = true;

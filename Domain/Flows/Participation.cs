@@ -26,4 +26,5 @@ public class Participation
     }
     public Dictionary<Question, List<Answer>> GetAnswers() => _answers;
     
+    public DateTime StopParticipation() => _timeStopped = DateTime.Now;
 }

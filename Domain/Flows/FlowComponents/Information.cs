@@ -8,7 +8,7 @@ public class Information : IFlowNode
 
     protected Information(string text)
     {
-        _text = text;
+        SetText(text);
         _active = true;
     }
     

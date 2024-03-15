@@ -28,4 +28,9 @@ public class Answer
     }
     
     public IFlowNode GetNextNode() => _nextNode;
+    
+    public void SetNextNode(IFlowNode nextNode)
+    {
+        _nextNode = nextNode;
+    }
 }

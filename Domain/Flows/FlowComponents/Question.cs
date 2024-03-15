@@ -26,17 +26,13 @@ public class Question : IFlowNode
         _answerNodes = new List<Answer>();
     }
 
-    public void AddAnswer(Answer answer, IFlowNode nextNode)
+    public void AddAnswer(Answer answer)
     {
         if (answer == null)
         {
             throw new ArgumentNullException(nameof(answer), "Answer cannot be null.");
         }
         
-        if (nextNode == null)
-        {
-            throw new ArgumentNullException(nameof(nextNode), "Next node cannot be null.");
-        }
         if (_answerNodes.Contains(answer))
         {
             throw new ArgumentException("Answer already exists for this question.");

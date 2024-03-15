@@ -1,12 +1,12 @@
 @model QuestionViewModel
 
-<div class="justify-content-center align-content-center">
+<div>
 <p>@Model.Question.GetQuestionText()</p>
-<div class="row">
-    @foreach (var choice in Model.Question.GetAnswerNodes())
+<div>
+    @foreach (var choice in @Model.Question.GetAnswerNodes())
     {
         <div class="col-6">
-            <button class="btn btn-primary btn-block" onclick="submitAnswer('@choice')">@choice.GetText()</button>
+            <button class="btn btn-block btn-dark w-50" onclick="submitAnswer('@choice')">@choice.GetText()</button>
         </div>
     }
 </div>

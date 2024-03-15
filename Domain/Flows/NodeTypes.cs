@@ -1,6 +1,6 @@
 ﻿namespace Domain.Flows;
 
-public enum Flownode
+public enum NodeTypes
 {
     Title = 1,
     Information,

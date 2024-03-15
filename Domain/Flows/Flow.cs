@@ -43,7 +43,7 @@ public abstract class Flow
     
     private IFlowNode GetCurrentNode()
     {
-        return _currentNode ??= CreateFlowNode(Flownode.Title);
+        return _currentNode ??= CreateFlowNode(NodeTypes.Title);
     }
 
     private void MoveToNextNode(IFlowNode nextNode)
@@ -55,18 +55,18 @@ public abstract class Flow
     }
 
     // creates a new flow node based on the type of node
-    public IFlowNode CreateFlowNode(Flownode nodeType)
+    public IFlowNode CreateFlowNode(NodeTypes nodeType)
     {
         IFlowNode newNode;
         switch (nodeType)
         {
-            case Flownode.Question:
+            case NodeTypes.Question:
                 newNode = new Question();
                 break;
-            case Flownode.Information:
+            case NodeTypes.Information:
                 newNode = new Information();
                 break;
-            case Flownode.Title:
+            case NodeTypes.Title:
                 newNode = new Title();
                 break;
             default:

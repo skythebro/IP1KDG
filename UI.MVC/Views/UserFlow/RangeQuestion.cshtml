@@ -1,0 +1,6 @@
+@model QuestionViewModel
+
+<div class="d-grid">
+    <p class="justify-content-center">@Model.Question.GetQuestionText()</p>
+    <input type="range" id="volume" name="volume" min="@Model.Question.GetAnswerNodes()[0]" max="@Model.Question.GetAnswerNodes()[1]"/>
+</div>

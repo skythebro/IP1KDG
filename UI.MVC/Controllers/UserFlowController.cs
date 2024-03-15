@@ -21,7 +21,6 @@ public class UserFlowController : Controller
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    
     [HttpGet]
     public IActionResult MultiChoiceQuestion(Question question)
     {
@@ -30,11 +29,28 @@ public class UserFlowController : Controller
         {
             Answer a = new Answer("Answer" + i);
         }
+
         {
-            
         }
         return View(qvm);
     }
+
+    [HttpGet]
+    public IActionResult RangeQuestion(Question question)
+    {
+        QuestionViewModel qvm = new QuestionViewModel(question);
+        Question test = new Question(true, QuestionType.Range, "OKEE LETS GOOOO");
+        Answer minValue = new Answer(1.ToString());
+        Answer maxValue = new Answer(10.ToString());
+        minValue.SetNextNode(test);
+        maxValue.SetNextNode(test);
+        question.AddAnswer(minValue);
+        question.AddAnswer(maxValue);
+
+
+        return View(qvm);
+    }
+
     public IActionResult Error()
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });

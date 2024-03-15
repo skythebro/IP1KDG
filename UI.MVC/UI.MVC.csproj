@@ -36,7 +36,6 @@
 
     <ItemGroup>
       <Compile Remove="obj\**" />
-      <Compile Remove="Controllers\FlowController.cs" />
     </ItemGroup>
 
     <ItemGroup>

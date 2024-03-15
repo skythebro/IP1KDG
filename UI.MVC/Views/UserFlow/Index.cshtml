@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "UserFlow";
+}
+
+@section Scripts
+{
+    <script src="~/dist/index.entry.js" defer></script>
+}
+
+<div class="top-left-container">
+    <div>
+        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Rickrolling_QR_code.png" alt="not a rick roll">
+        </a>
+        <p>Privacy policy</p>
+    </div>
+</div>
+<div class="main-container">
+
+    <h1>Lokale verkiezingen</h1>
+    <p>Deze serie van vragen gaat over de lokale verkiezingen van antwerpen</p>
+    <a asp-area="" asp-controller="UserFlow" asp-action="" class="animate-on-load">
+        <img src="https://www.1030.be/sites/default/files/actualit%C3%A9s/illu.png" alt="logo">
+    </a>
+</div>

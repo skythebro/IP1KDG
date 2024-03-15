@@ -24,4 +24,14 @@ public class FlowController : Controller
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
+    
+    public IActionResult Add()
+    {
+        return View();
+    }
+    
+    public IActionResult Start()
+    {
+        return View();
+    }
 }

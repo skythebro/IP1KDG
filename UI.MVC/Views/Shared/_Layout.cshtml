@@ -44,7 +44,19 @@
 
 <footer class="border-top footer text-muted">
     <div class="container">
-        &copy; @DateTime.Now.Year - Expected On Line 5 - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        @{ if (ViewContext.RouteData.Values["action"]?.ToString()?.ToLower() == "privacy")
+        {
+            <div class="container">
+                &copy; @DateTime.Now.Year - Expected On Line 5
+            </div>
+        }
+        else
+        {
+            <div>
+            &copy; @DateTime.Now.Year - Expected On Line 5 - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </div>
+        }
+        }
     </div>
 </footer>
 </body>

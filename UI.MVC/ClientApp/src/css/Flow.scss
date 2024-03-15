@@ -1,0 +1,58 @@
+/* flow home */
+.container-create-flow {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.header-create-flow-1 {
+    margin-top: 20px;
+}
+
+.button-create-flow {
+    margin-top: 20px;
+}
+
+.message-create-flow {
+    margin-top: 20px;
+}
+
+
+/* create flow */
+.create-flow-body {
+    padding-top: 20px; /* Adjust as needed */
+}
+
+.container-create-flow-page {
+    margin: 0 auto; /* Center the container */
+    max-width: 800px; /* Adjust as needed */
+}
+
+h1 {
+    text-align: center;
+}
+
+.input-title {
+    border: 1px solid #ccc;
+    padding: 8px;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.toggle-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    label {
+        margin-bottom: 0;
+    }
+}
+
+.dropdown-menu {
+    min-width: 200px; /* Adjust as needed */
+}
+
+.btn-primary-create-flow {
+    display: block;
+    margin: 20px auto 0;
+}

@@ -7,7 +7,7 @@ public class Information : IFlowNode
     public int Id { get; set; }
     public bool _active { get; set; }
 
-    protected Information(string text)
+    public Information(string text)
     {
         SetText(text);
         _active = true;

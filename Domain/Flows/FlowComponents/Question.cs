@@ -28,6 +28,13 @@ public class Question : IFlowNode
         _answerNodes = new Dictionary<Answer, IFlowNode>();
     }
 
+    public Question(bool active, QuestionType type, string question)
+    {
+        _active = active;
+        SetQuestionType(type);
+        SetQuestionText(question);
+    }
+
     public void AddAnswer(Answer answer, IFlowNode nextNode)
     {
         if (answer == null)

@@ -111,16 +111,8 @@ public abstract class Flow
 
             // Perform majority selection on allAnswers
             Answer majorityAnswer = GetMajorityAnswer(allAnswers);
-
-            // Get the next node based on the majority answer
-            if (questionNode.GetAnswerNodes().TryGetValue(majorityAnswer, out var flowNode))
-            {
-                MoveToNextNode(flowNode);
-            }
-            else
-            {
-                throw new InvalidOperationException("Next node not found for the majority-selected answer.");
-            }
+            
+            MoveToNextNode(majorityAnswer.GetNextNode());
         }
         else
         {

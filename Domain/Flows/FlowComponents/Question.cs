@@ -10,22 +10,20 @@ public class Question : IFlowNode
     public bool _active { get; set; }
     private QuestionType _type { get; set; }
     private string? _question { get; set; }
-    private Dictionary<Answer,IFlowNode> _answerNodes { get; set; } // If we make IFlowNode nullable in the dictionary,
-                                                                    // then the organization can add the next node later on?
-                                                                    // This makes initial creation of an answer easier because it doesnt need a next IFlowNode to be there when adding an answer?
+    private List<Answer> _answerNodes { get; set; }
     
     public Question(QuestionType type, string question)
     {
         SetQuestionType(type);
         SetQuestionText(question);
-        _answerNodes = new Dictionary<Answer, IFlowNode>();
+        _answerNodes = new List<Answer>();
     }
     
     public Question()
     {
         SetQuestionType(QuestionType.Open);
         SetQuestionText("Unknown Question");
-        _answerNodes = new Dictionary<Answer, IFlowNode>();
+        _answerNodes = new List<Answer>();
     }
 
     public void AddAnswer(Answer answer, IFlowNode nextNode)
@@ -39,15 +37,15 @@ public class Question : IFlowNode
         {
             throw new ArgumentNullException(nameof(nextNode), "Next node cannot be null.");
         }
-        if (_answerNodes.ContainsKey(answer))
+        if (_answerNodes.Contains(answer))
         {
             throw new ArgumentException("Answer already exists for this question.");
         }
 
-        _answerNodes.Add(answer, nextNode);
+        _answerNodes.Add(answer);
     }
     
-    public Dictionary<Answer, IFlowNode> GetAnswerNodes()
+    public List<Answer> GetAnswerNodes()
     {
         return _answerNodes;
     }

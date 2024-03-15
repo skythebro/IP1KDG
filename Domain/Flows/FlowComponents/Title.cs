@@ -9,6 +9,4 @@ public class Title : Information
     public Title()
     {
     }
-    
-    
 }

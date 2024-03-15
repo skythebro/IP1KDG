@@ -4,6 +4,7 @@ public class Information : IFlowNode
 {
     private string? _text { get; set; }
     private IFlowNode? _nextNode { get; set; }
+    public int Id { get; set; }
     public bool _active { get; set; }
 
     protected Information(string text)

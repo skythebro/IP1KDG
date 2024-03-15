@@ -63,9 +63,6 @@ public abstract class Flow
             case Flownode.Question:
                 newNode = new Question();
                 break;
-            case Flownode.Note:
-                newNode = new Note();
-                break;
             case Flownode.Information:
                 newNode = new Information();
                 break;

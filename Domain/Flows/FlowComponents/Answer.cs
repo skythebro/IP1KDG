@@ -1,9 +1,12 @@
 ﻿using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace Domain.Flows.FlowComponents;
 
 public class Answer
 {
+    [Key]
+    public int Id { get; set; }
     private string _text { get; set; }
     private DateTime _time { get; set; }
     

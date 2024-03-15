@@ -8,23 +8,24 @@ public class Answer
     [Key]
     public int Id { get; set; }
     private string _text { get; set; }
-    private DateTime _time { get; set; }
+    private IFlowNode _nextNode { get; set; }
+    
+    public Answer(string text, IFlowNode nextNode)
+    {
+        SetText(text);
+        _nextNode = nextNode;
+    }
     
     public Answer(string text)
     {
-        _text = text;
-        _time = DateTime.Now;
+        SetText(text);
     }
     public string GetText() => _text;
-    public DateTime GetTime() => _time;
     
     public void SetText(string newText)
     {
         _text = newText;
     }
     
-    public void SetTime(DateTime newTime)
-    {
-        _time = newTime;
-    }
+    public IFlowNode GetNextNode() => _nextNode;
 }

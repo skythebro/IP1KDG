@@ -33,7 +33,8 @@ public class HomeController : Controller
     [HttpGet]
     public IActionResult Contact()
     {
-        return View();
+        ContactViewModel contactVM = new ContactViewModel();
+        return View(contactVM);
     }
 
     [HttpPost]

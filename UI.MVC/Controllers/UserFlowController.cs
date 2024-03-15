@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Domain.Flows.FlowComponents;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using UI.MVC.Models;
@@ -20,6 +21,20 @@ public class UserFlowController : Controller
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    
+    [HttpGet]
+    public IActionResult MultiChoiceQuestion(Question question)
+    {
+        QuestionViewModel qvm = new QuestionViewModel(question);
+        for (int i = 0; i < 4; i++)
+        {
+            Answer a = new Answer("Answer" + i);
+        }
+        {
+            
+        }
+        return View(qvm);
+    }
     public IActionResult Error()
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });

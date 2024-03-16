@@ -2,5 +2,11 @@
 
 <div class="d-grid">
     <p class="justify-content-center">@Model.Question.GetQuestionText()</p>
-    <input type="range" id="volume" name="volume" min="@Model.Question.GetAnswerNodes()[0]" max="@Model.Question.GetAnswerNodes()[1]"/>
+        @{
+            // Extract integer values from Answer objects
+            int minValue = int.Parse(Model.Question.GetAnswerNodes()[0].GetText());
+            int maxValue = int.Parse(Model.Question.GetAnswerNodes()[1].GetText());
+        }
+    
+    <input type="range" id="volume" name="volume" min="@minValue" max="@maxValue"/>
 </div>

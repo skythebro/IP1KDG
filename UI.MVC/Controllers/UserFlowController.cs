@@ -50,6 +50,14 @@ public class UserFlowController : Controller
 
         return View(qvm);
     }
+    
+    public IActionResult Information()
+    {
+        Information info = new Information("TestInformation, UFDKJFWFWHBJFHJLWBBGHJKGHWBGHWJFBGJKHBGHWGBFWKH");
+
+
+        return View(info);
+    }
 
     public IActionResult Error()
     {

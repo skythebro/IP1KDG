@@ -1,5 +1,8 @@
-﻿import 'bootstrap/dist/css/bootstrap.css';
-import 'bootstrap/dist/css/bootstrap.min.css';
+﻿import 'bootstrap-icons/font/bootstrap-icons.css';
+import '@popperjs/core';
+import * as bootstrap from 'bootstrap'
+
+
 
 import 'jquery'
 import 'jquery-validation'
@@ -10,3 +13,17 @@ import '../css/site.css';
 import '../css/Flow.scss';
 import '../css/UserFlow.scss';
 import '../css/Privacy.scss'
+
+
+
+
+// this is here to be able to submit the multiplechoice form with the enter key
+document.addEventListener("DOMContentLoaded", function() {
+    var form = document.querySelector('.form-check');
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            form.submit();
+        }
+    });
+});

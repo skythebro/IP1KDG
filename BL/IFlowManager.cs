@@ -36,7 +36,7 @@ public interface IFlowManager
 
     IFlowNode GetFLowNode(int id);
     IEnumerable<IFlowNode> GetAllFlowNodes();
-    void AddFlowNode(Flownode type);
+    void AddFlowNode(NodeTypes type);
 
     #endregion
 }

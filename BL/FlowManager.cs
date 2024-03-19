@@ -66,17 +66,17 @@ public class FlowManager : IFlowManager
         return _repo.ReadAllFlowNodes();
     }
 
-    public void AddFlowNode(Flownode type)
+    public void AddFlowNode(NodeTypes type)
     {
         switch (type)
         {
-            case Flownode.Question:
+            case NodeTypes.Question:
                 _repo.CreateFlowNode(new Question());
                 break;
-            case Flownode.Information:
+            case NodeTypes.Information:
                 _repo.CreateFlowNode(new Information());
                 break;
-            case Flownode.Title:
+            case NodeTypes.Title:
                 _repo.CreateFlowNode(new Title());
                 break;
             default:

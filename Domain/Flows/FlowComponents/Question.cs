@@ -20,6 +20,13 @@ public class Question : IFlowNode
         _answerNodes = new List<Answer>();
     }
     
+    public Question(QuestionType type)
+    {
+        SetQuestionType(type);
+        SetQuestionText("Unknown Question");
+        _answerNodes = new List<Answer>();
+    }
+    
     public Question()
     {
         SetQuestionType(QuestionType.Open);

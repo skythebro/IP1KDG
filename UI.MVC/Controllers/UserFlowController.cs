@@ -19,8 +19,29 @@ public class UserFlowController : Controller
     {
         return View();
     }
+    [HttpGet]
+    public IActionResult SingleChoiceQuestion(Question question)
+    {
+        Question q = new Question(QuestionType.SingleChoice, "abcdef");
+        for (int i = 0; i < 4; i++)
+        {
+            Answer a = new Answer("Answer" + i);
+            a.SetNextNode(q);
+            question.AddAnswer(a);
+        }
+        QuestionViewModel qvm = new QuestionViewModel(question);
+        return View(qvm);
+    }
 
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    [HttpPost]
+    public IActionResult SendResult(IFlowNode nextnode)
+    {
+        if (typeof(Question) == nextnode.GetType())
+        {
+            
+        }
+        return RedirectToAction(nextnode);
+    }
     
     [HttpGet]
     public IActionResult MultiChoiceQuestion(Question question)
@@ -35,6 +56,7 @@ public class UserFlowController : Controller
         QuestionViewModel qvm = new QuestionViewModel(question);
         return View(qvm);
     }
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });

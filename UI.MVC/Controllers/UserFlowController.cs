@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Text.Json;
 using Domain.Flows.FlowComponents;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
@@ -66,11 +67,11 @@ public class UserFlowController : Controller
         QuestionViewModel qvm = new QuestionViewModel(question);
         return View(qvm);
     }
-    
     [HttpPost]
-    public IActionResult SendResult(Answer answer)
+    public IActionResult SendResult(QuestionViewModel questionViewModel)
     {
-        if (answer.GetNextNode() is Question questionNode)
+        var nextNode = questionViewModel.SelectedAnswer.GetNextNode();
+        if (nextNode is Question questionNode)
         {
             if (questionNode.GetQuestionType() == QuestionType.MultipleChoice)
             {

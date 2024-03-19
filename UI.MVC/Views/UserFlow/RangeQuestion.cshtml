@@ -1,0 +1,12 @@
+@model QuestionViewModel
+
+<div>
+    <p>@Model.Question.GetQuestionText()</p>
+        @{
+            // Extract integer values from Answer objects
+            int minValue = int.Parse(Model.Question.GetAnswerNodes()[0].GetText());
+            int maxValue = int.Parse(Model.Question.GetAnswerNodes()[1].GetText());
+        }
+    
+    <input type="range" id="volume" name="volume" min="@minValue" max="@maxValue"/>
+</div>

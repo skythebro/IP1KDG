@@ -71,6 +71,14 @@ public class UserFlowController : Controller
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     
     [HttpGet]
+    public IActionResult OpenQuestion(Question question)
+    {
+        Question q = new Question(QuestionType.Open, "Wat vindt u van de huidige politieke situatie in Antwerpen?");
+        QuestionViewModel qvm = new QuestionViewModel(q);
+        return View(qvm);
+    }
+    
+    [HttpGet]
     public IActionResult Information(Information information)
     {
         //Temp solution

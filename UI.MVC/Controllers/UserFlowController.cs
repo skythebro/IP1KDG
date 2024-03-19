@@ -1,4 +1,6 @@
 using System.Diagnostics;
+using System.Text.Json;
+using BL;
 using Domain.Flows.FlowComponents;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
@@ -9,16 +11,19 @@ namespace UI.MVC.Controllers;
 public class UserFlowController : Controller
 {
     private readonly ILogger<UserFlowController> _logger;
-
-    public UserFlowController(ILogger<UserFlowController> logger)
+    private readonly IFlowManager _flowManager;
+    public UserFlowController(ILogger<UserFlowController> logger, IFlowManager flowManager)
     {
         _logger = logger;
+        _flowManager = flowManager;
     }
 
     public IActionResult Index()
     {
-        return View();
+        Question question = _flowManager.GetQuestion(1);
+        return View(question);
     }
+    
     [HttpGet]
     public IActionResult SingleChoiceQuestion(Question question)
     {
@@ -29,7 +34,8 @@ public class UserFlowController : Controller
             a.SetNextNode(q);
             question.AddAnswer(a);
         }
-        QuestionViewModel qvm = new QuestionViewModel(question);
+        QuestionViewModel qvm = new QuestionViewModel();
+        qvm.Question = question;
         return View(qvm);
     }
     [HttpGet]
@@ -46,29 +52,47 @@ public class UserFlowController : Controller
         QuestionViewModel qvm = new QuestionViewModel(question);
         return View(qvm);
     }
-    /*[HttpPost]
-    public IActionResult SendResult(IFlowNode nextnode)
+
+    [HttpGet]
+    public IActionResult OpenQuestion(Question question)
     {
-        if (typeof(Question) == nextnode.GetType())
-        {
-            
-        }
-        return RedirectToAction(nextnode);
-    }*/
+        return View();
+    }
     
     [HttpGet]
-    public IActionResult MultiChoiceQuestion(Question question)
+    public IActionResult MultiChoiceQuestion(int id)
     {
-        Question q = new Question(QuestionType.MultipleChoice,"Beep Boop Meow?");
-        for (int i = 0; i < 4; i++)
-        {
-            Answer a = new Answer("Answer" + i);
-            a.SetNextNode(q);
-            question.AddAnswer(a);
-        }
-        QuestionViewModel qvm = new QuestionViewModel(question);
-        return View(qvm);
+        Question question = _flowManager.GetQuestion(id);
+        Console.WriteLine(question.GetAnswerNodes().Count);
+        return View(question);
     }
+    [HttpPost]
+    public IActionResult SendResult(QuestionViewModel questionViewModel)
+    {
+        var nextNode = questionViewModel.SelectedAnswer.GetNextNode();
+        if (nextNode is Question questionNode)
+        {
+            if (questionNode.GetQuestionType() == QuestionType.MultipleChoice)
+            {
+                return RedirectToAction("MultiChoiceQuestion");
+            }
+            else if (questionNode.GetQuestionType() == QuestionType.SingleChoice)
+            {
+                return RedirectToAction("SingleChoiceQuestion");
+            }
+            else if (questionNode.GetQuestionType() == QuestionType.Range)
+            {
+                return RedirectToAction("RangeQuestion");
+            }
+            else if (questionNode.GetQuestionType() == QuestionType.Open)
+            {
+                return RedirectToAction("OpenQuestion");
+            }
+            
+        }
+        return Error();
+    }
+    
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {

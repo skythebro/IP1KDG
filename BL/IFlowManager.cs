@@ -5,14 +5,14 @@ namespace BL;
 
 public interface IFlowManager
 {
-    /*#region Question
+    #region Question
     
     Question GetQuestion(int id);
     IEnumerable<Question> GetAllQuestions();
 
     void AddQuestion(QuestionType type);
 
-    #endregion*/
+    #endregion
 
     #region Answser
 
@@ -22,7 +22,7 @@ public interface IFlowManager
 
     #endregion 
     
-    /*#region Information
+    #region Information
 
     Information GetInformation(int id);
     IEnumerable<Information> GetAllInformation();
@@ -30,7 +30,7 @@ public interface IFlowManager
     void AddInformation(string? text);
     
 
-    #endregion*/
+    #endregion
 
     #region IFlowNode
 

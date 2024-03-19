@@ -1,17 +1,18 @@
 using System.Diagnostics;
+using System.Text.Json;
 using Domain.Flows.FlowComponents;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace DAL.EF;
-
-public class FlowDbContext : IdentityDbContext
+//back to IdentityDbContext when we need to use users
+public class FlowDbContext : DbContext
 {
     public DbSet<IFlowNode> flowNodeDb { get; set; }
     public DbSet<Answer> answerDb { get; set; }
-    /*public DbSet<Question> questionDb { get; set; }
-    public DbSet<Information> informationDb { get; set; }*/
+    public DbSet<Question> questionDb { get; set; }
+    public DbSet<Information> informationDb { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -34,6 +35,7 @@ public class FlowDbContext : IdentityDbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
         #region IflowNode
 
         modelBuilder.Entity<IFlowNode>()
@@ -50,40 +52,40 @@ public class FlowDbContext : IdentityDbContext
 
         #endregion
 
-        /*#region Question
+        #region Question
 
         modelBuilder.Entity<Question>()
-            .ToTable("tblQuestions")
-            .HasKey(q => q._id);
+            .ToTable("tblQuestions");
         modelBuilder.Entity<Question>().Property(q => q._active);
         modelBuilder.Entity<Question>().Property(q => q._question);
         modelBuilder.Entity<Question>().Property(q => q._type);
         modelBuilder.Entity<Question>().Property(q => q._answerNodes);
-
-        #endregion*/
-
-        #region Awnser
-
-        modelBuilder.Entity<Answer>()
-            .ToTable("tblAnswers")
-            .HasKey(a => a._id);
-        modelBuilder.Entity<Answer>().Property(a => a._text)
-            .HasMaxLength(100);
-        modelBuilder.Entity<Answer>().Property(a => a._nextNode);
+            //ToDo Here we need to add the conversion for the list of answers
 
         #endregion
 
-        /*#region Information
+        #region Awnser
+        JsonSerializerOptions options = new JsonSerializerOptions();
+        modelBuilder.Entity<Answer>()
+            .Property(a => a._nextNode)
+            .HasConversion(
+                v => JsonSerializer.Serialize(v, options),
+                v => JsonSerializer.Deserialize<IFlowNode>(v, options));
+        #endregion
+
+        #region Information
 
         modelBuilder.Entity<Information>()
-            .ToTable("tblInformation")
-            .HasKey(i => i._id);
+            .ToTable("tblInformation");
         modelBuilder.Entity<Information>().Property(i => i._text)
             .HasMaxLength(100);
-        modelBuilder.Entity<Information>().Property(i => i._nextNode);
+        modelBuilder.Entity<Information>().Property(i => i._nextNode)
+            .HasConversion(
+                v => JsonSerializer.Serialize(v, options),
+                v => JsonSerializer.Deserialize<IFlowNode>(v, options));;
         modelBuilder.Entity<Information>().Property(i => i._active)
             .IsRequired();
 
-        #endregion*/
+        #endregion
     }
 }

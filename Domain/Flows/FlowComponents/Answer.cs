@@ -10,6 +10,7 @@ public class Answer
 {
     [Key] public int _id { get; set; }
     public string? _text { get; set; }
+    [NotMapped]
     public IFlowNode? _nextNode { get; set; }
     
     public Answer(string? text, IFlowNode nextNode)

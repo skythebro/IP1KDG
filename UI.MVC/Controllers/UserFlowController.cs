@@ -20,7 +20,8 @@ public class UserFlowController : Controller
 
     public IActionResult Index()
     {
-        return View();
+        Question model = (Question)_flowManager.GetFLowNode(0);
+        return View(model);
     }
     [HttpGet]
     public IActionResult SingleChoiceQuestion(Question question)

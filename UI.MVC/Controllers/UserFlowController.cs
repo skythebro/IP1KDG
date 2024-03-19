@@ -39,9 +39,9 @@ public class UserFlowController : Controller
     public IActionResult RangeQuestion(Question question)
     {
         QuestionViewModel qvm = new QuestionViewModel(question);
-        Question test = new Question(true, QuestionType.Range, "OKEE LETS GOOOO");
+        Question test = new Question(true, QuestionType.Range, "TestQuestion");
         Answer minValue = new Answer(1.ToString());
-        Answer maxValue = new Answer(10.ToString());
+        Answer maxValue = new Answer(5.ToString());
         minValue.SetNextNode(test);
         maxValue.SetNextNode(test);
         question.AddAnswer(minValue);

@@ -47,10 +47,6 @@ public class FlowDbContext : DbContext
         modelBuilder.Entity<IFlowNode>().Property(f => f._active);
         modelBuilder.Entity<IFlowNode>()
             .Property(f => f._active).IsRequired();
-        modelBuilder.Entity<IFlowNode>()
-            .HasDiscriminator<string>("NodeType")
-            .HasValue<Question>("Question")
-            .HasValue<Information>("Information");
         
 
         // .HasDiscriminator<string>("NodeType")

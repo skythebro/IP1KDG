@@ -69,6 +69,23 @@ public class UserFlowController : Controller
         return View(qvm);
     }
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    
+    [HttpGet]
+    public IActionResult Information(Information information)
+    {
+        //Temp solution
+        information = new Information(
+            "De lokale verkiezingen komen er aan! " +
+            "Om je te helpen om een keuze te maken, " +
+            "en een algemeen beeld te krijgen over de mening van de gemiddelde Antwerpenaar, " +
+            "hebben wij deze vragenlijst opgesteld. " +
+            "Deze vragenlijst is volledig anoniem en zal ongeveer 5 minuten van je tijd in beslag nemen. " +
+            "Alvast bedankt voor je medewerking!");
+        //
+        InformationViewModel i = new InformationViewModel(information, "Lokale Verkiezingen 2024");
+        return View(i);
+    }
+    
     public IActionResult Error()
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });

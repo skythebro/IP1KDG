@@ -64,7 +64,7 @@ public class FlowRepository : IFlowNodeRepository
 
     #endregion
 
-    #region Question
+    /*#region Question
 
     public Question ReadQuestion(int id)
     {
@@ -114,5 +114,5 @@ public class FlowRepository : IFlowNodeRepository
         _dbContext.SaveChanges();
     }
 
-    #endregion
+    #endregion*/
 }

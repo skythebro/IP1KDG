@@ -4,7 +4,6 @@ namespace Domain.Flows.FlowComponents;
 
 public class Information : IFlowNode
 {
-    [Key]
     public int _id { get; set; }
     public string? _text { get; set; }
     public IFlowNode? _nextNode { get; set; }

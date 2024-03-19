@@ -1,3 +1,4 @@
+using Domain.Flows.FlowComponents;
 using Org.BouncyCastle.Pqc.Crypto.Lms;
 
 namespace DAL.EF;
@@ -15,15 +16,43 @@ public class FlowInitializer
 
         if (context.Database.EnsureCreated())
         {
-            //Seed(context); //ToDo eigen database seed ophalen
+            Seed(context);
         }
 
         _isDatabaseCreated = true;
     }
-    private void Seed(FlowDbContext context)
+    private static void Seed(FlowDbContext context)
     {
-        //Seed code
 
+        Question question1 = new Question
+        {
+            _active = false,
+            _question = "test",
+            _type = QuestionType.MultipleChoice,
+            _answerNodes = new List<Answer>(),
+        };
+        question1._answerNodes.Add(new Answer("hoi"));
+        question1._answerNodes.Add(new Answer("hey"));
+        question1._answerNodes.Add(new Answer("allo"));
+        question1._answerNodes.Add(new Answer("yes sir"));
+        
+
+        Question question2 = new Question
+        {
+            _active = false,
+            _question = "test",
+            _type = QuestionType.SingleChoice,
+            _answerNodes = new List<Answer>(),
+        };
+        question2._answerNodes.Add(new Answer("hoi"));
+        question2._answerNodes.Add(new Answer("hey"));
+        question2._answerNodes.Add(new Answer("allo"));
+        question2._answerNodes.Add(new Answer("yes sir"));
+        foreach (var question1AnswerNode in question1._answerNodes)
+        {
+            question1AnswerNode.SetNextNode(question2);
+        }
+        
         
         context.SaveChanges();
         

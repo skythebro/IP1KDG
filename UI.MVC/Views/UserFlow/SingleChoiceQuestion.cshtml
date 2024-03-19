@@ -10,11 +10,15 @@
 </div>
 <form asp-controller="UserFlow" asp-action="SendResult" method="post">
     <div class="row">
+        <!-- Hidden field for Question -->
+        <input type="hidden" name="QuestionText" value="@Model.Question.GetQuestionText()" />
+        
         @foreach (var answer in Model.Question.GetAnswerNodes())
         {
             <div class="answer-div col-md-6 d-flex justify-content-center">
-                <input type="hidden" name="SelectedAnswer" value="@System.Text.Json.JsonSerializer.Serialize(answer.GetNextNode())">
-                <button type="submit" class="answer-button" name="Button" value="@answer._text">@answer._text</button>
+                <!-- Hidden field for Selected Answer -->
+                <input type="hidden" name="SelectedAnswerText" value="@answer._text" />
+                <button type="submit" class="answer-button" name="button" value="@answer">@answer._text</button>
             </div>
         }
     </div>

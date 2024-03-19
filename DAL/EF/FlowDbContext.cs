@@ -10,8 +10,8 @@ public class FlowDbContext : IdentityDbContext
 {
     public DbSet<IFlowNode> flowNodeDb { get; set; }
     public DbSet<Answer> answerDb { get; set; }
-    public DbSet<Question> questionDb { get; set; }
-    public DbSet<Information> informationDb { get; set; }
+    /*public DbSet<Question> questionDb { get; set; }
+    public DbSet<Information> informationDb { get; set; }*/
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -42,17 +42,25 @@ public class FlowDbContext : IdentityDbContext
         modelBuilder.Entity<IFlowNode>().Property(f => f._active);
         modelBuilder.Entity<IFlowNode>()
             .Property(f => f._active).IsRequired();
+        modelBuilder.Entity<IFlowNode>()
+            .HasDiscriminator<string>("NodeType")
+            .HasValue<Question>("Question")
+            .HasValue<Information>("Information");
+        
 
         #endregion
 
-        #region Question
+        /*#region Question
 
         modelBuilder.Entity<Question>()
             .ToTable("tblQuestions")
             .HasKey(q => q._id);
         modelBuilder.Entity<Question>().Property(q => q._active);
+        modelBuilder.Entity<Question>().Property(q => q._question);
+        modelBuilder.Entity<Question>().Property(q => q._type);
+        modelBuilder.Entity<Question>().Property(q => q._answerNodes);
 
-        #endregion
+        #endregion*/
 
         #region Awnser
 
@@ -61,10 +69,11 @@ public class FlowDbContext : IdentityDbContext
             .HasKey(a => a._id);
         modelBuilder.Entity<Answer>().Property(a => a._text)
             .HasMaxLength(100);
+        modelBuilder.Entity<Answer>().Property(a => a._nextNode);
 
         #endregion
 
-        #region Information
+        /*#region Information
 
         modelBuilder.Entity<Information>()
             .ToTable("tblInformation")
@@ -75,6 +84,6 @@ public class FlowDbContext : IdentityDbContext
         modelBuilder.Entity<Information>().Property(i => i._active)
             .IsRequired();
 
-        #endregion
+        #endregion*/
     }
 }

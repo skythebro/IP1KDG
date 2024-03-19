@@ -6,14 +6,14 @@ namespace Domain.Flows.FlowComponents;
 
 public class Question : IFlowNode
 {
-    [Key]
     public int _id { get; set; }
     public bool _active { get; set; }
-    private QuestionType _type { get; set; }
-    private string? _question { get; set; }
-    private List<Answer> _answerNodes { get; set; }
-    
-    public Question(QuestionType type, string question)
+    public QuestionType _type { get; set; }
+    public string? _question { get; set; }
+    public List<Answer> _answerNodes { get; set; }
+
+
+public Question(QuestionType type, string question)
     {
         SetQuestionType(type);
         SetQuestionText(question);

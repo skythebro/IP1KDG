@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Text.Json;
+using BL;
 using Domain.Flows.FlowComponents;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
@@ -10,10 +11,11 @@ namespace UI.MVC.Controllers;
 public class UserFlowController : Controller
 {
     private readonly ILogger<UserFlowController> _logger;
-
-    public UserFlowController(ILogger<UserFlowController> logger)
+    private readonly IFlowManager _flowManager;
+    public UserFlowController(ILogger<UserFlowController> logger, IFlowManager flowManager)
     {
         _logger = logger;
+        _flowManager = flowManager;
     }
 
     public IActionResult Index()
@@ -30,7 +32,8 @@ public class UserFlowController : Controller
             a.SetNextNode(q);
             question.AddAnswer(a);
         }
-        QuestionViewModel qvm = new QuestionViewModel(question);
+        QuestionViewModel qvm = new QuestionViewModel();
+        qvm.Question = question;
         return View(qvm);
     }
     [HttpGet]
@@ -43,7 +46,8 @@ public class UserFlowController : Controller
             a.SetNextNode(q);
             question.AddAnswer(a);
         }
-        QuestionViewModel qvm = new QuestionViewModel(question);
+        QuestionViewModel qvm = new QuestionViewModel();
+        qvm.Question = question;
         return View(qvm);
     }
 
@@ -52,19 +56,13 @@ public class UserFlowController : Controller
     {
         return View();
     }
-   
     
     [HttpGet]
     public IActionResult MultiChoiceQuestion(Question question)
     {
-        Question q = new Question(QuestionType.MultipleChoice,"Beep Boop Meow?");
-        for (int i = 0; i < 4; i++)
-        {
-            Answer a = new Answer("Answer" + i);
-            a.SetNextNode(q);
-            question.AddAnswer(a);
-        }
-        QuestionViewModel qvm = new QuestionViewModel(question);
+        //Question q = _flowManager.GetFLowNode(0);
+        QuestionViewModel qvm = new QuestionViewModel();
+        qvm.Question = question;
         return View(qvm);
     }
     [HttpPost]

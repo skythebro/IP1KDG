@@ -34,13 +34,19 @@ public class Question : IFlowNode
         _answerNodes = new List<Answer>();
     }
 
+    public Question(bool active, QuestionType type, string question)
+    {
+        _active = active;
+        SetQuestionType(type);
+        SetQuestionText(question);
+    }
+
     public void AddAnswer(Answer answer)
     {
         if (answer == null)
         {
             throw new ArgumentNullException(nameof(answer), "Answer cannot be null.");
         }
-        
         if (_answerNodes.Contains(answer))
         {
             throw new ArgumentException("Answer already exists for this question.");

@@ -15,5 +15,8 @@
             <button class="answer-button" onclick="submitAnswer('@choice')">@choice.GetText()</button>
         </div>
     }
+    <div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
+                <input type="button" class="btn btn-primary btn-primary-create-flow" value="Start New Flow" onclick="@("window.location.href='" + @Url.Action("RangeQuestion", "UserFlow") + "'");"/>
+            </div>
 </div>
 </body>

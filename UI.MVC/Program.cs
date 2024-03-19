@@ -51,7 +51,7 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=UserFlow}/{action=RangeQuestion}/{id?}");
+    pattern: "{controller=UserFlow}/{action=Index}/{id?}");
 app.MapRazorPages();
 
 app.Run();

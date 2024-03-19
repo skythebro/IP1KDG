@@ -32,8 +32,20 @@ public class UserFlowController : Controller
         QuestionViewModel qvm = new QuestionViewModel(question);
         return View(qvm);
     }
-
-    [HttpPost]
+    [HttpGet]
+    public IActionResult RangeQuestion(Question question)
+    {
+        Question q = new Question(QuestionType.Range, "abcdef");
+        for (int i = 0; i < 2; i++)
+        {
+            Answer a = new Answer("" + i);
+            a.SetNextNode(q);
+            question.AddAnswer(a);
+        }
+        QuestionViewModel qvm = new QuestionViewModel(question);
+        return View(qvm);
+    }
+    /*[HttpPost]
     public IActionResult SendResult(IFlowNode nextnode)
     {
         if (typeof(Question) == nextnode.GetType())
@@ -41,7 +53,7 @@ public class UserFlowController : Controller
             
         }
         return RedirectToAction(nextnode);
-    }
+    }*/
     
     [HttpGet]
     public IActionResult MultiChoiceQuestion(Question question)

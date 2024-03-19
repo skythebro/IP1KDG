@@ -7,10 +7,13 @@
     <script src="~/dist/index.entry.js" defer></script>
 }
 
-<div class="container">
-    <img src="https://cdn5.vectorstock.com/i/1000x1000/60/94/cartoon-glowing-yellow-light-bulb-vector-18016094.jpg" alt="logo">
-    <h1>ONDERWERP</h1>
-    <div>
-        <input type="button" class="btn-primary" value="Create New Flow" onclick="@("window.location.href='" + @Url.Action("Add", "Flow") + "'");" />
+<div class="container-create-flow">
+    <h1 class="header-create-flow-1">Flows</h1>
+    <div class="message-create-flow">
+            <p>No flows found. Create one now!</p>
         </div>
+    <div>
+        <input type="button" class="btn-primary button-create-flow" value="Create New Flow" onclick="@("window.location.href='" + @Url.Action("Add", "Flow") + "'");"/>
+    </div>
+    
 </div>

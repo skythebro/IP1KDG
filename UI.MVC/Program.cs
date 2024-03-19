@@ -1,4 +1,7 @@
 using System;
+using BL;
+using DAL;
+using DAL.EF;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -15,12 +18,17 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
-
+/*builder.Services.AddDbContext<FlowDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("FlowDatabase")));*/
+/*builder.Services.AddScoped<IFlowNodeRepository, FlowRepository>();
+builder.Services.AddScoped<IFlowManager,FlowManager>();*/
+//Todo de connection string van appsettings.json veranderen en den ^^ uncommenten
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

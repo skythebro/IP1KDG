@@ -1,34 +1,42 @@
 ﻿const path = require('path');
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 
+
 module.exports = {
     entry: {
-        site: './src/js/site.js',
-            bootstrap_js: './src/js/bootstrap_js.js',
-            validation: './src/js/validation.js',
-            index: './src/js/index.js'
+        site: './src/js/site.js'
 },
 output: {
     filename: '[name].entry.js',
         path: path.resolve(__dirname, '..', 'wwwroot', 'dist')
-},
-devtool: 'source-map',
+    },
+    devtool: 'source-map',
     mode: 'development',
     module: {
-    rules: [
-        {
-            test: /\.css$/,
-                        use: [{ loader: MiniCssExtractPlugin.loader }, 'css-loader'],
-},
-    {
-        test: /\.(eot|woff(2)?|ttf|otf|svg)$/i,
-            type: 'asset'
-    },
-]
+        rules: [
+            {
+                test: /\.ts$/i,
+                use: ["ts-loader"],
+                exclude: /node_modules/
+            },
+            {
+                test: /\.s?css$/,
+                use: [
+                    //"style-loader",
+                    MiniCssExtractPlugin.loader,
+                    "css-loader",
+                    "sass-loader"
+                ]
+            },
+            {test: /\.(png|svg|jpg|jpeg|gif|webp)$/i, type: "asset"},
+            {test: /\.(woff2?|eot|ttf|otf)$/i, type: "asset"}
+            
+
+        ]
     },
     plugins: [
-           new MiniCssExtractPlugin({
-                  filename: "[name].css"
+        new MiniCssExtractPlugin({
+            filename: "[name].css"
         })
     ]
 };

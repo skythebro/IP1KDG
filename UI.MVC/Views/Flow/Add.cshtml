@@ -1,6 +1,37 @@
 @{
     ViewData["Title"] = "New Flow";
 }
-
-<div>
-<input type="button" class="btn-primary" value="Start New Flow" onclick="@("window.location.href='" + @Url.Action("Index", "UserFlow") + "'");" /></div>
+<head>
+    <title>@ViewBag.Title</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body class="create-flow-body">
+<div class="container-fluid container-create-flow-page">
+    <div class="row">
+        <div class="col-md-12 d-flex justify-content-center py-2">
+            <h1>Create a New Flow</h1>
+        </div>
+        <div class="col-md-12 d-flex justify-content-center py-2">
+            <input type="text" class="input-title" placeholder="Flow Title">
+        </div>
+        <div class="col-md-12 d-flex justify-content-center px-4 py-2">
+            <div class="form-check form-check-flow-create form-switch">
+                <label class="form-check-label label-left" for="flowTypeToggle">Circular</label>
+                <input class="form-check-input" type="checkbox" id="flowTypeToggle" checked>
+                <label class="form-check-label label-right" for="flowTypeToggle">Linear</label>
+            </div>
+        </div>
+        <div class="col-md-12 d-flex justify-content-center px-4 py-2">
+            <select class="form-select theme-select" aria-label="Default select example">
+              <option selected>Subthemes</option>
+              <option value="1">Actie</option>
+              <option value="2">Verkiezingen</option>
+              <option value="3">Third option</option>
+            </select>
+        </div>
+        <div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
+            <input type="button" class="btn btn-primary btn-primary-create-flow" value="Start New Flow" onclick="@("window.location.href='" + @Url.Action("Index", "UserFlow") + "'");"/>
+        </div>
+    </div>
+</div>
+</body>

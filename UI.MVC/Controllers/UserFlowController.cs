@@ -24,14 +24,14 @@ public class UserFlowController : Controller
     [HttpGet]
     public IActionResult MultiChoiceQuestion(Question question)
     {
-        QuestionViewModel qvm = new QuestionViewModel(question);
+        Question q = new Question(QuestionType.MultipleChoice,"Beep Boop Meow?");
         for (int i = 0; i < 4; i++)
         {
             Answer a = new Answer("Answer" + i);
+            a.SetNextNode(q);
+            question.AddAnswer(a);
         }
-
-        {
-        }
+        QuestionViewModel qvm = new QuestionViewModel(question);
         return View(qvm);
     }
 

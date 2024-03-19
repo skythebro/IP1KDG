@@ -1,0 +1,146 @@
+@keyframes imageLoadAnimation {
+  0% {
+    transform: scale(1);
+    padding: 0;
+    border: 2px solid black;
+  }
+  50% {
+    transform: scale(1.05);
+    padding: 30px;
+  }
+  90% {
+    transform: scale(1);
+    padding: 0;
+    border: 2px solid black;
+  }
+  100% {
+    transform: scale(1);
+    padding: 0;
+    border: 2px solid transparent;
+  }
+}
+
+.top-left-container {
+  position: absolute;
+  top: 50px;
+  left: 0;
+  padding: 20px;
+
+  div a img {
+    width: 100px;
+    height: 100px;
+    max-width: 100%;
+    max-height: 100%;
+  }
+}
+
+.main-container {
+  margin: auto;
+  text-align: center;
+  padding: 20px;
+
+  img {
+    height: auto;
+    max-height: 60vh;
+    border: 2px solid transparent;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+    cursor: pointer;
+
+    &:hover {
+      border-color: #007bff;
+      transform: scale(1.05);
+      cursor: pointer;
+    }
+  }
+}
+
+
+.animate-on-load {
+  min-width: 250px;
+  min-height: 250px;
+  margin: 0;
+  padding: 0;
+  display: inline-block;
+  animation: imageLoadAnimation 1.5s ease forwards;
+}
+
+
+h1 {
+  font-size: 2em;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-size: 1.5em;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 1em;
+  line-height: 1.5;
+}
+
+// css for question pages
+
+/* Styling for the answer buttons */
+.answer-button {
+  background-color: #4a7642;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #29323a;
+  }
+}
+
+/* Apply different padding to the first two .answer-div elements */
+.answer-div {
+  padding-top: 100px !important;
+  padding-bottom: 200px !important;
+
+  .form-check {
+    padding: 0 !important;
+
+    .form-check-input {
+      float: left;
+      margin-left: -2.3em;
+    }
+  }
+  
+  &:nth-child(-n+2) {
+    padding: 200px 0;
+  }
+
+  .form-check-multi {
+    display: flex !important;
+  }
+  
+  input[type="checkbox"] {
+    transform: scale(6, 6);
+    z-index: -1;
+  }
+
+}
+
+//center question title in middle of page
+.centered-content {
+  position: absolute;
+  top: 43.5%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+
+  .question-text {
+    font-size: 2em;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+}

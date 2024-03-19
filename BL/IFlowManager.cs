@@ -22,15 +22,15 @@ public interface IFlowManager
 
     #endregion 
     
-    #region Information
+     #region Information
 
-    Information GetInformation(int id);
-    IEnumerable<Information> GetAllInformation();
+     Information GetInformation(int id);
+     IEnumerable<Information> GetAllInformation();
 
-    void AddInformation(string? text);
-    
+     void AddInformation(string? text);
+     
 
-    #endregion
+     #endregion
 
     #region IFlowNode
 

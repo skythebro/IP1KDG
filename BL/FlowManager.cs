@@ -11,20 +11,20 @@ public class FlowManager : IFlowManager
     {
         _repo = repo;
     }
-    /*public Question GetQuestion(int id)
-    {
-        return _repo.ReadQuestion(id);
-    }
+     public Question GetQuestion(int id)
+     {
+         return _repo.ReadQuestion(id);
+     }
 
-    public IEnumerable<Question> GetAllQuestions()
-    {
-        return _repo.ReadAllQuestions();
-    }
+     public IEnumerable<Question> GetAllQuestions()
+     {
+         return _repo.ReadAllQuestions();
+     }
 
-    public void AddQuestion(QuestionType type)
-    {
-        _repo.CreateQuestion(new Question(type));
-    }*/
+     public void AddQuestion(QuestionType type)
+     {
+         _repo.CreateQuestion(new Question(type));
+     }
 
     public Answer GetAnswer(int id)
     {
@@ -41,7 +41,7 @@ public class FlowManager : IFlowManager
         _repo.CreateAnswer(new Answer(answer));
     }
 
-    /*public Information GetInformation(int id)
+    public Information GetInformation(int id)
     {
         return _repo.ReadInformation(id);
     }
@@ -54,7 +54,7 @@ public class FlowManager : IFlowManager
     public void AddInformation(string? text)
     {
         _repo.CreateInformation(new Information(text));
-    }*/
+    }
 
     public IFlowNode GetFLowNode(int id)
     {

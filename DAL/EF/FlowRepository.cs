@@ -1,4 +1,5 @@
 using Domain.Flows.FlowComponents;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAL.EF;
 
@@ -64,16 +65,16 @@ public class FlowRepository : IFlowNodeRepository
 
     #endregion
 
-    /*#region Question
+    #region Question
 
     public Question ReadQuestion(int id)
     {
-        return _dbContext.questionDb.SingleOrDefault(q => q._id == id);
+        return _dbContext.questionDb.Include(q => q._answerNodes).SingleOrDefault(q => q._id == id);
     }
 
     public IEnumerable<Question> ReadAllQuestions()
     {
-        return _dbContext.questionDb;
+        return _dbContext.questionDb.Include(q => q._answerNodes);
     }
 
     public void CreateQuestion(Question question)
@@ -114,5 +115,5 @@ public class FlowRepository : IFlowNodeRepository
         _dbContext.SaveChanges();
     }
 
-    #endregion*/
+    #endregion
 }

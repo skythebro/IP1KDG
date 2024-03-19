@@ -22,7 +22,7 @@ public interface IFlowNodeRepository
     
     #endregion
    
-    /*#region Question
+    #region Question
     
     public Question ReadQuestion(int id);
     public IEnumerable<Question> ReadAllQuestions();
@@ -41,5 +41,5 @@ public interface IFlowNodeRepository
 
     public void UpdateInformation(Information information);
     
-    #endregion*/
+    #endregion
 }

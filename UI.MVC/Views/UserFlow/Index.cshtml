@@ -21,10 +21,10 @@
 
     <h1>Lokale verkiezingen</h1>
     <p>Deze serie van vragen gaat over de lokale verkiezingen van antwerpen</p>
-    <form asp-controller="UserFlow" asp-action="SendResult">
-        <input type="hidden" name="SelectedQuestionText" value="@Model._id" />
-    <a asp-area="" asp-controller="UserFlow" asp-action="MultiChoiceQuestion" class="animate-on-load">
+    <form asp-controller="UserFlow" asp-action="MultiChoiceQuestion" method="get">
+        <input type="hidden" name="id" value="@Model._id" />
+    <button  type="submit" class="animate-on-load">
         <img src="https://www.1030.be/sites/default/files/actualit%C3%A9s/illu.png" alt="logo">
-    </a>
+    </button >
     </form>
 </div>

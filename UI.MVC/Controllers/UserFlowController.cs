@@ -20,8 +20,11 @@ public class UserFlowController : Controller
 
     public IActionResult Index()
     {
-        return View();
+        Question question = _flowManager.GetQuestion(1);
+        Console.WriteLine(question._id + "    " + question.GetQuestionText());
+        return View(question);
     }
+    
     [HttpGet]
     public IActionResult SingleChoiceQuestion(Question question)
     {
@@ -58,12 +61,11 @@ public class UserFlowController : Controller
     }
     
     [HttpGet]
-    public IActionResult MultiChoiceQuestion(Question question)
+    public IActionResult MultiChoiceQuestion(int id)
     {
-        //Question q = _flowManager.GetFLowNode(0);
-        QuestionViewModel qvm = new QuestionViewModel();
-        qvm.Question = question;
-        return View(qvm);
+        Question question = _flowManager.GetQuestion(id);
+        Console.WriteLine(question.GetAnswerNodes().Count);
+        return View(question);
     }
     [HttpPost]
     public IActionResult SendResult(QuestionViewModel questionViewModel)

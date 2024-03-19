@@ -1,44 +1,48 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Runtime.CompilerServices;
 
 namespace Domain.Flows.FlowComponents;
 
 public class Question : IFlowNode
 {
-    public int _id { get; set; }
     public bool _active { get; set; }
     public QuestionType _type { get; set; }
     public string? _question { get; set; }
-    public List<Answer> _answerNodes { get; set; }
+    public ICollection<Answer>? _answerNodes { get; set; }
 
 
-public Question(QuestionType type, string question)
+    public Question(QuestionType type, string question)
     {
         SetQuestionType(type);
         SetQuestionText(question);
-        _answerNodes = new List<Answer>();
     }
-    
+
     public Question(QuestionType type)
     {
         SetQuestionType(type);
         SetQuestionText("Unknown Question");
-        _answerNodes = new List<Answer>();
     }
-    
-    public Question()
+
+    public Question(ICollection<Answer> answerNodes)
     {
         SetQuestionType(QuestionType.Open);
         SetQuestionText("Unknown Question");
-        _answerNodes = new List<Answer>();
+        _answerNodes = answerNodes;
     }
 
-    public Question(bool active, QuestionType type, string question)
+    public Question(bool active, QuestionType type, string question, ICollection<Answer>? answerNodes)
     {
         _active = active;
+        _answerNodes = answerNodes;
         SetQuestionType(type);
         SetQuestionText(question);
+    }
+
+    public Question()
+    {
     }
 
     public void AddAnswer(Answer answer)
@@ -47,6 +51,7 @@ public Question(QuestionType type, string question)
         {
             throw new ArgumentNullException(nameof(answer), "Answer cannot be null.");
         }
+
         if (_answerNodes.Contains(answer))
         {
             throw new ArgumentException("Answer already exists for this question.");
@@ -54,29 +59,28 @@ public Question(QuestionType type, string question)
 
         _answerNodes.Add(answer);
     }
-    
-    public List<Answer> GetAnswerNodes()
+
+    public ICollection<Answer>? GetAnswerNodes()
     {
         return _answerNodes;
     }
+
     public QuestionType GetQuestionType() => _type;
-    
+
     public void SetQuestionType(QuestionType newType)
     {
         _type = newType;
     }
-    
+
     public string GetQuestionText() => _question;
-    
+
     public void SetQuestionText(string newQuestion)
     {
         if (string.IsNullOrWhiteSpace(newQuestion))
         {
             throw new ArgumentException("Question text cannot be null or empty.");
         }
+
         _question = newQuestion;
     }
-    
-    
-    
 }

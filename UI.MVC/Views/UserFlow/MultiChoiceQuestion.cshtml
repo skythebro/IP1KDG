@@ -1,4 +1,4 @@
-@model QuestionViewModel
+@model Domain.Flows.FlowComponents.Question
 
 @{
     ViewBag.Title = "MultiChoiceQuestion";
@@ -6,10 +6,10 @@
 
 <body>
 <div class="centered-content">
-    <h1 class="question-text">@Model.Question.GetQuestionText()</h1>
+    <h1 class="question-text">@Model.GetQuestionText()</h1>
 </div>
 <div class="row">
-    @foreach (var choice in @Model.Question.GetAnswerNodes())
+    @foreach (var choice in @Model.GetAnswerNodes()!)
     {
         <div class="answer-div col-md-6 d-flex justify-content-center">
             <div class="form-check form-check-multi">

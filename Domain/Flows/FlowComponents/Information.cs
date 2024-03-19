@@ -1,10 +1,10 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Domain.Flows.FlowComponents;
 
 public class Information : IFlowNode
 {
-    public int _id { get; set; }
     public string? _text { get; set; }
     public IFlowNode? _nextNode { get; set; }
     public bool _active { get; set; }

@@ -1,3 +1,5 @@
+@import "bootstrap/scss/bootstrap";
+
 /* flow home */
 .container-create-flow {
     text-align: center;
@@ -49,10 +51,33 @@ h1 {
 }
 
 .dropdown-menu {
-    min-width: 200px; /* Adjust as needed */
+    min-width: 200px;
 }
 
 .btn-primary-create-flow {
     display: block;
     margin: 20px auto 0;
+}
+
+.form-switch {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.form-check-flow-create  {
+    display: flex !important;
+
+    .form-check-label.label-left{
+        order: -1;
+        margin-right: 60px;
+    }
+
+    .form-check-label.label-right{
+        margin-left: 30px;
+    }
+
+}
+
+.theme-select {
+    max-width: 30%;
 }

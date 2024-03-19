@@ -79,3 +79,68 @@ p {
   font-size: 1em;
   line-height: 1.5;
 }
+
+// css for question pages
+
+/* Styling for the answer buttons */
+.answer-button {
+  background-color: #4a7642;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #29323a;
+  }
+}
+
+/* Apply different padding to the first two .answer-div elements */
+.answer-div {
+  padding-top: 100px !important;
+  padding-bottom: 200px !important;
+
+  .form-check {
+    padding: 0 !important;
+
+    .form-check-input {
+      float: left;
+      margin-left: -2.3em;
+    }
+  }
+  
+  &:nth-child(-n+2) {
+    padding: 200px 0;
+  }
+
+  .form-check-multi {
+    display: flex !important;
+  }
+  
+  input[type="checkbox"] {
+    transform: scale(6, 6);
+    z-index: -1;
+  }
+
+}
+
+//center question title in middle of page
+.centered-content {
+  position: absolute;
+  top: 43.5%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+
+  .question-text {
+    font-size: 2em;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+}

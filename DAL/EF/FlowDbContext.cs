@@ -6,7 +6,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace DAL.EF;
-
 //back to IdentityDbContext when we need to use users
 public class FlowDbContext : DbContext
 {
@@ -14,7 +13,6 @@ public class FlowDbContext : DbContext
     public DbSet<Answer> answerDb { get; set; }
     public DbSet<Question> questionDb { get; set; }
     public DbSet<Information> informationDb { get; set; }
-
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -49,7 +47,11 @@ public class FlowDbContext : DbContext
         modelBuilder.Entity<IFlowNode>().Property(f => f._active);
         modelBuilder.Entity<IFlowNode>()
             .Property(f => f._active).IsRequired();
-
+        modelBuilder.Entity<IFlowNode>()
+            .HasDiscriminator<string>("NodeType")
+            .HasValue<Question>("Question")
+            .HasValue<Information>("Information");
+        
 
         // .HasDiscriminator<string>("NodeType")
         // .HasValue<Question>("Question")
@@ -59,7 +61,6 @@ public class FlowDbContext : DbContext
 
         #region Question
 
-        ;
         modelBuilder.Entity<Question>()
             .ToTable("tblQuestions").HasBaseType<IFlowNode>();
         modelBuilder.Entity<Question>().Property(q => q._active);
@@ -71,6 +72,11 @@ public class FlowDbContext : DbContext
 
         #region Awnser
 
+        modelBuilder.Entity<Answer>()
+            .ToTable("tblAnswers")
+            .HasKey(a => a._id);
+        modelBuilder.Entity<Answer>().Property(a => a._text)
+            .HasMaxLength(100);
         modelBuilder.Entity<Answer>()
             .Property(a => a._nextNode)
             .HasConversion(

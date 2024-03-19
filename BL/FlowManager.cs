@@ -11,20 +11,20 @@ public class FlowManager : IFlowManager
     {
         _repo = repo;
     }
-     public Question GetQuestion(int id)
-     {
-         return _repo.ReadQuestion(id);
-     }
+    public Question GetQuestion(int id)
+    {
+        return _repo.ReadQuestion(id);
+    }
 
-     public IEnumerable<Question> GetAllQuestions()
-     {
-         return _repo.ReadAllQuestions();
-     }
+    public IEnumerable<Question> GetAllQuestions()
+    {
+        return _repo.ReadAllQuestions();
+    }
 
-     public void AddQuestion(QuestionType type)
-     {
-         _repo.CreateQuestion(new Question(type));
-     }
+    public void AddQuestion(QuestionType type)
+    {
+        _repo.CreateQuestion(new Question(type));
+    }
 
     public Answer GetAnswer(int id)
     {

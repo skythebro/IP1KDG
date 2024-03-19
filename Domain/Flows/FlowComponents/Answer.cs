@@ -41,4 +41,10 @@ public class Answer
     {
         _nextNode = nextNode;
     }
+    [NotMapped]
+    public string NextNodeSerialized
+    {
+        get => JsonSerializer.Serialize(_nextNode);
+        set => _nextNode = JsonSerializer.Deserialize<IFlowNode>(value);
+    }
 }

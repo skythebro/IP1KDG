@@ -21,7 +21,6 @@ public class UserFlowController : Controller
     public IActionResult Index()
     {
         Question question = _flowManager.GetQuestion(1);
-        Console.WriteLine(question._id + "    " + question.GetQuestionText());
         return View(question);
     }
     

@@ -45,15 +45,13 @@ public class UserFlowController : Controller
         QuestionViewModel qvm = new QuestionViewModel(question);
         return View(qvm);
     }
-    /*[HttpPost]
-    public IActionResult SendResult(IFlowNode nextnode)
+
+    [HttpGet]
+    public IActionResult OpenQuestion(Question question)
     {
-        if (typeof(Question) == nextnode.GetType())
-        {
-            
-        }
-        return RedirectToAction(nextnode);
-    }*/
+        return View();
+    }
+   
     
     [HttpGet]
     public IActionResult MultiChoiceQuestion(Question question)
@@ -68,6 +66,33 @@ public class UserFlowController : Controller
         QuestionViewModel qvm = new QuestionViewModel(question);
         return View(qvm);
     }
+    
+    [HttpPost]
+    public IActionResult SendResult(Answer answer)
+    {
+        if (answer.GetNextNode() is Question questionNode)
+        {
+            if (questionNode.GetQuestionType() == QuestionType.MultipleChoice)
+            {
+                return RedirectToAction("MultiChoiceQuestion");
+            }
+            else if (questionNode.GetQuestionType() == QuestionType.SingleChoice)
+            {
+                return RedirectToAction("SingleChoiceQuestion");
+            }
+            else if (questionNode.GetQuestionType() == QuestionType.Range)
+            {
+                return RedirectToAction("RangeQuestion");
+            }
+            else if (questionNode.GetQuestionType() == QuestionType.Open)
+            {
+                return RedirectToAction("OpenQuestion");
+            }
+            
+        }
+        return Error();
+    }
+    
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {

@@ -25,7 +25,11 @@ public class Answer
     {
         _text = newText;
     }
-    
+
+    public Answer()
+    {
+    }
+
     public IFlowNode? GetNextNode() => _nextNode;
     
     public void SetNextNode(IFlowNode nextNode)

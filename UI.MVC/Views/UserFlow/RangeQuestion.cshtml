@@ -1,14 +1,27 @@
 @model QuestionViewModel
 
+@{
+    ViewBag.Title = "RangeQuestion";
+}
 
+<div class="mb-5">
+    <h1 class="question-text">@Model.Question.GetQuestionText()</h1>
+</div>
 
-<div>
-    <p>@Model.Question.GetQuestionText()</p>
-        @{
-            // Extract integer values from Answer objects
-            int minValue = int.Parse(Model.Question.GetAnswerNodes()[0].GetText());
-            int maxValue = int.Parse(Model.Question.GetAnswerNodes()[1].GetText());
-        }
-    
-    <input type="range" id="volume" name="volume" min="@minValue" max="@maxValue"/>
+<div class="row">
+    @{
+        // Extract integer values from Answer objects
+        int minValue = int.Parse(Model.Question.GetAnswerNodes()[0].GetText());
+        int maxValue = int.Parse(Model.Question.GetAnswerNodes()[1].GetText());
+    }
+    <div class="col-4 text-end">@minValue</div>
+<div class="col-4">
+    <input type="range" id="volume" name="volume" class="form-range" min="@minValue" max="@maxValue" value="@minValue" oninput="rangeValue.innerText = this.value"/>
+    <p id="rangeValue" class="text-center">@minValue</p>
+</div>
+
+    <div class="col-4">@maxValue</div>
+</div>
+<div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
+    <input type="button" class="btn btn-primary btn-primary-create-flow" value="Next Question" onclick="@("window.location.href='" + @Url.Action("SingleChoiceQuestion", "UserFlow") + "'");"/>
 </div>

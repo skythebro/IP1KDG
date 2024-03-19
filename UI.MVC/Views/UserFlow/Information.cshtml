@@ -1,5 +1,18 @@
 @model Domain.Flows.FlowComponents.Information
 
+@{
+    ViewBag.Title = "Information";
+}
 <div>
-    <p>@Model.GetText()</p>
+    <h1>Info over deze flow</h1>
+</div>
+<div class="row">
+    <div class="col-4"></div>
+    <div class="col-4">
+        <p>@Model.GetText()</p>
+    </div>
+    <div class="col-4"></div>
+</div>
+<div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
+    <input type="button" class="btn btn-primary btn-primary-create-flow" value="Start flow" onclick="@("window.location.href='" + @Url.Action("SingleChoiceQuestion", "UserFlow") + "'");"/>
 </div>

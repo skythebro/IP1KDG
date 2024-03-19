@@ -1,26 +1,27 @@
-﻿namespace Domain.Flows.FlowComponents;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Domain.Flows.FlowComponents;
 
 public class Information : IFlowNode
 {
-    private string? _text { get; set; }
-    private IFlowNode? _nextNode { get; set; }
-    public int Id { get; set; }
+    [Key]
+    public int _id { get; set; }
+    public string? _text { get; set; }
+    public IFlowNode? _nextNode { get; set; }
     public bool _active { get; set; }
 
-    protected Information(string text)
+    public Information(string? text)
     {
         SetText(text);
-        _active = true;
     }
     
     public Information()
     {
-        _active = true;
     }
-    
+
     public string? GetText() => _text;
     
-    public void SetText(string newText)
+    public void SetText(string? newText)
     {
         _text = newText;
     }

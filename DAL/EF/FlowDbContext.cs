@@ -97,32 +97,4 @@ public class FlowDbContext : DbContext
         #endregion
         
     }
-
-    private static string Serialize(FlowNode flowNode)
-    {
-        var options = new JsonSerializerOptions
-        {
-            WriteIndented = true,
-            Converters = { new FlowNodeJsonConverter() }
-        };
-
-        string typeName = flowNode.GetType().Name;
-        var data = new Dictionary<string, object>
-        {
-            { "NodeType", typeName },
-            { "Data", flowNode }
-        };
-
-        return JsonSerializer.Serialize(data, options);
-    }
-
-    private static FlowNode DeserializeFlowNode(string json)
-    {
-        var options = new JsonSerializerOptions
-        {
-            Converters = { new FlowNodeJsonConverter() }
-        };
-
-        return JsonSerializer.Deserialize<FlowNode>(json, options);
-    }
 }

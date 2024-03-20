@@ -8,7 +8,6 @@
 {
     <script src="~/dist/index.entry.js" defer></script>
 }
-<body>
 <div class="top-left-container">
     <div>
         <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">
@@ -23,9 +22,8 @@
     <p>Deze serie van vragen gaat over de lokale verkiezingen van antwerpen</p>
     <form asp-controller="UserFlow" asp-action="Information" method="get">
         <input type="hidden" name="id" value="@Model.Information._id" />
-        <button  type="submit" class="animate-on-load">
-            <img src="https://www.1030.be/sites/default/files/actualit%C3%A9s/illu.png" alt="logo">
-        </button >
+    <button  type="submit" class="animate-on-load" style="background-color: #A4BFAB">
+        <img src="https://www.1030.be/sites/default/files/actualit%C3%A9s/illu.png" alt="logo">
+    </button >
     </form>
 </div>
-</body>

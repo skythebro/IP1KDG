@@ -32,7 +32,7 @@ public class FlowDbContext : DbContext
 
     public FlowDbContext(DbContextOptions<FlowDbContext> options) : base(options)
     {
-        FlowInitializer.Initialize(this, true);
+        FlowInitializer.Initialize(this, false);
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -56,6 +56,15 @@ public class FlowDbContext : DbContext
         modelBuilder.Entity<Question>().Property(q => q._question);
         modelBuilder.Entity<Question>().Property(q => q._type);
         modelBuilder.Entity<Question>().HasMany(q => q._answerNodes);
+        modelBuilder.Entity<Question>()
+            .HasMany(q => q._answerNodes)
+            .WithOne()
+            .HasForeignKey(a => a.Question_id);
+        
+        // modelBuilder.Entity<Question>()
+        //     .HasMany(q => q._answerNodes)
+        //     .WithOne(a => (Question)a._nextNode)
+        //     .HasForeignKey(q => q.NextNodeId);
 
         #endregion
 
@@ -67,11 +76,10 @@ public class FlowDbContext : DbContext
         modelBuilder.Entity<Answer>().Property(a => a._text)
             .HasMaxLength(100);
         modelBuilder.Entity<Answer>()
-            .Property(a => a._nextNode)
-            .HasConversion(
-                v => Serialize(v),
-                v => DeserializeFlowNode(v));
-
+            .HasOne(a => a._nextNode)
+            .WithMany()
+            .HasForeignKey(a => a.NextNodeId);
+        
         #endregion
 
         #region Information
@@ -81,12 +89,13 @@ public class FlowDbContext : DbContext
         modelBuilder.Entity<Information>().Property(i => i._active);
         modelBuilder.Entity<Information>().Property(i => i._text)
             .HasMaxLength(100);
-        modelBuilder.Entity<Information>().Property(i => i._nextNode)
-            .HasConversion(
-                v => Serialize(v),
-                v => DeserializeFlowNode(v));
+        modelBuilder.Entity<Information>()
+            .HasOne(i => i._nextNode)
+            .WithMany()
+            .HasForeignKey(i => i.NextNodeId);
 
         #endregion
+        
     }
 
     private static string Serialize(FlowNode flowNode)

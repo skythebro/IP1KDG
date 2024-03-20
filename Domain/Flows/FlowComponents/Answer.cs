@@ -13,6 +13,10 @@ public class Answer
     
     public FlowNode? _nextNode { get; set; }
     
+    public int Question_id { get; set; } 
+    
+    public int? NextNodeId { get; set; }
+    
     public Answer(string? text, FlowNode nextNode)
     {
         SetText(text);

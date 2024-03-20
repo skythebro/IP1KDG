@@ -18,7 +18,7 @@ public class UserFlowController : Controller
         _logger = logger;
         _flowManager = flowManager;
     }
-
+    [HttpGet]
     public IActionResult Index()
     {
         FlowNode node = _flowManager.GetFLowNode(1);
@@ -26,7 +26,7 @@ public class UserFlowController : Controller
         // Determine the type of node and create the appropriate view model
         if (node is Information informationNode)
         {
-            var viewModel = new InformationViewModel(informationNode, informationNode._text);
+            var viewModel = new InformationViewModel(informationNode, informationNode._text, informationNode.NextNodeId);
 
             return View(viewModel);
         }
@@ -47,6 +47,7 @@ public class UserFlowController : Controller
     [HttpGet]
     public IActionResult SingleChoiceQuestion(int id)
     {
+        Console.WriteLine(id);
         Question question;
         if (id > 0)
         {
@@ -101,6 +102,8 @@ public class UserFlowController : Controller
         
         return View(question);
     }
+    
+    // is dees eig nog nodig?
     [HttpPost]
     public IActionResult SendResult(QuestionViewModel questionViewModel)
     {
@@ -140,19 +143,30 @@ public class UserFlowController : Controller
     }
 
     [HttpGet]
-    public IActionResult Information(Information information)
+    public IActionResult Information(int id)
     {
         //Temp solution 
-        information = new Information(
-            "De lokale verkiezingen komen er aan! " +
-            "Om je te helpen om een keuze te maken, " +
-            "en een algemeen beeld te krijgen over de mening van de gemiddelde Antwerpenaar, " +
-            "hebben wij deze vragenlijst opgesteld. " +
-            "Deze vragenlijst is volledig anoniem en zal ongeveer 5 minuten van je tijd in beslag nemen. " +
-            "Alvast bedankt voor je medewerking!");
+        // information = new Information(
+        //     "De lokale verkiezingen komen er aan! " +
+        //     "Om je te helpen om een keuze te maken, " +
+        //     "en een algemeen beeld te krijgen over de mening van de gemiddelde Antwerpenaar, " +
+        //     "hebben wij deze vragenlijst opgesteld. " +
+        //     "Deze vragenlijst is volledig anoniem en zal ongeveer 5 minuten van je tijd in beslag nemen. " +
+        //     "Alvast bedankt voor je medewerking!");
+        // //
+        // InformationViewModel i = new InformationViewModel(information, "Lokale Verkiezingen 2024");
         //
-        InformationViewModel i = new InformationViewModel(information, "Lokale Verkiezingen 2024");
-        return View(i);
+        
+        FlowNode node = _flowManager.GetFLowNode(id);
+
+        // Determine the type of node and create the appropriate view model
+        if (node is Information informationNode)
+        {
+            var viewModel = new InformationViewModel(informationNode, "Lokale Verkiezingen 2024", informationNode.NextNodeId);
+
+            return View(viewModel);
+        }
+        return null;
     }
     
     [HttpGet]

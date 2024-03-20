@@ -34,7 +34,7 @@
     <p id="rangeValue" class="text-center">@minValue</p>
 </div>
 <div class="col-4">@maxValue</div>
-    <form asp-controller="UserFlow" asp-action="Index" method="get"> @*change this to a endpage*@
+    <form asp-controller="UserFlow" asp-action="EndPage" method="get"> 
         <input type="hidden" name="id" value="@Model._id"/>
         <div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
             <input type="submit" class="btn btn-primary btn-primary-create-flow" value="Beantwoord"/>

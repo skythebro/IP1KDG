@@ -69,6 +69,10 @@ public class UserFlowController : Controller
     public IActionResult RangeQuestion(int id)
     {
         Question question = _flowManager.GetQuestion(id);
+        if (question == null)
+        {
+            question = new Question(QuestionType.Range, "abcdef");
+        }
         Answer minValue = new Answer(1.ToString());
         Answer maxValue = new Answer(5.ToString());
         minValue.SetNextNode(question);
@@ -138,7 +142,7 @@ public class UserFlowController : Controller
     [HttpGet]
     public IActionResult Information(Information information)
     {
-        //Temp solution
+        //Temp solution 
         information = new Information(
             "De lokale verkiezingen komen er aan! " +
             "Om je te helpen om een keuze te maken, " +
@@ -150,7 +154,25 @@ public class UserFlowController : Controller
         InformationViewModel i = new InformationViewModel(information, "Lokale Verkiezingen 2024");
         return View(i);
     }
+    
+    [HttpGet]
+    public IActionResult EndPage()
+    {
+        return View();
+    }
+    
+    [HttpGet]
+    public IActionResult UserInfo()
+    {
+        return View();
+    }
 
+    [HttpPost]
+    public IActionResult UserInfo(string username, string email, string password)
+    {
+        return RedirectToAction("Index");
+    }
+    
     public IActionResult Error()
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });

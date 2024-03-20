@@ -60,6 +60,7 @@ public class Question : FlowNode
         _answerNodes.Add(answer);
     }
 
+
     public ICollection<Answer>? GetAnswerNodes()
     {
         return _answerNodes;

@@ -6,8 +6,8 @@
 
 <body>
 <div class="centered-content">
-    <h1 class="fw-bolder display-3">@Model.Title</h1>
-    <p class="display-6"> @Model.Information.GetText()</p>
+    <h1 class="fw-bolder" style="font-size: 200%">@Model.Title</h1>
+    <p class="fw-semibold" style="font-size: 150%"> @Model.Information.GetText()</p>
    <form asp-controller="UserFlow" asp-action="MultiChoiceQuestion" method="get">
            <input type="hidden" name="id" value="1"/> @* @Model._id maar kan niet ook question in @model zetten*@ 
            <div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">

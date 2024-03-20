@@ -1,0 +1,15 @@
+@model QuestionViewModel
+
+@{
+    ViewBag.Title = "Open Vraag";
+}
+
+<body>
+<div class="centered-content">
+    <p class="display-6"> @Model.Question.GetQuestionText()</p>
+    <textarea name="Answer" id="answer" cols="50" rows="7"></textarea>
+    <div class="mx-auto my-auto px-4 py-2">
+        <input type="button" class="btn btn-primary btn-primary-create-flow btn-lg" value="Volgende Vraag" onclick="@("window.location.href='" + @Url.Action("", "UserFlow") + "'");"/>
+    </div>
+</div>
+</body>

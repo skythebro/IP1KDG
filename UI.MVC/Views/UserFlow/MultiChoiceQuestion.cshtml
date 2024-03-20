@@ -12,7 +12,7 @@
         {
             <label class="multiple-answer-selection btn btn-secondary fw-semibold row m-1">
                 <input class="multiple-answer-selection" type="checkbox" style="font-size: 150%"> @choice.GetText()
-                </label>
+            </label>
             @* NON KIOSK MODE ANSWER NODES
             <div class="answer-div col-6 justify-content-center">
                 <div class="form-check form-check-multi">
@@ -29,10 +29,13 @@
             @*     <button class="answer-button" onclick="submitAnswer('@choice')">@choice.GetText()</button> *@
             @* </div> *@
         }
+    </div>
+    <form asp-controller="UserFlow" asp-action="SingleChoiceQuestion" method="get">
+        <input type="hidden" name="id" value="@Model._id"/>
+        <div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
+            <input type="submit" class="btn btn-primary btn-primary-create-flow" value="Beantwoord"/>
         </div>
-    <div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
-            <input type="button" class="btn btn-primary btn-primary-create-flow" value="Answer" onclick="@("window.location.href='" + @Url.Action("SingleChoiceQuestion", "UserFlow") + "'");"/>
-        </div>
+    </form>
 </div>
 <div class="centered-content"> @* FOR NON-KIOSK MODE: class="row" *@
     

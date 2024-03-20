@@ -1,4 +1,4 @@
-@model QuestionViewModel
+@model Domain.Flows.FlowComponents.Question
 
 @{
     ViewBag.Title = "Open Vraag";
@@ -6,10 +6,13 @@
 
 <body>
 <div class="centered-content">
-    <p class="display-6"> @Model.Question.GetQuestionText()</p>
+    <p class="display-6"> @Model.GetQuestionText()</p>
     <textarea name="Answer" id="answer" cols="50" rows="7"></textarea>
-    <div class="mx-auto my-auto px-4 py-2">
-        <input type="button" class="btn btn-primary btn-primary-create-flow btn-lg" value="Volgende Vraag" onclick="@("window.location.href='" + @Url.Action("", "UserFlow") + "'");"/>
-    </div>
+    <form asp-controller="UserFlow" asp-action="RangeQuestion" method="get">
+            <input type="hidden" name="id" value="@Model._id"/>
+            <div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
+                <input type="submit" class="btn btn-primary btn-primary-create-flow" value="Beantwoord"/>
+            </div>
+        </form>
 </div>
 </body>

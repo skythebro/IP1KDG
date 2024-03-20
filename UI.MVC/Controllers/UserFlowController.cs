@@ -25,42 +25,36 @@ public class UserFlowController : Controller
     }
     
     [HttpGet]
-    public IActionResult SingleChoiceQuestion(Question question)
+    public IActionResult SingleChoiceQuestion(int id)
     {
-        QuestionViewModel qvm;
-        
-        if (question == null)
+        Question question;
+        if (id > 0)
         {
-            Question q = new Question(QuestionType.SingleChoice, "Test Question");
-            for (int i = 0; i < 4; i++)
-            {
-                Answer a = new Answer("Answer" + i);
-                a.SetNextNode(q);
-                q.AddAnswer(a);
-            }
-
-            qvm = new QuestionViewModel(q);
+            question = _flowManager.GetQuestion(id);
+            Console.WriteLine(question.GetAnswerNodes().Count);
         }
-        else
-        {
-            qvm = new QuestionViewModel(question);
+        else {
+            question = new Question(QuestionType.MultipleChoice, "Test Question");
+            question.AddAnswer(new Answer("Answer1"));
+            question.AddAnswer(new Answer("Answer2"));
+            question.AddAnswer(new Answer("Answer3"));
+            question.AddAnswer(new Answer("Answer4"));
         }
         
-        return View(qvm);
+        return View(question);
     }
     [HttpGet]
-    public IActionResult RangeQuestion(Question question)
+    public IActionResult RangeQuestion(int id)
     {
-        Question q = new Question(QuestionType.Range, "abcdef");
+        Question question = _flowManager.GetQuestion(id);
         Answer minValue = new Answer(1.ToString());
         Answer maxValue = new Answer(5.ToString());
-        minValue.SetNextNode(q);
-        maxValue.SetNextNode(q);
+        minValue.SetNextNode(question);
+        maxValue.SetNextNode(question);
         question.AddAnswer(minValue);
         question.AddAnswer(maxValue);
-
-        QuestionViewModel qvm = new QuestionViewModel(question);
-        return View(qvm);
+        
+        return View(question);
     }
     
     [HttpGet]
@@ -107,11 +101,19 @@ public class UserFlowController : Controller
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     
     [HttpGet]
-    public IActionResult OpenQuestion(Question question)
+    public IActionResult OpenQuestion(int id)
     {
-        Question q = new Question(QuestionType.Open, "Wat vindt u van de huidige politieke situatie in Antwerpen?");
-        QuestionViewModel qvm = new QuestionViewModel(q);
-        return View(qvm);
+        Question question;
+        if (id > 0)
+        {
+            question = _flowManager.GetQuestion(id);
+            Console.WriteLine(question.GetAnswerNodes().Count);
+        }
+        else {
+            question = new Question(QuestionType.MultipleChoice, "Test Question");
+        }
+        
+        return View(question);
     }
     
     [HttpGet]

@@ -1,15 +1,17 @@
+using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text.Json;
 using Domain.Flows.FlowComponents;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace DAL.EF;
-//back to IdentityDbContext when we need to use users
+
+// Back to IdentityDbContext when we need to use users
 public class FlowDbContext : DbContext
 {
-    public DbSet<IFlowNode> flowNodeDb { get; set; }
+    public DbSet<FlowNode> flowNodeDb { get; set; }
     public DbSet<Answer> answerDb { get; set; }
     public DbSet<Question> questionDb { get; set; }
     public DbSet<Information> informationDb { get; set; }
@@ -18,8 +20,8 @@ public class FlowDbContext : DbContext
     {
         if (!optionsBuilder.IsConfigured)
         {
-            //Todo edit dit naar onze eigen database
-            //optionsBuilder.UseNpgsql("Host=localhost;Database=Flow;Username=postgres;Password=postgres");
+            // Todo: edit this to point to your own database
+            // optionsBuilder.UseNpgsql("Host=localhost;Database=Flow;Username=postgres;Password=postgres");
             optionsBuilder.UseSqlite("Data Source=../../Flow.db");
         }
 
@@ -35,30 +37,21 @@ public class FlowDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        var options = new JsonSerializerOptions();
-
         base.OnModelCreating(modelBuilder);
 
         #region IflowNode
 
-        modelBuilder.Entity<IFlowNode>()
+        modelBuilder.Entity<FlowNode>()
             .ToTable("tblFlowNodes")
             .HasKey(f => f._id);
-        modelBuilder.Entity<IFlowNode>().Property(f => f._active);
-        modelBuilder.Entity<IFlowNode>()
-            .Property(f => f._active).IsRequired();
-        
-
-        // .HasDiscriminator<string>("NodeType")
-        // .HasValue<Question>("Question")
-        // .HasValue<Information>("Information");
+        modelBuilder.Entity<FlowNode>().Property(f => f._active).IsRequired();
 
         #endregion
 
         #region Question
 
         modelBuilder.Entity<Question>()
-            .ToTable("tblQuestions").HasBaseType<IFlowNode>();
+            .ToTable("tblQuestions").HasBaseType<FlowNode>();
         modelBuilder.Entity<Question>().Property(q => q._active);
         modelBuilder.Entity<Question>().Property(q => q._question);
         modelBuilder.Entity<Question>().Property(q => q._type);
@@ -66,7 +59,7 @@ public class FlowDbContext : DbContext
 
         #endregion
 
-        #region Awnser
+        #region Answer
 
         modelBuilder.Entity<Answer>()
             .ToTable("tblAnswers")
@@ -77,78 +70,50 @@ public class FlowDbContext : DbContext
             .Property(a => a._nextNode)
             .HasConversion(
                 v => Serialize(v),
-                v => DeserializeFlowNode(v, options));
+                v => DeserializeFlowNode(v));
 
         #endregion
 
         #region Information
 
         modelBuilder.Entity<Information>()
-            .ToTable("tblInformation").HasBaseType<IFlowNode>();
+            .ToTable("tblInformation").HasBaseType<FlowNode>();
+        modelBuilder.Entity<Information>().Property(i => i._active);
         modelBuilder.Entity<Information>().Property(i => i._text)
             .HasMaxLength(100);
         modelBuilder.Entity<Information>().Property(i => i._nextNode)
             .HasConversion(
                 v => Serialize(v),
-                v => DeserializeFlowNode(v, options));
-        modelBuilder.Entity<Information>().Property(i => i._active)
-            .IsRequired();
+                v => DeserializeFlowNode(v));
 
         #endregion
     }
 
-    public static string Serialize(IFlowNode flowNode)
+    private static string Serialize(FlowNode flowNode)
     {
         var options = new JsonSerializerOptions
         {
-            WriteIndented = true
+            WriteIndented = true,
+            Converters = { new FlowNodeJsonConverter() }
         };
 
-        string tableName = GetTableName(flowNode.GetType());
+        string typeName = flowNode.GetType().Name;
         var data = new Dictionary<string, object>
         {
-            { "tableName", tableName },
-            { "data", flowNode }
+            { "NodeType", typeName },
+            { "Data", flowNode }
         };
 
         return JsonSerializer.Serialize(data, options);
     }
 
-    private static string GetTableName(Type type)
+    private static FlowNode DeserializeFlowNode(string json)
     {
-        return type.Name switch
+        var options = new JsonSerializerOptions
         {
-            "Question" => "tblQuestions",
-            "Information" => "tblInformation",
-            _ => throw new NotSupportedException($"Unsupported type: {type.Name}")
+            Converters = { new FlowNodeJsonConverter() }
         };
-    }
-    private IFlowNode DeserializeFlowNode(string json, JsonSerializerOptions options)
-    {
-        using JsonDocument document = JsonDocument.Parse(json);
-        JsonElement root = document.RootElement;
 
-        // Get the tableName property from JSON
-        if (root.TryGetProperty("tableName", out JsonElement tableNameElement) && tableNameElement.ValueKind == JsonValueKind.String)
-        {
-            string tableName = tableNameElement.GetString();
-
-            // Determine the type based on the table name
-            Type flowNodeType = tableName switch
-            {
-                "tblQuestions" => typeof(Question),
-                "tblInformation" => typeof(Information),
-                // Add more cases for other table names if needed
-                _ => throw new NotSupportedException($"Unsupported table name: {tableName}")
-            };
-
-            // Deserialize the data portion of JSON to the corresponding type of IFlowNode
-            string dataJson = root.GetProperty("data").GetRawText();
-            return JsonSerializer.Deserialize(dataJson, flowNodeType, options) as IFlowNode;
-        }
-        else
-        {
-            throw new JsonException("tableName property not found or not a string.");
-        }
+        return JsonSerializer.Deserialize<FlowNode>(json, options);
     }
 }

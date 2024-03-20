@@ -17,6 +17,7 @@
         <None Include="$(MpaRoot)**" Exclude="$(MpaRoot)node_modules\**"/>
         <Content Remove="obj\**" />
         <None Remove="obj\**" />
+        <None Include="wwwroot\dist\UserFlow.css" />
     </ItemGroup>
 
     <ItemGroup>

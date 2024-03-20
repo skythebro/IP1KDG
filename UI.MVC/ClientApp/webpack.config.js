@@ -4,7 +4,8 @@ const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 
 module.exports = {
     entry: {
-        site: './src/js/site.js'
+        site: './src/js/site.js',
+        UserFlow: './src/js/UserFlow.js'
 },
 output: {
     filename: '[name].entry.js',

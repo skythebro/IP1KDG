@@ -3,30 +3,38 @@
 @{
     ViewBag.Title = "Multiple Choice Question";
 }
-
+<script src="../ClientApp/src/index.ts"></script>
 <body>
 <div class="centered-content">
-    <h1 class="question-text">@Model.GetQuestionText()</h1>
-</div>
-<div class="row">
-    @foreach (var choice in @Model.GetAnswerNodes()!)
-    {
-        <div class="answer-div col-md-6 d-flex justify-content-center">
-            <div class="form-check form-check-multi">
-                <label class="form-check-label check-label-user-flow" for="@choice.GetText()">
-                    @choice.GetText()
+    <h1 class="question-text fw-bold">@Model.GetQuestionText()</h1>
+    <div class="btn-group-lg mb-2 col" data-toggle="buttons">
+        @foreach (var choice in @Model.GetAnswerNodes()!)
+        {
+            <label class="multiple-answer-selection btn btn-secondary fw-semibold row m-1">
+                <input class="multiple-answer-selection" type="checkbox" style="font-size: 150%"> @choice.GetText()
                 </label>
-
-                <input class="form-check-input" type="checkbox" value="" id="@choice.GetText()">
-
+            @* NON KIOSK MODE ANSWER NODES
+            <div class="answer-div col-6 justify-content-center">
+                <div class="form-check form-check-multi">
+                    <label class="form-check-label check-label-user-flow" for="@choice.GetText()">
+                        @choice.GetText()
+                    </label>
+    
+                    <input class="form-check-input" type="checkbox" value="" id="@choice.GetText()">
+    
+                </div>
             </div>
+            *@
+            @* <div class="answer-div col-md-6 d-flex justify-content-center"> *@
+            @*     <button class="answer-button" onclick="submitAnswer('@choice')">@choice.GetText()</button> *@
+            @* </div> *@
+        }
         </div>
-        @* <div class="answer-div col-md-6 d-flex justify-content-center"> *@
-        @*     <button class="answer-button" onclick="submitAnswer('@choice')">@choice.GetText()</button> *@
-        @* </div> *@
-    }
     <div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
-        <input type="button" class="btn btn-primary btn-primary-create-flow" value="Answer" onclick="@("window.location.href='" + @Url.Action("SingleChoiceQuestion", "UserFlow") + "'");"/>
+            <input type="button" class="btn btn-primary btn-primary-create-flow" value="Answer" onclick="@("window.location.href='" + @Url.Action("SingleChoiceQuestion", "UserFlow") + "'");"/>
         </div>
+</div>
+<div class="centered-content"> @* FOR NON-KIOSK MODE: class="row" *@
+    
 </div>
 </body>

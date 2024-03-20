@@ -33,26 +33,28 @@ public class FlowInitializer
         Question question1 = new Question
         {
             _active = false,
-            _question = "test",
+            _question = "Met welke uitspraken gaat u akkoord?",
             _type = QuestionType.MultipleChoice,
             _answerNodes = new List<Answer>(),
         };
-        question1.AddAnswer(new Answer("hoi"));
-        question1.AddAnswer(new Answer("hey"));
-        question1.AddAnswer(new Answer("allo"));
-        question1.AddAnswer(new Answer("yes sir"));
+        question1.AddAnswer(new Answer("Er moet meer geïnvesteerd worden in het openbaar vervoer"));
+        question1.AddAnswer(new Answer("Ik heb het gevoel dat de politiek niet naar mij luistert"));
+        question1.AddAnswer(new Answer("Het budget van Vlaanderen moet beter verdeeld worden over de verschillende doeleinden"));
+        question1.AddAnswer(new Answer("Er is geen enkele partij die mijn belangen behartigt"));
 
         Question question2 = new Question
         {
             _active = false,
-            _question = "test",
+            _question = "Op welke partij zal u hoogstwaarschijnlijk stemmen?",
             _type = QuestionType.SingleChoice,
             _answerNodes = new List<Answer>(),
         };
-        question2.AddAnswer(new Answer("hoi"));
-        question2.AddAnswer(new Answer("hey"));
-        question2.AddAnswer(new Answer("allo"));
-        question2.AddAnswer(new Answer("yes sir"));
+        question2.AddAnswer(new Answer("Vooruit"));
+        question2.AddAnswer(new Answer("Groen"));
+        question2.AddAnswer(new Answer("CD&V"));
+        question2.AddAnswer(new Answer("Open VLD"));
+        question2.AddAnswer(new Answer("NVA"));
+        question2.AddAnswer(new Answer("Vlaams Belang"));
         foreach (var question1AnswerNode in question1._answerNodes)
         {
             question1AnswerNode.SetNextNode(question2);

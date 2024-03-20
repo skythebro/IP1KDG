@@ -10,9 +10,20 @@
 
 <div class="row">
     @{
+        int minValue = 0;
+        int maxValue = 0;
         // Extract integer values from Answer objects
-        int minValue = int.Parse(Model.Question.GetAnswerNodes()[0].GetText());
-        int maxValue = int.Parse(Model.Question.GetAnswerNodes()[1].GetText());
+        foreach (var answer in Model.Question.GetAnswerNodes())
+        {
+            int value = int.Parse(answer.GetText());
+            if (value < minValue)
+            {
+                minValue = value;
+            }else if (value > maxValue)
+            {
+                maxValue = value;
+            }
+        }
     }
     <div class="col-4 text-end">@minValue</div>
 <div class="col-4">

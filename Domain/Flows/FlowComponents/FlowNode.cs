@@ -2,7 +2,7 @@
 
 namespace Domain.Flows.FlowComponents;
 [Serializable]
-public abstract class IFlowNode
+public abstract class FlowNode
 {
     [Key]
     public int _id { get; set; }
@@ -10,7 +10,7 @@ public abstract class IFlowNode
     //TODO: Check if change is needed in Domain Model (IFlowNode became Interface)
     public bool _active { get; set; }
 
-    protected IFlowNode()
+    protected FlowNode()
     {
     }
 }

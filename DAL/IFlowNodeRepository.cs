@@ -6,10 +6,10 @@ public interface IFlowNodeRepository
 {
     #region IFlowNode
     
-    public IFlowNode ReadFlowNode(int id);
-    public IEnumerable<IFlowNode> ReadAllFlowNodes();
-    public void CreateFlowNode(IFlowNode flowNode);
-    public void UpdateFlowNode(IFlowNode flowNode);
+    public FlowNode ReadFlowNode(int id);
+    public IEnumerable<FlowNode> ReadAllFlowNodes();
+    public void CreateFlowNode(FlowNode flowNode);
+    public void UpdateFlowNode(FlowNode flowNode);
 
     #endregion
     

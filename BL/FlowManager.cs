@@ -56,12 +56,12 @@ public class FlowManager : IFlowManager
         _repo.CreateInformation(new Information(text));
     }
 
-    public IFlowNode GetFLowNode(int id)
+    public FlowNode GetFLowNode(int id)
     {
         return _repo.ReadFlowNode(id);
     }
 
-    public IEnumerable<IFlowNode> GetAllFlowNodes()
+    public IEnumerable<FlowNode> GetAllFlowNodes()
     {
         return _repo.ReadAllFlowNodes();
     }

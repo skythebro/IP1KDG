@@ -12,6 +12,7 @@ public class UserFlowController : Controller
 {
     private readonly ILogger<UserFlowController> _logger;
     private readonly IFlowManager _flowManager;
+
     public UserFlowController(ILogger<UserFlowController> logger, IFlowManager flowManager)
     {
         _logger = logger;
@@ -20,10 +21,29 @@ public class UserFlowController : Controller
 
     public IActionResult Index()
     {
-        Question question = _flowManager.GetQuestion(1);
-        return View(question);
+        FlowNode node = _flowManager.GetFLowNode(1);
+
+        // Determine the type of node and create the appropriate view model
+        if (node is Information informationNode)
+        {
+            var viewModel = new InformationViewModel(informationNode, informationNode._text);
+
+            return View(viewModel);
+        }
+        //ToDo: Fix it so we views can use different viewmodels based on nextnode type
+        // else if (node is Question questionNode)
+        // {
+        //     var viewModel = new QuestionViewModel(questionNode);
+        //
+        //     return View("QuestionView", viewModel);
+        // }
+        else
+        {
+            // Handle other types of nodes or unexpected scenarios
+            return NotFound();
+        }
     }
-    
+
     [HttpGet]
     public IActionResult SingleChoiceQuestion(int id)
     {
@@ -33,16 +53,18 @@ public class UserFlowController : Controller
             question = _flowManager.GetQuestion(id);
             Console.WriteLine(question.GetAnswerNodes().Count);
         }
-        else {
+        else
+        {
             question = new Question(QuestionType.MultipleChoice, "Test Question");
             question.AddAnswer(new Answer("Answer1"));
             question.AddAnswer(new Answer("Answer2"));
             question.AddAnswer(new Answer("Answer3"));
             question.AddAnswer(new Answer("Answer4"));
         }
-        
+
         return View(question);
     }
+
     [HttpGet]
     public IActionResult RangeQuestion(int id)
     {
@@ -64,7 +86,6 @@ public class UserFlowController : Controller
         if (id > 0)
         {
             question = _flowManager.GetQuestion(id);
-            Console.WriteLine(question.GetAnswerNodes().Count);
         }
         else {
             question = new Question(QuestionType.MultipleChoice, "Test Question");
@@ -93,13 +114,11 @@ public class UserFlowController : Controller
                 case QuestionType.Open:
                     return RedirectToAction("OpenQuestion");
             }
-            
         }
         return Error();
     }
     
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    
     [HttpGet]
     public IActionResult OpenQuestion(int id)
     {
@@ -112,10 +131,10 @@ public class UserFlowController : Controller
         else {
             question = new Question(QuestionType.MultipleChoice, "Test Question");
         }
-        
+
         return View(question);
     }
-    
+
     [HttpGet]
     public IActionResult Information(Information information)
     {
@@ -131,7 +150,7 @@ public class UserFlowController : Controller
         InformationViewModel i = new InformationViewModel(information, "Lokale Verkiezingen 2024");
         return View(i);
     }
-    
+
     public IActionResult Error()
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });

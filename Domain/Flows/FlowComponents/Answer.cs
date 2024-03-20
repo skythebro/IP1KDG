@@ -11,9 +11,9 @@ public class Answer
     [Key] public int _id { get; set; }
     public string? _text { get; set; }
     
-    public IFlowNode? _nextNode { get; set; }
+    public FlowNode? _nextNode { get; set; }
     
-    public Answer(string? text, IFlowNode nextNode)
+    public Answer(string? text, FlowNode nextNode)
     {
         SetText(text);
         _nextNode = nextNode;
@@ -35,16 +35,10 @@ public class Answer
     {
     }
 
-    public IFlowNode? GetNextNode() => _nextNode;
+    public FlowNode? GetNextNode() => _nextNode;
     
-    public void SetNextNode(IFlowNode nextNode)
+    public void SetNextNode(FlowNode nextNode)
     {
         _nextNode = nextNode;
-    }
-    [NotMapped]
-    public string NextNodeSerialized
-    {
-        get => JsonSerializer.Serialize(_nextNode);
-        set => _nextNode = JsonSerializer.Deserialize<IFlowNode>(value);
     }
 }

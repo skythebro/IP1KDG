@@ -1,12 +1,14 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Domain.Flows.FlowComponents;
 
-public class Information : IFlowNode
+public class Information : FlowNode
 {
     public string? _text { get; set; }
-    public IFlowNode? _nextNode { get; set; }
+    public FlowNode? _nextNode { get; set; }
     public bool _active { get; set; }
 
     public Information(string? text)
@@ -25,9 +27,9 @@ public class Information : IFlowNode
         _text = newText;
     }
     
-    public IFlowNode? GetNextNode() => _nextNode;
+    public FlowNode? GetNextNode() => _nextNode;
     
-    public void SetNextNode(IFlowNode nextNode)
+    public void SetNextNode(FlowNode nextNode)
     {
         _nextNode = nextNode;
     }

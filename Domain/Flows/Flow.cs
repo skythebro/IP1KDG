@@ -13,7 +13,7 @@ public abstract class Flow
     private DateTime _createdOn { get; set; }
     private StatusType _status { get; set; }
     private bool _paused { get; set; }
-    private IFlowNode? _currentNode;
+    private FlowNode? _currentNode;
 
     private List<Participation> _participants = new List<Participation>();
 
@@ -41,12 +41,12 @@ public abstract class Flow
 
     public bool GetPaused() => _paused;
     
-    private IFlowNode GetCurrentNode()
+    private FlowNode GetCurrentNode()
     {
         return _currentNode ??= CreateFlowNode(NodeTypes.Title);
     }
 
-    private void MoveToNextNode(IFlowNode nextNode)
+    private void MoveToNextNode(FlowNode nextNode)
     {
         if (_currentNode == null) return;
         _currentNode._active = false;
@@ -55,9 +55,9 @@ public abstract class Flow
     }
 
     // creates a new flow node based on the type of node
-    public IFlowNode CreateFlowNode(NodeTypes nodeType)
+    public FlowNode CreateFlowNode(NodeTypes nodeType)
     {
-        IFlowNode newNode;
+        FlowNode newNode;
         switch (nodeType)
         {
             case NodeTypes.Question:
@@ -94,7 +94,7 @@ public abstract class Flow
     //this method gets the next node based on all participants answers to the current question
     public void GetAndMoveToNextNodeForSelectedAnswer()
     {
-        IFlowNode currentNode = GetCurrentNode();
+        FlowNode currentNode = GetCurrentNode();
 
         if (currentNode is Question questionNode)
         {

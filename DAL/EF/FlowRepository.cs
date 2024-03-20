@@ -15,23 +15,23 @@ public class FlowRepository : IFlowNodeRepository
 
     #region IflownNode
 
-    public IFlowNode ReadFlowNode(int id)
+    public FlowNode ReadFlowNode(int id)
     {
         return _dbContext.flowNodeDb.SingleOrDefault(f => f._id == id);
     }
 
-    public IEnumerable<IFlowNode> ReadAllFlowNodes()
+    public IEnumerable<FlowNode> ReadAllFlowNodes()
     {
         return _dbContext.flowNodeDb;
     }
 
-    public void CreateFlowNode(IFlowNode flowNode)
+    public void CreateFlowNode(FlowNode flowNode)
     {
         _dbContext.flowNodeDb.Add(flowNode);
         _dbContext.SaveChanges();
     }
 
-    public void UpdateFlowNode(IFlowNode flowNode)
+    public void UpdateFlowNode(FlowNode flowNode)
     {
         _dbContext.flowNodeDb.Update(flowNode);
         _dbContext.SaveChanges();

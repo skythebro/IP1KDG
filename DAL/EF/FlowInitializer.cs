@@ -29,7 +29,15 @@ public class FlowInitializer
     }
     private static void Seed(FlowDbContext context)
     {
+        MainSeeder(context);
+        
+        context.SaveChanges();
+        context.ChangeTracker.Clear();
 
+    }
+
+    private static void MainSeeder(FlowDbContext context)
+    {
         Question question1 = new Question
         {
             _active = false,
@@ -49,12 +57,13 @@ public class FlowInitializer
             _type = QuestionType.SingleChoice,
             _answerNodes = new List<Answer>(),
         };
-        question2.AddAnswer(new Answer("Vooruit"));
-        question2.AddAnswer(new Answer("Groen"));
-        question2.AddAnswer(new Answer("CD&V"));
-        question2.AddAnswer(new Answer("Open VLD"));
-        question2.AddAnswer(new Answer("NVA"));
-        question2.AddAnswer(new Answer("Vlaams Belang"));
+        Answer a1 = new Answer("Vooruit");
+        Answer a2 = new Answer("Groen");
+        Answer a3 = new Answer("CD&V");
+        Answer a4 = new Answer("Open VLD");
+        Answer a5 = new Answer("NVA");
+        Answer a6 = new Answer("Vlaams Belang");
+        
         foreach (var question1AnswerNode in question1._answerNodes)
         {
             question1AnswerNode.SetNextNode(question2);
@@ -63,30 +72,67 @@ public class FlowInitializer
         Question question3 = new Question
         {
             _active = false,
-            _question = "Wat vindt u van de huidige politieke situatie in Antwerpen?",
-            _type = QuestionType.MultipleChoice,
+            _question = "Bent u tevreden met de huidige politieke situatie in Antwerpen?",
+            _type = QuestionType.Range,
             _answerNodes = new List<Answer>()
         };
+        
+        a1.SetNextNode(question3);
+        a2.SetNextNode(question3);
+        a3.SetNextNode(question3);
+        a4.SetNextNode(question3);
+        a5.SetNextNode(question3);
+        a6.SetNextNode(question3);
+        question2.AddAnswer(a1);
+        question2.AddAnswer(a2);
+        question2.AddAnswer(a3);
+        question2.AddAnswer(a4);
+        question2.AddAnswer(a5);
+        question2.AddAnswer(a6);
+        
+        
+        
+        
         Question question4 = new Question
         {
             _active = false,
             _question = "Wat vindt u van de huidige politieke situatie in Antwerpen?",
-            _type = QuestionType.MultipleChoice,
+            _type = QuestionType.Open,
             _answerNodes = new List<Answer>()
         };
+        
         Answer minValue = new Answer(1.ToString());
         Answer maxValue = new Answer(5.ToString());
         minValue.SetNextNode(question4);
         maxValue.SetNextNode(question4);
-        question4.AddAnswer(minValue);
-        question4.AddAnswer(maxValue);
+        question3.AddAnswer(minValue);
+        question3.AddAnswer(maxValue);
         
         context.questionDb.AddRange(question1,question2,question3,question4);
         context.answerDb.AddRange(question1._answerNodes);
-        context.SaveChanges();
+        context.answerDb.AddRange(question2._answerNodes);
+        context.answerDb.AddRange(question3._answerNodes);
+        context.answerDb.AddRange(question4._answerNodes);
         
-        context.ChangeTracker.Clear();
-
+        Information info = new Information
+        {
+            _active = false,
+            _text = "We zullen u enkele vragen stellen om een beter beeld te krijgen van uw politieke voorkeur."
+        };
+        
+        Information info2 = new Information
+        {
+            _active = false,
+            _text = "Heeft u vragen over de vragenlijst? Neem dan contact op."
+        };
+        info.SetNextNode(question1);
+        Answer empty = new Answer("");
+        empty.SetNextNode(info2);
+        question4.AddAnswer(empty);
+        
+        context.informationDb.AddRange(info,info2);
+        context.questionDb.AddRange(question1,question2,question3,question4);
     }
     
+
 }

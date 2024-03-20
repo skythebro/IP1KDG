@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 
 namespace Domain.Flows.FlowComponents;
 
-public class Question : IFlowNode
+public class Question : FlowNode
 {
     public bool _active { get; set; }
     public QuestionType _type { get; set; }

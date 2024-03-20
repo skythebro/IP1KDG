@@ -137,6 +137,24 @@ public class UserFlowController : Controller
         return View(i);
     }
     
+    [HttpGet]
+    public IActionResult EndPage()
+    {
+        return View();
+    }
+    
+    [HttpGet]
+    public IActionResult UserInfo()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    public IActionResult UserInfo(string username, string email, string password)
+    {
+        return RedirectToAction("Index");
+    }
+    
     public IActionResult Error()
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });

@@ -1,0 +1,21 @@
+@{
+    ViewBag.Title = "User Info";
+}
+
+<div class="centered-content border-black border-2 p-3 border border rounded my-2">
+    <h1 class="fw-bolder" style="font-size: 150%">Nieuwe gebruiker</h1>
+    <div class="form-group">
+        <label for="username">Gebruikersnaam</label>
+        <input type="text" class="form-control" id="username">
+    </div>
+    <div class="form-group">
+        <label for="email">E-mail</label>
+        <input type="email" class="form-control" id="email">
+        <small id="emailHelp" class="form-text text-muted">Uw email wordt verwerkt volgens onze <a asp-area="" asp-controller="Home" asp-action="Privacy">privacy policy</a></small>
+    </div>
+    <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" class="form-control" id="password">
+    </div>
+    <button type="submit" class="btn btn-primary my-3">Maak uw account aan!</button>
+</div>

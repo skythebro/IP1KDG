@@ -12,6 +12,7 @@ public class UserFlowController : Controller
 {
     private readonly ILogger<UserFlowController> _logger;
     private readonly IFlowManager _flowManager;
+    private readonly UnitOfWork _uow;
     public UserFlowController(ILogger<UserFlowController> logger, IFlowManager flowManager)
     {
         _logger = logger;
@@ -47,6 +48,10 @@ public class UserFlowController : Controller
     public IActionResult RangeQuestion(int id)
     {
         Question question = _flowManager.GetQuestion(id);
+        if (question == null)
+        {
+            question = new Question(QuestionType.Range, "abcdef");
+        }
         Answer minValue = new Answer(1.ToString());
         Answer maxValue = new Answer(5.ToString());
         minValue.SetNextNode(question);
@@ -119,7 +124,7 @@ public class UserFlowController : Controller
     [HttpGet]
     public IActionResult Information(Information information)
     {
-        //Temp solution
+        //Temp solution 
         information = new Information(
             "De lokale verkiezingen komen er aan! " +
             "Om je te helpen om een keuze te maken, " +

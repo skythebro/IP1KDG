@@ -60,7 +60,28 @@ public class FlowInitializer
             question1AnswerNode.SetNextNode(question2);
         }
         
-        context.questionDb.AddRange(question1,question2);
+        Question question3 = new Question
+        {
+            _active = false,
+            _question = "Wat vindt u van de huidige politieke situatie in Antwerpen?",
+            _type = QuestionType.MultipleChoice,
+            _answerNodes = new List<Answer>()
+        };
+        Question question4 = new Question
+        {
+            _active = false,
+            _question = "Wat vindt u van de huidige politieke situatie in Antwerpen?",
+            _type = QuestionType.MultipleChoice,
+            _answerNodes = new List<Answer>()
+        };
+        Answer minValue = new Answer(1.ToString());
+        Answer maxValue = new Answer(5.ToString());
+        minValue.SetNextNode(question4);
+        maxValue.SetNextNode(question4);
+        question4.AddAnswer(minValue);
+        question4.AddAnswer(maxValue);
+        
+        context.questionDb.AddRange(question1,question2,question3,question4);
         context.answerDb.AddRange(question1._answerNodes);
         context.SaveChanges();
         

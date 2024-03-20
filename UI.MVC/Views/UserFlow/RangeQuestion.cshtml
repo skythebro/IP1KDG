@@ -1,11 +1,11 @@
-@model QuestionViewModel
+@model Domain.Flows.FlowComponents.Question
 
 @{
     ViewBag.Title = "RangeQuestion";
 }
 
 <div class="mb-5">
-    <h1 class="question-text">@Model.Question.GetQuestionText()</h1>
+    <h1 class="question-text">@Model.GetQuestionText()</h1>
 </div>
 
 <div class="row">
@@ -13,15 +13,18 @@
         int minValue = 0;
         int maxValue = 0;
         // Extract integer values from Answer objects
-        foreach (var answer in Model.Question.GetAnswerNodes())
+        foreach (var answer in Model.GetAnswerNodes())
         {
-            int value = int.Parse(answer.GetText());
-            if (value < minValue)
+            if (int.TryParse(answer.GetText(), out int value))
             {
-                minValue = value;
-            }else if (value > maxValue)
-            {
-                maxValue = value;
+                if (value < minValue)
+                {
+                    minValue = value;
+                }
+                else if (value > maxValue)
+                {
+                    maxValue = value;
+                }
             }
         }
     }
@@ -30,9 +33,11 @@
     <input type="range" id="volume" name="volume" class="form-range" min="@minValue" max="@maxValue" value="@minValue" oninput="rangeValue.innerText = this.value"/>
     <p id="rangeValue" class="text-center">@minValue</p>
 </div>
-
-    <div class="col-4">@maxValue</div>
-</div>
-<div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
-    <input type="button" class="btn btn-primary btn-primary-create-flow" value="Next Question" onclick="@("window.location.href='" + @Url.Action("SingleChoiceQuestion", "UserFlow") + "'");"/>
+<div class="col-4">@maxValue</div>
+    <form asp-controller="UserFlow" asp-action="Index" method="get"> @*change this to a endpage*@
+        <input type="hidden" name="id" value="@Model._id"/>
+        <div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
+            <input type="submit" class="btn btn-primary btn-primary-create-flow" value="Beantwoord"/>
+        </div>
+    </form>
 </div>

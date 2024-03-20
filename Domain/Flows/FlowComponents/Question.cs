@@ -12,6 +12,7 @@ public class Question : FlowNode
     public QuestionType _type { get; set; }
     public string? _question { get; set; }
     public ICollection<Answer>? _answerNodes { get; set; }
+    public int? NextNodeId { get; set; }
 
 
     public Question(QuestionType type, string question)

@@ -1,5 +1,6 @@
 using Castle.Core.Logging;
 using Domain.Flows.FlowComponents;
+using Microsoft.EntityFrameworkCore;
 using Org.BouncyCastle.Pqc.Crypto.Lms;
 
 namespace DAL.EF;
@@ -117,18 +118,19 @@ public class FlowInitializer
 
         // Save changes to persist data and generate IDs
         context.SaveChanges();
-
+        context.ChangeTracker.Clear();
         // Call the method to set NextNode connections
         SetNextNodes(context);
 
         // Save changes again to persist the updated NextNode connections
         context.SaveChanges();
+        context.ChangeTracker.Clear();
     }
 
     private static void SetNextNodes(FlowDbContext context)
     {
         // Retrieve questions, answers, and information nodes from the database
-        var questions = context.questionDb.ToList();
+        var questions = context.questionDb.Include(question => question._answerNodes).ToList();
         var informationNodes = context.informationDb.ToList();
 
         Question question1 = questions[0];

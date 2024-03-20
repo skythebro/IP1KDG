@@ -15,6 +15,8 @@ public class Answer
     
     public int Question_id { get; set; } 
     
+    public int? NextNodeId { get; set; }
+    
     public Answer(string? text, FlowNode nextNode)
     {
         SetText(text);

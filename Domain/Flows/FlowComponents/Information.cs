@@ -10,6 +10,7 @@ public class Information : FlowNode
     public string? _text { get; set; }
     public FlowNode? _nextNode { get; set; }
     public bool _active { get; set; }
+    public int? NextNodeId { get; set; }
 
     public Information(string? text)
     {

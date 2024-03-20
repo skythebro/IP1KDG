@@ -18,7 +18,7 @@ public class UserFlowController : Controller
         _logger = logger;
         _flowManager = flowManager;
     }
-
+    [HttpGet]
     public IActionResult Index()
     {
         Information node = _flowManager.GetInformation(1);
@@ -144,7 +144,7 @@ public class UserFlowController : Controller
         return View(question);
     }
 
-    [HttpPost]
+    [HttpGet]
     public IActionResult Information(int id)
     {
         //Temp solution 
@@ -164,7 +164,7 @@ public class UserFlowController : Controller
         // Determine the type of node and create the appropriate view model
         if (node._id == id)
         {
-            var viewModel = new InformationViewModel(node, node._text, node._nextNode._id);
+            var viewModel = new InformationViewModel(node, node._text, node.NextNodeId);
 
             return View(viewModel);
         }

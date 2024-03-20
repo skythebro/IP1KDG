@@ -21,12 +21,13 @@ public class UserFlowController : Controller
 
     public IActionResult Index()
     {
-        FlowNode node = _flowManager.GetFLowNode(1);
+        Information node = _flowManager.GetInformation(1);
 
         // Determine the type of node and create the appropriate view model
-        if (node is Information informationNode)
+        if (node._id == 1)
         {
-            var viewModel = new InformationViewModel(informationNode, informationNode._text);
+            Console.WriteLine("informationNode._nextNode._id: " + node._nextNode._id);
+            var viewModel = new InformationViewModel(node, node._text, node._nextNode._id);
 
             return View(viewModel);
         }
@@ -47,6 +48,7 @@ public class UserFlowController : Controller
     [HttpGet]
     public IActionResult SingleChoiceQuestion(int id)
     {
+        Console.WriteLine(id);
         Question question;
         if (id > 0)
         {
@@ -86,10 +88,11 @@ public class UserFlowController : Controller
     [HttpGet]
     public IActionResult MultiChoiceQuestion(int id)
     {
+        Console.WriteLine(id);
         Question question;
         if (id > 0)
         {
-            question = _flowManager.GetQuestion(id);
+            question = (Question)_flowManager.GetFLowNode(id);
         }
         else {
             question = new Question(QuestionType.MultipleChoice, "Test Question");
@@ -101,6 +104,8 @@ public class UserFlowController : Controller
         
         return View(question);
     }
+    
+    // is dees eig nog nodig?
     [HttpPost]
     public IActionResult SendResult(QuestionViewModel questionViewModel)
     {
@@ -139,20 +144,32 @@ public class UserFlowController : Controller
         return View(question);
     }
 
-    [HttpGet]
-    public IActionResult Information(Information information)
+    [HttpPost]
+    public IActionResult Information(int id)
     {
         //Temp solution 
-        information = new Information(
-            "De lokale verkiezingen komen er aan! " +
-            "Om je te helpen om een keuze te maken, " +
-            "en een algemeen beeld te krijgen over de mening van de gemiddelde Antwerpenaar, " +
-            "hebben wij deze vragenlijst opgesteld. " +
-            "Deze vragenlijst is volledig anoniem en zal ongeveer 5 minuten van je tijd in beslag nemen. " +
-            "Alvast bedankt voor je medewerking!");
+        // information = new Information(
+        //     "De lokale verkiezingen komen er aan! " +
+        //     "Om je te helpen om een keuze te maken, " +
+        //     "en een algemeen beeld te krijgen over de mening van de gemiddelde Antwerpenaar, " +
+        //     "hebben wij deze vragenlijst opgesteld. " +
+        //     "Deze vragenlijst is volledig anoniem en zal ongeveer 5 minuten van je tijd in beslag nemen. " +
+        //     "Alvast bedankt voor je medewerking!");
+        // //
+        // InformationViewModel i = new InformationViewModel(information, "Lokale Verkiezingen 2024");
         //
-        InformationViewModel i = new InformationViewModel(information, "Lokale Verkiezingen 2024");
-        return View(i);
+        
+        Information node = _flowManager.GetInformation(id);
+
+        // Determine the type of node and create the appropriate view model
+        if (node._id == id)
+        {
+            var viewModel = new InformationViewModel(node, node._text, node._nextNode._id);
+
+            return View(viewModel);
+        }
+
+        return null;
     }
     
     [HttpGet]

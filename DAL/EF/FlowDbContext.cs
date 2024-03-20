@@ -56,6 +56,10 @@ public class FlowDbContext : DbContext
         modelBuilder.Entity<Question>().Property(q => q._question);
         modelBuilder.Entity<Question>().Property(q => q._type);
         modelBuilder.Entity<Question>().HasMany(q => q._answerNodes);
+        modelBuilder.Entity<Question>()
+            .HasMany(q => q._answerNodes)
+            .WithOne()
+            .HasForeignKey(a => a.Question_id);
 
         #endregion
 

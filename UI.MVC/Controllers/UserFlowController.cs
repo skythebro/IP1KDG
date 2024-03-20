@@ -27,15 +27,25 @@ public class UserFlowController : Controller
     [HttpGet]
     public IActionResult SingleChoiceQuestion(Question question)
     {
-        Question q = new Question(QuestionType.SingleChoice, "abcdef");
-        for (int i = 0; i < 4; i++)
+        QuestionViewModel qvm;
+        
+        if (question == null)
         {
-            Answer a = new Answer("Answer" + i);
-            a.SetNextNode(q);
-            question.AddAnswer(a);
+            Question q = new Question(QuestionType.SingleChoice, "Test Question");
+            for (int i = 0; i < 4; i++)
+            {
+                Answer a = new Answer("Answer" + i);
+                a.SetNextNode(q);
+                q.AddAnswer(a);
+            }
+
+            qvm = new QuestionViewModel(q);
         }
-        QuestionViewModel qvm = new QuestionViewModel();
-        qvm.Question = question;
+        else
+        {
+            qvm = new QuestionViewModel(question);
+        }
+        
         return View(qvm);
     }
     [HttpGet]
@@ -52,18 +62,24 @@ public class UserFlowController : Controller
         QuestionViewModel qvm = new QuestionViewModel(question);
         return View(qvm);
     }
-
-    [HttpGet]
-    public IActionResult OpenQuestion(Question question)
-    {
-        return View();
-    }
     
     [HttpGet]
     public IActionResult MultiChoiceQuestion(int id)
     {
-        Question question = _flowManager.GetQuestion(id);
-        Console.WriteLine(question.GetAnswerNodes().Count);
+        Question question;
+        if (id > 0)
+        {
+            question = _flowManager.GetQuestion(id);
+            Console.WriteLine(question.GetAnswerNodes().Count);
+        }
+        else {
+            question = new Question(QuestionType.MultipleChoice, "Test Question");
+            question.AddAnswer(new Answer("Answer1"));
+            question.AddAnswer(new Answer("Answer2"));
+            question.AddAnswer(new Answer("Answer3"));
+            question.AddAnswer(new Answer("Answer4"));
+        }
+        
         return View(question);
     }
     [HttpPost]
@@ -72,21 +88,16 @@ public class UserFlowController : Controller
         var nextNode = questionViewModel.SelectedAnswer.GetNextNode();
         if (nextNode is Question questionNode)
         {
-            if (questionNode.GetQuestionType() == QuestionType.MultipleChoice)
+            switch (questionNode.GetQuestionType())
             {
-                return RedirectToAction("MultiChoiceQuestion");
-            }
-            else if (questionNode.GetQuestionType() == QuestionType.SingleChoice)
-            {
-                return RedirectToAction("SingleChoiceQuestion");
-            }
-            else if (questionNode.GetQuestionType() == QuestionType.Range)
-            {
-                return RedirectToAction("RangeQuestion");
-            }
-            else if (questionNode.GetQuestionType() == QuestionType.Open)
-            {
-                return RedirectToAction("OpenQuestion");
+                case QuestionType.MultipleChoice:
+                    return RedirectToAction("MultiChoiceQuestion");
+                case QuestionType.SingleChoice:
+                    return RedirectToAction("SingleChoiceQuestion");
+                case QuestionType.Range:
+                    return RedirectToAction("RangeQuestion");
+                case QuestionType.Open:
+                    return RedirectToAction("OpenQuestion");
             }
             
         }
@@ -122,13 +133,5 @@ public class UserFlowController : Controller
     public IActionResult Error()
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-    }
-    
-    public IActionResult Information()
-    {
-        Information info = new Information("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sagittis elit ultrices turpis maximus bibendum. Donec vel ante eu mauris tristique finibus nec nec felis. In hac habitasse platea dictumst. Donec feugiat finibus mauris et sodales. Nulla luctus tellus justo, nec cursus orci facilisis ac. Quisque orci felis, cursus at luctus vitae, malesuada vitae tellus. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec id metus quam. Nulla bibendum nunc ligula, non cursus nunc vestibulum id. Aenean lacinia ante vel malesuada tristique. Aenean urna neque, gravida tincidunt sagittis sed, tincidunt et ante. Donec et gravida magna, sed mattis velit. Maecenas eleifend lorem nec felis commodo dictum. Nunc sit amet lacus consequat, hendrerit justo et, ultrices lorem. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.");
-
-
-        return View(info);
     }
 }

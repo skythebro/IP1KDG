@@ -21,13 +21,12 @@ public class UserFlowController : Controller
     [HttpGet]
     public IActionResult Index()
     {
-        Information node = _flowManager.GetInformation(1);
+        FlowNode node = _flowManager.GetFLowNode(1);
 
         // Determine the type of node and create the appropriate view model
-        if (node._id == 1)
+        if (node is Information informationNode)
         {
-            Console.WriteLine("informationNode._nextNode._id: " + node._nextNode._id);
-            var viewModel = new InformationViewModel(node, node._text, node._nextNode._id);
+            var viewModel = new InformationViewModel(informationNode, informationNode._text, informationNode.NextNodeId);
 
             return View(viewModel);
         }
@@ -88,11 +87,10 @@ public class UserFlowController : Controller
     [HttpGet]
     public IActionResult MultiChoiceQuestion(int id)
     {
-        Console.WriteLine(id);
         Question question;
         if (id > 0)
         {
-            question = (Question)_flowManager.GetFLowNode(id);
+            question = _flowManager.GetQuestion(id);
         }
         else {
             question = new Question(QuestionType.MultipleChoice, "Test Question");
@@ -159,16 +157,15 @@ public class UserFlowController : Controller
         // InformationViewModel i = new InformationViewModel(information, "Lokale Verkiezingen 2024");
         //
         
-        Information node = _flowManager.GetInformation(id);
+        FlowNode node = _flowManager.GetFLowNode(id);
 
         // Determine the type of node and create the appropriate view model
-        if (node._id == id)
+        if (node is Information informationNode)
         {
-            var viewModel = new InformationViewModel(node, node._text, node.NextNodeId);
+            var viewModel = new InformationViewModel(informationNode, "Lokale Verkiezingen 2024", informationNode.NextNodeId);
 
             return View(viewModel);
         }
-
         return null;
     }
     

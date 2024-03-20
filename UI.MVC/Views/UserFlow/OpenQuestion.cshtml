@@ -9,7 +9,7 @@
     <p class="display-6"> @Model.GetQuestionText()</p>
     <textarea name="Answer" id="answer" cols="50" rows="7"></textarea>
     <form asp-controller="UserFlow" asp-action="RangeQuestion" method="get">
-            <input type="hidden" name="id" value="@Model._id"/>
+            <input type="hidden" name="id" value="@Model._answerNodes.FirstOrDefault().NextNodeId"/>
             <div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
                 <input type="submit" class="btn btn-primary btn-primary-create-flow" value="Beantwoord"/>
             </div>

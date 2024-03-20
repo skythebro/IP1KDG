@@ -8,7 +8,7 @@
 <div class="centered-content">
     <h1 class="question-text">@Model.GetQuestionText()</h1>
 </div>
-<form asp-controller="UserFlow" asp-action="SendResult" method="post">
+<form asp-controller="UserFlow" asp-action="OpenQuestion" method="get">
     <div class="row">
         <!-- Hidden field for Question -->
         <input type="hidden" name="QuestionText" value="@Model.GetQuestionText()" />
@@ -17,17 +17,10 @@
         {
             <div class="answer-div col-md-6 d-flex justify-content-center">
                 <!-- Hidden field for Selected Answer -->
-                <input type="hidden" name="SelectedAnswerText" value="@answer._text" />
-                <button type="submit" class="answer-button" name="button" value="@answer">@answer._text</button>
+                <input type="hidden" name="id" value="@answer.NextNodeId" />
+                <button type="submit" class="answer-button" name="button" value="@answer.NextNodeId">@answer._text</button>
             </div>
         }
     </div>
 </form>
-
-<form asp-controller="UserFlow" asp-action="OpenQuestion" method="get">
-        <input type="hidden" name="id" value="@Model._id"/>
-        <div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
-            <input type="submit" class="btn btn-primary btn-primary-create-flow" value="Beantwoord"/>
-        </div>
-    </form>
 </body>

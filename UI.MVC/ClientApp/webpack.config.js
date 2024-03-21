@@ -1,14 +1,13 @@
 ﻿const path = require('path');
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 
-
 module.exports = {
     entry: {
         site: './src/js/site.js',
         UserFlow: './src/js/UserFlow.js'
-},
-output: {
-    filename: '[name].entry.js',
+    },
+    output: {
+        filename: '[name].entry.js',
         path: path.resolve(__dirname, '..', 'wwwroot', 'dist')
     },
     devtool: 'source-map',
@@ -31,13 +30,14 @@ output: {
             },
             {test: /\.(png|svg|jpg|jpeg|gif|webp)$/i, type: "asset"},
             {test: /\.(woff2?|eot|ttf|otf)$/i, type: "asset"}
-            
-
         ]
     },
     plugins: [
         new MiniCssExtractPlugin({
             filename: "[name].css"
         })
-    ]
+    ],
+    resolve: {
+        extensions: ['.ts', '.js'],
+    },
 };

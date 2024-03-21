@@ -3,8 +3,6 @@
 }
 <head>
     <title>@ViewBag.Title</title>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="~/ClientApp/src/js/flow.js" asp-append-version="true"></script>
 </head>
 <body class="create-flow-body">
 <div class="container-fluid container-create-flow-page">
@@ -13,7 +11,7 @@
             <h1>Create a New Flow</h1>
         </div>
         <div class="col-md-12 d-flex justify-content-center py-2">
-            <input type="text" class="input-title" placeholder="Flow Title">
+            <input id="flowTitle" type="text" class="input-title" placeholder="Flow Title">
         </div>
         <div class="col-md-12 d-flex justify-content-center px-4 py-2">
             <div class="form-check form-check-flow-create form-switch">

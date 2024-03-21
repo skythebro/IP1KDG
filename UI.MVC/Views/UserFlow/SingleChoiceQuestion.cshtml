@@ -6,9 +6,23 @@
 
 <body>
 <div class="centered-content">
-    <h1 class="question-text">@Model.GetQuestionText()</h1>
-</div>
+    <h1 class="question-text fw-bold">@Model.GetQuestionText()</h1>
 <form asp-controller="UserFlow" asp-action="OpenQuestion" method="get">
+    <div class="btn-group-md mb-2 row">
+        @foreach (var choice in @Model.GetAnswerNodes()!)
+        {
+            @*<label class="btn btn-secondary fw-semibold row m-1" type="submit">
+                @choice.GetText()
+                @*<input class="" type="button" style="font-size: 150%"> @choice.GetText()
+            </label>*@
+            <div class="col-6 d-flex align-items-center justify-content-center">
+                <!-- Hidden field for Selected Answer -->
+                <input type="hidden" name="id" value="@choice.NextNodeId" />
+                <button style="font-size: 150%; width: 300px" type="submit" class="answer-button fw-semibold" name="button" value="@choice.NextNodeId">@choice._text</button>
+            </div>
+        }
+    </div>
+    @* NON KIOSK MODE ANSWER NODES
     <div class="row">
         <!-- Hidden field for Question -->
         <input type="hidden" name="QuestionText" value="@Model.GetQuestionText()" />
@@ -22,5 +36,7 @@
             </div>
         }
     </div>
+*@
 </form>
+</div>
 </body>

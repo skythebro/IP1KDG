@@ -108,7 +108,7 @@ public class FlowInitializer
         question3.AddAnswer(empty);
         question4.AddAnswer(maxValue);
         question4.AddAnswer(minValue);
-
+        
         context.questionDb.AddRange(question1, question2, question3, question4);
         context.answerDb.AddRange(question1._answerNodes);
         context.answerDb.AddRange(question2._answerNodes);

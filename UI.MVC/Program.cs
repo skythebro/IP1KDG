@@ -13,12 +13,27 @@ using EF_FlowRepository = DAL.EF.FlowRepository;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var dbHost = Environment.GetEnvironmentVariable("DB_HOST");
+var dbPort = Environment.GetEnvironmentVariable("DB_PORT");
+var dbName = Environment.GetEnvironmentVariable("DB_NAME");
+var dbUsername = Environment.GetEnvironmentVariable("DB_USERNAME");
+var dbPassword = Environment.GetEnvironmentVariable("DB_PASSWORD");
+
+if (string.IsNullOrEmpty(dbHost) || string.IsNullOrEmpty(dbPort) || string.IsNullOrEmpty(dbName) || string.IsNullOrEmpty(dbUsername) || string.IsNullOrEmpty(dbPassword))
+{
+    throw new InvalidOperationException("One or more required environment variables are missing.");
+}
+
+var conn = $"host={dbHost};Port={dbPort};Database={dbName};Username={dbUsername};Password={dbPassword}";
+
+
+
 // Add services to the container.
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ??
-                       throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
-builder.Services.AddDbContext<FlowDbContext>(options => options.UseSqlite(connectionString));
+builder.Services.AddDbContext<FlowDbContext>(options => options.UseNpgsql(conn));
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlite(connectionString));
+    options.UseNpgsql(conn));
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlite(conn));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddScoped<IFlowManager,FlowManager>();
 builder.Services.AddScoped<IFlowNodeRepository,EF_FlowRepository>();
@@ -27,7 +42,7 @@ builder.Services.AddScoped<IFlowNodeRepository,EF_FlowRepository>();
 /*builder.Services.AddScoped<IFlowNodeRepository, FlowRepository>();
 builder.Services.AddScoped<IFlowManager,FlowManager>();*/
 
-//Todo de connection string van appsettings.json veranderen en den ^^ uncommenten
+
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();

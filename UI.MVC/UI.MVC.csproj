@@ -8,11 +8,15 @@
         <MpaRoot>ClientApp\</MpaRoot>
         <WWWRoot>wwwroot\</WWWRoot>
         <DefaultItemExcludes>$(DefaultItemExcludes);$(MpaRoot)node_modules\**</DefaultItemExcludes>
+        <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
     </PropertyGroup>
 
     <ItemGroup>
         <!-- Don't publish the MPA source files, but do show them in the project files list -->
         <Content Remove="$(MpaRoot)**"/>
+        <Content Include="..\.dockerignore">
+          <Link>.dockerignore</Link>
+        </Content>
         <None Remove="$(MpaRoot)**"/>
         <None Include="$(MpaRoot)**" Exclude="$(MpaRoot)node_modules\**"/>
         <Content Remove="obj\**" />

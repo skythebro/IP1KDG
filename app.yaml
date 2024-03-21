@@ -1,0 +1,12 @@
+﻿runtime: custom
+env: flex
+
+env_variables:
+  DB_HOST: 35.228.107.116
+  DB_PORT: 5432
+  DB_NAME: databaseapplication
+  DB_USERNAME: postgres
+  DB_PASSWORD: Razmik01
+
+manual_scaling:
+  instances: 1

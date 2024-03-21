@@ -4,6 +4,7 @@
 <head>
     <title>@ViewBag.Title</title>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="~/ClientApp/src/js/flow.js" asp-append-version="true"></script>
 </head>
 <body class="create-flow-body">
 <div class="container-fluid container-create-flow-page">
@@ -22,7 +23,7 @@
             </div>
         </div>
         <div class="col-md-12 d-flex justify-content-center px-4 py-2">
-            <select class="form-select theme-select" aria-label="Default select example">
+            <select class="form-select theme-select" id="themeSelect" aria-label="Default select example">
               <option disabled selected hidden>Subthemes</option>
               <option value="1">Actie</option>
               <option value="2">Verkiezingen</option>
@@ -30,7 +31,7 @@
             </select>
         </div>
         <div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
-            <input type="button" class="btn btn-primary btn-primary-create-flow" value="Start New Flow" onclick="@("window.location.href='" + @Url.Action("Index", "UserFlow") + "'");"/>
+            <input type="button" class="btn btn-primary btn-primary-create-flow" id="startFlowButton" value="Start New Flow" onclick="@("window.location.href='" + @Url.Action("Index", "UserFlow") + "'");"/>
         </div>
     </div>
 </div>

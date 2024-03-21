@@ -9,25 +9,36 @@
 </div>
 
 <div class="row">
-    @{
-        int minValue = 0;
-        int maxValue = 0;
-        // Extract integer values from Answer objects
-        foreach (var answer in Model.GetAnswerNodes())
+@{
+    int minValue = 0;
+    int maxValue = 0;
+    bool isFirstValue = true;
+
+    foreach (var answer in Model.GetAnswerNodes())
+    {
+        if (int.TryParse(answer.GetText(), out int value))
         {
-            if (int.TryParse(answer.GetText(), out int value))
+            if (isFirstValue)
             {
-                if (value < minValue)
-                {
-                    minValue = value;
-                }
-                else if (value > maxValue)
+                minValue = value;
+                maxValue = value;
+                isFirstValue = false;
+            }
+            else
+            {
+                if (value > maxValue)
                 {
                     maxValue = value;
+                }
+                else if (value < minValue)
+                {
+                    minValue = value;
                 }
             }
         }
     }
+}
+
     <div class="col-4 text-end">@minValue</div>
 <div class="col-4">
     <input type="range" id="volume" name="volume" class="form-range" min="@minValue" max="@maxValue" value="@minValue" oninput="rangeValue.innerText = this.value"/>

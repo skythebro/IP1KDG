@@ -70,16 +70,6 @@ public class UserFlowController : Controller
     public IActionResult RangeQuestion(int id)
     {
         Question question = _flowManager.GetQuestion(id);
-        if (question == null)
-        {
-            question = new Question(QuestionType.Range, "abcdef");
-        }
-        Answer minValue = new Answer(1.ToString());
-        Answer maxValue = new Answer(5.ToString());
-        minValue.SetNextNode(question);
-        maxValue.SetNextNode(question);
-        question.AddAnswer(minValue);
-        question.AddAnswer(maxValue);
         
         return View(question);
     }

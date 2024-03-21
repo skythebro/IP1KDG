@@ -3,7 +3,9 @@ window.onload = () => {
     const startButton = document.getElementById('startFlowButton') as HTMLButtonElement;
     const flowTitle = document.getElementById('flowTitle') as HTMLInputElement;
     
-    startButton.disabled = true;
+    if (startButton) {
+        startButton.disabled = true;
+    }
     
     if (selectForm) {
         selectForm.addEventListener('change', updateButtonState);

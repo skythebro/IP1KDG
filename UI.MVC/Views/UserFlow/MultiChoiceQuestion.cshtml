@@ -7,12 +7,14 @@
 <body>
 <div class="centered-content">
     <h1 class="question-text fw-bold">@Model.GetQuestionText()</h1>
-    <div class="btn-group-lg mb-2 col" data-toggle="buttons">
+    <div class="btn-group-md mb-2 row" data-toggle="buttons">
         @foreach (var choice in @Model.GetAnswerNodes()!)
         {
-            <label class="multiple-answer-selection btn btn-secondary fw-semibold row m-1">
-                <input class="multiple-answer-selection" type="checkbox" style="font-size: 150%"> @choice.GetText()
-            </label>
+            <div class="col-6 d-flex align-items-center justify-content-center">
+                <label class="btn answer-button fw-semibold m-1" style="font-size: 110%">
+                    <input type="checkbox"> @choice.GetText()
+                </label>
+                </div>
             @* NON KIOSK MODE ANSWER NODES
             <div class="answer-div col-6 justify-content-center">
                 <div class="form-check form-check-multi">

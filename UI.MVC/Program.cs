@@ -2,6 +2,7 @@ using System;
 using BL;
 using DAL;
 using DAL.EF;
+using Domain.Users;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -28,9 +29,15 @@ builder.Services.AddScoped<IFlowNodeRepository,EF_FlowRepository>();
 builder.Services.AddScoped<IFlowManager,FlowManager>();*/
 
 //Todo de connection string van appsettings.json veranderen en den ^^ uncommenten
-builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
-    .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
+builder.Services.AddRazorPages();
+
+builder.Services.AddIdentity<Account, IdentityRole>()
+    .AddEntityFrameworkStores<FlowDbContext>()
+    .AddDefaultTokenProviders();
+builder.Services.AddScoped<IUserManager, UsersManager>();
+builder.Services.AddSession();
+
 
 var app = builder.Build();
 

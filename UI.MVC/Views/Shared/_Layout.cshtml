@@ -31,6 +31,9 @@
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Theme" asp-action="Index">Themes</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Account" asp-action="Register">Registreren</a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -41,18 +44,19 @@
 </main>
 <footer class="border-top border-dark footer text-muted fw-semibold">
     <div class="container">
-        @{ if (ViewContext.RouteData.Values["action"]?.ToString()?.ToLower() == "privacy")
-        {
-            <div class="container">
-                &copy; @DateTime.Now.Year - Expected On Line 5
-            </div>
-        }
-        else
-        {
-            <div>
-            &copy; @DateTime.Now.Year - Expected On Line 5 - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-            </div>
-        }
+        @{
+            if (ViewContext.RouteData.Values["action"]?.ToString()?.ToLower() == "privacy")
+            {
+                <div class="container">
+                    &copy; @DateTime.Now.Year - Expected On Line 5
+                </div>
+            }
+            else
+            {
+                <div>
+                    &copy; @DateTime.Now.Year - Expected On Line 5 - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                </div>
+            }
         }
     </div>
 </footer>

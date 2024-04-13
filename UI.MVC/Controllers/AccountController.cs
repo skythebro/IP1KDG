@@ -11,10 +11,12 @@ public class AccountController: Controller
 {
 
     private readonly IUserManager _userManager;
+    private readonly UnitOfWork _uow;
     
-    public AccountController(IUserManager userManager)
+    public AccountController(IUserManager userManager, UnitOfWork uow)
     {
         _userManager = userManager;
+        _uow = uow;
     }
     
     public IActionResult Register()
@@ -29,10 +31,10 @@ public class AccountController: Controller
         {
             return View(model);
         }
-        
+        _uow.BeginTransaction();
         await _userManager.RegisterUser(model._userName, model._password,
             model._email, true, model._role);
-        
+        _uow.Commit();
         return RedirectToAction("Index", "Flow");
     }
 }

@@ -12,8 +12,8 @@ namespace BL
 
         public UsersManager(UserManager<Account> userManager, RoleManager<IdentityRole> roleManager)
         {
-            _userManager = userManager ?? throw new ArgumentNullException(nameof(userManager));
-            _roleManager = roleManager ?? throw new ArgumentNullException(nameof(roleManager));
+            _userManager = userManager;
+            _roleManager = roleManager;
         }
 
         public async Task<int> RegisterUser(string userName, string password, string email, bool verified, string role)

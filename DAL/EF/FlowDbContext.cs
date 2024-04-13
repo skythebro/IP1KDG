@@ -4,13 +4,14 @@ using System.Diagnostics;
 using System.Text.Json;
 using Domain.Flows.FlowComponents;
 using Domain.Users;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace DAL.EF;
 
 // Back to IdentityDbContext when we need to use users
-public class FlowDbContext : DbContext
+public class FlowDbContext : IdentityDbContext<Account>
 {
     public DbSet<FlowNode> flowNodeDb { get; set; }
     public DbSet<Answer> answerDb { get; set; }

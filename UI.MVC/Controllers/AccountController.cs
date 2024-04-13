@@ -12,6 +12,11 @@ public class AccountController: Controller
 
     private readonly IUserManager _userManager;
     
+    public AccountController(IUserManager userManager)
+    {
+        _userManager = userManager;
+    }
+    
     public IActionResult Register()
     {
         return View();
@@ -25,11 +30,9 @@ public class AccountController: Controller
             return View(model);
         }
         
-        int result = await this._userManager.RegisterUser(model._userName, model._password,
-            model._email, true, "User");
+        await _userManager.RegisterUser(model._userName, model._password,
+            model._email, true, model._role);
         
-        Console.Write(result);
-        
-        return RedirectToAction("Index", "Home");
+        return RedirectToAction("Index", "Flow");
     }
 }

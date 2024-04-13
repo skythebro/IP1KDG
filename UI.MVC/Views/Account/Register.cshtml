@@ -6,23 +6,33 @@
 
 <div class="centered-content border-black border-2 p-3 border border rounded my-2">
     <form asp-controller="Account", asp-action="Register" method="post">
-    <h1 class="fw-bolder" style="font-size: 150%">Nieuwe gebruiker</h1>
-    <div class="form-group">
-        <label for="username" asp-for="_userName">Gebruikersnaam</label>
-        <input type="text" class="form-control" id="username" asp-for="_userName">
-        <span asp-validation-for="_userName"></span>
-    </div>
-    <div class="form-group">
-        <label for="email" asp-for="_email">E-mail</label>
-        <input type="email" class="form-control" id="email"asp-for="_email">
-        <span asp-validation-for="_email"></span>
-        <small id="emailHelp" class="form-text text-muted">Uw email wordt verwerkt volgens onze <a asp-area="" asp-controller="Home" asp-action="Privacy">privacy policy</a></small>
-    </div>
-    <div class="form-group">
-        <label for="password" asp-for="_password">Password</label>
-        <input type="password" class="form-control" id="password" asp-for="_password">
-        <span asp-validation-for="_password"></span>
-    </div>
-    <button type="submit" class="btn btn-primary my-3">Maak uw account aan!</button>
+        <h1 class="fw-bolder" style="font-size: 150%">Nieuwe gebruiker</h1>
+        <div class="form-group">
+            <label for="username" asp-for="_userName">Gebruikersnaam</label>
+            <input type="text" class="form-control" id="username" asp-for="_userName">
+            <span asp-validation-for="_userName"></span>
+        </div>
+        <div class="form-group">
+            <label for="email" asp-for="_email">E-mail</label>
+            <input type="email" class="form-control" id="email"asp-for="_email">
+            <span asp-validation-for="_email"></span>
+            <small id="emailHelp" class="form-text text-muted">Uw email wordt verwerkt volgens onze <a asp-area="" asp-controller="Home" asp-action="Privacy">privacy policy</a></small>
+        </div>
+        <div class="form-group">
+            <label for="password" asp-for="_password">Password</label>
+            <input type="password" class="form-control" id="password" asp-for="_password">
+            <span asp-validation-for="_password"></span>
+        </div>
+        <!-- TODO: Dit verwijderen na dat elke rol apart kan gemaakt worden --> 
+        <div class="form-group">
+            <label for="role" asp-for="_role">Role</label>
+            <select class="form-control" id="role" asp-for="_role">
+                <option value="User">User</option>
+                <option value="Manager">Manager</option>
+                <option value="PlatformManager">Platform Manager</option>
+                <option value="Guide">Guide</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary my-3">Maak uw account aan!</button>
     </form>
 </div>

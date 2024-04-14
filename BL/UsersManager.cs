@@ -1,5 +1,6 @@
 using Domain.Users;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Authentication;
 using System;
 using System.Threading.Tasks;
 
@@ -9,19 +10,22 @@ namespace BL
     {
         private readonly UserManager<Account> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
+        private readonly SignInManager<Account> _signInManager;
 
-        public UsersManager(UserManager<Account> userManager, RoleManager<IdentityRole> roleManager)
+        public UsersManager(UserManager<Account> userManager, RoleManager<IdentityRole> roleManager,
+            SignInManager<Account> signInManager)
         {
             _userManager = userManager;
             _roleManager = roleManager;
+            _signInManager = signInManager;
         }
 
-        public async Task<int> RegisterUser(string userName, string password, string email, bool verified, string role)
+        public async Task<bool> RegisterUser(string userName, string password, string email, bool verified, string role)
         {
             var userExist = await _userManager.FindByNameAsync(email);
             if (userExist != null)
             {
-                return 0;
+                return false;
             }
 
             Account account;
@@ -67,7 +71,7 @@ namespace BL
                         _verified = true,
                         Role = role,
                         Email = email,
-                        UserName = userName,                  
+                        UserName = userName,
                         SecurityStamp = Guid.NewGuid().ToString(),
                         EmailConfirmed = true,
                         PhoneNumberConfirmed = true
@@ -93,12 +97,7 @@ namespace BL
             var result = await _userManager.CreateAsync(account, password);
             if (!result.Succeeded)
             {
-                foreach (var error in result.Errors)
-                {
-                    // Log or inspect the error messages
-                    Console.WriteLine($"Error: {error.Code}, {error.Description}");
-                }
-                return 1;
+                return false;
             }
 
             if (!await _roleManager.RoleExistsAsync(role))
@@ -108,7 +107,14 @@ namespace BL
 
             await _userManager.AddToRoleAsync(account, role);
 
-            return 2;
+            await _signInManager.SignInAsync(account, isPersistent: false);
+
+            return true;
+        }
+
+        public async Task Logout()
+        {
+            await _signInManager.SignOutAsync();
         }
     }
 }

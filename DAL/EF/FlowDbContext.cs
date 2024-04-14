@@ -39,7 +39,7 @@ public class FlowDbContext : IdentityDbContext<Account>
 
     public FlowDbContext(DbContextOptions<FlowDbContext> options) : base(options)
     {
-        FlowInitializer.Initialize(this, true);
+        FlowInitializer.Initialize(this, false);
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

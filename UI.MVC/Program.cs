@@ -3,6 +3,7 @@ using BL;
 using DAL;
 using DAL.EF;
 using Domain.Users;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -36,8 +37,15 @@ builder.Services.AddIdentity<Account, IdentityRole>()
     .AddEntityFrameworkStores<FlowDbContext>()
     .AddDefaultTokenProviders();
 builder.Services.AddScoped<IUserManager, UsersManager>();
-builder.Services.AddSession();
+builder.Services.AddSession(options =>
+{
+    options.Cookie.Name = "Expected";
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
 
+builder.Services.AddScoped<BL.UnitOfWork>();
 
 var app = builder.Build();
 

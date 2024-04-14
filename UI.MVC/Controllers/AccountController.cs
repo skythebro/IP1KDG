@@ -37,4 +37,11 @@ public class AccountController: Controller
         _uow.Commit();
         return RedirectToAction("Index", "Flow");
     }
+
+    [Authorize]
+    public async Task<ActionResult> Logout()
+    {
+        await _userManager.Logout();
+        return RedirectToAction("Index", "Home");
+    }
 }

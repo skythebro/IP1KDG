@@ -110,10 +110,10 @@ public class FlowInitializer
         question4.AddAnswer(minValue);
         
         context.questionDb.AddRange(question1, question2, question3, question4);
-        context.answerDb.AddRange(question1._answerNodes);
-        context.answerDb.AddRange(question2._answerNodes);
-        context.answerDb.AddRange(question3._answerNodes);
-        context.answerDb.AddRange(question4._answerNodes);
+        context.answerOptionDb.AddRange(question1._answerNodes);
+        context.answerOptionDb.AddRange(question2._answerNodes);
+        context.answerOptionDb.AddRange(question3._answerNodes);
+        context.answerOptionDb.AddRange(question4._answerNodes);
         context.informationDb.AddRange(info, info2);
 
         // Save changes to persist data and generate IDs

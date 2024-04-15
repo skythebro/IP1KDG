@@ -42,7 +42,7 @@
     </div>
     <div class="col-4">@maxValue</div>
     <form asp-controller="UserFlow" asp-action="FlowNodeView" method="get"> 
-        <input type="hidden" name="id" value="@Model.Question._id"/>
+        <input type="hidden" name="id" value="@Model.Question.NextNodeId"/>
         <div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
             <input type="submit" class="btn btn-primary btn-primary-create-flow" value="Afronden"/>
         </div>

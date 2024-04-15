@@ -43,23 +43,23 @@ public class FlowRepository : IFlowNodeRepository
 
     public AnswerOption ReadAnswer(int id)
     {
-        return _dbContext.answerDb.SingleOrDefault(a => a._id == id);
+        return _dbContext.answerOptionDb.SingleOrDefault(a => a._id == id);
     }
 
     public IEnumerable<AnswerOption> ReadAllAnswers()
     {
-        return _dbContext.answerDb;
+        return _dbContext.answerOptionDb;
     }
 
     public void CreateAnswer(AnswerOption answerOption)
     {
-        _dbContext.answerDb.Add(answerOption);
+        _dbContext.answerOptionDb.Add(answerOption);
         _dbContext.SaveChanges();
     }
 
     public void UpdateAnswer(AnswerOption answerOption)
     {
-        _dbContext.answerDb.Update(answerOption);
+        _dbContext.answerOptionDb.Update(answerOption);
         _dbContext.SaveChanges();
     }
 

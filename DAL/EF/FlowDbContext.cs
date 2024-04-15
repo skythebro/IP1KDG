@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text.Json;
+using Domain.Flows;
 using Domain.Flows.FlowComponents;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -12,8 +13,9 @@ namespace DAL.EF;
 public class FlowDbContext : DbContext
 {
     public DbSet<FlowNode> flowNodeDb { get; set; }
-    public DbSet<AnswerOption> answerDb { get; set; }
+    public DbSet<AnswerOption> answerOptionDb { get; set; }
     public DbSet<Question> questionDb { get; set; }
+    public DbSet<Participation> participationDb { get; set; }
     public DbSet<Information> informationDb { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

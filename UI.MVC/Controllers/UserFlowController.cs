@@ -19,43 +19,46 @@ public class UserFlowController : Controller
         _flowManager = flowManager;
     }
     
-    private IFlowViewModel CreateViewModel(int id)
+    private IFlowViewModel CreateViewModel(int? id)
     {
-        FlowNode node = _flowManager.GetFlowNode(id);
-        return node switch
+        if (id == null)
         {
-            Information informationNode => new InformationViewModel(informationNode, informationNode._text,
-                informationNode.NextNodeId),
-            Question questionNode => new QuestionViewModel(questionNode),
-            _ => null
-        };
+            return null;
+        }
+        FlowNode node = _flowManager.GetFlowNode((int)id);
+
+        switch (node)
+        {
+            case Information informationNode:
+                return new InformationViewModel(informationNode, informationNode._text, informationNode.NextNodeId);
+            case Question questionNode:
+                // Load associated answer nodes for question node
+                questionNode = _flowManager.GetQuestion(questionNode._id);
+
+                return new QuestionViewModel(questionNode);
+            default:
+                return null;
+        }
     }
     
     [HttpGet]
     public IActionResult Index()
     {
         var viewModel = CreateViewModel(1); // hard coded, needs to get startingnode from flow eventually
-
+        
         if (viewModel == null)
         {
             return NotFound();
         }
-
+        
         return View(viewModel);
     }
-
-    
     
     [HttpGet]
     public IActionResult FlowNodeView(int id)
     {
         var viewModel = CreateViewModel(id);
-
-        if (viewModel == null)
-        {
-            return NotFound();
-        }
-
+        
         return View(viewModel);
     }
     

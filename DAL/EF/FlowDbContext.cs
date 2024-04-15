@@ -3,18 +3,25 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text.Json;
 using Domain.Flows.FlowComponents;
+using Domain.Users;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace DAL.EF;
 
 // Back to IdentityDbContext when we need to use users
-public class FlowDbContext : DbContext
+public class FlowDbContext : IdentityDbContext<Account>
 {
     public DbSet<FlowNode> flowNodeDb { get; set; }
     public DbSet<Answer> answerDb { get; set; }
     public DbSet<Question> questionDb { get; set; }
     public DbSet<Information> informationDb { get; set; }
+    public DbSet<Account> Accounts { get; set; }
+    public DbSet<Guide> Guides { get; set; }
+    public DbSet<Manager> Managers { get; set; }
+    public DbSet<PlatformManager> PlatformManagers { get; set; }
+    public DbSet<User> Users { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -39,6 +46,30 @@ public class FlowDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
+        #region Accounst
+
+        modelBuilder.Entity<Account>(entity =>
+        {
+            entity.HasKey(a => a.Id);
+            entity.HasIndex(a => a._email);
+        });
+
+        modelBuilder.Entity<Guide>(entity => { entity.HasBaseType<Account>(); });
+        modelBuilder.Entity<Manager>(entity => { entity.HasBaseType<Account>(); });
+        modelBuilder.Entity<PlatformManager>(entity => { entity.HasBaseType<Account>(); });
+        modelBuilder.Entity<User>(entity => { entity.HasBaseType<Account>(); });
+        
+        modelBuilder.Entity<Guide>().ToTable("Guide");
+        modelBuilder.Entity<Guide>().HasIndex(g => g.Id).IsUnique();
+        modelBuilder.Entity<Manager>().ToTable("Manager");
+        modelBuilder.Entity<Manager>().HasIndex(m => m.Id).IsUnique();
+        modelBuilder.Entity<PlatformManager>().ToTable("PlatformManager");
+        modelBuilder.Entity<PlatformManager>().HasIndex(pm => (pm).Id).IsUnique();
+        modelBuilder.Entity<User>().ToTable("User");
+        modelBuilder.Entity<User>().HasIndex(u => u.Id).IsUnique();
+        
+        #endregion
+        
         #region IflowNode
 
         modelBuilder.Entity<FlowNode>()

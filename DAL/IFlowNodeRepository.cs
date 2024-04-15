@@ -1,3 +1,4 @@
+using Domain.Flows;
 using Domain.Flows.FlowComponents;
 
 namespace DAL;
@@ -15,10 +16,10 @@ public interface IFlowNodeRepository
     
     #region answerOption
     
-    public AnswerOption ReadAnswer(int id);
-    public IEnumerable<AnswerOption> ReadAllAnswers();
-    public void CreateAnswer(AnswerOption answerOption);
-    public void UpdateAnswer(AnswerOption answerOption);
+    public AnswerOption ReadAnswerOption(int id);
+    public IEnumerable<AnswerOption> ReadAllAnswerOptions();
+    public void CreateAnswerOption(AnswerOption answerOption);
+    public void UpdateAnswerOption(AnswerOption answerOption);
     
     #endregion
    
@@ -41,5 +42,28 @@ public interface IFlowNodeRepository
 
     public void UpdateInformation(Information information);
     
+    #endregion
+    
+    #region Participation
+    
+    public Participation ReadParticipation(int id);
+
+    public IEnumerable<Participation> ReadAllParticipations();
+
+    public void CreateParticipation(Participation participation);
+
+    public void UpdateParticipation(Participation participation);
+    
+    #endregion
+    
+    #region ParticipationQuestionAnswer
+
+    public ParticipationQuestionAnswer ReadParticipationQuestionAnswer(int id);
+    public IEnumerable<ParticipationQuestionAnswer> ReadAllParticipationQuestionAnswers();
+
+    public void CreateParticipationQuestionAnswer();
+
+    public void UpdateParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer);
+
     #endregion
 }

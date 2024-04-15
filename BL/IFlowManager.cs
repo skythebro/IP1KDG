@@ -6,7 +6,7 @@ namespace BL;
 public interface IFlowManager
 {
     #region Question
-    
+
     Question GetQuestion(int id);
     IEnumerable<Question> GetAllQuestions();
 
@@ -14,29 +14,50 @@ public interface IFlowManager
 
     #endregion
 
-    #region Answser
+    #region answerOption
 
-    AnswerOption GetAnswer(int id);
-    IEnumerable<AnswerOption> GetAllAnswers();
-    void AddAnswer(string? answer);
+    AnswerOption GetAnswerOption(int id);
+    IEnumerable<AnswerOption> GetAllAnswerOptions();
+    void AddAnswerOption(string? answer);
 
-    #endregion 
-    
-     #region Information
+    #endregion
 
-     Information GetInformation(int id);
-     IEnumerable<Information> GetAllInformation();
+    #region Information
 
-     void AddInformation(string? text);
-     
+    Information GetInformation(int id);
+    IEnumerable<Information> GetAllInformation();
 
-     #endregion
+    void AddInformation(string? text);
+
+    #endregion
 
     #region IFlowNode
 
     FlowNode GetFlowNode(int id);
     IEnumerable<FlowNode> GetAllFlowNodes();
     void AddFlowNode(NodeTypes type);
+
+    #endregion
+    
+    #region Participation
+
+    Participation GetParticipation(int id);
+    IEnumerable<Participation> GetAllParticipations();
+
+    void AddParticipation(DateTime startTime);
+
+    void ChangeParticipation(Participation participation);
+
+    #endregion
+    
+    #region ParticipationQuestionAnswer
+
+    ParticipationQuestionAnswer GetParticipationQuestionAnswer(int id);
+    IEnumerable<ParticipationQuestionAnswer> GetAllParticipationQuestionAnswers();
+
+    void AddParticipationQuestionAnswer();
+
+    void ChangeParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer);
 
     #endregion
 }

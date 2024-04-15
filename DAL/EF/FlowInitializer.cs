@@ -1,4 +1,5 @@
 using Castle.Core.Logging;
+using Domain.Flows;
 using Domain.Flows.FlowComponents;
 using Microsoft.EntityFrameworkCore;
 using Org.BouncyCastle.Pqc.Crypto.Lms;
@@ -32,6 +33,7 @@ public class FlowInitializer
     {
         MainSeeder(context);
         SetNextNodes(context);
+        SetUpParticipation(context);
     }
 
     private static void MainSeeder(FlowDbContext context)
@@ -159,6 +161,24 @@ public class FlowInitializer
         info1._nextNode = question1;
         info2._nextNode = question1;
         
+        
+        
+        
         context.SaveChanges();
     }
+
+    private static void SetUpParticipation(FlowDbContext context)
+    {
+        // Create a new participation this is a test participations shouldnt be made here
+        var questions = context.questionDb.Include(question => question._answerNodes).ToList();
+        Participation participation = new Participation();
+        List<ParticipationQuestionAnswer> participationQuestionAnswers = questions.Select(question => new ParticipationQuestionAnswer { Participation = participation, ParticipationId = participation._id, Question = question, QuestionId = question._id, AnswerOption = question._answerNodes!.First(), AnswerOptionId = question._answerNodes!.First()._id}).ToList();
+        participation._participationQuestionAnswers = participationQuestionAnswers;
+        participation.StopParticipation();
+        context.participationDb.Add(participation);
+        context.ParticipationQuestionAnswerDb.AddRange(participationQuestionAnswers);
+        
+        context.SaveChanges();
+    }
+
 }

@@ -5,7 +5,8 @@ namespace UI.MVC.Models.Interfaces.ViewModels;
 public class QuestionViewModel : IFlowViewModel
 {
     public Question Question { get; }
-    public AnswerOption _selectedAnswerOption { get; set; }
+    
+    public List<AnswerOption> selectedAnswer { get; set; }
 
     public QuestionViewModel(Question question)
     {

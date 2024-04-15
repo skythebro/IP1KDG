@@ -71,7 +71,7 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=UserFlow}/{action=Index}/{id?}");
+    pattern: "{controller=UserFlow}/{action=Index}");
 app.MapRazorPages();
 
 app.Run();

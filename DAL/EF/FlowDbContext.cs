@@ -18,6 +18,7 @@ public class FlowDbContext : IdentityDbContext<Account>
     public DbSet<AnswerOption> answerOptionDb { get; set; }
     public DbSet<Question> questionDb { get; set; }
     public DbSet<Participation> participationDb { get; set; }
+    public DbSet<ParticipationQuestionAnswer> ParticipationQuestionAnswerDb { get; set; }
     public DbSet<Information> informationDb { get; set; }
     public DbSet<Account> Accounts { get; set; }
     public DbSet<Guide> Guides { get; set; }
@@ -41,14 +42,14 @@ public class FlowDbContext : IdentityDbContext<Account>
 
     public FlowDbContext(DbContextOptions<FlowDbContext> options) : base(options)
     {
-        FlowInitializer.Initialize(this, false);
+        FlowInitializer.Initialize(this, true);
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
 
-        #region Accounst
+        #region Accounts
 
         modelBuilder.Entity<Account>(entity =>
         {
@@ -126,6 +127,45 @@ public class FlowDbContext : IdentityDbContext<Account>
             .HasOne(i => i._nextNode)
             .WithMany()
             .HasForeignKey(i => i.NextNodeId);
+
+        #endregion
+        
+        #region Participation
+
+        
+        modelBuilder.Entity<Participation>(entity =>
+        {
+            entity.ToTable("tblParticipation");
+            entity.HasKey(p => p._id);
+            entity.Property(p => p._timeStarted);
+            entity.Property(p => p._timeStopped);
+        });
+
+        #endregion
+        
+        #region ParticipationQuestionAnswer
+
+        
+        modelBuilder.Entity<ParticipationQuestionAnswer>(entity =>
+        {
+            entity.HasKey(pqa => pqa._id);
+            entity.ToTable("tblParticipationQuestionAnswer");
+            entity.Property(pqa => pqa.ParticipationId);
+            entity.Property(pqa => pqa.QuestionId);
+            entity.Property(pqa => pqa.AnswerOptionId);
+            
+            entity.HasOne(pqa => pqa.Participation)
+                .WithMany(p => p._participationQuestionAnswers)
+                .HasForeignKey(pqa => pqa.ParticipationId);
+
+            entity.HasOne(pqa => pqa.Question)
+                .WithMany()
+                .HasForeignKey(pqa => pqa.QuestionId);
+
+            entity.HasOne(pqa => pqa.AnswerOption)
+                .WithMany()
+                .HasForeignKey(pqa => pqa.AnswerOptionId);
+        });
 
         #endregion
         

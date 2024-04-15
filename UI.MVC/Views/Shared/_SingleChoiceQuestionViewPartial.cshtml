@@ -1,38 +1,40 @@
-@model UI.MVC.Models.Interfaces.ViewModels.QuestionViewModel
+@model UI.MVC.Models.Interfaces.ViewModels.QuestionViewModel  
 
-<body>
-<div class="centered-content">
-    <h1 class="question-text fw-bold">@Model.Question.GetQuestionText()</h1>
-    <form asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
-        <div class="btn-group-md mb-2 row">
-            @foreach (var choice in Model.Question.GetAnswerNodes()!)
+@using (Html.BeginForm("FlowNodeView", "UserFlow", FormMethod.Post))
+{
+    <body>
+    <div class="centered-content">
+        <h1 class="question-text fw-bold">@Model.Question.GetQuestionText()</h1>
+        <div class="btn-group-md mb-2 row" data-toggle="buttons">
+            @foreach (var choice in Model.Question.GetAnswerNodes())
             {
-            @*<label class="btn btn-secondary fw-semibold row m-1" type="submit">
+                @*<label class="btn btn-secondary fw-semibold row m-1" type="submit">
                 @choice.GetText()
                 @*<input class="" type="button" style="font-size: 150%"> @choice.GetText()
             </label>*@
                 <div class="col-6 d-flex align-items-center justify-content-center">
-                    <!-- Hidden field for Selected AnswerOption -->
-                    <input type="hidden" name="id" value="@choice.NextNodeId" />
-                    <button style="font-size: 150%; width: 300px" type="submit" class="answerOption-button fw-semibold" name="button" value="@choice.NextNodeId">@choice._text</button>
+                    <label class="btn answerOption-button fw-semibold m-1" style="font-size: 110%">
+                        <input type="hidden" name="selectedAnswerId" value="@choice._id"/>
+                        <button style="font-size: 150%; width: 300px" type="submit" class="answerOption-button fw-semibold" name="button" value="@choice._id">@choice._text</button>
+                    </label>
                 </div>
             }
         </div>
         @* NON KIOSK MODE ANSWER NODES
-    <div class="row">
-        <!-- Hidden field for Question -->
-        <input type="hidden" name="QuestionText" value="@Model.GetQuestionText()" />
-        
-        @foreach (var answerOption in Model.GetAnswerOptionNodes())
-        {
-            <div class="answerOption-div col-md-6 d-flex justify-content-center">
-                <!-- Hidden field for Selected AnswerOption -->
-                <input type="hidden" name="id" value="@answerOption.NextNodeId" />
-                <button type="submit" class="answerOption-button" name="button" value="@answerOption.NextNodeId">@answerOption._text</button>
+            <div class="row">
+                <!-- Hidden field for Question -->
+                <input type="hidden" name="QuestionText" value="@Model.GetQuestionText()" />
+                
+                @foreach (var answerOption in Model.GetAnswerOptionOptionNodes())
+                {
+                    <div class="answerOption-div col-md-6 d-flex justify-content-center">
+                        <!-- Hidden field for Selected AnswerOption -->
+                        <input type="hidden" name="id" value="@answerOption.NextNodeId" />
+                        <button type="submit" class="answerOption-button" name="button" value="@answerOption.NextNodeId">@answerOption._text</button>
+                    </div>
+                }
             </div>
-        }
+        *@
     </div>
-*@
-    </form>
-</div>
-</body>
+    </body>
+}

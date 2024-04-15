@@ -1,3 +1,4 @@
+using Domain.Flows;
 using Domain.Flows.FlowComponents;
 using Microsoft.EntityFrameworkCore;
 
@@ -41,23 +42,23 @@ public class FlowRepository : IFlowNodeRepository
 
     #region AnswerOption
 
-    public AnswerOption ReadAnswer(int id)
+    public AnswerOption ReadAnswerOption(int id)
     {
         return _dbContext.answerOptionDb.SingleOrDefault(a => a._id == id);
     }
 
-    public IEnumerable<AnswerOption> ReadAllAnswers()
+    public IEnumerable<AnswerOption> ReadAllAnswerOptions()
     {
         return _dbContext.answerOptionDb;
     }
 
-    public void CreateAnswer(AnswerOption answerOption)
+    public void CreateAnswerOption(AnswerOption answerOption)
     {
         _dbContext.answerOptionDb.Add(answerOption);
         _dbContext.SaveChanges();
     }
 
-    public void UpdateAnswer(AnswerOption answerOption)
+    public void UpdateAnswerOption(AnswerOption answerOption)
     {
         _dbContext.answerOptionDb.Update(answerOption);
         _dbContext.SaveChanges();
@@ -113,6 +114,48 @@ public class FlowRepository : IFlowNodeRepository
     {
         _dbContext.informationDb.Update(information);
         _dbContext.SaveChanges();
+    }
+
+    public Participation ReadParticipation(int id)
+    {
+        return _dbContext.participationDb.Include(p => p._participationQuestionAnswers).SingleOrDefault(i => i._id == id);
+    }
+
+    public IEnumerable<Participation> ReadAllParticipations()
+    {
+        return _dbContext.participationDb.Include(p => p._participationQuestionAnswers);
+    }
+
+    public void CreateParticipation(Participation participation)
+    {
+        _dbContext.participationDb.Add(participation);
+        _dbContext.SaveChanges();
+    }
+
+    public void UpdateParticipation(Participation participation)
+    {
+        _dbContext.participationDb.Update(participation);
+        _dbContext.SaveChanges();
+    }
+
+    public ParticipationQuestionAnswer ReadParticipationQuestionAnswer(int id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerable<ParticipationQuestionAnswer> ReadAllParticipationQuestionAnswers()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void CreateParticipationQuestionAnswer()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void UpdateParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer)
+    {
+        throw new NotImplementedException();
     }
 
     #endregion

@@ -103,10 +103,11 @@ public abstract class Flow
             foreach (Participation participant in _participants)
             {
                 // Check if the participant has answered the current question
-                if (participant.GetAnswers().TryGetValue(questionNode, out var participantAnswers))
-                {
-                    allAnswers.AddRange(participantAnswers);
-                }
+                //todo: change this to use the new ParticipationQuestionAnswer table or differently if necessary
+                // if (participant.GetAnswers().TryGetValue(questionNode, out var participantAnswers))
+                // {
+                //     allAnswers.AddRange(participantAnswers);
+                // }
             }
 
             // Perform majority selection on allAnswers

@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using BL;
+using Domain.Flows;
 using Domain.Flows.FlowComponents;
 using Microsoft.AspNetCore.Mvc;
 using UI.MVC.Models;
@@ -53,13 +54,17 @@ public class UserFlowController : Controller
         
         return View(viewModel);
     }
-    
-    [HttpGet]
-    public IActionResult FlowNodeView(int id)
+    [HttpPost]
+    public IActionResult FlowNodeView(int? answerOptionId)
     {
+        if (answerOptionId == null) return RedirectToAction("EndPage");
+        
+        AnswerOption selectedAnswer = _flowManager.GetAnswerOption((int)answerOptionId);
+        int? id = selectedAnswer.NextNodeId;
         var viewModel = CreateViewModel(id);
         
         return View(viewModel);
+
     }
     
     [HttpGet]

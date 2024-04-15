@@ -26,19 +26,19 @@ public class FlowManager : IFlowManager
         _repo.CreateQuestion(new Question(type));
     }
 
-    public AnswerOption GetAnswer(int id)
+    public AnswerOption GetAnswerOption(int id)
     {
-        return _repo.ReadAnswer(id);
+        return _repo.ReadAnswerOption(id);
     }
 
-    public IEnumerable<AnswerOption> GetAllAnswers()
+    public IEnumerable<AnswerOption> GetAllAnswerOptions()
     {
-        return _repo.ReadAllAnswers();
+        return _repo.ReadAllAnswerOptions();
     }
 
-    public void AddAnswer(string? answer)
+    public void AddAnswerOption(string? answer)
     {
-        _repo.CreateAnswer(new AnswerOption(answer));
+        _repo.CreateAnswerOption(new AnswerOption(answer));
     }
 
     public Information GetInformation(int id)
@@ -82,5 +82,45 @@ public class FlowManager : IFlowManager
             default:
                 throw new ArgumentOutOfRangeException(nameof(type), type, null);
         }
+    }
+
+    public Participation GetParticipation(int id)
+    {
+        return _repo.ReadParticipation(id);
+    }
+
+    public IEnumerable<Participation> GetAllParticipations()
+    {
+        return _repo.ReadAllParticipations();
+    }
+
+    public void AddParticipation(DateTime startTime)
+    {
+        _repo.CreateParticipation(new Participation{_timeStarted = startTime});
+    }
+    
+    public void ChangeParticipation(Participation participation)
+    {
+        _repo.UpdateParticipation(participation);
+    }
+
+    public ParticipationQuestionAnswer GetParticipationQuestionAnswer(int id)
+    {
+        return _repo.ReadParticipationQuestionAnswer(id);
+    }
+
+    public IEnumerable<ParticipationQuestionAnswer> GetAllParticipationQuestionAnswers()
+    {
+        return _repo.ReadAllParticipationQuestionAnswers();
+    }
+
+    public void AddParticipationQuestionAnswer()
+    {
+        _repo.CreateParticipationQuestionAnswer();
+    }
+
+    public void ChangeParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer)
+    {
+        _repo.UpdateParticipationQuestionAnswer(participationQuestionAnswer);
     }
 }

@@ -94,9 +94,9 @@ public class FlowManager : IFlowManager
         return _repo.ReadAllParticipations();
     }
 
-    public void AddParticipation(DateTime startTime)
+    public void AddParticipation(Participation participation)
     {
-        _repo.CreateParticipation(new Participation{_timeStarted = startTime});
+        _repo.CreateParticipation(participation);
     }
     
     public void ChangeParticipation(Participation participation)
@@ -114,13 +114,33 @@ public class FlowManager : IFlowManager
         return _repo.ReadAllParticipationQuestionAnswers();
     }
 
-    public void AddParticipationQuestionAnswer()
+    public void AddParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer)
     {
-        _repo.CreateParticipationQuestionAnswer();
+        _repo.CreateParticipationQuestionAnswer(participationQuestionAnswer);
     }
 
     public void ChangeParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer)
     {
         _repo.UpdateParticipationQuestionAnswer(participationQuestionAnswer);
+    }
+    
+    public ParticipationQuestionAnswerOption GetParticipationQuestionAnswerOption(int id)
+    {
+        return _repo.ReadParticipationQuestionAnswerOption(id);
+    }
+
+    public IEnumerable<ParticipationQuestionAnswerOption> GetAllParticipationQuestionAnswerOptions()
+    {
+        return _repo.ReadAllParticipationQuestionAnswerOptions();
+    }
+
+    public void AddParticipationQuestionAnswerOption(ParticipationQuestionAnswerOption participationQuestionAnswerOption)
+    {
+        _repo.CreateParticipationQuestionAnswerOption(participationQuestionAnswerOption);
+    }
+
+    public void ChangeParticipationQuestionAnswerOption(ParticipationQuestionAnswerOption participationQuestionAnswerOption)
+    {
+        _repo.UpdateParticipationQuestionAnswerOption(participationQuestionAnswerOption);
     }
 }

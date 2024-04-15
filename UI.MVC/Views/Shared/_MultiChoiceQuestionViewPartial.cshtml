@@ -8,7 +8,7 @@
         {
             <div class="col-6 d-flex align-items-center justify-content-center">
                 <label class="btn answerOption-button fw-semibold m-1" style="font-size: 110%">
-                    <input type="checkbox"> @choice.GetText()
+                    <input type="checkbox" value="@choice._id"> @choice.GetText()
                 </label>
             </div>
             @* NON KIOSK MODE ANSWER NODES
@@ -28,12 +28,15 @@
             @* </div> *@
         }
     </div>
-    <form asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
-        <input type="hidden" name="id" value="@Model.Question._answerNodes.FirstOrDefault().NextNodeId"/>
+    <form id="multiQuestionForm" asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
+        <input type="hidden" name="answerOptionId" value="-1"/>
+        <input type="hidden" name="participationId" value="@Model.Participation._id"/>
+        <input type="hidden" name="nodeId" value="@Model.Question._id"/>
+        <input type="hidden" name="selectedAnswers" id="selectedAnswers" value=""/>
         <div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
-            @Model.Question.NextNodeId
-            <input type="submit" class="btn btn-primary btn-primary-create-flow" value="Volgende vraag"/>
+            <button type="submit" class="btn btn-primary btn-primary-create-flow btn-primary-create-flow-multi">Volgende vraag</Button>
         </div>
     </form>
+
 </div>
 </body>

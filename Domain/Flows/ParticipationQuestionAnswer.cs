@@ -1,20 +1,26 @@
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using Domain.Flows.FlowComponents;
 
 namespace Domain.Flows;
 
 public class ParticipationQuestionAnswer
 {
+    [Key]
     public int _id { get; set; }
     public int ParticipationId { get; set; }
     public int QuestionId { get; set; }
-    public int AnswerOptionId { get; set; }
     
-    public Participation Participation { get; set; }
-    public Question Question { get; set; }
-    public AnswerOption? AnswerOption { get; set; }
+    public Participation? Participation { get; set; }
+    public Question? Question { get; set; }
+    [NotMapped]
+    public IEnumerable<ParticipationQuestionAnswerOption> ParticipationQuestionAnswerOptions { get; set; }
+    
+    public String? OpenQuestionAnswer { get; set; }
     
     public ParticipationQuestionAnswer()
     {
+        ParticipationQuestionAnswerOptions = new List<ParticipationQuestionAnswerOption>();
     }
     
     public Participation GetParticipation => Participation;
@@ -31,11 +37,24 @@ public class ParticipationQuestionAnswer
         Question = question;
     }
     
-    public AnswerOption GetAnswerOption => AnswerOption;
+    public IEnumerable<ParticipationQuestionAnswerOption> GetAnswerOptions => ParticipationQuestionAnswerOptions;
     
-    public void SetAnswerOption(AnswerOption answerOption)
+    public void SetAnswerOptions(List<ParticipationQuestionAnswerOption> answerOptions)
     {
-        AnswerOption = answerOption;
+        ParticipationQuestionAnswerOptions = answerOptions;
     }
     
+    public void AddAnswerOption(ParticipationQuestionAnswerOption answerOption)
+    {
+        List<ParticipationQuestionAnswerOption> answerOptionsList = ParticipationQuestionAnswerOptions.ToList();
+        answerOptionsList.Add(answerOption);
+        ParticipationQuestionAnswerOptions = answerOptionsList;
+    }
+    
+    public String? GetOpenQuestionAnswer => OpenQuestionAnswer;
+    
+    public void SetOpenQuestionAnswer(String? openQuestionAnswer)
+    {
+        OpenQuestionAnswer = openQuestionAnswer;
+    }
 }

@@ -33,7 +33,6 @@ public class FlowInitializer
     {
         MainSeeder(context);
         SetNextNodes(context);
-        SetUpParticipation(context);
     }
 
     private static void MainSeeder(FlowDbContext context)
@@ -147,12 +146,12 @@ public class FlowInitializer
         {
             question1AnswerNode.SetNextNode(question2);
         }
-
+        question1._answerNodes.First().SetNextNode(question4);
         foreach (var question2AnswerNode in question2._answerNodes)
         {
             question2AnswerNode.SetNextNode(question3);
         }
-
+        
         foreach (var question3AnswerNode in question3._answerNodes)
         {
             question3AnswerNode.SetNextNode(question4);
@@ -163,20 +162,6 @@ public class FlowInitializer
         
         
         
-        
-        context.SaveChanges();
-    }
-
-    private static void SetUpParticipation(FlowDbContext context)
-    {
-        // Create a new participation this is a test participations shouldnt be made here
-        var questions = context.questionDb.Include(question => question._answerNodes).ToList();
-        Participation participation = new Participation();
-        List<ParticipationQuestionAnswer> participationQuestionAnswers = questions.Select(question => new ParticipationQuestionAnswer { Participation = participation, ParticipationId = participation._id, Question = question, QuestionId = question._id, AnswerOption = question._answerNodes!.First(), AnswerOptionId = question._answerNodes!.First()._id}).ToList();
-        participation._participationQuestionAnswers = participationQuestionAnswers;
-        participation.StopParticipation();
-        context.participationDb.Add(participation);
-        context.ParticipationQuestionAnswerDb.AddRange(participationQuestionAnswers);
         
         context.SaveChanges();
     }

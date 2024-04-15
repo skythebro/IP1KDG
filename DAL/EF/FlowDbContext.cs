@@ -19,6 +19,7 @@ public class FlowDbContext : IdentityDbContext<Account>
     public DbSet<Question> questionDb { get; set; }
     public DbSet<Participation> participationDb { get; set; }
     public DbSet<ParticipationQuestionAnswer> ParticipationQuestionAnswerDb { get; set; }
+    public DbSet<ParticipationQuestionAnswerOption> ParticipationQuestionAnswerOptionDb { get; set; }
     public DbSet<Information> informationDb { get; set; }
     public DbSet<Account> Accounts { get; set; }
     public DbSet<Guide> Guides { get; set; }
@@ -94,18 +95,13 @@ public class FlowDbContext : IdentityDbContext<Account>
             .HasMany(q => q._answerNodes)
             .WithOne()
             .HasForeignKey(a => a.Question_id);
-        
-        // modelBuilder.Entity<Question>()
-        //     .HasMany(q => q._answerNodes)
-        //     .WithOne(a => (Question)a._nextNode)
-        //     .HasForeignKey(q => q.NextNodeId);
 
         #endregion
 
         #region AnswerOption
 
         modelBuilder.Entity<AnswerOption>()
-            .ToTable("tblAnswers")
+            .ToTable("tblAnswerOptions")
             .HasKey(a => a._id);
         modelBuilder.Entity<AnswerOption>().Property(a => a._text)
             .HasMaxLength(100);
@@ -139,12 +135,14 @@ public class FlowDbContext : IdentityDbContext<Account>
             entity.HasKey(p => p._id);
             entity.Property(p => p._timeStarted);
             entity.Property(p => p._timeStopped);
+            entity.HasMany(p => p._participationQuestionAnswers)
+                .WithOne(pqa => pqa.Participation)
+                .HasForeignKey(p => p.ParticipationId);
         });
 
         #endregion
         
         #region ParticipationQuestionAnswer
-
         
         modelBuilder.Entity<ParticipationQuestionAnswer>(entity =>
         {
@@ -152,22 +150,23 @@ public class FlowDbContext : IdentityDbContext<Account>
             entity.ToTable("tblParticipationQuestionAnswer");
             entity.Property(pqa => pqa.ParticipationId);
             entity.Property(pqa => pqa.QuestionId);
-            entity.Property(pqa => pqa.AnswerOptionId);
+            entity.Property(pqa => pqa.OpenQuestionAnswer).HasMaxLength(500);
             
-            entity.HasOne(pqa => pqa.Participation)
-                .WithMany(p => p._participationQuestionAnswers)
-                .HasForeignKey(pqa => pqa.ParticipationId);
-
             entity.HasOne(pqa => pqa.Question)
                 .WithMany()
                 .HasForeignKey(pqa => pqa.QuestionId);
 
-            entity.HasOne(pqa => pqa.AnswerOption)
-                .WithMany()
-                .HasForeignKey(pqa => pqa.AnswerOptionId);
+            
         });
 
         #endregion
         
+        #region ParticipationQuestionAnswerOption
+
+        modelBuilder.Entity<ParticipationQuestionAnswerOption>().ToTable("tblParticipationQuestionAnswerOption");
+        modelBuilder.Entity<ParticipationQuestionAnswerOption>().HasKey(pqao => pqao._id);
+        
+        #endregion
+
     }
 }

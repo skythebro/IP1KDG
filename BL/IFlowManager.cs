@@ -44,7 +44,7 @@ public interface IFlowManager
     Participation GetParticipation(int id);
     IEnumerable<Participation> GetAllParticipations();
 
-    void AddParticipation(DateTime startTime);
+    void AddParticipation(Participation participation);
 
     void ChangeParticipation(Participation participation);
 
@@ -53,11 +53,23 @@ public interface IFlowManager
     #region ParticipationQuestionAnswer
 
     ParticipationQuestionAnswer GetParticipationQuestionAnswer(int id);
+    
     IEnumerable<ParticipationQuestionAnswer> GetAllParticipationQuestionAnswers();
 
-    void AddParticipationQuestionAnswer();
+    void AddParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer);
 
     void ChangeParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer);
+
+    #endregion
+    
+    #region ParticipationQuestionAnswerOption
+
+    ParticipationQuestionAnswerOption GetParticipationQuestionAnswerOption(int id);
+    IEnumerable<ParticipationQuestionAnswerOption> GetAllParticipationQuestionAnswerOptions();
+
+    void AddParticipationQuestionAnswerOption(ParticipationQuestionAnswerOption participationQuestionAnswerOption);
+
+    void ChangeParticipationQuestionAnswerOption(ParticipationQuestionAnswerOption participationQuestionAnswerOption);
 
     #endregion
 }

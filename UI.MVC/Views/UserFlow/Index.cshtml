@@ -1,7 +1,6 @@
 ﻿@using UI.MVC.Models.Interfaces.ViewModels
 @model UI.MVC.Models.Interfaces.IFlowViewModel
 @{
-    
     ViewData["Title"] = "UserFlow";
 }
 
@@ -9,6 +8,7 @@
 {
     <script src="~/dist/index.entry.js" defer></script>
 }
+
 <div class="top-left-container mt-3 border border-2 border-black rounded-2 rounded-start-0" style="background-color: #5a8c67">
     <div>
         <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">
@@ -24,7 +24,10 @@
             <h1>Lokale verkiezingen</h1>
             <p>Deze serie van vragen gaat over de lokale verkiezingen van antwerpen</p>
             <form asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
-                <input type="hidden" name="id" value="@informationViewModel.Information._id"/>
+                <input type="hidden" name="answerOptionId" value="0"/>
+                <input type="hidden" name="nodeId" value="@informationViewModel.Information._id"/>
+                <input type="hidden" name="participationId" value="@informationViewModel.Participation._id"/>
+
                 <button type="submit" class="animate-on-load" style="background-color: #A4BFAB">
                     <img src="https://www.1030.be/sites/default/files/actualit%C3%A9s/illu.png" alt="logo">
                 </button >
@@ -34,7 +37,9 @@
             <h1>Lokale verkiezingen</h1>
             <p>Deze serie van vragen gaat over de lokale verkiezingen van antwerpen</p>
             <form asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
-                <input type="hidden" name="id" value="@questionViewModel.Question._id"/>
+                <input type="hidden" name="answerOptionId" value="0"/>
+                <input type="hidden" name="nodeId" value="@questionViewModel.Question._id"/>
+                <input type="hidden" name="participationId" value="@questionViewModel.Participation._id"/>
                 <button type="submit" class="animate-on-load" style="background-color: #A4BFAB">
                     <img src="https://www.1030.be/sites/default/files/actualit%C3%A9s/illu.png" alt="logo">
                 </button >

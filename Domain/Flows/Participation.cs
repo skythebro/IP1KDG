@@ -21,4 +21,6 @@ public class Participation
     public List<ParticipationQuestionAnswer> GetAnswers() => _participationQuestionAnswers;
     
     public DateTime StopParticipation() => _timeStopped = DateTime.Now;
+    
+    public void AddParticipationQuestionAnswer (ParticipationQuestionAnswer participationQuestionAnswer) => _participationQuestionAnswers.Add(participationQuestionAnswer);
 }

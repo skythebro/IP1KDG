@@ -17,6 +17,7 @@ public interface IFlowNodeRepository
     #region answerOption
     
     public AnswerOption ReadAnswerOption(int id);
+    
     public IEnumerable<AnswerOption> ReadAllAnswerOptions();
     public void CreateAnswerOption(AnswerOption answerOption);
     public void UpdateAnswerOption(AnswerOption answerOption);
@@ -61,9 +62,22 @@ public interface IFlowNodeRepository
     public ParticipationQuestionAnswer ReadParticipationQuestionAnswer(int id);
     public IEnumerable<ParticipationQuestionAnswer> ReadAllParticipationQuestionAnswers();
 
-    public void CreateParticipationQuestionAnswer();
+    public void CreateParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer);
 
     public void UpdateParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer);
 
     #endregion
+    
+    #region ParticipationQuestionAnswerOption
+
+    public ParticipationQuestionAnswerOption ReadParticipationQuestionAnswerOption(int id);
+    public IEnumerable<ParticipationQuestionAnswerOption> ReadAllParticipationQuestionAnswerOptions();
+
+    public void CreateParticipationQuestionAnswerOption(ParticipationQuestionAnswerOption participationQuestionAnswerOption);
+
+    public void UpdateParticipationQuestionAnswerOption(ParticipationQuestionAnswerOption participationQuestionAnswerOption);
+
+    #endregion
+    
+    
 }

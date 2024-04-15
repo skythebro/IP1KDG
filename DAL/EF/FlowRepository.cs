@@ -103,7 +103,7 @@ public class FlowRepository : IFlowNodeRepository
     {
         return _dbContext.informationDb;
     }
-
+    
     public void CreateInformation(Information information)
     {
         _dbContext.informationDb.Add(information);
@@ -115,7 +115,11 @@ public class FlowRepository : IFlowNodeRepository
         _dbContext.informationDb.Update(information);
         _dbContext.SaveChanges();
     }
+    
+    #endregion
 
+    #region participation
+    
     public Participation ReadParticipation(int id)
     {
         return _dbContext.participationDb.Include(p => p._participationQuestionAnswers).SingleOrDefault(i => i._id == id);
@@ -137,26 +141,66 @@ public class FlowRepository : IFlowNodeRepository
         _dbContext.participationDb.Update(participation);
         _dbContext.SaveChanges();
     }
-
+    
+    #endregion
+    
+    #region ParticipationQuestionAnswer
+    
     public ParticipationQuestionAnswer ReadParticipationQuestionAnswer(int id)
     {
-        throw new NotImplementedException();
+        return _dbContext.ParticipationQuestionAnswerDb.Include(e => e.ParticipationQuestionAnswerOptions).SingleOrDefault(i => i._id == id);
+        
     }
 
     public IEnumerable<ParticipationQuestionAnswer> ReadAllParticipationQuestionAnswers()
     {
-        throw new NotImplementedException();
+        return _dbContext.ParticipationQuestionAnswerDb.Include(e => e.ParticipationQuestionAnswerOptions);
+       
     }
 
-    public void CreateParticipationQuestionAnswer()
+    public void CreateParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer)
     {
-        throw new NotImplementedException();
+        _dbContext.ParticipationQuestionAnswerDb.Add(participationQuestionAnswer);
+        _dbContext.SaveChanges();
+        
     }
 
     public void UpdateParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer)
     {
-        throw new NotImplementedException();
+        _dbContext.ParticipationQuestionAnswerDb.Update(participationQuestionAnswer);
+        _dbContext.SaveChanges();
+    }
+    
+    #endregion
+    
+    #region ParticipationQuestionAnswerOption
+    
+    public ParticipationQuestionAnswerOption ReadParticipationQuestionAnswerOption(int id)
+    {
+        return _dbContext.ParticipationQuestionAnswerOptionDb.SingleOrDefault(i => i._id == id);
+        
     }
 
+    public IEnumerable<ParticipationQuestionAnswerOption> ReadAllParticipationQuestionAnswerOptions()
+    {
+        return _dbContext.ParticipationQuestionAnswerOptionDb;
+       
+    }
+
+    public void CreateParticipationQuestionAnswerOption(ParticipationQuestionAnswerOption participationQuestionAnswerOption)
+    {
+        _dbContext.ParticipationQuestionAnswerOptionDb.Add(participationQuestionAnswerOption);
+        _dbContext.SaveChanges();
+        
+    }
+
+    public void UpdateParticipationQuestionAnswerOption(ParticipationQuestionAnswerOption participationQuestionAnswerOption)
+    {
+        _dbContext.ParticipationQuestionAnswerOptionDb.Update(participationQuestionAnswerOption);
+        _dbContext.SaveChanges();
+    }
+    
     #endregion
+
+   
 }

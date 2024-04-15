@@ -12,7 +12,7 @@ namespace DAL.EF;
 public class FlowDbContext : DbContext
 {
     public DbSet<FlowNode> flowNodeDb { get; set; }
-    public DbSet<Answer> answerDb { get; set; }
+    public DbSet<AnswerOption> answerDb { get; set; }
     public DbSet<Question> questionDb { get; set; }
     public DbSet<Information> informationDb { get; set; }
 
@@ -68,14 +68,14 @@ public class FlowDbContext : DbContext
 
         #endregion
 
-        #region Answer
+        #region AnswerOption
 
-        modelBuilder.Entity<Answer>()
+        modelBuilder.Entity<AnswerOption>()
             .ToTable("tblAnswers")
             .HasKey(a => a._id);
-        modelBuilder.Entity<Answer>().Property(a => a._text)
+        modelBuilder.Entity<AnswerOption>().Property(a => a._text)
             .HasMaxLength(100);
-        modelBuilder.Entity<Answer>()
+        modelBuilder.Entity<AnswerOption>()
             .HasOne(a => a._nextNode)
             .WithMany()
             .HasForeignKey(a => a.NextNodeId);

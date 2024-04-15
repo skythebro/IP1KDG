@@ -1,0 +1,35 @@
+@model UI.MVC.Models.Interfaces.IFlowViewModel
+
+@{
+    Layout = null; // To prevent including layout for this view
+}
+
+@if (Model is UI.MVC.Models.Interfaces.ViewModels.InformationViewModel informationViewModel)
+{
+    @await Html.PartialAsync("_InformationViewPartial", informationViewModel)
+}
+else if (Model is UI.MVC.Models.Interfaces.ViewModels.QuestionViewModel questionViewModel)
+{
+    switch (questionViewModel.Question.GetQuestionType())
+    {
+        case Domain.Flows.FlowComponents.QuestionType.SingleChoice:
+            @await Html.PartialAsync("_SingleChoiceQuestionViewPartial", questionViewModel)
+            break;
+        case Domain.Flows.FlowComponents.QuestionType.MultipleChoice:
+            @await Html.PartialAsync("_MultiChoiceQuestionViewPartial", questionViewModel)
+            break;
+        case Domain.Flows.FlowComponents.QuestionType.Range:
+            @await Html.PartialAsync("_RangeQuestionViewPartial", questionViewModel)
+            break;
+        case Domain.Flows.FlowComponents.QuestionType.Open:
+            @await Html.PartialAsync("_OpenQuestionViewPartial", questionViewModel)
+            break;
+        default:
+            <p>Unsupported question type.</p>
+            break;
+    }
+}
+else
+{
+    @await Html.PartialAsync("EndPagePartial") // if node type doesnt exist go to end page, needs to be changed
+}

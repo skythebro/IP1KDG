@@ -11,7 +11,7 @@ public class Question : FlowNode
     public bool _active { get; set; }
     public QuestionType _type { get; set; }
     public string? _question { get; set; }
-    public ICollection<Answer>? _answerNodes { get; set; }
+    public ICollection<AnswerOption>? _answerNodes { get; set; }
     public int? NextNodeId { get; set; }
 
 
@@ -27,14 +27,14 @@ public class Question : FlowNode
         SetQuestionText("Unknown Question");
     }
 
-    public Question(ICollection<Answer> answerNodes)
+    public Question(ICollection<AnswerOption> answerNodes)
     {
         SetQuestionType(QuestionType.Open);
         SetQuestionText("Unknown Question");
         _answerNodes = answerNodes;
     }
 
-    public Question(bool active, QuestionType type, string question, ICollection<Answer>? answerNodes)
+    public Question(bool active, QuestionType type, string question, ICollection<AnswerOption>? answerNodes)
     {
         _active = active;
         _answerNodes = answerNodes;
@@ -46,23 +46,23 @@ public class Question : FlowNode
     {
     }
 
-    public void AddAnswer(Answer answer)
+    public void AddAnswer(AnswerOption answerOption)
     {
-        if (answer == null)
+        if (answerOption == null)
         {
-            throw new ArgumentNullException(nameof(answer), "Answer cannot be null.");
+            throw new ArgumentNullException(nameof(answerOption), "AnswerOption cannot be null.");
         }
 
-        if (_answerNodes.Contains(answer))
+        if (_answerNodes.Contains(answerOption))
         {
-            throw new ArgumentException("Answer already exists for this question.");
+            throw new ArgumentException("AnswerOption already exists for this question.");
         }
 
-        _answerNodes.Add(answer);
+        _answerNodes.Add(answerOption);
     }
 
 
-    public ICollection<Answer>? GetAnswerNodes()
+    public ICollection<AnswerOption>? GetAnswerNodes()
     {
         return _answerNodes;
     }

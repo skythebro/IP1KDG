@@ -39,27 +39,27 @@ public class FlowRepository : IFlowNodeRepository
 
     #endregion
 
-    #region Answer
+    #region AnswerOption
 
-    public Answer ReadAnswer(int id)
+    public AnswerOption ReadAnswer(int id)
     {
         return _dbContext.answerDb.SingleOrDefault(a => a._id == id);
     }
 
-    public IEnumerable<Answer> ReadAllAnswers()
+    public IEnumerable<AnswerOption> ReadAllAnswers()
     {
         return _dbContext.answerDb;
     }
 
-    public void CreateAnswer(Answer answer)
+    public void CreateAnswer(AnswerOption answerOption)
     {
-        _dbContext.answerDb.Add(answer);
+        _dbContext.answerDb.Add(answerOption);
         _dbContext.SaveChanges();
     }
 
-    public void UpdateAnswer(Answer answer)
+    public void UpdateAnswer(AnswerOption answerOption)
     {
-        _dbContext.answerDb.Update(answer);
+        _dbContext.answerDb.Update(answerOption);
         _dbContext.SaveChanges();
     }
 

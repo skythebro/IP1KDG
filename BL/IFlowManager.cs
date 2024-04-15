@@ -16,8 +16,8 @@ public interface IFlowManager
 
     #region Answser
 
-    Answer GetAnswer(int id);
-    IEnumerable<Answer> GetAllAnswers();
+    AnswerOption GetAnswer(int id);
+    IEnumerable<AnswerOption> GetAllAnswers();
     void AddAnswer(string? answer);
 
     #endregion 
@@ -34,7 +34,7 @@ public interface IFlowManager
 
     #region IFlowNode
 
-    FlowNode GetFLowNode(int id);
+    FlowNode GetFlowNode(int id);
     IEnumerable<FlowNode> GetAllFlowNodes();
     void AddFlowNode(NodeTypes type);
 

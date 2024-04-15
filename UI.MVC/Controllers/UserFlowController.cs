@@ -1,10 +1,10 @@
 using System.Diagnostics;
-using System.Text.Json;
 using BL;
 using Domain.Flows.FlowComponents;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
 using UI.MVC.Models;
+using UI.MVC.Models.Interfaces;
+using UI.MVC.Models.Interfaces.ViewModels;
 
 namespace UI.MVC.Controllers;
 
@@ -18,134 +18,45 @@ public class UserFlowController : Controller
         _logger = logger;
         _flowManager = flowManager;
     }
+    
+    private IFlowViewModel CreateViewModel(int id)
+    {
+        FlowNode node = _flowManager.GetFlowNode(id);
+        return node switch
+        {
+            Information informationNode => new InformationViewModel(informationNode, informationNode._text,
+                informationNode.NextNodeId),
+            Question questionNode => new QuestionViewModel(questionNode),
+            _ => null
+        };
+    }
+    
     [HttpGet]
     public IActionResult Index()
     {
-        FlowNode node = _flowManager.GetFLowNode(1);
+        var viewModel = CreateViewModel(1); // hard coded, needs to get startingnode from flow eventually
 
-        // Determine the type of node and create the appropriate view model
-        if (node is Information informationNode)
+        if (viewModel == null)
         {
-            var viewModel = new InformationViewModel(informationNode, informationNode._text, informationNode.NextNodeId);
-
-            return View(viewModel);
-        }
-        //ToDo: Fix it so we views can use different viewmodels based on nextnode type
-        // else if (node is Question questionNode)
-        // {
-        //     var viewModel = new QuestionViewModel(questionNode);
-        //
-        //     return View("QuestionView", viewModel);
-        // }
-        else
-        {
-            // Handle other types of nodes or unexpected scenarios
             return NotFound();
         }
+
+        return View(viewModel);
     }
 
-    [HttpGet]
-    public IActionResult SingleChoiceQuestion(int id)
-    {
-        Console.WriteLine(id);
-        Question question;
-        if (id > 0)
-        {
-            question = _flowManager.GetQuestion(id);
-            Console.WriteLine(question.GetAnswerNodes().Count);
-        }
-        else
-        {
-            question = new Question(QuestionType.MultipleChoice, "Test Question");
-            question.AddAnswer(new Answer("Answer1"));
-            question.AddAnswer(new Answer("Answer2"));
-            question.AddAnswer(new Answer("Answer3"));
-            question.AddAnswer(new Answer("Answer4"));
-        }
-
-        return View(question);
-    }
-
-    [HttpGet]
-    public IActionResult RangeQuestion(int id)
-    {
-        Question question = _flowManager.GetQuestion(id);
-        
-        return View(question);
-    }
+    
     
     [HttpGet]
-    public IActionResult MultiChoiceQuestion(int id)
+    public IActionResult FlowNodeView(int id)
     {
-        Question question;
-        if (id > 0)
+        var viewModel = CreateViewModel(id);
+
+        if (viewModel == null)
         {
-            question = _flowManager.GetQuestion(id);
-        }
-        else {
-            question = new Question(QuestionType.MultipleChoice, "Test Question");
-            question.AddAnswer(new Answer("Answer1"));
-            question.AddAnswer(new Answer("Answer2"));
-            question.AddAnswer(new Answer("Answer3"));
-            question.AddAnswer(new Answer("Answer4"));
-        }
-        
-        return View(question);
-    }
-    
-    // is dees eig nog nodig?
-    [HttpPost]
-    public IActionResult SendResult(QuestionViewModel questionViewModel)
-    {
-        var nextNode = questionViewModel.SelectedAnswer.GetNextNode();
-        if (nextNode is Question questionNode)
-        {
-            switch (questionNode.GetQuestionType())
-            {
-                case QuestionType.MultipleChoice:
-                    return RedirectToAction("MultiChoiceQuestion");
-                case QuestionType.SingleChoice:
-                    return RedirectToAction("SingleChoiceQuestion");
-                case QuestionType.Range:
-                    return RedirectToAction("RangeQuestion");
-                case QuestionType.Open:
-                    return RedirectToAction("OpenQuestion");
-            }
-        }
-        return Error();
-    }
-    
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    [HttpGet]
-    public IActionResult OpenQuestion(int id)
-    {
-        Question question;
-        if (id > 0)
-        {
-            question = _flowManager.GetQuestion(id);
-            Console.WriteLine(question.GetAnswerNodes().Count);
-        }
-        else {
-            question = new Question(QuestionType.MultipleChoice, "Test Question");
+            return NotFound();
         }
 
-        return View(question);
-    }
-
-    [HttpGet]
-    public IActionResult Information(int id)
-    {
-        
-        FlowNode node = _flowManager.GetFLowNode(id);
-
-        // Determine the type of node and create the appropriate view model
-        if (node is Information informationNode)
-        {
-            var viewModel = new InformationViewModel(informationNode, "Lokale Verkiezingen 2024", informationNode.NextNodeId);
-
-            return View(viewModel);
-        }
-        return null;
+        return View(viewModel);
     }
     
     [HttpGet]

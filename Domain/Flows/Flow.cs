@@ -99,7 +99,7 @@ public abstract class Flow
         if (currentNode is Question questionNode)
         {
             // Retrieve everyone's answers to the current question
-            List<Answer> allAnswers = new List<Answer>();
+            List<AnswerOption> allAnswers = new List<AnswerOption>();
             foreach (Participation participant in _participants)
             {
                 // Check if the participant has answered the current question
@@ -110,9 +110,9 @@ public abstract class Flow
             }
 
             // Perform majority selection on allAnswers
-            Answer majorityAnswer = GetMajorityAnswer(allAnswers);
+            AnswerOption majorityAnswerOption = GetMajorityAnswer(allAnswers);
             
-            MoveToNextNode(majorityAnswer.GetNextNode());
+            MoveToNextNode(majorityAnswerOption.GetNextNode());
         }
         else
         {
@@ -121,11 +121,11 @@ public abstract class Flow
         }
     }
 
-    private Answer GetMajorityAnswer(List<Answer> answers)
+    private AnswerOption GetMajorityAnswer(List<AnswerOption> answers)
     {
         // Count occurrences of each answer
-        Dictionary<Answer, int> answerCounts = new Dictionary<Answer, int>();
-        foreach (Answer answer in answers)
+        Dictionary<AnswerOption, int> answerCounts = new Dictionary<AnswerOption, int>();
+        foreach (AnswerOption answer in answers)
         {
             if (!answerCounts.ContainsKey(answer))
             {
@@ -141,7 +141,7 @@ public abstract class Flow
         int maxCount = answerCounts.Max(kv => kv.Value);
 
         // Get all the answers with the maximum count
-        List<Answer> maxCountAnswers = answerCounts.Where(kv => kv.Value == maxCount).Select(kv => kv.Key).ToList();
+        List<AnswerOption> maxCountAnswers = answerCounts.Where(kv => kv.Value == maxCount).Select(kv => kv.Key).ToList();
 
         // If there is a tie, randomly select one of the tied answers
         if (maxCountAnswers.Count > 1)

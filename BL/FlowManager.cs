@@ -26,19 +26,19 @@ public class FlowManager : IFlowManager
         _repo.CreateQuestion(new Question(type));
     }
 
-    public Answer GetAnswer(int id)
+    public AnswerOption GetAnswer(int id)
     {
         return _repo.ReadAnswer(id);
     }
 
-    public IEnumerable<Answer> GetAllAnswers()
+    public IEnumerable<AnswerOption> GetAllAnswers()
     {
         return _repo.ReadAllAnswers();
     }
 
     public void AddAnswer(string? answer)
     {
-        _repo.CreateAnswer(new Answer(answer));
+        _repo.CreateAnswer(new AnswerOption(answer));
     }
 
     public Information GetInformation(int id)
@@ -56,7 +56,7 @@ public class FlowManager : IFlowManager
         _repo.CreateInformation(new Information(text));
     }
 
-    public FlowNode GetFLowNode(int id)
+    public FlowNode GetFlowNode(int id)
     {
         return _repo.ReadFlowNode(id);
     }

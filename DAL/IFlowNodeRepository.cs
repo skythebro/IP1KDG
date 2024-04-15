@@ -13,12 +13,12 @@ public interface IFlowNodeRepository
 
     #endregion
     
-    #region answer
+    #region answerOption
     
-    public Answer ReadAnswer(int id);
-    public IEnumerable<Answer> ReadAllAnswers();
-    public void CreateAnswer(Answer answer);
-    public void UpdateAnswer(Answer answer);
+    public AnswerOption ReadAnswer(int id);
+    public IEnumerable<AnswerOption> ReadAllAnswers();
+    public void CreateAnswer(AnswerOption answerOption);
+    public void UpdateAnswer(AnswerOption answerOption);
     
     #endregion
    

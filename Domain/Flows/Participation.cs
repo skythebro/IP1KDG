@@ -6,25 +6,25 @@ namespace Domain.Flows;
 
 public class Participation
 {
-    private Dictionary<Question, List<Answer>> _answers { get; set; } // edited to allow multiple answers per user per question otherwise multiple choice isn't really possible?
+    private Dictionary<Question, List<AnswerOption>> _answers { get; set; } // edited to allow multiple answers per user per question otherwise multiple choice isn't really possible?
     private DateTime _timeStarted { get; set; }
     private DateTime _timeStopped { get; set; } 
     
     public Participation()
     {
-        _answers = new Dictionary<Question, List<Answer>>();
+        _answers = new Dictionary<Question, List<AnswerOption>>();
         _timeStarted = DateTime.Now;
     }
     //this will handle single choice and multiple choice questions well may need to be changed for range and open questions
-    public void AddAnswer(Question question, Answer answer)
+    public void AddAnswer(Question question, AnswerOption answerOption)
     {
         if (!_answers.ContainsKey(question))
         {
-            _answers[question] = new List<Answer>();
+            _answers[question] = new List<AnswerOption>();
         }
-        _answers[question].Add(answer);
+        _answers[question].Add(answerOption);
     }
-    public Dictionary<Question, List<Answer>> GetAnswers() => _answers;
+    public Dictionary<Question, List<AnswerOption>> GetAnswers() => _answers;
     
     public DateTime StopParticipation() => _timeStopped = DateTime.Now;
 }

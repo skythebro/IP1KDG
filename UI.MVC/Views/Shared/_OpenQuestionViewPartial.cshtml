@@ -1,0 +1,14 @@
+@model UI.MVC.Models.Interfaces.ViewModels.QuestionViewModel
+
+<body>
+<div class="centered-content">
+    <p class="display-6"> @Model.Question.GetQuestionText()</p>
+    <textarea name="AnswerOption" id="answer" cols="50" rows="7"></textarea>
+    <form asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
+        <input type="hidden" name="id" value="@Model.Question._answerNodes.FirstOrDefault().NextNodeId"/>
+        <div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
+            <input type="submit" class="btn btn-primary btn-primary-create-flow" value="Beantwoord"/>
+        </div>
+    </form>
+</div>
+</body>

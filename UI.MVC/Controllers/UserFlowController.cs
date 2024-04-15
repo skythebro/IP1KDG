@@ -67,12 +67,6 @@ public class UserFlowController : Controller
     {
         return View();
     }
-    
-    [HttpGet]
-    public IActionResult UserInfo()
-    {
-        return View();
-    }
 
     [HttpPost]
     public IActionResult UserInfo(string username, string email, string password)

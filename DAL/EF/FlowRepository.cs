@@ -1,3 +1,4 @@
+using Domain.Flows;
 using Domain.Flows.FlowComponents;
 using Microsoft.EntityFrameworkCore;
 
@@ -39,27 +40,27 @@ public class FlowRepository : IFlowNodeRepository
 
     #endregion
 
-    #region Answer
+    #region AnswerOption
 
-    public Answer ReadAnswer(int id)
+    public AnswerOption ReadAnswerOption(int id)
     {
-        return _dbContext.answerDb.SingleOrDefault(a => a._id == id);
+        return _dbContext.answerOptionDb.SingleOrDefault(a => a._id == id);
     }
 
-    public IEnumerable<Answer> ReadAllAnswers()
+    public IEnumerable<AnswerOption> ReadAllAnswerOptions()
     {
-        return _dbContext.answerDb;
+        return _dbContext.answerOptionDb;
     }
 
-    public void CreateAnswer(Answer answer)
+    public void CreateAnswerOption(AnswerOption answerOption)
     {
-        _dbContext.answerDb.Add(answer);
+        _dbContext.answerOptionDb.Add(answerOption);
         _dbContext.SaveChanges();
     }
 
-    public void UpdateAnswer(Answer answer)
+    public void UpdateAnswerOption(AnswerOption answerOption)
     {
-        _dbContext.answerDb.Update(answer);
+        _dbContext.answerOptionDb.Update(answerOption);
         _dbContext.SaveChanges();
     }
 
@@ -102,7 +103,7 @@ public class FlowRepository : IFlowNodeRepository
     {
         return _dbContext.informationDb;
     }
-
+    
     public void CreateInformation(Information information)
     {
         _dbContext.informationDb.Add(information);
@@ -114,6 +115,92 @@ public class FlowRepository : IFlowNodeRepository
         _dbContext.informationDb.Update(information);
         _dbContext.SaveChanges();
     }
-
+    
     #endregion
+
+    #region participation
+    
+    public Participation ReadParticipation(int id)
+    {
+        return _dbContext.participationDb.Include(p => p._participationQuestionAnswers).SingleOrDefault(i => i._id == id);
+    }
+
+    public IEnumerable<Participation> ReadAllParticipations()
+    {
+        return _dbContext.participationDb.Include(p => p._participationQuestionAnswers);
+    }
+
+    public void CreateParticipation(Participation participation)
+    {
+        _dbContext.participationDb.Add(participation);
+        _dbContext.SaveChanges();
+    }
+
+    public void UpdateParticipation(Participation participation)
+    {
+        _dbContext.participationDb.Update(participation);
+        _dbContext.SaveChanges();
+    }
+    
+    #endregion
+    
+    #region ParticipationQuestionAnswer
+    
+    public ParticipationQuestionAnswer ReadParticipationQuestionAnswer(int id)
+    {
+        return _dbContext.ParticipationQuestionAnswerDb.Include(e => e.ParticipationQuestionAnswerOptions).SingleOrDefault(i => i._id == id);
+        
+    }
+
+    public IEnumerable<ParticipationQuestionAnswer> ReadAllParticipationQuestionAnswers()
+    {
+        return _dbContext.ParticipationQuestionAnswerDb.Include(e => e.ParticipationQuestionAnswerOptions);
+       
+    }
+
+    public void CreateParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer)
+    {
+        _dbContext.ParticipationQuestionAnswerDb.Add(participationQuestionAnswer);
+        _dbContext.SaveChanges();
+        
+    }
+
+    public void UpdateParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer)
+    {
+        _dbContext.ParticipationQuestionAnswerDb.Update(participationQuestionAnswer);
+        _dbContext.SaveChanges();
+    }
+    
+    #endregion
+    
+    #region ParticipationQuestionAnswerOption
+    
+    public ParticipationQuestionAnswerOption ReadParticipationQuestionAnswerOption(int id)
+    {
+        return _dbContext.ParticipationQuestionAnswerOptionDb.SingleOrDefault(i => i._id == id);
+        
+    }
+
+    public IEnumerable<ParticipationQuestionAnswerOption> ReadAllParticipationQuestionAnswerOptions()
+    {
+        return _dbContext.ParticipationQuestionAnswerOptionDb;
+       
+    }
+
+    public void CreateParticipationQuestionAnswerOption(ParticipationQuestionAnswerOption participationQuestionAnswerOption)
+    {
+        _dbContext.ParticipationQuestionAnswerOptionDb.Add(participationQuestionAnswerOption);
+        _dbContext.SaveChanges();
+        
+    }
+
+    public void UpdateParticipationQuestionAnswerOption(ParticipationQuestionAnswerOption participationQuestionAnswerOption)
+    {
+        _dbContext.ParticipationQuestionAnswerOptionDb.Update(participationQuestionAnswerOption);
+        _dbContext.SaveChanges();
+    }
+    
+    #endregion
+
+   
 }

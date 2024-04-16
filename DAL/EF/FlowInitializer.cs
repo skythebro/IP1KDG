@@ -1,4 +1,5 @@
 using Castle.Core.Logging;
+using Domain.Flows;
 using Domain.Flows.FlowComponents;
 using Microsoft.EntityFrameworkCore;
 using Org.BouncyCastle.Pqc.Crypto.Lms;
@@ -44,7 +45,7 @@ public class FlowInitializer
             _active = false,
             _question = "Met welke uitspraken gaat u akkoord?",
             _type = QuestionType.MultipleChoice,
-            _answerNodes = new List<Answer>(),
+            _answerNodes = new List<AnswerOption>(),
         };
 
         Question question2 = new Question
@@ -52,7 +53,7 @@ public class FlowInitializer
             _active = false,
             _question = "Op welke partij zal u hoogstwaarschijnlijk stemmen?",
             _type = QuestionType.SingleChoice,
-            _answerNodes = new List<Answer>(),
+            _answerNodes = new List<AnswerOption>(),
         };
 
         Question question3 = new Question
@@ -60,14 +61,14 @@ public class FlowInitializer
             _active = false,
             _question = "Wat vindt u van de huidige politieke situatie in Antwerpen?",
             _type = QuestionType.Open,
-            _answerNodes = new List<Answer>()
+            _answerNodes = new List<AnswerOption>()
         };
         Question question4 = new Question
         {
             _active = false,
             _question = "Bent u tevreden met de huidige politieke situatie in Antwerpen?",
             _type = QuestionType.Range,
-            _answerNodes = new List<Answer>()
+            _answerNodes = new List<AnswerOption>()
         };
         Information info = new Information
         {
@@ -81,20 +82,20 @@ public class FlowInitializer
             _active = false,
             _text = "Heeft u vragen over de vragenlijst? Neem dan contact op."
         };
-        Answer q1answer1 = new Answer("Er moet meer geïnvesteerd worden in het openbaar vervoer");
-        Answer q1answer2 = new Answer("Ik heb het gevoel dat de politiek niet naar mij luistert");
-        Answer q1answer3 =
-            new Answer("Het budget van Vlaanderen moet beter verdeeld worden over de verschillende doeleinden");
-        Answer q1answer4 = new Answer("Er is geen enkele partij die mijn belangen behartigt");
-        Answer a1 = new Answer("Vooruit");
-        Answer a2 = new Answer("Groen");
-        Answer a3 = new Answer("CD&V");
-        Answer a4 = new Answer("Open VLD");
-        Answer a5 = new Answer("NVA");
-        Answer a6 = new Answer("Vlaams Belang");
-        Answer minValue = new Answer(1.ToString());
-        Answer maxValue = new Answer(5.ToString());
-        Answer empty = new Answer("");
+        AnswerOption q1answer1 = new AnswerOption("Er moet meer geïnvesteerd worden in het openbaar vervoer");
+        AnswerOption q1answer2 = new AnswerOption("Ik heb het gevoel dat de politiek niet naar mij luistert");
+        AnswerOption q1answer3 =
+            new AnswerOption("Het budget van Vlaanderen moet beter verdeeld worden over de verschillende doeleinden");
+        AnswerOption q1answer4 = new AnswerOption("Er is geen enkele partij die mijn belangen behartigt");
+        AnswerOption a1 = new AnswerOption("Vooruit");
+        AnswerOption a2 = new AnswerOption("Groen");
+        AnswerOption a3 = new AnswerOption("CD&V");
+        AnswerOption a4 = new AnswerOption("Open VLD");
+        AnswerOption a5 = new AnswerOption("NVA");
+        AnswerOption a6 = new AnswerOption("Vlaams Belang");
+        AnswerOption minValue = new AnswerOption(1.ToString());
+        AnswerOption maxValue = new AnswerOption(5.ToString());
+        AnswerOption empty = new AnswerOption("");
         question1.AddAnswer(q1answer1);
         question1.AddAnswer(q1answer2);
         question1.AddAnswer(q1answer3);
@@ -110,10 +111,10 @@ public class FlowInitializer
         question4.AddAnswer(minValue);
         
         context.questionDb.AddRange(question1, question2, question3, question4);
-        context.answerDb.AddRange(question1._answerNodes);
-        context.answerDb.AddRange(question2._answerNodes);
-        context.answerDb.AddRange(question3._answerNodes);
-        context.answerDb.AddRange(question4._answerNodes);
+        context.answerOptionDb.AddRange(question1._answerNodes);
+        context.answerOptionDb.AddRange(question2._answerNodes);
+        context.answerOptionDb.AddRange(question3._answerNodes);
+        context.answerOptionDb.AddRange(question4._answerNodes);
         context.informationDb.AddRange(info, info2);
 
         // Save changes to persist data and generate IDs
@@ -145,12 +146,12 @@ public class FlowInitializer
         {
             question1AnswerNode.SetNextNode(question2);
         }
-
+        question1._answerNodes.First().SetNextNode(question4);
         foreach (var question2AnswerNode in question2._answerNodes)
         {
             question2AnswerNode.SetNextNode(question3);
         }
-
+        
         foreach (var question3AnswerNode in question3._answerNodes)
         {
             question3AnswerNode.SetNextNode(question4);
@@ -159,6 +160,10 @@ public class FlowInitializer
         info1._nextNode = question1;
         info2._nextNode = question1;
         
+        
+        
+        
         context.SaveChanges();
     }
+
 }

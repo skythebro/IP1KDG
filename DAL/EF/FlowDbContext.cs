@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text.Json;
+using Domain.Flows;
 using Domain.Flows.FlowComponents;
 using Domain.Users;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -14,8 +15,11 @@ namespace DAL.EF;
 public class FlowDbContext : IdentityDbContext<Account>
 {
     public DbSet<FlowNode> flowNodeDb { get; set; }
-    public DbSet<Answer> answerDb { get; set; }
+    public DbSet<AnswerOption> answerOptionDb { get; set; }
     public DbSet<Question> questionDb { get; set; }
+    public DbSet<Participation> participationDb { get; set; }
+    public DbSet<ParticipationQuestionAnswer> ParticipationQuestionAnswerDb { get; set; }
+    public DbSet<ParticipationQuestionAnswerOption> ParticipationQuestionAnswerOptionDb { get; set; }
     public DbSet<Information> informationDb { get; set; }
     public DbSet<Account> Accounts { get; set; }
     public DbSet<Guide> Guides { get; set; }
@@ -39,14 +43,14 @@ public class FlowDbContext : IdentityDbContext<Account>
 
     public FlowDbContext(DbContextOptions<FlowDbContext> options) : base(options)
     {
-        FlowInitializer.Initialize(this, false);
+        FlowInitializer.Initialize(this, true);
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
 
-        #region Accounst
+        #region Accounts
 
         modelBuilder.Entity<Account>(entity =>
         {
@@ -91,22 +95,17 @@ public class FlowDbContext : IdentityDbContext<Account>
             .HasMany(q => q._answerNodes)
             .WithOne()
             .HasForeignKey(a => a.Question_id);
-        
-        // modelBuilder.Entity<Question>()
-        //     .HasMany(q => q._answerNodes)
-        //     .WithOne(a => (Question)a._nextNode)
-        //     .HasForeignKey(q => q.NextNodeId);
 
         #endregion
 
-        #region Answer
+        #region AnswerOption
 
-        modelBuilder.Entity<Answer>()
-            .ToTable("tblAnswers")
+        modelBuilder.Entity<AnswerOption>()
+            .ToTable("tblAnswerOptions")
             .HasKey(a => a._id);
-        modelBuilder.Entity<Answer>().Property(a => a._text)
+        modelBuilder.Entity<AnswerOption>().Property(a => a._text)
             .HasMaxLength(100);
-        modelBuilder.Entity<Answer>()
+        modelBuilder.Entity<AnswerOption>()
             .HasOne(a => a._nextNode)
             .WithMany()
             .HasForeignKey(a => a.NextNodeId);
@@ -127,5 +126,47 @@ public class FlowDbContext : IdentityDbContext<Account>
 
         #endregion
         
+        #region Participation
+
+        
+        modelBuilder.Entity<Participation>(entity =>
+        {
+            entity.ToTable("tblParticipation");
+            entity.HasKey(p => p._id);
+            entity.Property(p => p._timeStarted);
+            entity.Property(p => p._timeStopped);
+            entity.HasMany(p => p._participationQuestionAnswers)
+                .WithOne(pqa => pqa.Participation)
+                .HasForeignKey(p => p.ParticipationId);
+        });
+
+        #endregion
+        
+        #region ParticipationQuestionAnswer
+        
+        modelBuilder.Entity<ParticipationQuestionAnswer>(entity =>
+        {
+            entity.HasKey(pqa => pqa._id);
+            entity.ToTable("tblParticipationQuestionAnswer");
+            entity.Property(pqa => pqa.ParticipationId);
+            entity.Property(pqa => pqa.QuestionId);
+            entity.Property(pqa => pqa.OpenQuestionAnswer).HasMaxLength(500);
+            
+            entity.HasOne(pqa => pqa.Question)
+                .WithMany()
+                .HasForeignKey(pqa => pqa.QuestionId);
+
+            
+        });
+
+        #endregion
+        
+        #region ParticipationQuestionAnswerOption
+
+        modelBuilder.Entity<ParticipationQuestionAnswerOption>().ToTable("tblParticipationQuestionAnswerOption");
+        modelBuilder.Entity<ParticipationQuestionAnswerOption>().HasKey(pqao => pqao._id);
+        
+        #endregion
+
     }
 }

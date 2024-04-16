@@ -26,19 +26,19 @@ public class FlowManager : IFlowManager
         _repo.CreateQuestion(new Question(type));
     }
 
-    public Answer GetAnswer(int id)
+    public AnswerOption GetAnswerOption(int id)
     {
-        return _repo.ReadAnswer(id);
+        return _repo.ReadAnswerOption(id);
     }
 
-    public IEnumerable<Answer> GetAllAnswers()
+    public IEnumerable<AnswerOption> GetAllAnswerOptions()
     {
-        return _repo.ReadAllAnswers();
+        return _repo.ReadAllAnswerOptions();
     }
 
-    public void AddAnswer(string? answer)
+    public void AddAnswerOption(string? answer)
     {
-        _repo.CreateAnswer(new Answer(answer));
+        _repo.CreateAnswerOption(new AnswerOption(answer));
     }
 
     public Information GetInformation(int id)
@@ -56,7 +56,7 @@ public class FlowManager : IFlowManager
         _repo.CreateInformation(new Information(text));
     }
 
-    public FlowNode GetFLowNode(int id)
+    public FlowNode GetFlowNode(int id)
     {
         return _repo.ReadFlowNode(id);
     }
@@ -82,5 +82,65 @@ public class FlowManager : IFlowManager
             default:
                 throw new ArgumentOutOfRangeException(nameof(type), type, null);
         }
+    }
+
+    public Participation GetParticipation(int id)
+    {
+        return _repo.ReadParticipation(id);
+    }
+
+    public IEnumerable<Participation> GetAllParticipations()
+    {
+        return _repo.ReadAllParticipations();
+    }
+
+    public void AddParticipation(Participation participation)
+    {
+        _repo.CreateParticipation(participation);
+    }
+    
+    public void ChangeParticipation(Participation participation)
+    {
+        _repo.UpdateParticipation(participation);
+    }
+
+    public ParticipationQuestionAnswer GetParticipationQuestionAnswer(int id)
+    {
+        return _repo.ReadParticipationQuestionAnswer(id);
+    }
+
+    public IEnumerable<ParticipationQuestionAnswer> GetAllParticipationQuestionAnswers()
+    {
+        return _repo.ReadAllParticipationQuestionAnswers();
+    }
+
+    public void AddParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer)
+    {
+        _repo.CreateParticipationQuestionAnswer(participationQuestionAnswer);
+    }
+
+    public void ChangeParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer)
+    {
+        _repo.UpdateParticipationQuestionAnswer(participationQuestionAnswer);
+    }
+    
+    public ParticipationQuestionAnswerOption GetParticipationQuestionAnswerOption(int id)
+    {
+        return _repo.ReadParticipationQuestionAnswerOption(id);
+    }
+
+    public IEnumerable<ParticipationQuestionAnswerOption> GetAllParticipationQuestionAnswerOptions()
+    {
+        return _repo.ReadAllParticipationQuestionAnswerOptions();
+    }
+
+    public void AddParticipationQuestionAnswerOption(ParticipationQuestionAnswerOption participationQuestionAnswerOption)
+    {
+        _repo.CreateParticipationQuestionAnswerOption(participationQuestionAnswerOption);
+    }
+
+    public void ChangeParticipationQuestionAnswerOption(ParticipationQuestionAnswerOption participationQuestionAnswerOption)
+    {
+        _repo.UpdateParticipationQuestionAnswerOption(participationQuestionAnswerOption);
     }
 }

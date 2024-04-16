@@ -13,7 +13,8 @@ public class Participation
     public Participation()
     {
         _answers = new Dictionary<Question, List<Answer>>();
-        _timeStarted = DateTime.Now;
+        DateTime now = DateTime.Now;
+        _timeStarted = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
     }
     //this will handle single choice and multiple choice questions well may need to be changed for range and open questions
     public void AddAnswer(Question question, Answer answer)
@@ -25,6 +26,10 @@ public class Participation
         _answers[question].Add(answer);
     }
     public Dictionary<Question, List<Answer>> GetAnswers() => _answers;
-    
-    public DateTime StopParticipation() => _timeStopped = DateTime.Now;
+
+    public void StopParticipation()
+    {
+        DateTime now = DateTime.Now;
+        _timeStopped = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
+    }
 }

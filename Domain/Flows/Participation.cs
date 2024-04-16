@@ -16,11 +16,16 @@ public class Participation
     public Participation()
     {
         _participationQuestionAnswers = new List<ParticipationQuestionAnswer>();
-        _timeStarted = DateTime.Now;
+        DateTime now = DateTime.Now;
+        _timeStarted = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
     }
     public List<ParticipationQuestionAnswer> GetAnswers() => _participationQuestionAnswers;
-    
-    public DateTime StopParticipation() => _timeStopped = DateTime.Now;
+
+    public void StopParticipation()
+    {
+        DateTime now = DateTime.Now;
+        _timeStopped = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
+    }
     
     public void AddParticipationQuestionAnswer (ParticipationQuestionAnswer participationQuestionAnswer) => _participationQuestionAnswers.Add(participationQuestionAnswer);
 }

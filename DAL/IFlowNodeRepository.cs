@@ -1,3 +1,4 @@
+using Domain.Flows;
 using Domain.Flows.FlowComponents;
 
 namespace DAL;
@@ -13,12 +14,13 @@ public interface IFlowNodeRepository
 
     #endregion
     
-    #region answer
+    #region answerOption
     
-    public Answer ReadAnswer(int id);
-    public IEnumerable<Answer> ReadAllAnswers();
-    public void CreateAnswer(Answer answer);
-    public void UpdateAnswer(Answer answer);
+    public AnswerOption ReadAnswerOption(int id);
+    
+    public IEnumerable<AnswerOption> ReadAllAnswerOptions();
+    public void CreateAnswerOption(AnswerOption answerOption);
+    public void UpdateAnswerOption(AnswerOption answerOption);
     
     #endregion
    
@@ -42,4 +44,40 @@ public interface IFlowNodeRepository
     public void UpdateInformation(Information information);
     
     #endregion
+    
+    #region Participation
+    
+    public Participation ReadParticipation(int id);
+
+    public IEnumerable<Participation> ReadAllParticipations();
+
+    public void CreateParticipation(Participation participation);
+
+    public void UpdateParticipation(Participation participation);
+    
+    #endregion
+    
+    #region ParticipationQuestionAnswer
+
+    public ParticipationQuestionAnswer ReadParticipationQuestionAnswer(int id);
+    public IEnumerable<ParticipationQuestionAnswer> ReadAllParticipationQuestionAnswers();
+
+    public void CreateParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer);
+
+    public void UpdateParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer);
+
+    #endregion
+    
+    #region ParticipationQuestionAnswerOption
+
+    public ParticipationQuestionAnswerOption ReadParticipationQuestionAnswerOption(int id);
+    public IEnumerable<ParticipationQuestionAnswerOption> ReadAllParticipationQuestionAnswerOptions();
+
+    public void CreateParticipationQuestionAnswerOption(ParticipationQuestionAnswerOption participationQuestionAnswerOption);
+
+    public void UpdateParticipationQuestionAnswerOption(ParticipationQuestionAnswerOption participationQuestionAnswerOption);
+
+    #endregion
+    
+    
 }

@@ -1,14 +1,28 @@
-const buttons = document.querySelectorAll('.multiple-answer-selection label');
-
-export function changeCheckboxState() {
-    buttons.forEach((button) => {
-        button.addEventListener('click', (e) => {
+window.onload = () => {
+    
+    const form: HTMLFormElement | null = document.querySelector('#multiQuestionForm');
+    if (form !== null) {
+        form.addEventListener('submit', (e) => {
             e.preventDefault();
-            let checkbox: HTMLInputElement | null;
-            checkbox = button.querySelector('input[type="checkbox"]');
-            if (checkbox !== null) {
-                checkbox.checked = !checkbox.checked;
+            const selectedAnswers: string[] = [];
+            const checkboxes: NodeListOf<HTMLInputElement> = document.querySelectorAll('.answerOption-button input[type="checkbox"]:checked');
+
+            checkboxes.forEach((checkbox) => {
+                selectedAnswers.push(checkbox.value);
+            });
+
+            // Set the value of the hidden input field to the selected choice IDs
+            const hiddenInput: HTMLInputElement | null = document.querySelector('#selectedAnswers');
+            console.log(hiddenInput);
+            if (hiddenInput !== null) {
+                hiddenInput.value = selectedAnswers.join(',');
+            }
+
+            // Submit the form
+            const form: HTMLFormElement | null = document.querySelector('#multiQuestionForm');
+            if (form !== null && "" !== hiddenInput?.value) {
+                form.submit();
             }
         });
-    });
+    }
 }

@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 
 namespace Domain.Flows.FlowComponents;
 
-public class Answer
+public class AnswerOption
 {
     [Key] public int _id { get; set; }
     public string? _text { get; set; }
@@ -17,13 +17,13 @@ public class Answer
     
     public int? NextNodeId { get; set; }
     
-    public Answer(string? text, FlowNode nextNode)
+    public AnswerOption(string? text, FlowNode nextNode)
     {
         SetText(text);
         _nextNode = nextNode;
     }
     
-    public Answer(string? text)
+    public AnswerOption(string? text)
     {
         SetText(text);
     }
@@ -35,7 +35,7 @@ public class Answer
         _text = newText;
     }
 
-    public Answer()
+    public AnswerOption()
     {
     }
 

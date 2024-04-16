@@ -4,7 +4,7 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 import '@popperjs/core';
 import * as bootstrap from 'bootstrap'
 import './flow.ts'
-import '../index.ts'
+import './MultipleAnswerSelection.ts'
 
 
 import 'jquery'

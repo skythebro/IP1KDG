@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using Domain.Flows.FlowComponents;
 
@@ -7,15 +8,18 @@ namespace Domain.Flows;
 
 public abstract class Flow
 {
-    private string _name { get; set; }
-    private string _description { get; set; }
-    private string _createdBy { get; set; }
-    private DateTime _createdOn { get; set; }
-    private StatusType _status { get; set; }
-    private bool _paused { get; set; }
-    private FlowNode? _currentNode;
+    [Key]
+    public int _id { get; set; }
+    public string _name { get; set; }
+    public string _description { get; set; }
+    public string _createdBy { get; set; }
+    public DateTime _createdOn { get; set; }
+    public StatusType _status { get; set; }
+    public bool _paused { get; set; }
 
-    private List<Participation> _participants = new List<Participation>();
+    public List<Participation> _participants = [];
+    
+    public List<FlowNode> _flowNodes = [];
 
     protected Flow(string name, string description, string createdBy)
     {
@@ -25,9 +29,22 @@ public abstract class Flow
         _createdOn = DateTime.Now;
         _status = StatusType.Draft;
         _paused = false;
-        _currentNode = GetCurrentNode();
+        _flowNodes.Add(GetCurrentNode());
     }
 
+    public List<FlowNode> GetFlowNodes() => _flowNodes;
+    
+    public void AddFlowNode(FlowNode flowNode)
+    {
+        _flowNodes.Add(flowNode);
+        _flowNodes = _flowNodes.OrderBy(e => e.Order).ToList();
+    }
+    
+    public void RemoveFlowNode(FlowNode flowNode)
+    {
+        _flowNodes.Remove(flowNode);
+
+    }
 
     public string GetName() => _name;
 
@@ -39,19 +56,20 @@ public abstract class Flow
 
     public StatusType GetStatus() => _status;
 
-    public bool GetPaused() => _paused;
+    public bool IsPaused() => _paused;
+    
+    public void TogglePaused() => _paused = !_paused;
     
     private FlowNode GetCurrentNode()
-    {
-        return _currentNode ??= CreateFlowNode(NodeTypes.Title);
-    }
-
-    private void MoveToNextNode(FlowNode nextNode)
-    {
-        if (_currentNode == null) return;
-        _currentNode._active = false;
-        _currentNode = nextNode;
-        _currentNode._active = true;
+    { 
+        FlowNode flow = CreateFlowNode(NodeTypes.Title);
+    
+        if (!_flowNodes.Any())
+        {
+            flow.FirstNode = true;
+        }
+    
+        return flow;
     }
 
     // creates a new flow node based on the type of node
@@ -113,7 +131,7 @@ public abstract class Flow
             // Perform majority selection on allAnswers
             AnswerOption majorityAnswerOption = GetMajorityAnswer(allAnswers);
             
-            MoveToNextNode(majorityAnswerOption.GetNextNode());
+           // MoveToNextNode(majorityAnswerOption.GetNextNode());
         }
         else
         {
@@ -155,4 +173,31 @@ public abstract class Flow
         // If there isn't a tie, return the answer with the maximum count
         return maxCountAnswers.First();
     }
+    
+    public void SetStatus(StatusType newStatus)
+    {
+        _status = newStatus;
+    }
+    
+    public void SetCreatedBy(string newCreatedBy)
+    {
+        _createdBy = newCreatedBy;
+    }
+
+    public void SetCreatedOn(DateTime newCreatedOn)
+    {
+        _createdOn = newCreatedOn;
+    }
+
+    public void SetParticipants(List<Participation> newParticipants)
+    {
+        _participants = newParticipants;
+    }
+    
+    public void SetFlowNodes(List<FlowNode> newFlowNodes)
+    {
+        _flowNodes = newFlowNodes;
+    }
+    
+    public List<Participation> GetParticipants() => _participants;
 }

@@ -1,8 +1,42 @@
-﻿namespace Domain.Projects;
+﻿using System.ComponentModel.DataAnnotations;
+using Domain.Flows;
+
+namespace Domain.Projects;
 
 public class SubTheme
 {
-    private string _name { get; set; }
-    private string _description { get; set; }
-    private string _content { get; set; }
+    [Key]
+    public int _id { get; set; }
+    public string _name { get; set; }
+    public string _description { get; set; }
+    public string _content { get; set; }
+
+    public List<Flow> subThemeFlows = [];
+    public SubTheme(string name, string description, string content)
+    {
+        _name = name;
+        _description = description;
+        _content = content;
+    }
+    public string GetName() => _name;
+    
+    public string GetDescription() => _description;
+    
+    public string GetContent() => _content;
+    
+    
+    public List<Flow> GetSubThemeFlows()
+    {
+        return subThemeFlows;
+    }
+    
+    public bool IsAnyFlowActive()
+    {
+        return subThemeFlows.Any(f => f.GetStatus() == StatusType.Active);
+    }
+    
+    public void AddFlow(Flow flow)
+    {
+        subThemeFlows.Add(flow);
+    }
 }

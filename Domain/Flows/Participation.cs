@@ -11,7 +11,7 @@ public class Participation
     public int _id { get; set; }
     public List<ParticipationQuestionAnswer> _participationQuestionAnswers { get; set; }
     public DateTime _timeStarted { get; set; }
-    public DateTime _timeStopped { get; set; } 
+    public DateTime _timeStopped { get; set; }
     
     public Participation()
     {

@@ -77,6 +77,13 @@ public class AccountController: Controller
     public async Task<ActionResult> Login(LoginViewModel lvm)
     {
         await _usersesManager.Login(lvm._username, lvm._password);
+        await _userManager.Login(lvm._username, lvm._password);
+        string test = await _userManager.GetCurrentRoleAsync();
+        Console.WriteLine("Is he a guide:"+test);
+        if (await _userManager.GetCurrentRoleAsync() == "Guide")
+        {
+            return RedirectToAction("GuideControl", "UserFlow");
+        }
         return RedirectToAction("Index", "Home");
     }
 

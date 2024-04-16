@@ -1,0 +1,27 @@
+@using Domain.Flows.FlowComponents
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model Domain.Flows.Flow
+
+<!-- Section for taking notes -->
+<div id="takeNotesSection">
+    <h2>Take Notes</h2>
+    <form id="startFlowForm" asp-action="GuideControl" asp-controller="UserFlow" method="get">
+        <select id="questionDropdown">
+            @foreach (var node in Model.GetFlowNodes())
+            {
+                switch (node)
+                {
+                    case Question questionObj:
+                        <option value="@questionObj._id">@questionObj._question</option>
+                        break;
+                    case Information informationObj:
+                        <option value="@informationObj._id">@informationObj._text</option>
+                        break;
+                }
+            }
+        </select>
+        <textarea id="noteTextArea" rows="5"></textarea>
+        <button type="submit" class="btn btn-primary" id="saveNoteBtn">Save Note</button>
+
+    </form>
+</div>

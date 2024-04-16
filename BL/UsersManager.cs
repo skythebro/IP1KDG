@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authentication;
 using System;
 using System.Security.Policy;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 using DAL;
 
 namespace BL
@@ -13,13 +14,15 @@ namespace BL
         private readonly UserManager<Account> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
         private readonly SignInManager<Account> _signInManager;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
         public UsersManager(UserManager<Account> userManager, RoleManager<IdentityRole> roleManager,
-            SignInManager<Account> signInManager)
+            SignInManager<Account> signInManager,IHttpContextAccessor httpContextAccessor)
         {
             _userManager = userManager;
             _roleManager = roleManager;
             _signInManager = signInManager;
+            _httpContextAccessor = httpContextAccessor;
         }
 
         public async Task<bool> RegisterUser(string userName, string password, string email, string role)
@@ -143,5 +146,37 @@ namespace BL
             return "Succesvol ingelogd";
 
         }
+        
+        public async Task<string> GetCurrentUserAsync()
+        {
+            var users = await _userManager.GetUsersInRoleAsync("Guide");
+            var user = users.FirstOrDefault();
+            if (user != null)
+            {
+                
+                return user._userName; // Assuming a user can have only one role
+            }
+            else
+            {
+                return null; // User not found or not logged in
+            }
+        }
+        
+        public async Task<string> GetCurrentRoleAsync()
+        {
+            var user = await _userManager.GetUserAsync(_httpContextAccessor.HttpContext.User);
+            Console.WriteLine(user.Role);
+            if (user != null)
+            {
+                var roles = await _userManager.GetRolesAsync(user);
+                return roles.FirstOrDefault(); // Assuming a user can have only one role
+            }
+            else
+            {
+                return null; // User not found or not logged in
+            }
+        }
+        
+        
     }
 }

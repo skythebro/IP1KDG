@@ -4,7 +4,9 @@ using System.Diagnostics;
 using System.Text.Json;
 using Domain.Flows;
 using Domain.Flows.FlowComponents;
+using Domain.Projects;
 using Domain.Users;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -14,6 +16,8 @@ namespace DAL.EF;
 // Back to IdentityDbContext when we need to use users
 public class FlowDbContext : IdentityDbContext<Account>
 {
+    public DbSet<SubTheme> subThemeDb { get; set; }
+    public DbSet<Flow> flowDb { get; set; }
     public DbSet<FlowNode> flowNodeDb { get; set; }
     public DbSet<AnswerOption> answerOptionDb { get; set; }
     public DbSet<Question> questionDb { get; set; }
@@ -74,12 +78,70 @@ public class FlowDbContext : IdentityDbContext<Account>
         
         #endregion
         
+        #region SubTheme
+
+        modelBuilder.Entity<SubTheme>()
+            .ToTable("tblSubThemes")
+            .HasKey(st => st._id);
+        modelBuilder.Entity<SubTheme>().Property(f => f._name).IsRequired();
+        modelBuilder.Entity<SubTheme>().Property(f => f._description).IsRequired();
+        modelBuilder.Entity<SubTheme>().Property(f => f._content).IsRequired();
+        modelBuilder.Entity<SubTheme>().HasMany(st => st.subThemeFlows).WithOne();
+
+        #endregion
+        
+        #region Flow
+
+        modelBuilder.Entity<Flow>()
+            .ToTable("tblFlows")
+            .HasKey(f => f._id);
+        modelBuilder.Entity<Flow>()
+            .HasMany(flow => flow._flowNodes)
+            .WithOne();
+        modelBuilder.Entity<Flow>()
+            .HasMany(flow => flow._participants)
+            .WithMany();
+        
+
+        #endregion
+        
+        #region CircularFlow
+
+        Console.WriteLine("cflow");
+        modelBuilder.Entity<CircularFlow>()
+            .ToTable("tblCircularFlows");
+        modelBuilder.Entity<CircularFlow>().Property(f => f._name).IsRequired();
+        modelBuilder.Entity<CircularFlow>().Property(f => f._description).IsRequired();
+        modelBuilder.Entity<CircularFlow>().Property(f => f._createdOn).IsRequired();
+        modelBuilder.Entity<CircularFlow>().Property(f => f._createdBy).IsRequired();
+        modelBuilder.Entity<CircularFlow>().Property(f => f._status).IsRequired();
+        modelBuilder.Entity<CircularFlow>().Property(f => f._paused).IsRequired();
+        
+
+        #endregion
+        
+        #region LinearFlow
+        Console.WriteLine("lflow");
+        modelBuilder.Entity<LinearFlow>()
+            .ToTable("tblLinearFlows");
+        modelBuilder.Entity<LinearFlow>().Property(f => f._name).IsRequired();
+        modelBuilder.Entity<LinearFlow>().Property(f => f._description).IsRequired();
+        modelBuilder.Entity<LinearFlow>().Property(f => f._createdOn).IsRequired();
+        modelBuilder.Entity<LinearFlow>().Property(f => f._createdBy).IsRequired();
+        modelBuilder.Entity<LinearFlow>().Property(f => f._status).IsRequired();
+        modelBuilder.Entity<LinearFlow>().Property(f => f._paused).IsRequired();
+       
+        
+
+        #endregion
+        
         #region IflowNode
 
         modelBuilder.Entity<FlowNode>()
             .ToTable("tblFlowNodes")
             .HasKey(f => f._id);
         modelBuilder.Entity<FlowNode>().Property(f => f._active).IsRequired();
+        modelBuilder.Entity<FlowNode>().Property(f => f.Order);
 
         #endregion
 
@@ -168,5 +230,37 @@ public class FlowDbContext : IdentityDbContext<Account>
         
         #endregion
 
+
+        #region default accounts and roles
+
+        var GuideRole = new IdentityRole
+        {
+            Id = "1",
+            Name = "Guide",
+            NormalizedName = "GUIDE"
+        };
+        modelBuilder.Entity<IdentityRole>().HasData(GuideRole);
+        
+        var hasher = new PasswordHasher<IdentityUser>();
+        var Guide = new Account
+        {
+            Id = "1",
+            _userName = "GuideJefke",
+            _password = hasher.HashPassword(null, "Guide123"),
+            _email = "guide@example.com",
+            _verified = true,
+            Role = "Guide"
+        };
+        modelBuilder.Entity<Account>().HasData(Guide);
+
+        modelBuilder.Entity<IdentityUserRole<string>>().HasData(
+            new IdentityUserRole<string>
+            {
+                UserId = Guide.Id,
+                RoleId = GuideRole.Id
+            }
+        );
+        
+        #endregion
     }
 }

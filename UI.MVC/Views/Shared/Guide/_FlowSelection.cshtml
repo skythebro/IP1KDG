@@ -1,0 +1,12 @@
+<h2>Flow Selection</h2>
+<form id="startFlowForm" asp-action="GuideControl" asp-controller="UserFlow" method="get">
+    <div>
+        <select id="flowDropdown" name="selectedFlow">
+            @foreach (var flow in Model.GetSubThemeFlows())
+            {
+                <option value="@flow.Id">@flow.Name</option>
+            }
+        </select>
+        <button type="submit" class="btn btn-primary" id="startFlowBtn">Start Flow</button>
+    </div>
+</form>

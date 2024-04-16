@@ -116,5 +116,31 @@ namespace BL
         {
             await _signInManager.SignOutAsync();
         }
+
+        public async Task<string> Login(string username, string password)
+        {
+            String result;
+            var user = await _userManager.FindByNameAsync(username);
+            
+            if (user == null)
+            {
+                return "Usernaam bestaat niet";
+            }
+
+            if (!await _userManager.CheckPasswordAsync(user, password))
+            {
+                return "Foutief wachtwoord";
+            }
+
+            var signInUser = await _signInManager.PasswordSignInAsync(user, password, false, true);
+
+            if (!signInUser.Succeeded)
+            {
+                return "Login mislukt";
+            }
+
+            return "Succesvol ingelogd";
+
+        }
     }
 }

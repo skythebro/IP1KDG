@@ -1,11 +1,11 @@
 @model RegisterViewModel
 
 @{
-    ViewBag.Title = "User Info";
+    ViewBag.Title = "Registreren";
 }
 
 <div class="centered-content border-black border-2 p-3 border border rounded my-2">
-    <form asp-controller="Account", asp-action="Register" method="post">
+    <form asp-controller="Account" asp-action="Register" method="post">
         <h1 class="fw-bolder" style="font-size: 150%">Nieuwe gebruiker</h1>
         <div class="form-group">
             <label for="username" asp-for="_userName">Gebruikersnaam</label>

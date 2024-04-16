@@ -44,4 +44,17 @@ public class AccountController: Controller
         await _userManager.Logout();
         return RedirectToAction("Index", "Home");
     }
+
+    public IActionResult Login()
+    {
+        return View();
+    }
+    
+    
+    [HttpPost]
+    public async Task<ActionResult> Login(LoginViewModel lvm)
+    {
+        await _userManager.Login(lvm._username, lvm._password);
+        return RedirectToAction("Index", "Home");
+    }
 }

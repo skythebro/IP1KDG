@@ -1,0 +1,34 @@
+@model Domain.Projects.SubTheme
+
+<!DOCTYPE html>
+@{
+    ViewData["Title"] = "Guide Control";
+}
+<html lang="">
+<head>
+</head>
+<body>
+<div id="mainContent">
+    @if (Model.IsAnyFlowActive())
+    {
+        @if (ViewBag.IsTakeNotesClicked ?? false)
+        {
+            @await Html.PartialAsync("Guide/_TakeNotesSection", Model.GetSubThemeFlows().SingleOrDefault(f => f.GetStatus() == Domain.Flows.StatusType.Active))
+        }
+        else
+        {
+            @await Html.PartialAsync("Guide/_FlowControlSection", Model.GetSubThemeFlows().SingleOrDefault(f => f.GetStatus() == Domain.Flows.StatusType.Active))
+
+        }
+    }
+    else
+    {
+    @await Html.PartialAsync("Guide/_FlowSelection", Model)
+    }
+
+
+</div>
+
+
+</body>
+</html>

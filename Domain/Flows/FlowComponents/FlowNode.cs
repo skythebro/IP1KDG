@@ -9,6 +9,10 @@ public abstract class FlowNode
     
     //TODO: Check if change is needed in Domain Model (IFlowNode became Interface)
     public bool _active { get; set; }
+    
+    public int Order { get; set; }
+    
+    public bool FirstNode { get; set; }
 
     protected FlowNode()
     {

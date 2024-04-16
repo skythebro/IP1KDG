@@ -2,17 +2,21 @@ using Domain.Users;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authentication;
 using System;
+using System.Net;
+using System.Net.Mail;
+using System.Security.Policy;
 using System.Threading.Tasks;
+using DAL;
 
 namespace BL
 {
-    public class UsersManager : IUserManager
+    public class UsersesManager : IUsersManager
     {
         private readonly UserManager<Account> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
         private readonly SignInManager<Account> _signInManager;
 
-        public UsersManager(UserManager<Account> userManager, RoleManager<IdentityRole> roleManager,
+        public UsersesManager(UserManager<Account> userManager, RoleManager<IdentityRole> roleManager,
             SignInManager<Account> signInManager)
         {
             _userManager = userManager;

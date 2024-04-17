@@ -42,14 +42,14 @@ public class AccountController: Controller
         }
         _uow.BeginTransaction();
         await _usersesManager.RegisterUser(model._userName, model._password,
-            model._email, false, model._role);
+            model._email, model._role);
         _uow.Commit();
 
-        var user = new Account{ UserName = model._email, Email = model._email };
+        var account = await _userManager.FindByEmailAsync(model._email);
         
-        var userId = user.Id; // Assuming user.Id is the user's unique identifier
-        var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
-        var combinedToken = $"{token}:{userId}";
+        var accountId = account.Id;
+        var token = await _userManager.GenerateEmailConfirmationTokenAsync(account);
+        var combinedToken = $"{token}:{accountId}";
         var baseUrl = $"{Request.Scheme}://{Request.Host}";
         var verificationPath = "/Account/confirmation"; // Update the path accordingly
         var verificationUrl = $"{baseUrl}{verificationPath}?token={HttpUtility.UrlEncode(combinedToken)}";
@@ -127,7 +127,7 @@ public class AccountController: Controller
             if (updateResult.Succeeded)
             {
                 // Account successfully verified
-                return View();
+                return RedirectToAction("Index", "UserFlow");
             }
             else
             {

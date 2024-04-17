@@ -10,13 +10,13 @@ using DAL;
 
 namespace BL
 {
-    public class UsersesManager : IUsersManager
+    public class UsersManager : IUsersManager
     {
         private readonly UserManager<Account> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
         private readonly SignInManager<Account> _signInManager;
 
-        public UsersesManager(UserManager<Account> userManager, RoleManager<IdentityRole> roleManager,
+        public UsersManager(UserManager<Account> userManager, RoleManager<IdentityRole> roleManager,
             SignInManager<Account> signInManager)
         {
             _userManager = userManager;
@@ -24,7 +24,7 @@ namespace BL
             _signInManager = signInManager;
         }
 
-        public async Task<bool> RegisterUser(string userName, string password, string email, bool verified, string role)
+        public async Task<bool> RegisterUser(string userName, string password, string email, string role)
         {
             var userExist = await _userManager.FindByNameAsync(email);
             if (userExist != null)
@@ -41,12 +41,12 @@ namespace BL
                         _userName = userName,
                         _email = email,
                         _password = password,
-                        _verified = true,
+                        _verified = false,
                         Role = role,
                         Email = email,
                         UserName = userName,
                         SecurityStamp = Guid.NewGuid().ToString(),
-                        EmailConfirmed = true,
+                        EmailConfirmed = false,
                         PhoneNumberConfirmed = true
                     };
                     break;
@@ -56,13 +56,13 @@ namespace BL
                         _userName = userName,
                         _email = email,
                         _password = password,
-                        _verified = true,
+                        _verified = false,
                         _organisation = "test",
                         Role = role,
                         Email = email,
                         UserName = userName,
                         SecurityStamp = Guid.NewGuid().ToString(),
-                        EmailConfirmed = true,
+                        EmailConfirmed = false,
                         PhoneNumberConfirmed = true
                     };
                     break;
@@ -72,12 +72,12 @@ namespace BL
                         _userName = userName,
                         _email = email,
                         _password = password,
-                        _verified = true,
+                        _verified = false,
                         Role = role,
                         Email = email,
                         UserName = userName,
                         SecurityStamp = Guid.NewGuid().ToString(),
-                        EmailConfirmed = true,
+                        EmailConfirmed = false,
                         PhoneNumberConfirmed = true
                     };
                     break;
@@ -87,12 +87,12 @@ namespace BL
                         _userName = userName,
                         _email = email,
                         _password = password,
-                        _verified = true,
+                        _verified = false,
                         Role = role,
                         Email = email,
                         UserName = userName,
                         SecurityStamp = Guid.NewGuid().ToString(),
-                        EmailConfirmed = true,
+                        EmailConfirmed = false,
                         PhoneNumberConfirmed = true
                     };
                     break;

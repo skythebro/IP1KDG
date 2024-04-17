@@ -36,7 +36,7 @@ builder.Services.AddRazorPages();
 builder.Services.AddIdentity<Account, IdentityRole>()
     .AddEntityFrameworkStores<FlowDbContext>()
     .AddDefaultTokenProviders();
-builder.Services.AddScoped<IUsersManager, UsersesManager>();
+builder.Services.AddScoped<IUsersManager, UsersManager>();
 builder.Services.AddSession(options =>
 {
     options.Cookie.Name = "Expected";

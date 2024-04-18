@@ -2,11 +2,15 @@ using Domain.Users;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authentication;
 using System;
+using System.Net;
+using System.Net.Mail;
+using System.Security.Policy;
 using System.Threading.Tasks;
+using DAL;
 
 namespace BL
 {
-    public class UsersManager : IUserManager
+    public class UsersManager : IUsersManager
     {
         private readonly UserManager<Account> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
@@ -20,7 +24,7 @@ namespace BL
             _signInManager = signInManager;
         }
 
-        public async Task<bool> RegisterUser(string userName, string password, string email, bool verified, string role)
+        public async Task<bool> RegisterUser(string userName, string password, string email, string role)
         {
             var userExist = await _userManager.FindByNameAsync(email);
             if (userExist != null)
@@ -37,12 +41,12 @@ namespace BL
                         _userName = userName,
                         _email = email,
                         _password = password,
-                        _verified = true,
+                        _verified = false,
                         Role = role,
                         Email = email,
                         UserName = userName,
                         SecurityStamp = Guid.NewGuid().ToString(),
-                        EmailConfirmed = true,
+                        EmailConfirmed = false,
                         PhoneNumberConfirmed = true
                     };
                     break;
@@ -52,13 +56,13 @@ namespace BL
                         _userName = userName,
                         _email = email,
                         _password = password,
-                        _verified = true,
+                        _verified = false,
                         _organisation = "test",
                         Role = role,
                         Email = email,
                         UserName = userName,
                         SecurityStamp = Guid.NewGuid().ToString(),
-                        EmailConfirmed = true,
+                        EmailConfirmed = false,
                         PhoneNumberConfirmed = true
                     };
                     break;
@@ -68,12 +72,12 @@ namespace BL
                         _userName = userName,
                         _email = email,
                         _password = password,
-                        _verified = true,
+                        _verified = false,
                         Role = role,
                         Email = email,
                         UserName = userName,
                         SecurityStamp = Guid.NewGuid().ToString(),
-                        EmailConfirmed = true,
+                        EmailConfirmed = false,
                         PhoneNumberConfirmed = true
                     };
                     break;
@@ -83,12 +87,12 @@ namespace BL
                         _userName = userName,
                         _email = email,
                         _password = password,
-                        _verified = true,
+                        _verified = false,
                         Role = role,
                         Email = email,
                         UserName = userName,
                         SecurityStamp = Guid.NewGuid().ToString(),
-                        EmailConfirmed = true,
+                        EmailConfirmed = false,
                         PhoneNumberConfirmed = true
                     };
                     break;

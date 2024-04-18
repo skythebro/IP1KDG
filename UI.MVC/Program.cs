@@ -36,7 +36,7 @@ builder.Services.AddRazorPages();
 builder.Services.AddIdentity<Account, IdentityRole>()
     .AddEntityFrameworkStores<FlowDbContext>()
     .AddDefaultTokenProviders();
-builder.Services.AddScoped<IUserManager, UsersManager>();
+builder.Services.AddScoped<IUsersManager, UsersManager>();
 builder.Services.AddSession(options =>
 {
     options.Cookie.Name = "Expected";
@@ -46,7 +46,7 @@ builder.Services.AddSession(options =>
 });
 
 builder.Services.AddScoped<BL.UnitOfWork>();
-
+builder.Services.AddTransient<IEmailSender, EmailSender>();
 var app = builder.Build();
 
 

@@ -13,15 +13,15 @@ namespace UI.MVC.Controllers;
 public class AccountController : Controller
 {
 
-    private readonly IUsersManager _usersesManager;
+    private readonly IUsersManager _customUsersManager;
     private readonly UnitOfWork _uow;
     private readonly IEmailSender _emailSender;
     private readonly UserManager<Account> _userManager;
     private readonly IDataProtectionProvider _dataProtection;
     
-    public AccountController(IUsersManager usersesManager, UnitOfWork uow, IEmailSender emailSender, UserManager<Account> userManager, IDataProtectionProvider dataProtection)
+    public AccountController(IUsersManager customUsersManager, UnitOfWork uow, IEmailSender emailSender, UserManager<Account> userManager, IDataProtectionProvider dataProtection)
     {
-        _usersesManager = usersesManager;
+        _customUsersManager = customUsersManager;
         _uow = uow;
         _emailSender = emailSender;
         _userManager = userManager;
@@ -42,7 +42,7 @@ public class AccountController : Controller
         }
 
         _uow.BeginTransaction();
-        await _usersesManager.RegisterUser(model._userName, model._password,
+        await _customUsersManager.RegisterUser(model._userName, model._password,
             model._email, model._role);
         _uow.Commit();
 
@@ -64,7 +64,7 @@ public class AccountController : Controller
     [Authorize]
     public async Task<ActionResult> Logout()
     {
-        await _usersesManager.Logout();
+        await _customUsersManager.Logout();
         return RedirectToAction("Index", "Home");
     }
 
@@ -77,7 +77,7 @@ public class AccountController : Controller
     [HttpPost]
     public async Task<ActionResult> Login(LoginViewModel lvm)
     {
-        string response = await _usersesManager.Login(lvm._username, lvm._password);
+        string response = await _customUsersManager.Login(lvm._username, lvm._password);
         switch (response)
         {
             case "Gebruikersnaam bestaat niet":
@@ -93,9 +93,9 @@ public class AccountController : Controller
                 Console.WriteLine("Login mislukt");
                 return View(lvm);
             case "Success":
-                if (await _usersesManager.GetCurrentRoleAsync() == "Guide")
+                if (await _customUsersManager.GetCurrentRoleAsync() == "Guide")
                 {
-                    return RedirectToAction("GuideControl", "UserFlow");
+                    return RedirectToAction("GuideSelect", "UserFlow");
                 }
                 return RedirectToAction("Index", "Home");
         }

@@ -2,12 +2,15 @@ using DAL;
 using Domain.Flows;
 using Domain.Flows.FlowComponents;
 using Domain.Projects;
+using Domain.Users;
+using Microsoft.AspNetCore.Identity;
 
 namespace BL;
 
 public class FlowManager : IFlowManager
 {
     private readonly IFlowNodeRepository _repo;
+    private readonly UserManager<Account> _userManager;
     public FlowManager(IFlowNodeRepository repo)
     {
         _repo = repo;
@@ -52,6 +55,37 @@ public class FlowManager : IFlowManager
     public void ChangeFlow(Flow flow)
     {
         _repo.UpdateFlow(flow);
+    }
+
+    public Note GetNote(int id)
+    {
+        return _repo.ReadNote(id);
+    }
+
+    public IEnumerable<Note> GetAllNotes()
+    {
+        return _repo.ReadAllNotes();
+    }
+
+    public async void AddNote(string text, FlowNode flowNode, string username)
+    {
+        DateTime now = DateTime.Now;
+        DateTime nowWithoutMilliseconds = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
+        _repo.CreateNote(new Note()
+        {
+            _text = text,
+            _time = nowWithoutMilliseconds,
+            _flowNode = flowNode,
+            guide = (Guide)(await _userManager.FindByNameAsync(username))!
+            
+        });
+    }
+
+    public void ChangeNote(int id, string text)
+    {
+        Note note = _repo.ReadNote(id);
+        note._text = text;
+        _repo.UpdateNote(note);
     }
 
     public Question GetQuestion(int id)

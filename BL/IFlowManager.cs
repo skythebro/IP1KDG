@@ -1,6 +1,7 @@
 using Domain.Flows;
 using Domain.Flows.FlowComponents;
 using Domain.Projects;
+using Domain.Users;
 
 namespace BL;
 
@@ -21,6 +22,17 @@ public interface IFlowManager
     public IEnumerable<Flow> GetAllFlows();
     public void AddFlow(Flow flow);
     public void ChangeFlow(Flow flow);
+
+    #endregion
+    
+    #region Question
+
+    Note GetNote(int id);
+    IEnumerable<Note> GetAllNotes();
+
+    void AddNote(string text, FlowNode flowNode, string username);
+    
+    void ChangeNote(int id, string text);
 
     #endregion
     

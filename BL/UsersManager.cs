@@ -24,8 +24,8 @@ namespace BL
             _signInManager = signInManager;
             _httpContextAccessor = httpContextAccessor;
         }
-
-        public async Task<bool> RegisterUser(string userName, string password, string email, string role)
+        
+        public async Task<bool> RegisterUser(string userName, string password, string email, string role, bool seeding = false)
         {
             var userExist = await _userManager.FindByNameAsync(email);
             if (userExist != null)
@@ -112,8 +112,11 @@ namespace BL
 
             await _userManager.AddToRoleAsync(account, role);
 
-            await _signInManager.SignInAsync(account, isPersistent: false);
-
+            if (!seeding)
+            {
+                await _signInManager.SignInAsync(account, isPersistent: false);
+            }
+            
             return true;
         }
 
@@ -128,7 +131,7 @@ namespace BL
             
             if (user == null)
             {
-                return "Usernaam bestaat niet";
+                return "Gebruikersnaam bestaat niet";
             }
 
             if (!await _userManager.CheckPasswordAsync(user, password))
@@ -143,7 +146,7 @@ namespace BL
                 return "Login mislukt";
             }
 
-            return "Succesvol ingelogd";
+            return "Success";
 
         }
         
@@ -169,7 +172,7 @@ namespace BL
             if (user != null)
             {
                 var roles = await _userManager.GetRolesAsync(user);
-                return roles.FirstOrDefault(); // Assuming a user can have only one role
+                return roles.FirstOrDefault(); // Users will have only one role
             }
             else
             {

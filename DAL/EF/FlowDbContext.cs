@@ -9,6 +9,8 @@ using Domain.Users;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 namespace DAL.EF;
@@ -47,7 +49,7 @@ public class FlowDbContext : IdentityDbContext<Account>
 
     public FlowDbContext(DbContextOptions<FlowDbContext> options) : base(options)
     {
-        FlowInitializer.Initialize(this, true);
+        FlowInitializer.Initialize(this, true); 
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -86,7 +88,6 @@ public class FlowDbContext : IdentityDbContext<Account>
         modelBuilder.Entity<SubTheme>().Property(f => f._name).IsRequired();
         modelBuilder.Entity<SubTheme>().Property(f => f._description).IsRequired();
         modelBuilder.Entity<SubTheme>().Property(f => f._content).IsRequired();
-        modelBuilder.Entity<SubTheme>().HasMany(st => st.subThemeFlows).WithOne();
 
         #endregion
         
@@ -101,14 +102,14 @@ public class FlowDbContext : IdentityDbContext<Account>
         modelBuilder.Entity<Flow>()
             .HasMany(flow => flow._participants)
             .WithMany();
+        modelBuilder.Entity<Flow>().HasOne<SubTheme>().WithMany(st => st.subThemeFlows);
         
 
         #endregion
         
         #region CircularFlow
-
-        Console.WriteLine("cflow");
-        modelBuilder.Entity<CircularFlow>()
+        
+        modelBuilder.Entity<CircularFlow>().HasBaseType<Flow>()
             .ToTable("tblCircularFlows");
         modelBuilder.Entity<CircularFlow>().Property(f => f._name).IsRequired();
         modelBuilder.Entity<CircularFlow>().Property(f => f._description).IsRequired();
@@ -121,8 +122,7 @@ public class FlowDbContext : IdentityDbContext<Account>
         #endregion
         
         #region LinearFlow
-        Console.WriteLine("lflow");
-        modelBuilder.Entity<LinearFlow>()
+        modelBuilder.Entity<LinearFlow>().HasBaseType<Flow>()
             .ToTable("tblLinearFlows");
         modelBuilder.Entity<LinearFlow>().Property(f => f._name).IsRequired();
         modelBuilder.Entity<LinearFlow>().Property(f => f._description).IsRequired();
@@ -229,38 +229,6 @@ public class FlowDbContext : IdentityDbContext<Account>
         modelBuilder.Entity<ParticipationQuestionAnswerOption>().HasKey(pqao => pqao._id);
         
         #endregion
-
-
-        #region default accounts and roles
-
-        var GuideRole = new IdentityRole
-        {
-            Id = "1",
-            Name = "Guide",
-            NormalizedName = "GUIDE"
-        };
-        modelBuilder.Entity<IdentityRole>().HasData(GuideRole);
         
-        var hasher = new PasswordHasher<IdentityUser>();
-        var Guide = new Account
-        {
-            Id = "1",
-            _userName = "GuideJefke",
-            _password = hasher.HashPassword(null, "Guide123"),
-            _email = "guide@example.com",
-            _verified = true,
-            Role = "Guide"
-        };
-        modelBuilder.Entity<Account>().HasData(Guide);
-
-        modelBuilder.Entity<IdentityUserRole<string>>().HasData(
-            new IdentityUserRole<string>
-            {
-                UserId = Guide.Id,
-                RoleId = GuideRole.Id
-            }
-        );
-        
-        #endregion
     }
 }

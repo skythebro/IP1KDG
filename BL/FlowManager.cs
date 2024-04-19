@@ -1,6 +1,7 @@
 using DAL;
 using Domain.Flows;
 using Domain.Flows.FlowComponents;
+using Domain.Projects;
 
 namespace BL;
 
@@ -11,6 +12,48 @@ public class FlowManager : IFlowManager
     {
         _repo = repo;
     }
+
+    public SubTheme GetSubTheme(int id)
+    {
+        return _repo.ReadSubTheme(id);
+    }
+
+    public IEnumerable<SubTheme> GetAllSubThemes()
+    {
+        return _repo.ReadAllSubThemes();
+
+    }
+
+    public void AddSubTheme(SubTheme subTheme)
+    {
+        _repo.CreateSubTheme(subTheme);
+    }
+
+    public void ChangeSubTheme(SubTheme subTheme)
+    {
+        _repo.UpdateSubTheme(subTheme);
+    }
+
+    public Flow GetFlow(int id)
+    {
+        return _repo.ReadFlow(id);
+    }
+
+    public IEnumerable<Flow> GetAllFlows()
+    {
+        return _repo.ReadAllFlows();
+    }
+
+    public void AddFlow(Flow flow)
+    {
+        _repo.CreateFlow(flow);
+    }
+
+    public void ChangeFlow(Flow flow)
+    {
+        _repo.UpdateFlow(flow);
+    }
+
     public Question GetQuestion(int id)
     {
         return _repo.ReadQuestion(id);

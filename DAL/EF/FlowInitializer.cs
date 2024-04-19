@@ -35,7 +35,6 @@ public class FlowInitializer
     private static void Seed(FlowDbContext context)
     {
         MainSeeder(context);
-        SetNextNodes(context);
     }
 
     private static void MainSeeder(FlowDbContext context)
@@ -171,17 +170,19 @@ public class FlowInitializer
 
         SubTheme subTheme =
             new SubTheme("Verkiezingen", "deze subtheme bevat alles te maken met verkiezingen", "Content");
-        
-        Flow flow = new LinearFlow("Europese verkiezingen", "Deze flow stelt enkele vragen over de europese verkiezingen", "testAccount");
+
+        Flow flow = new LinearFlow("Europese verkiezingen",
+            "Deze flow stelt enkele vragen over de europese verkiezingen", "testAccount");
         flow.AddFlowNode(info1);
+        flow.AddFlowNode(info2);
         flow.AddFlowNode(question1);
         flow.AddFlowNode(question2);
         flow.AddFlowNode(question3);
         flow.AddFlowNode(question4);
         subTheme.AddFlow(flow);
-        context.flowDb.Add(flow);
         context.subThemeDb.Add(subTheme);
 
         context.SaveChanges();
+        context.ChangeTracker.Clear();
     }
 }

@@ -13,11 +13,11 @@ namespace BL
     {
         private readonly UserManager<IdentityUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
-        private readonly SignInManager<Account> _signInManager;
+        private readonly SignInManager<IdentityUser> _signInManager;
         private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public UsersManager(UserManager<Account> userManager, RoleManager<IdentityRole> roleManager,
-            SignInManager<Account> signInManager,IHttpContextAccessor httpContextAccessor)
+        public UsersManager(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager,
+            SignInManager<IdentityUser> signInManager,IHttpContextAccessor httpContextAccessor)
         {
             _userManager = userManager;
             _roleManager = roleManager;
@@ -142,7 +142,7 @@ namespace BL
             if (user != null)
             {
                 
-                return user._userName; // Assuming a user can have only one role
+                return user.UserName; // Assuming a user can have only one role
             }
             else
             {
@@ -153,7 +153,6 @@ namespace BL
         public async Task<string> GetCurrentRoleAsync()
         {
             var user = await _userManager.GetUserAsync(_httpContextAccessor.HttpContext.User);
-            Console.WriteLine(user.Role);
             if (user != null)
             {
                 var roles = await _userManager.GetRolesAsync(user);

@@ -57,15 +57,8 @@ public class AccountController : Controller
         _uow.Commit();
 
         var account = await _userManager.FindByEmailAsync(model.Email);
-
-        var accountId = account.Id;
+        
         var token = await _userManager.GenerateEmailConfirmationTokenAsync(account);
-        /*var combinedToken = $"{token}:{accountId}";
-        var baseUrl = $"{Request.Scheme}://{Request.Host}";
-        var verificationPath = "/Account/confirmation"; // Update the path accordingly
-        var verificationUrl = $"{baseUrl}{verificationPath}?token={HttpUtility.UrlEncode(combinedToken)}";*/
-
-
         var verificationLink = Url.Action("Confirmation", "Account",
             new { email = account.Email, token = token }, protocol: HttpContext.Request.Scheme);
 
@@ -99,6 +92,10 @@ public class AccountController : Controller
             return View("Login", new LoginViewModel());
         }
 
+        if (await _usersesManager.GetCurrentRoleAsync() == "Guide")
+        {
+            return RedirectToAction("GuideControl", "UserFlow");
+        }
 
         return RedirectToAction("Index", "Home");
     }
@@ -142,10 +139,7 @@ public class AccountController : Controller
             if (updateResult.Succeeded)
             {
                 // Account successfully verified
-
                     return View("Confirmation");
-
-
             }
             else
             {

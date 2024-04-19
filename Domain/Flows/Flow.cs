@@ -29,7 +29,6 @@ public abstract class Flow
         _createdOn = DateTime.Now;
         _status = StatusType.Draft;
         _paused = false;
-        _flowNodes.Add(GetCurrentNode());
     }
 
     public List<FlowNode> GetFlowNodes() => _flowNodes;

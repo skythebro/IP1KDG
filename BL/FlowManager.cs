@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using DAL;
 using Domain.Flows;
 using Domain.Flows.FlowComponents;
@@ -10,7 +11,7 @@ namespace BL;
 public class FlowManager : IFlowManager
 {
     private readonly IFlowNodeRepository _repo;
-    private readonly UserManager<Account> _userManager;
+    private readonly UserManager<IdentityUser> _userManager;
     public FlowManager(IFlowNodeRepository repo)
     {
         _repo = repo;
@@ -67,17 +68,16 @@ public class FlowManager : IFlowManager
         return _repo.ReadAllNotes();
     }
 
-    public async void AddNote(string text, FlowNode flowNode, string username)
+    public void AddNote(string text, FlowNode flowNode, IdentityUser user)
     {
         DateTime now = DateTime.Now;
         DateTime nowWithoutMilliseconds = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
-        Guide guide = await _userManager.FindByNameAsync(username) as Guide;
         _repo.CreateNote(new Note()
         {
             _text = text,
             _time = nowWithoutMilliseconds,
             _flowNode = flowNode,
-            guide = guide
+            guide = (Guide)user
             
         });
     }

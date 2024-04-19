@@ -1,6 +1,7 @@
 using System.Web;
 using BL;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using UI.MVC.Models;
@@ -14,10 +15,9 @@ public class AccountController : Controller
     private readonly UnitOfWork _uow;
     private readonly IEmailSender _emailSender;
     private readonly UserManager<IdentityUser> _userManager;
-    private readonly IDataProtectionProvider _dataProtection;
     
     public AccountController(IUsersManager customUsersManager, UnitOfWork uow, IEmailSender emailSender,
-        UserManager<IdentityUser> userManager, IDataProtectionProvider dataProtection)
+        UserManager<IdentityUser> userManager)
     {
         _customUsersManager = customUsersManager;
         _uow = uow;
@@ -96,7 +96,7 @@ public class AccountController : Controller
 
         if (await _customUsersManager.GetCurrentRoleAsync() == "Guide")
         {
-            return RedirectToAction("GuideControl", "UserFlow");
+            return RedirectToAction("GuideSelect", "UserFlow");
         }
 
         return RedirectToAction("Index", "Home");

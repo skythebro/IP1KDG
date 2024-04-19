@@ -39,6 +39,10 @@ public class FlowInitializer
 
     private static void MainSeeder(FlowDbContext context)
     {
+        Flow flow = new LinearFlow("Europese verkiezingen",
+            "Deze flow stelt enkele vragen over de europese verkiezingen", "testAccount");
+        context.flowDb.Add(flow);
+        context.SaveChanges();
         // Define questions, answers, and information nodes as before
 
         // Add questions, answers, and information nodes to the context
@@ -124,6 +128,12 @@ public class FlowInitializer
         context.answerOptionDb.AddRange(question4._answerNodes);
         context.informationDb.AddRange(info, info2);
 
+        flow.AddFlowNode(info);
+        flow.AddFlowNode(info2);
+        flow.AddFlowNode(question1);
+        flow.AddFlowNode(question2);
+        flow.AddFlowNode(question3);
+        flow.AddFlowNode(question4);
         // Save changes to persist data and generate IDs
         context.SaveChanges();
         context.ChangeTracker.Clear();
@@ -140,7 +150,8 @@ public class FlowInitializer
         // Retrieve questions, answers, and information nodes from the database
         var questions = context.questionDb.Include(question => question._answerNodes).ToList();
         var informationNodes = context.informationDb.ToList();
-
+        var flows = context.flowDb.ToList();
+        
         Question question1 = questions[0];
         Question question2 = questions[1];
         Question question3 = questions[2];
@@ -170,15 +181,9 @@ public class FlowInitializer
 
         SubTheme subTheme =
             new SubTheme("Verkiezingen", "deze subtheme bevat alles te maken met verkiezingen", "Content");
-
-        Flow flow = new LinearFlow("Europese verkiezingen",
-            "Deze flow stelt enkele vragen over de europese verkiezingen", "testAccount");
-        flow.AddFlowNode(info1);
-        flow.AddFlowNode(info2);
-        flow.AddFlowNode(question1);
-        flow.AddFlowNode(question2);
-        flow.AddFlowNode(question3);
-        flow.AddFlowNode(question4);
+        
+        Flow flow = flows[0];
+        
         subTheme.AddFlow(flow);
         context.subThemeDb.Add(subTheme);
 

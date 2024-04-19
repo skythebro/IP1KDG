@@ -1,7 +1,9 @@
+using System.Security.Claims;
 using Domain.Flows;
 using Domain.Flows.FlowComponents;
 using Domain.Projects;
 using Domain.Users;
+using Microsoft.AspNetCore.Identity;
 
 namespace BL;
 
@@ -30,7 +32,7 @@ public interface IFlowManager
     Note GetNote(int id);
     IEnumerable<Note> GetAllNotes();
 
-    void AddNote(string text, FlowNode flowNode, string username);
+    void AddNote(string text, FlowNode flowNode, IdentityUser user);
     
     void ChangeNote(int id, string text);
 

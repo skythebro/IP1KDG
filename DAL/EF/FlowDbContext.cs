@@ -97,8 +97,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
             .ToTable("tblFlows")
             .HasKey(f => f._id);
         modelBuilder.Entity<Flow>()
-            .HasMany(flow => flow._flowNodes)
-            .WithOne();
+            .HasMany(flow => flow._flowNodes).WithOne(fn => fn.Flow).HasForeignKey(fn => fn.FlowId);;
         modelBuilder.Entity<Flow>()
             .HasMany(flow => flow._participants)
             .WithMany();
@@ -195,8 +194,8 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
             .HasKey(f => f._id);
         modelBuilder.Entity<Note>().Property(n => n._text).IsRequired().HasMaxLength(500);
         modelBuilder.Entity<Note>().Property(n => n._time).IsRequired();
-        modelBuilder.Entity<Note>().HasOne(n => n._flowNode).WithOne().HasForeignKey<Note>(k => k.flowNodeId);
-        modelBuilder.Entity<Note>().HasOne(n => n.guide).WithOne().HasForeignKey<Note>(k => k.guideId);
+        modelBuilder.Entity<Note>().HasOne(n => n._flowNode).WithMany().HasForeignKey(k => k.flowNodeId);
+        modelBuilder.Entity<Note>().HasOne(n => n.guide).WithMany().HasForeignKey(k => k.guideId);
 
         #endregion
         

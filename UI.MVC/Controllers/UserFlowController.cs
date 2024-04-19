@@ -19,9 +19,9 @@ public class UserFlowController : Controller
     private readonly ILogger<UserFlowController> _logger;
     private readonly IFlowManager _flowManager;
     private readonly UnitOfWork _uow;
-    private readonly UserManager<Account> _userManager;
+    private readonly UserManager<IdentityUser> _userManager;
 
-    public UserFlowController(ILogger<UserFlowController> logger, IFlowManager flowManager, UnitOfWork uow, UserManager<Account> userManager)
+    public UserFlowController(ILogger<UserFlowController> logger, IFlowManager flowManager, UnitOfWork uow, UserManager<IdentityUser> userManager)
     {
         _logger = logger;
         _flowManager = flowManager;
@@ -366,30 +366,44 @@ public class UserFlowController : Controller
 
     [HttpPost]
     [Authorize(Roles = "Guide")]
-    public IActionResult GuidePostNote(int flowId,int nodeId, string note, string flowaction)
+    public async Task<IActionResult> GuidePostNote(int flowId,int? nodeId, string note, string flowaction)
     {
+        if (nodeId == null || string.IsNullOrEmpty(note))
+        {
+            return RedirectToAction("GuideNotes", new { flowId });
+        }
+
         _uow.BeginTransaction();
-        _flowManager.AddNote(note,_flowManager.GetFlowNode(nodeId),User.Identity.Name);
+        var GuideUser = await _userManager.GetUserAsync(User);
+        _flowManager.AddNote(note,_flowManager.GetFlowNode((int)nodeId),GuideUser);
         _uow.Commit();
         return RedirectToAction("GuideControl", new { flowId, flowaction });
+
+
     }
     
     [HttpGet]
     [Authorize(Roles = "Guide")]
-    public IActionResult GuideEditNotes(int? flowId)
+    public async Task<IActionResult> GuideEditNotes(int? flowId)
     {
-        List<Note> notes = _flowManager.GetAllNotes()
+        var currentUser = await _userManager.GetUserAsync(User);
+        List<NoteViewModel> notes = _flowManager.GetAllNotes()
             .Join(_flowManager.GetAllFlowNodes(),
                 note => note.flowNodeId,
                 flowNode => flowNode._id,
                 (note, flowNode) => new { Note = note, FlowNode = flowNode })
             .Join(_flowManager.GetAllFlows(),
-                noteFlowNode => noteFlowNode.FlowNode._id,
+                noteFlowNode => noteFlowNode.FlowNode.FlowId,
                 flow => flow._id,
                 (noteFlowNode, flow) => new { NoteFlowNode = noteFlowNode, Flow = flow })
-            .Where(n => n.NoteFlowNode.Note.guide == (Guide) _userManager.FindByNameAsync(User.Identity.Name).Result
+            .Where(n => n.NoteFlowNode.Note.guide == (Guide) currentUser
                         && n.Flow._id == flowId)
-            .Select(n => n.NoteFlowNode.Note)
+            .Select(n => new NoteViewModel {
+                Note = n.NoteFlowNode.Note,
+                FlowNodeName = n.NoteFlowNode.FlowNode is Question q ? q._question :
+                    n.NoteFlowNode.FlowNode is Information i ? i._text :
+                    "Unknown"
+            })
             .ToList();
         return View(notes);
     }

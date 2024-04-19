@@ -77,7 +77,7 @@ public class AccountController : Controller
     [HttpPost]
     public async Task<ActionResult> Login(LoginViewModel lvm)
     {
-        string response = await _userManager.Login(lvm._username, lvm._password);
+        string response = await _usersesManager.Login(lvm._username, lvm._password);
         switch (response)
         {
             case "Gebruikersnaam bestaat niet":
@@ -93,7 +93,7 @@ public class AccountController : Controller
                 Console.WriteLine("Login mislukt");
                 return View(lvm);
             case "Success":
-                if (await _userManager.GetCurrentRoleAsync() == "Guide")
+                if (await _usersesManager.GetCurrentRoleAsync() == "Guide")
                 {
                     return RedirectToAction("GuideControl", "UserFlow");
                 }

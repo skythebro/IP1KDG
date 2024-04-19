@@ -1,5 +1,6 @@
 using Domain.Flows;
 using Domain.Flows.FlowComponents;
+using Domain.Projects;
 using Microsoft.EntityFrameworkCore;
 
 namespace DAL.EF;
@@ -12,6 +13,58 @@ public class FlowRepository : IFlowNodeRepository
     {
         _dbContext = context;
     }
+    
+    #region SubTheme
+
+    public SubTheme ReadSubTheme(int id)
+    {
+        return _dbContext.subThemeDb.Include(s => s.subThemeFlows).SingleOrDefault(f => f._id == id);
+    }
+
+    public IEnumerable<SubTheme> ReadAllSubThemes()
+    {
+        return _dbContext.subThemeDb.Include(s => s.subThemeFlows);
+    }
+
+    public void CreateSubTheme(SubTheme subTheme)
+    {
+        _dbContext.subThemeDb.Add(subTheme);
+        _dbContext.SaveChanges();
+    }
+
+    public void UpdateSubTheme(SubTheme subTheme)
+    {
+        _dbContext.subThemeDb.Update(subTheme);
+        _dbContext.SaveChanges();
+    }
+
+    #endregion
+
+    #region Flow
+
+    public Flow ReadFlow(int id)
+    {
+        return _dbContext.flowDb.Include(f => f._flowNodes).Include(f => f._participants).SingleOrDefault(f => f._id == id);
+    }
+
+    public IEnumerable<Flow> ReadAllFlows()
+    {
+        return _dbContext.flowDb.Include(f => f._flowNodes).Include(f => f._participants);
+    }
+
+    public void CreateFlow(Flow flow)
+    {
+        _dbContext.flowDb.Add(flow);
+        _dbContext.SaveChanges();
+    }
+
+    public void UpdateFlow(Flow flow)
+    {
+        _dbContext.flowDb.Update(flow);
+        _dbContext.SaveChanges();
+    }
+
+    #endregion
 
 
     #region IflownNode
@@ -103,7 +156,7 @@ public class FlowRepository : IFlowNodeRepository
     {
         return _dbContext.informationDb;
     }
-    
+
     public void CreateInformation(Information information)
     {
         _dbContext.informationDb.Add(information);
@@ -115,14 +168,15 @@ public class FlowRepository : IFlowNodeRepository
         _dbContext.informationDb.Update(information);
         _dbContext.SaveChanges();
     }
-    
+
     #endregion
 
     #region participation
-    
+
     public Participation ReadParticipation(int id)
     {
-        return _dbContext.participationDb.Include(p => p._participationQuestionAnswers).SingleOrDefault(i => i._id == id);
+        return _dbContext.participationDb.Include(p => p._participationQuestionAnswers)
+            .SingleOrDefault(i => i._id == id);
     }
 
     public IEnumerable<Participation> ReadAllParticipations()
@@ -141,28 +195,26 @@ public class FlowRepository : IFlowNodeRepository
         _dbContext.participationDb.Update(participation);
         _dbContext.SaveChanges();
     }
-    
+
     #endregion
-    
+
     #region ParticipationQuestionAnswer
-    
+
     public ParticipationQuestionAnswer ReadParticipationQuestionAnswer(int id)
     {
-        return _dbContext.ParticipationQuestionAnswerDb.Include(e => e.ParticipationQuestionAnswerOptions).SingleOrDefault(i => i._id == id);
-        
+        return _dbContext.ParticipationQuestionAnswerDb.Include(e => e.ParticipationQuestionAnswerOptions)
+            .SingleOrDefault(i => i._id == id);
     }
 
     public IEnumerable<ParticipationQuestionAnswer> ReadAllParticipationQuestionAnswers()
     {
         return _dbContext.ParticipationQuestionAnswerDb.Include(e => e.ParticipationQuestionAnswerOptions);
-       
     }
 
     public void CreateParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer)
     {
         _dbContext.ParticipationQuestionAnswerDb.Add(participationQuestionAnswer);
         _dbContext.SaveChanges();
-        
     }
 
     public void UpdateParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer)
@@ -170,37 +222,34 @@ public class FlowRepository : IFlowNodeRepository
         _dbContext.ParticipationQuestionAnswerDb.Update(participationQuestionAnswer);
         _dbContext.SaveChanges();
     }
-    
+
     #endregion
-    
+
     #region ParticipationQuestionAnswerOption
-    
+
     public ParticipationQuestionAnswerOption ReadParticipationQuestionAnswerOption(int id)
     {
         return _dbContext.ParticipationQuestionAnswerOptionDb.SingleOrDefault(i => i._id == id);
-        
     }
 
     public IEnumerable<ParticipationQuestionAnswerOption> ReadAllParticipationQuestionAnswerOptions()
     {
         return _dbContext.ParticipationQuestionAnswerOptionDb;
-       
     }
 
-    public void CreateParticipationQuestionAnswerOption(ParticipationQuestionAnswerOption participationQuestionAnswerOption)
+    public void CreateParticipationQuestionAnswerOption(
+        ParticipationQuestionAnswerOption participationQuestionAnswerOption)
     {
         _dbContext.ParticipationQuestionAnswerOptionDb.Add(participationQuestionAnswerOption);
         _dbContext.SaveChanges();
-        
     }
 
-    public void UpdateParticipationQuestionAnswerOption(ParticipationQuestionAnswerOption participationQuestionAnswerOption)
+    public void UpdateParticipationQuestionAnswerOption(
+        ParticipationQuestionAnswerOption participationQuestionAnswerOption)
     {
         _dbContext.ParticipationQuestionAnswerOptionDb.Update(participationQuestionAnswerOption);
         _dbContext.SaveChanges();
     }
-    
-    #endregion
 
-   
+    #endregion
 }

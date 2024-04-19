@@ -2,6 +2,8 @@ using System.Diagnostics;
 using BL;
 using Domain.Flows;
 using Domain.Flows.FlowComponents;
+using Domain.Projects;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using UI.MVC.Models;
@@ -300,6 +302,14 @@ public class UserFlowController : Controller
     public IActionResult UserInfo(string username, string email, string password)
     {
         return RedirectToAction("Index");
+    }
+
+    [HttpGet]
+    [Authorize(Roles = "Guide")]
+    public IActionResult GuideControl(int flowId)
+    {
+        SubTheme subtheme = _flowManager.GetSubTheme(1);
+        return View(subtheme);
     }
 
     public IActionResult Error()

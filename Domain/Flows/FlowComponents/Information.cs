@@ -11,6 +11,9 @@ public class Information : FlowNode
     public FlowNode? _nextNode { get; set; }
     public bool _active { get; set; }
     public int? NextNodeId { get; set; }
+    
+    public int Order { get; set; }
+
 
     public Information(string? text)
     {

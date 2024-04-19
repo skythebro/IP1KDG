@@ -13,7 +13,6 @@ public class Question : FlowNode
     public string? _question { get; set; }
     public ICollection<AnswerOption>? _answerNodes { get; set; }
 
-
     public Question(QuestionType type, string question)
     {
         SetQuestionType(type);
@@ -43,6 +42,20 @@ public class Question : FlowNode
 
     public Question()
     {
+    }
+    
+    public bool IsActive() => _active;
+    
+    public void ToggleActivation()
+    {
+        _active = !_active;
+    }
+    
+    public int GetOrder() => Order;
+    
+    public void SetOrder(int newOrder)
+    {
+        Order = newOrder;
     }
 
     public void AddAnswer(AnswerOption answerOption)

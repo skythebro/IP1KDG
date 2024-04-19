@@ -4,10 +4,13 @@ using System.Diagnostics;
 using System.Text.Json;
 using Domain.Flows;
 using Domain.Flows.FlowComponents;
+using Domain.Projects;
 using Domain.Users;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 namespace DAL.EF;
@@ -15,6 +18,8 @@ namespace DAL.EF;
 // Back to IdentityDbContext when we need to use users
 public class FlowDbContext : IdentityDbContext<IdentityUser>
 {
+    public DbSet<SubTheme> subThemeDb { get; set; }
+    public DbSet<Flow> flowDb { get; set; }
     public DbSet<FlowNode> flowNodeDb { get; set; }
     public DbSet<AnswerOption> answerOptionDb { get; set; }
     public DbSet<Question> questionDb { get; set; }
@@ -43,7 +48,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
 
     public FlowDbContext(DbContextOptions<FlowDbContext> options) : base(options)
     {
-        FlowInitializer.Initialize(this, true);
+        FlowInitializer.Initialize(this, true); 
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -74,12 +79,68 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         
         #endregion
         
+        #region SubTheme
+
+        modelBuilder.Entity<SubTheme>()
+            .ToTable("tblSubThemes")
+            .HasKey(st => st._id);
+        modelBuilder.Entity<SubTheme>().Property(f => f._name).IsRequired();
+        modelBuilder.Entity<SubTheme>().Property(f => f._description).IsRequired();
+        modelBuilder.Entity<SubTheme>().Property(f => f._content).IsRequired();
+
+        #endregion
+        
+        #region Flow
+
+        modelBuilder.Entity<Flow>()
+            .ToTable("tblFlows")
+            .HasKey(f => f._id);
+        modelBuilder.Entity<Flow>()
+            .HasMany(flow => flow._flowNodes)
+            .WithOne();
+        modelBuilder.Entity<Flow>()
+            .HasMany(flow => flow._participants)
+            .WithMany();
+        modelBuilder.Entity<Flow>().HasOne<SubTheme>().WithMany(st => st.subThemeFlows);
+        
+
+        #endregion
+        
+        #region CircularFlow
+        
+        modelBuilder.Entity<CircularFlow>().HasBaseType<Flow>()
+            .ToTable("tblCircularFlows");
+        modelBuilder.Entity<CircularFlow>().Property(f => f._name).IsRequired();
+        modelBuilder.Entity<CircularFlow>().Property(f => f._description).IsRequired();
+        modelBuilder.Entity<CircularFlow>().Property(f => f._createdOn).IsRequired();
+        modelBuilder.Entity<CircularFlow>().Property(f => f._createdBy).IsRequired();
+        modelBuilder.Entity<CircularFlow>().Property(f => f._status).IsRequired();
+        modelBuilder.Entity<CircularFlow>().Property(f => f._paused).IsRequired();
+        
+
+        #endregion
+        
+        #region LinearFlow
+        modelBuilder.Entity<LinearFlow>().HasBaseType<Flow>()
+            .ToTable("tblLinearFlows");
+        modelBuilder.Entity<LinearFlow>().Property(f => f._name).IsRequired();
+        modelBuilder.Entity<LinearFlow>().Property(f => f._description).IsRequired();
+        modelBuilder.Entity<LinearFlow>().Property(f => f._createdOn).IsRequired();
+        modelBuilder.Entity<LinearFlow>().Property(f => f._createdBy).IsRequired();
+        modelBuilder.Entity<LinearFlow>().Property(f => f._status).IsRequired();
+        modelBuilder.Entity<LinearFlow>().Property(f => f._paused).IsRequired();
+       
+        
+
+        #endregion
+        
         #region IflowNode
 
         modelBuilder.Entity<FlowNode>()
             .ToTable("tblFlowNodes")
             .HasKey(f => f._id);
         modelBuilder.Entity<FlowNode>().Property(f => f._active).IsRequired();
+        modelBuilder.Entity<FlowNode>().Property(f => f.Order);
 
         #endregion
 
@@ -167,6 +228,6 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         modelBuilder.Entity<ParticipationQuestionAnswerOption>().HasKey(pqao => pqao._id);
         
         #endregion
-
+        
     }
 }

@@ -1,6 +1,9 @@
 using Castle.Core.Logging;
 using Domain.Flows;
 using Domain.Flows.FlowComponents;
+using Domain.Projects;
+using Domain.Users;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Org.BouncyCastle.Pqc.Crypto.Lms;
 
@@ -32,7 +35,6 @@ public class FlowInitializer
     private static void Seed(FlowDbContext context)
     {
         MainSeeder(context);
-        SetNextNodes(context);
     }
 
     private static void MainSeeder(FlowDbContext context)
@@ -46,6 +48,7 @@ public class FlowInitializer
             _question = "Met welke uitspraken gaat u akkoord?",
             _type = QuestionType.MultipleChoice,
             _answerNodes = new List<AnswerOption>(),
+            Order = 2,
         };
 
         Question question2 = new Question
@@ -54,6 +57,7 @@ public class FlowInitializer
             _question = "Op welke partij zal u hoogstwaarschijnlijk stemmen?",
             _type = QuestionType.SingleChoice,
             _answerNodes = new List<AnswerOption>(),
+            Order = 3,
         };
 
         Question question3 = new Question
@@ -61,20 +65,23 @@ public class FlowInitializer
             _active = false,
             _question = "Wat vindt u van de huidige politieke situatie in Antwerpen?",
             _type = QuestionType.Open,
-            _answerNodes = new List<AnswerOption>()
+            _answerNodes = new List<AnswerOption>(),
+            Order = 4,
         };
         Question question4 = new Question
         {
             _active = false,
             _question = "Bent u tevreden met de huidige politieke situatie in Antwerpen?",
             _type = QuestionType.Range,
-            _answerNodes = new List<AnswerOption>()
+            _answerNodes = new List<AnswerOption>(),
+            Order = 5,
         };
         Information info = new Information
         {
             _active = false,
             _text =
-                "De lokale verkiezingen komen er aan! \n                 Om je te helpen om een keuze te maken,  \n                 en een algemeen beeld te krijgen over de mening van de gemiddelde Antwerpenaar,  \n                hebben wij deze vragenlijst opgesteld.  \n                 Deze vragenlijst is volledig anoniem en zal ongeveer 5 minuten van je tijd in beslag nemen.  \n                 Alvast bedankt voor je medewerking!"
+                "De lokale verkiezingen komen er aan! \n                 Om je te helpen om een keuze te maken,  \n                 en een algemeen beeld te krijgen over de mening van de gemiddelde Antwerpenaar,  \n                hebben wij deze vragenlijst opgesteld.  \n                 Deze vragenlijst is volledig anoniem en zal ongeveer 5 minuten van je tijd in beslag nemen.  \n                 Alvast bedankt voor je medewerking!",
+            Order = 1,
         };
 
         Information info2 = new Information
@@ -109,7 +116,7 @@ public class FlowInitializer
         question3.AddAnswer(empty);
         question4.AddAnswer(maxValue);
         question4.AddAnswer(minValue);
-        
+
         context.questionDb.AddRange(question1, question2, question3, question4);
         context.answerOptionDb.AddRange(question1._answerNodes);
         context.answerOptionDb.AddRange(question2._answerNodes);
@@ -140,30 +147,42 @@ public class FlowInitializer
         Question question4 = questions[3];
         Information info1 = informationNodes[0];
         Information info2 = informationNodes[1];
-        
-        
+
+
         foreach (var question1AnswerNode in question1._answerNodes)
         {
             question1AnswerNode.SetNextNode(question2);
         }
+
         question1._answerNodes.First().SetNextNode(question4);
         foreach (var question2AnswerNode in question2._answerNodes)
         {
             question2AnswerNode.SetNextNode(question3);
         }
-        
+
         foreach (var question3AnswerNode in question3._answerNodes)
         {
             question3AnswerNode.SetNextNode(question4);
         }
-        
+
         info1._nextNode = question1;
         info2._nextNode = question1;
-        
-        
-        
-        
-        context.SaveChanges();
-    }
 
+        SubTheme subTheme =
+            new SubTheme("Verkiezingen", "deze subtheme bevat alles te maken met verkiezingen", "Content");
+
+        Flow flow = new LinearFlow("Europese verkiezingen",
+            "Deze flow stelt enkele vragen over de europese verkiezingen", "testAccount");
+        flow.AddFlowNode(info1);
+        flow.AddFlowNode(info2);
+        flow.AddFlowNode(question1);
+        flow.AddFlowNode(question2);
+        flow.AddFlowNode(question3);
+        flow.AddFlowNode(question4);
+        subTheme.AddFlow(flow);
+        context.subThemeDb.Add(subTheme);
+
+        context.SaveChanges();
+        context.ChangeTracker.Clear();
+    }
 }

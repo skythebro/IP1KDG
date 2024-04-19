@@ -1,6 +1,6 @@
-// Define a function to handle the search functionality
+
 function searchFlows() {
-    // Get the search input element
+
     const searchInput = document.getElementById('searchInput');
 
     if (!searchInput) {
@@ -8,18 +8,18 @@ function searchFlows() {
         return;
     }
 
-    // Get all rows of the table
+
     const rows = document.querySelectorAll('table tbody tr');
 
-    // Convert the NodeList to an array for easier manipulation
+
     const rowsArray = Array.from(rows);
 
-    // Get the search query
+
     const searchQuery = (searchInput as HTMLInputElement).value.toLowerCase();
 
-    // Loop through each row
+
     rowsArray.forEach(row => {
-        // Get the flow name cell content
+
         const cell = row.querySelector('td:nth-child(1)');
         if (!cell) {
             console.error('Cell not found');
@@ -27,24 +27,15 @@ function searchFlows() {
         }
 
         const flowName = cell.textContent?.toLowerCase() || '';
-
-        // Check if the flow name contains the search query
+        
         if (flowName.includes(searchQuery)) {
             // If it matches, display the row
             (row as HTMLElement).style.display = '';
         } else {
-            // If it doesn't match, hide the row
+
             (row as HTMLElement).style.display = 'none';
         }
     });
-}
-
-// Add event listener to the search button
-const searchButton = document.getElementById('searchButton');
-if (searchButton) {
-    searchButton.addEventListener('click', searchFlows);
-} else {
-    console.error('searchButton not found');
 }
 
 // Add event listener to the search input for real-time filtering
@@ -54,3 +45,35 @@ if (searchInput) {
 } else {
     console.error('searchInput not found');
 }
+
+function deleteSubtheme(subthemeId: string) {
+    const confirmDelete = confirm('Are you sure you want to delete this subtheme?');
+
+    if (confirmDelete) {
+        fetch(`/api/subtheme/${subthemeId}`, {
+            method: 'DELETE'
+        })
+            .then(response => {
+                if (response.ok) {
+                    window.location.reload();
+                } else {
+                    alert('Failed to delete subtheme');
+                }
+            })
+            .catch(error => {
+                console.error('Failed to delete subtheme', error);
+                alert('Failed to delete subtheme');
+            });
+    }
+}
+function editSubtheme(subthemeId: string) {
+    window.location.href = `/Subtheme/Edit/${subthemeId}`;
+}
+
+const createSubthemeButton = document.getElementById('createSubthemeButton');
+
+
+createSubthemeButton?.addEventListener('click', () => {
+
+    window.location.href = '/Subtheme/Create';
+});

@@ -71,12 +71,13 @@ public class FlowManager : IFlowManager
     {
         DateTime now = DateTime.Now;
         DateTime nowWithoutMilliseconds = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
+        Guide guide = await _userManager.FindByNameAsync(username) as Guide;
         _repo.CreateNote(new Note()
         {
             _text = text,
             _time = nowWithoutMilliseconds,
             _flowNode = flowNode,
-            guide = (Guide)(await _userManager.FindByNameAsync(username))!
+            guide = guide
             
         });
     }

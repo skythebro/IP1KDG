@@ -1,31 +1,26 @@
 using System.Web;
 using BL;
-using Domain.Users;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using UI.MVC.Models;
 
 namespace UI.MVC.Controllers;
 
 public class AccountController : Controller
 {
-
     private readonly IUsersManager _usersesManager;
     private readonly UnitOfWork _uow;
     private readonly IEmailSender _emailSender;
-    private readonly UserManager<Account> _userManager;
-    private readonly IDataProtectionProvider _dataProtection;
-    
-    public AccountController(IUsersManager usersesManager, UnitOfWork uow, IEmailSender emailSender, UserManager<Account> userManager, IDataProtectionProvider dataProtection)
+    private readonly UserManager<IdentityUser> _userManager;
+
+    public AccountController(IUsersManager usersesManager, UnitOfWork uow, IEmailSender emailSender,
+        UserManager<IdentityUser> userManager)
     {
         _usersesManager = usersesManager;
         _uow = uow;
         _emailSender = emailSender;
         _userManager = userManager;
-        _dataProtection = dataProtection;
     }
 
     public IActionResult Register()
@@ -41,23 +36,42 @@ public class AccountController : Controller
             return View(model);
         }
 
+        var userByEmail = await _userManager.FindByEmailAsync(model.Email);
+        var userByUsername = await _userManager.FindByNameAsync(model.UserName);
+
+        if (userByUsername != null)
+        {
+            TempData["Errormessage"] = "Username already exists";
+            return View("Register", new RegisterViewModel());
+        }
+
+        if (userByEmail != null)
+        {
+            TempData["Errormessage"] = "Email already exists";
+            return View("Register", new RegisterViewModel());
+        }
+
         _uow.BeginTransaction();
-        await _usersesManager.RegisterUser(model._userName, model._password,
-            model._email, model._role);
+        await _usersesManager.RegisterUser(model.UserName, model.Password,
+            model.Email, model.Role);
         _uow.Commit();
 
-        var account = await _userManager.FindByEmailAsync(model._email);
-        
+        var account = await _userManager.FindByEmailAsync(model.Email);
+
         var accountId = account.Id;
         var token = await _userManager.GenerateEmailConfirmationTokenAsync(account);
-        var combinedToken = $"{token}:{accountId}";
+        /*var combinedToken = $"{token}:{accountId}";
         var baseUrl = $"{Request.Scheme}://{Request.Host}";
         var verificationPath = "/Account/confirmation"; // Update the path accordingly
-        var verificationUrl = $"{baseUrl}{verificationPath}?token={HttpUtility.UrlEncode(combinedToken)}";
+        var verificationUrl = $"{baseUrl}{verificationPath}?token={HttpUtility.UrlEncode(combinedToken)}";*/
 
-        
-        await _emailSender.SendEmailAsync(model._email, "Verify email",$"Please verify your email {verificationUrl}");
-        
+
+        var verificationLink = Url.Action("Confirmation", "Account",
+            new { email = account.Email, token = token }, protocol: HttpContext.Request.Scheme);
+
+        await _emailSender.SendEmailAsync(model.Email, "Verify email",
+            $"Please verify your email <a href='{verificationLink}'>link</a>");
+
         return RedirectToAction("EmailVerification", "Account");
     }
 
@@ -77,81 +91,61 @@ public class AccountController : Controller
     [HttpPost]
     public async Task<ActionResult> Login(LoginViewModel lvm)
     {
-        string response = await _usersesManager.Login(lvm._username, lvm._password);
-        switch (response)
+        var result = await _usersesManager.Login(lvm.Inlog, lvm.Password);
+
+        if (result != "")
         {
-            case "Gebruikersnaam bestaat niet":
-                ModelState.AddModelError("", "Gebruikersnaam bestaat niet.");
-                Console.WriteLine("Gebruikersnaam bestaat niet");
-                return View(lvm);
-            case "Foutief wachtwoord":
-                ModelState.AddModelError("", "Foutief wachtwoord.");
-                Console.WriteLine("Foutief wachtwoord");
-                return View(lvm);
-            case "Login mislukt":
-                ModelState.AddModelError("", "Login mislukt.");
-                Console.WriteLine("Login mislukt");
-                return View(lvm);
-            case "Success":
-                if (await _usersesManager.GetCurrentRoleAsync() == "Guide")
-                {
-                    return RedirectToAction("GuideControl", "UserFlow");
-                }
-                return RedirectToAction("Index", "Home");
+            TempData["Errormessage"] = result;
+            return View("Login", new LoginViewModel());
         }
-        
-        return View(lvm);
-        
+
+
+        return RedirectToAction("Index", "Home");
     }
 
     public IActionResult EmailVerification()
     {
         return View();
     }
-    
+
     public IActionResult Confirmation()
     {
         return View();
     }
 
     [HttpGet]
-    public async Task<IActionResult> Confirmation(string token)
+    public async Task<IActionResult> Confirmation(string email, string token)
     {
-        if (string.IsNullOrEmpty(token))
+        if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(token))
         {
-            // Handle invalid or missing token
-            return BadRequest("Invalid verification token");
+            // Handle invalid or missing email or token
+            return BadRequest("Invalid email or verification token");
         }
 
-        var parts = token.Split(':');
-        if (parts.Length != 2)
-        {
-            // Handle invalid token format
-            return BadRequest("Invalid verification token format");
-        }
-
-        var verificationToken = parts[0];
-        var userId = parts[1];
-
-// Find the user using the extracted user ID
-        var user = await _userManager.FindByIdAsync(userId);
+        // Find the user using the email address
+        var user = await _userManager.FindByEmailAsync(email);
         if (user == null)
         {
             // Handle user not found
             return NotFound("User not found");
         }
 
-// Verify the user's email address using the token
-        var result = await _userManager.ConfirmEmailAsync(user, verificationToken);
+        // Verify the user's email address using the token
+        var result = await _userManager.ConfirmEmailAsync(user, token);
         if (result.Succeeded)
         {
             // Update account status
-            user._verified = true;
+            _uow.BeginTransaction();
             var updateResult = await _userManager.UpdateAsync(user);
+            _uow.Commit();
+
             if (updateResult.Succeeded)
             {
                 // Account successfully verified
-                return RedirectToAction("Index", "UserFlow");
+
+                    return View("Confirmation");
+
+
             }
             else
             {
@@ -166,7 +160,8 @@ public class AccountController : Controller
         }
     }
 
-    public IActionResult ForgotPassword()
+
+public IActionResult ForgotPassword()
     {
         return View();
     }
@@ -177,13 +172,15 @@ public class AccountController : Controller
         var user = await _userManager.FindByEmailAsync(email);
         if (user == null)
         {
-            return BadRequest("User doesn't exist");
+            TempData["Errormessage"] = "Email is not connected to an account";
+            return View("ForgotPassword");
         }
 
         var token = await _userManager.GeneratePasswordResetTokenAsync(user);
-        var link = Url.Action("ResetPassword", "Account", new {token, email = user.Email}, Request.Scheme);
+        var link = Url.Action("ResetPassword", "Account", new { token, email = user.Email }, Request.Scheme);
 
-        await _emailSender.SendEmailAsync(user._email, "Reset jouw wachtwoord", link);
+        await _emailSender.SendEmailAsync(user.Email!, "Reset jouw wachtwoord",
+            $"Klik op de <a href='{link}'>link</a> om je wachtwoord te resetten");
 
         return RedirectToAction("Login");
     }
@@ -204,16 +201,16 @@ public class AccountController : Controller
             return BadRequest("User doesn't exist");
         }
 
-        user._password = model.Password;
-        
-        
+        _uow.BeginTransaction();
         var result = await _userManager.ResetPasswordAsync(user, model.Token, model.Password);
+        _uow.Commit();
+
         if (!result.Succeeded)
         {
             return BadRequest("Failed to reset password");
         }
-        
-        
+
+
         return RedirectToAction("ResetPwdConfirmation");
     }
 
@@ -221,5 +218,4 @@ public class AccountController : Controller
     {
         return View();
     }
-
 }

@@ -33,7 +33,7 @@ builder.Services.AddScoped<IFlowManager,FlowManager>();*/
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 
-builder.Services.AddIdentity<Account, IdentityRole>()
+builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<FlowDbContext>()
     .AddDefaultTokenProviders();
 builder.Services.AddScoped<IUsersManager, UsersManager>();

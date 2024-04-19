@@ -1,11 +1,8 @@
-﻿namespace Domain.Users;
+﻿using Microsoft.AspNetCore.Identity;
 
-public class PlatformManager : Account
+namespace Domain.Users;
+
+public class PlatformManager : IdentityUser
 {
     public PlatformManager(){}
-    
-    
-    public PlatformManager(string userName, string password, string email, bool verified, string role) : base(userName, password, email, verified, role)
-    {
-    }
 }

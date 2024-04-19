@@ -3,7 +3,9 @@ using BL;
 using Domain.Flows;
 using Domain.Flows.FlowComponents;
 using Domain.Projects;
+using Domain.Users;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using UI.MVC.Models;
@@ -17,12 +19,14 @@ public class UserFlowController : Controller
     private readonly ILogger<UserFlowController> _logger;
     private readonly IFlowManager _flowManager;
     private readonly UnitOfWork _uow;
+    private readonly UserManager<Account> _userManager;
 
-    public UserFlowController(ILogger<UserFlowController> logger, IFlowManager flowManager, UnitOfWork uow)
+    public UserFlowController(ILogger<UserFlowController> logger, IFlowManager flowManager, UnitOfWork uow, UserManager<Account> userManager)
     {
         _logger = logger;
         _flowManager = flowManager;
         _uow = uow;
+        _userManager = userManager;
     }
 
     private IFlowViewModel CreateViewModel(int? id, Participation participation)
@@ -155,21 +159,19 @@ public class UserFlowController : Controller
             // Create and save the ParticipationQuestionAnswerOption
             var option = CreateParticipationQuestionAnswerOption(answerOptionId, participationQuestionAnswer._id);
             SaveParticipationQuestionAnswerOption(option);
-
-            
         }
         else
         {
             // Create a new ParticipationQuestionAnswer for the the other question types
             var participationQuestionAnswer = CreateParticipationQuestionAnswer(participationId, nodeId);
-            
+
             // Save the ParticipationQuestionAnswer
             SaveParticipationQuestionAnswer(participationQuestionAnswer);
             // Create and save the ParticipationQuestionAnswerOption
             var option = CreateParticipationQuestionAnswerOption(answerOptionId, participationQuestionAnswer._id);
             SaveParticipationQuestionAnswerOption(option);
         }
-        
+
         // create the view model for the next node
         var viewModel = CreateViewModel(_flowManager.GetAnswerOption(answerOptionId).NextNodeId,
             _flowManager.GetParticipation(participationId));
@@ -306,10 +308,100 @@ public class UserFlowController : Controller
 
     [HttpGet]
     [Authorize(Roles = "Guide")]
-    public IActionResult GuideControl(int flowId)
+    public IActionResult GuideSelect(int subthemeId)
     {
-        SubTheme subtheme = _flowManager.GetSubTheme(1);
+        subthemeId = 1;
+        //todo: niet hard coded maken, haal alle flows op die de guide mag starten
+        SubTheme subtheme = _flowManager.GetSubTheme((int)subthemeId);
         return View(subtheme);
+    }
+
+    [HttpGet]
+    [Authorize(Roles = "Guide")]
+    public IActionResult GuideNotes(int flowId)
+    {
+        Flow flow = _flowManager.GetFlow(flowId);
+        return View(flow);
+    }
+
+    [HttpGet]
+    [Authorize(Roles = "Guide")]
+    public IActionResult GuideControl(int? flowId, string flowaction)
+    {
+        Flow flow;
+        if (flowId != null)
+        {
+            Console.WriteLine("running control");
+            flow = _flowManager.GetFlow((int)flowId);
+            switch (flowaction)
+            {
+                case "start":
+                    flow.SetStatus(StatusType.Active);
+                    break;
+                case "pause":
+                    flow.TogglePaused();
+                    break;
+                case "stop":
+                    flow.SetStatus(StatusType.Inactive);
+                    _uow.BeginTransaction();
+                    _flowManager.ChangeFlow(flow);
+                    _uow.Commit();
+                    return RedirectToAction("GuideSelect");
+                case "nothing":
+                    return View(flow);
+                default:
+                    return NotFound();
+            }
+            _uow.BeginTransaction();
+            _flowManager.ChangeFlow(flow);
+            _uow.Commit();
+        }
+        else
+        {
+            return NotFound();
+        }
+        return View(flow);
+    }
+
+
+    [HttpPost]
+    [Authorize(Roles = "Guide")]
+    public IActionResult GuidePostNote(int flowId,int nodeId, string note, string flowaction)
+    {
+        _uow.BeginTransaction();
+        _flowManager.AddNote(note,_flowManager.GetFlowNode(nodeId),User.Identity.Name);
+        _uow.Commit();
+        return RedirectToAction("GuideControl", new { flowId, flowaction });
+    }
+    
+    [HttpGet]
+    [Authorize(Roles = "Guide")]
+    public IActionResult GuideEditNotes(int? flowId)
+    {
+        List<Note> notes = _flowManager.GetAllNotes()
+            .Join(_flowManager.GetAllFlowNodes(),
+                note => note.flowNodeId,
+                flowNode => flowNode._id,
+                (note, flowNode) => new { Note = note, FlowNode = flowNode })
+            .Join(_flowManager.GetAllFlows(),
+                noteFlowNode => noteFlowNode.FlowNode._id,
+                flow => flow._id,
+                (noteFlowNode, flow) => new { NoteFlowNode = noteFlowNode, Flow = flow })
+            .Where(n => n.NoteFlowNode.Note.guide == (Guide) _userManager.FindByNameAsync(User.Identity.Name).Result
+                        && n.Flow._id == flowId)
+            .Select(n => n.NoteFlowNode.Note)
+            .ToList();
+        return View(notes);
+    }
+    
+    [HttpPost]
+    [Authorize(Roles = "Guide")]
+    public IActionResult GuideEditNote(int noteId, string note)
+    {
+        _uow.BeginTransaction();
+        _flowManager.ChangeNote(noteId, note);
+        _uow.Commit();
+        return RedirectToAction("GuideSelect");
     }
 
     public IActionResult Error()

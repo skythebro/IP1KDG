@@ -53,7 +53,7 @@ using (var scope = app.Services.CreateScope())
 {
     var userManager = scope.ServiceProvider.GetRequiredService<IUsersManager>();
     
-    var result = await userManager.RegisterUser("Guide123", "Guide@123", "Guide123@example.com", "Guide", true);
+    var result = await userManager.RegisterUser("Guide123", "Guide@123", "Guide123@example.com", "Guide", true, true);
     if (!result)
     {
         throw new Exception("Failed to create default user");

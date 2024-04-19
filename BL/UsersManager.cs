@@ -25,7 +25,7 @@ namespace BL
             _httpContextAccessor = httpContextAccessor;
         }
         
-        public async Task<bool> RegisterUser(string userName, string password, string email, string role, bool seeding = false)
+        public async Task<bool> RegisterUser(string userName, string password, string email, string role, bool seeding = false, bool autoVerify = false)
         {
             var userExist = await _userManager.FindByNameAsync(email);
             if (userExist != null)
@@ -42,7 +42,7 @@ namespace BL
                         Email = email,
                         UserName = userName,
                         SecurityStamp = Guid.NewGuid().ToString(),
-                        EmailConfirmed = false,
+                        EmailConfirmed = autoVerify,
                         PhoneNumberConfirmed = true
                     };
                     break;
@@ -53,7 +53,7 @@ namespace BL
                         Email = email,
                         UserName = userName,
                         SecurityStamp = Guid.NewGuid().ToString(),
-                        EmailConfirmed = false,
+                        EmailConfirmed = autoVerify,
                         PhoneNumberConfirmed = true
                     };
                     break;
@@ -63,7 +63,7 @@ namespace BL
                         Email = email,
                         UserName = userName,
                         SecurityStamp = Guid.NewGuid().ToString(),
-                        EmailConfirmed = false,
+                        EmailConfirmed = autoVerify,
                         PhoneNumberConfirmed = true
                     };
                     break;
@@ -73,7 +73,7 @@ namespace BL
                         Email = email,
                         UserName = userName,
                         SecurityStamp = Guid.NewGuid().ToString(),
-                        EmailConfirmed = false,
+                        EmailConfirmed = autoVerify,
                         PhoneNumberConfirmed = true
                     };
                     break;

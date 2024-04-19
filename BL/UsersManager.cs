@@ -2,8 +2,6 @@ using Domain.Users;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authentication;
 using System;
-using System.Net;
-using System.Net.Mail;
 using System.Security.Policy;
 using System.Threading.Tasks;
 using DAL;
@@ -123,7 +121,6 @@ namespace BL
 
         public async Task<string> Login(string username, string password)
         {
-            String result;
             var user = await _userManager.FindByNameAsync(username);
             
             if (user == null)

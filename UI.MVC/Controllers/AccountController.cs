@@ -142,5 +142,60 @@ public class AccountController: Controller
         }
     }
 
-    
+    public IActionResult ForgotPassword()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> ForgotPassword(string email)
+    {
+        var user = await _userManager.FindByEmailAsync(email);
+        if (user == null)
+        {
+            return BadRequest("User doesn't exist");
+        }
+
+        var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+        var link = Url.Action("ResetPassword", "Account", new {token, email = user.Email}, Request.Scheme);
+
+        await _emailSender.SendEmailAsync(user._email, "Reset jouw wachtwoord", link);
+
+        return RedirectToAction("Login");
+    }
+
+    public IActionResult ResetPassword(string email, string token)
+    {
+        var model = new ResetPwdViewModel { Token = token, Email = email };
+        return View(model);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> ResetPassword(ResetPwdViewModel model)
+    {
+        var user = await _userManager.FindByEmailAsync(model.Email);
+
+        if (user == null)
+        {
+            return BadRequest("User doesn't exist");
+        }
+
+        user._password = model.Password;
+        
+        
+        var result = await _userManager.ResetPasswordAsync(user, model.Token, model.Password);
+        if (!result.Succeeded)
+        {
+            return BadRequest("Failed to reset password");
+        }
+        
+        
+        return RedirectToAction("ResetPwdConfirmation");
+    }
+
+    public IActionResult ResetPwdConfirmation()
+    {
+        return View();
+    }
+
 }

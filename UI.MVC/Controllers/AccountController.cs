@@ -10,7 +10,7 @@ using UI.MVC.Models;
 
 namespace UI.MVC.Controllers;
 
-public class AccountController: Controller
+public class AccountController : Controller
 {
 
     private readonly IUsersManager _usersesManager;
@@ -27,12 +27,12 @@ public class AccountController: Controller
         _userManager = userManager;
         _dataProtection = dataProtection;
     }
-    
+
     public IActionResult Register()
     {
         return View();
     }
-    
+
     [HttpPost]
     public async Task<ActionResult> Register(RegisterViewModel model)
     {
@@ -40,6 +40,7 @@ public class AccountController: Controller
         {
             return View(model);
         }
+
         _uow.BeginTransaction();
         await _usersesManager.RegisterUser(model._userName, model._password,
             model._email, model._role);
@@ -71,13 +72,36 @@ public class AccountController: Controller
     {
         return View();
     }
-    
-    
+
+
     [HttpPost]
     public async Task<ActionResult> Login(LoginViewModel lvm)
     {
-        await _usersesManager.Login(lvm._username, lvm._password);
-        return RedirectToAction("Index", "Home");
+        string response = await _usersesManager.Login(lvm._username, lvm._password);
+        switch (response)
+        {
+            case "Gebruikersnaam bestaat niet":
+                ModelState.AddModelError("", "Gebruikersnaam bestaat niet.");
+                Console.WriteLine("Gebruikersnaam bestaat niet");
+                return View(lvm);
+            case "Foutief wachtwoord":
+                ModelState.AddModelError("", "Foutief wachtwoord.");
+                Console.WriteLine("Foutief wachtwoord");
+                return View(lvm);
+            case "Login mislukt":
+                ModelState.AddModelError("", "Login mislukt.");
+                Console.WriteLine("Login mislukt");
+                return View(lvm);
+            case "Success":
+                if (await _usersesManager.GetCurrentRoleAsync() == "Guide")
+                {
+                    return RedirectToAction("GuideControl", "UserFlow");
+                }
+                return RedirectToAction("Index", "Home");
+        }
+        
+        return View(lvm);
+        
     }
 
     public IActionResult EmailVerification()

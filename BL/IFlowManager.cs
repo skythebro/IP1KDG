@@ -1,10 +1,29 @@
 using Domain.Flows;
 using Domain.Flows.FlowComponents;
+using Domain.Projects;
 
 namespace BL;
 
 public interface IFlowManager
 {
+    #region SubTheme
+    
+    public SubTheme GetSubTheme(int id);
+    public IEnumerable<SubTheme> GetAllSubThemes();
+    public void AddSubTheme(SubTheme subTheme);
+    public void ChangeSubTheme(SubTheme subTheme);
+
+    #endregion
+    
+    #region Flow
+    
+    public Flow GetFlow(int id);
+    public IEnumerable<Flow> GetAllFlows();
+    public void AddFlow(Flow flow);
+    public void ChangeFlow(Flow flow);
+
+    #endregion
+    
     #region Question
 
     Question GetQuestion(int id);

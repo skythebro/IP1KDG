@@ -1,10 +1,29 @@
 using Domain.Flows;
 using Domain.Flows.FlowComponents;
+using Domain.Projects;
 
 namespace DAL;
 
 public interface IFlowNodeRepository
 {
+    #region SubTheme
+    
+    public SubTheme ReadSubTheme(int id);
+    public IEnumerable<SubTheme> ReadAllSubThemes();
+    public void CreateSubTheme(SubTheme subTheme);
+    public void UpdateSubTheme(SubTheme subTheme);
+
+    #endregion
+    
+    #region Flow
+    
+    public Flow ReadFlow(int id);
+    public IEnumerable<Flow> ReadAllFlows();
+    public void CreateFlow(Flow flow);
+    public void UpdateFlow(Flow flow);
+
+    #endregion
+    
     #region IFlowNode
     
     public FlowNode ReadFlowNode(int id);

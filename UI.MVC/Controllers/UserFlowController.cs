@@ -306,7 +306,7 @@ public class UserFlowController : Controller
 
     [HttpGet]
     [Authorize(Roles = "Guide")]
-    public IActionResult GuideControl()
+    public IActionResult GuideControl(int flowId)
     {
         SubTheme subtheme = _flowManager.GetSubTheme(1);
         return View(subtheme);

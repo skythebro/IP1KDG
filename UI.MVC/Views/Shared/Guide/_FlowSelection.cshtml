@@ -12,7 +12,7 @@
             {
                 @foreach (var flow in Model.GetSubThemeFlows())
                 {
-                    <option value="@flow._id">@flow._name</option>
+                    <option name="flowId" value="@flow._id">@flow._name</option>
                 }
             }
 

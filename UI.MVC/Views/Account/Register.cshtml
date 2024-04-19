@@ -8,31 +8,40 @@
     <form asp-controller="Account" asp-action="Register" method="post">
         <h1 class="fw-bolder" style="font-size: 150%">Nieuwe gebruiker</h1>
         <div class="form-group">
-            <label for="username" asp-for="_userName">Gebruikersnaam</label>
-            <input type="text" class="form-control" id="username" asp-for="_userName">
-            <span asp-validation-for="_userName"></span>
+            <label for="username" asp-for="UserName">Gebruikersnaam</label>
+            <input type="text" class="form-control" id="username" asp-for="UserName">
+            <span asp-validation-for="UserName" class="text-danger"></span>
         </div>
         <div class="form-group">
-            <label for="email" asp-for="_email">E-mail</label>
-            <input type="email" class="form-control" id="email"asp-for="_email">
-            <span asp-validation-for="_email"></span>
+            <label for="email" asp-for="Email">E-mail</label>
+            <input type="email" class="form-control" id="email"asp-for="Email">
+            <span asp-validation-for="Email" class="text-danger d-block"></span>
             <small id="emailHelp" class="form-text text-muted">Uw email wordt verwerkt volgens onze <a asp-area="" asp-controller="Home" asp-action="Privacy">privacy policy</a></small>
         </div>
         <div class="form-group">
-            <label for="password" asp-for="_password">Password</label>
-            <input type="password" class="form-control" id="password" asp-for="_password">
-            <span asp-validation-for="_password"></span>
+            <label for="password" asp-for="Password">Wachtwoord</label>
+            <input type="password" class="form-control" id="password" asp-for="Password">
+            <span asp-validation-for="Password" class="text-danger"></span>
         </div>
-        <!-- TODO: Dit verwijderen na dat elke rol apart kan gemaakt worden --> 
         <div class="form-group">
-            <label for="role" asp-for="_role">Role</label>
-            <select class="form-control" id="role" asp-for="_role">
+            <label for="ConfirmPassword" asp-for="ConfirmPassword">Confirmeer wachtwoord</label>
+            <input type="password" class="form-control" id="ConfirmPassword" asp-for="ConfirmPassword">
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+        <!-- TODO: Dit verwijderen na dat elke rol apart kan gemaakt worden -->
+        <div class="form-group">
+            <label for="role" asp-for="Role">Role</label>
+            <select class="form-control" id="role" asp-for="Role">
                 <option value="User">User</option>
                 <option value="Manager">Manager</option>
                 <option value="PlatformManager">Platform Manager</option>
                 <option value="Guide">Guide</option>
             </select>
         </div>
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="text-danger">@TempData["ErrorMessage"]</div>
+        }
         <button type="submit" class="btn btn-primary my-3">Maak uw account aan!</button>
     </form>
 </div>

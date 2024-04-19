@@ -5,6 +5,7 @@ using System.Text.Json;
 using Domain.Flows;
 using Domain.Flows.FlowComponents;
 using Domain.Users;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -12,7 +13,7 @@ using Microsoft.Extensions.Logging;
 namespace DAL.EF;
 
 // Back to IdentityDbContext when we need to use users
-public class FlowDbContext : IdentityDbContext<Account>
+public class FlowDbContext : IdentityDbContext<IdentityUser>
 {
     public DbSet<FlowNode> flowNodeDb { get; set; }
     public DbSet<AnswerOption> answerOptionDb { get; set; }
@@ -21,7 +22,6 @@ public class FlowDbContext : IdentityDbContext<Account>
     public DbSet<ParticipationQuestionAnswer> ParticipationQuestionAnswerDb { get; set; }
     public DbSet<ParticipationQuestionAnswerOption> ParticipationQuestionAnswerOptionDb { get; set; }
     public DbSet<Information> informationDb { get; set; }
-    public DbSet<Account> Accounts { get; set; }
     public DbSet<Guide> Guides { get; set; }
     public DbSet<Manager> Managers { get; set; }
     public DbSet<PlatformManager> PlatformManagers { get; set; }
@@ -52,16 +52,16 @@ public class FlowDbContext : IdentityDbContext<Account>
 
         #region Accounts
 
-        modelBuilder.Entity<Account>(entity =>
+        modelBuilder.Entity<IdentityUser>(entity =>
         {
             entity.HasKey(a => a.Id);
-            entity.HasIndex(a => a._email);
+            entity.HasIndex(a => a.Email);
         });
 
-        modelBuilder.Entity<Guide>(entity => { entity.HasBaseType<Account>(); });
-        modelBuilder.Entity<Manager>(entity => { entity.HasBaseType<Account>(); });
-        modelBuilder.Entity<PlatformManager>(entity => { entity.HasBaseType<Account>(); });
-        modelBuilder.Entity<User>(entity => { entity.HasBaseType<Account>(); });
+        modelBuilder.Entity<Guide>(entity => { entity.HasBaseType<IdentityUser>(); });
+        modelBuilder.Entity<Manager>(entity => { entity.HasBaseType<IdentityUser>(); });
+        modelBuilder.Entity<PlatformManager>(entity => { entity.HasBaseType<IdentityUser>(); });
+        modelBuilder.Entity<User>(entity => { entity.HasBaseType<IdentityUser>(); });
         
         modelBuilder.Entity<Guide>().ToTable("Guide");
         modelBuilder.Entity<Guide>().HasIndex(g => g.Id).IsUnique();

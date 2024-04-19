@@ -1,21 +1,16 @@
 using Domain.Users;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Authentication;
-using System;
-using System.Security.Policy;
-using System.Threading.Tasks;
-using DAL;
 
 namespace BL
 {
     public class UsersManager : IUsersManager
     {
-        private readonly UserManager<Account> _userManager;
+        private readonly UserManager<IdentityUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
-        private readonly SignInManager<Account> _signInManager;
+        private readonly SignInManager<IdentityUser> _signInManager;
 
-        public UsersManager(UserManager<Account> userManager, RoleManager<IdentityRole> roleManager,
-            SignInManager<Account> signInManager)
+        public UsersManager(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager,
+            SignInManager<IdentityUser> signInManager)
         {
             _userManager = userManager;
             _roleManager = roleManager;
@@ -30,17 +25,12 @@ namespace BL
                 return false;
             }
 
-            Account account;
+            IdentityUser account;
             switch (role)
             {
                 case "PlatformManager":
                     account = new PlatformManager
                     {
-                        _userName = userName,
-                        _email = email,
-                        _password = password,
-                        _verified = false,
-                        Role = role,
                         Email = email,
                         UserName = userName,
                         SecurityStamp = Guid.NewGuid().ToString(),
@@ -51,12 +41,7 @@ namespace BL
                 case "Manager":
                     account = new Manager
                     {
-                        _userName = userName,
-                        _email = email,
-                        _password = password,
-                        _verified = false,
                         _organisation = "test",
-                        Role = role,
                         Email = email,
                         UserName = userName,
                         SecurityStamp = Guid.NewGuid().ToString(),
@@ -67,11 +52,6 @@ namespace BL
                 case "Guide":
                     account = new Guide
                     {
-                        _userName = userName,
-                        _email = email,
-                        _password = password,
-                        _verified = false,
-                        Role = role,
                         Email = email,
                         UserName = userName,
                         SecurityStamp = Guid.NewGuid().ToString(),
@@ -82,11 +62,6 @@ namespace BL
                 default:
                     account = new User
                     {
-                        _userName = userName,
-                        _email = email,
-                        _password = password,
-                        _verified = false,
-                        Role = role,
                         Email = email,
                         UserName = userName,
                         SecurityStamp = Guid.NewGuid().ToString(),
@@ -122,25 +97,30 @@ namespace BL
         public async Task<string> Login(string username, string password)
         {
             var user = await _userManager.FindByNameAsync(username);
-            
+
             if (user == null)
             {
-                return "Usernaam bestaat niet";
+                user = await _userManager.FindByEmailAsync(username);
+            }
+
+            if (user == null)
+            {
+                return "User not found.";
             }
 
             if (!await _userManager.CheckPasswordAsync(user, password))
             {
-                return "Foutief wachtwoord";
+                return "Invalid password.";
             }
 
             var signInUser = await _signInManager.PasswordSignInAsync(user, password, false, true);
 
             if (!signInUser.Succeeded)
             {
-                return "Login mislukt";
+                return "Failed to sign in.";
             }
 
-            return "Succesvol ingelogd";
+            return "";
 
         }
     }

@@ -57,7 +57,7 @@ public class AccountController : Controller
         _uow.Commit();
 
         var account = await _userManager.FindByEmailAsync(model.Email);
-        
+
         var token = await _userManager.GenerateEmailConfirmationTokenAsync(account);
         var verificationLink = Url.Action("Confirmation", "Account",
             new { email = account.Email, token = token }, protocol: HttpContext.Request.Scheme);
@@ -82,9 +82,9 @@ public class AccountController : Controller
 
 
     [HttpPost]
-    public async Task<ActionResult> Login(LoginViewModel lvm)
+    public async Task<ActionResult> Login(LoginViewModel model)
     {
-        var result = await _usersesManager.Login(lvm.Inlog, lvm.Password);
+        var result = await _usersesManager.Login(model.Inlog, model.Password);
 
         if (result != "")
         {
@@ -95,6 +95,10 @@ public class AccountController : Controller
         if (await _usersesManager.GetCurrentRoleAsync() == "Guide")
         {
             return RedirectToAction("GuideControl", "UserFlow");
+        }
+        else if (await _usersesManager.GetCurrentRoleAsync() == "PlatformManager")
+        {
+            return RedirectToAction("PlatformManagerIndex", "Account");
         }
 
         return RedirectToAction("Index", "Home");
@@ -139,7 +143,7 @@ public class AccountController : Controller
             if (updateResult.Succeeded)
             {
                 // Account successfully verified
-                    return View("Confirmation");
+                return View("Confirmation");
             }
             else
             {
@@ -155,7 +159,7 @@ public class AccountController : Controller
     }
 
 
-public IActionResult ForgotPassword()
+    public IActionResult ForgotPassword()
     {
         return View();
     }
@@ -212,4 +216,35 @@ public IActionResult ForgotPassword()
     {
         return View();
     }
+
+    //platform manager
+    public IActionResult PlatformManagerIndex()
+    {
+        return View();
+    }
+
+    public IActionResult PlatformManagerAdd()
+    {
+        return View();
+    }
+    
+    [HttpPost]
+    public async Task<ActionResult> PlatformManagerAdd(NewManagerViewModel model)
+    {
+        
+        var token = Guid.NewGuid().ToString();
+        var link = Url.Action("ManagerAdd", "Account", new { token, email = model.mail, model.name}, Request.Scheme);
+
+        await _emailSender.SendEmailAsync(model.mail!, "Maak je account aan",
+            $"Beste {model.name} <br> Je account is aangemaakt maar er moetten nog een paar stappen gebeuren <br> Klik op de <a href='{link}'>link</a> om je account in orde te brengen");
+        
+        return RedirectToAction("PlatformManagerIndex", "Account");
+    }
+    
+    //manager
+    public IActionResult ManagerAdd()
+    {
+        return View();
+    }
+    
 }

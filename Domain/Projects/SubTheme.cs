@@ -11,12 +11,13 @@ public class SubTheme
     public string _description { get; set; }
     public string _content { get; set; }
 
-    public List<Flow> subThemeFlows = [];
+    public List<Flow> subThemeFlows;
     public SubTheme(string name, string description, string content)
     {
         _name = name;
         _description = description;
         _content = content;
+        subThemeFlows = new List<Flow>();
     }
     public string GetName() => _name;
     

@@ -2,6 +2,7 @@ using System.Diagnostics;
 using BL;
 using Domain.Flows;
 using Domain.Flows.FlowComponents;
+using Domain.Projects;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
@@ -307,7 +308,8 @@ public class UserFlowController : Controller
     [Authorize(Roles = "Guide")]
     public IActionResult GuideControl()
     {
-        return View();
+        SubTheme subtheme = _flowManager.GetSubTheme(1);
+        return View(subtheme);
     }
 
     public IActionResult Error()

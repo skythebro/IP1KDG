@@ -22,8 +22,8 @@ builder.Services.AddDbContext<FlowDbContext>(options => options.UseSqlite(connec
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
-builder.Services.AddScoped<IFlowManager,FlowManager>();
-builder.Services.AddScoped<IFlowNodeRepository,EF_FlowRepository>();
+builder.Services.AddScoped<IFlowManager, FlowManager>();
+builder.Services.AddScoped<IFlowNodeRepository, EF_FlowRepository>();
 /*builder.Services.AddDbContext<FlowDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("FlowDatabase")));*/
 /*builder.Services.AddScoped<IFlowNodeRepository, FlowRepository>();
@@ -48,6 +48,17 @@ builder.Services.AddSession(options =>
 builder.Services.AddScoped<BL.UnitOfWork>();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var userManager = scope.ServiceProvider.GetRequiredService<IUserManager>();
+    
+    var result = await userManager.RegisterUser("Guide123", "Guide@123", "Guide123@example.com", true, "Guide", true);
+    if (!result)
+    {
+        throw new Exception("Failed to create default user");
+    }
+}
 
 
 // Configure the HTTP request pipeline.

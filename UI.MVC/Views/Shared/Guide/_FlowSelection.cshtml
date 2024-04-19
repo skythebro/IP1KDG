@@ -1,11 +1,21 @@
+@model Domain.Projects.SubTheme
+
 <h2>Flow Selection</h2>
 <form id="startFlowForm" asp-action="GuideControl" asp-controller="UserFlow" method="get">
     <div>
         <select id="flowDropdown" name="selectedFlow">
-            @foreach (var flow in Model.GetSubThemeFlows())
+            @if (Model.GetSubThemeFlows().Count() == 0)
             {
-                <option value="@flow.Id">@flow.Name</option>
+                <option value="">No Flows Available</option>
             }
+            else
+            {
+                @foreach (var flow in Model.GetSubThemeFlows())
+                {
+                    <option value="@flow._id">@flow._name</option>
+                }
+            }
+
         </select>
         <button type="submit" class="btn btn-primary" id="startFlowBtn">Start Flow</button>
     </div>

@@ -1,0 +1,76 @@
+@using UI.MVC.Models.Interfaces.ViewModels
+@{
+    Layout = "_Layout";
+}
+@section Scripts
+{
+    <script src="UI.MVC/wwwroot/dist/SearchSubtheme.entry.js" defer></script>
+}
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>title</title>
+    <style>
+        /* Add custom CSS for container outline */
+        .container-outline {
+            border: 2px solid #000;
+            padding: 20px;
+            margin-top: 20px; /* Add margin to separate from search bar */
+        }
+    </style>
+</head>
+<body>
+<div>
+    <!-- Search bar and button -->
+    <div class="container mt-3">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <input type="text" class="form-control" placeholder="Search" id="searchInput">
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-primary" id="searchButton">Search</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Container with outline containing the items -->
+    <div class="container container-outline">
+        <div class="row">
+            <div class="col-md-12">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Flow name</th>
+                        <th>Created by</th>
+                        <th>Created on</th>
+                        <th>Project</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var subTheme in Model)
+                    {
+                        <tr>
+                            <td><a class="nav-link text-dark text-decoration-underline" asp-area="" asp-controller="Flow" asp-action="Index">@subTheme._name</a></td>
+                            <td>@subTheme._description</td>
+                            <td>@subTheme._content</td>
+                            <td>ProjectName</td>
+                            <td>
+                                <button class="btn btn-secondary"><i class="bi bi-pencil"></i></button>
+                                <button class="btn btn-danger ms-2"><i class="bi bi-trash3"></i></button>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="d-flex justify-content-center align-items-center my-3">
+        <button class="btn btn-primary">Create Subtheme</button>
+    </div>
+   
+</div>
+</body>
+</html>

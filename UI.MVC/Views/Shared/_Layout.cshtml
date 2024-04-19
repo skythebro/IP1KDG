@@ -31,7 +31,9 @@
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Theme" asp-action="Index">Themes</a>
                     </li>
-                    
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Subtheme" asp-action="Index">Subtheme</a>
+                    </li>
                     @if (!User.Identity.IsAuthenticated)
                     {
                         <li class="nav-item">
@@ -41,14 +43,15 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Register">Registreren</a>
                         </li>
                     }
-                    
+
                     @if (User.Identity.IsAuthenticated)
                     {
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Logout">Logout</a>
                         </li>
                     }
-                    
+
+
                 </ul>
             </div>
         </div>

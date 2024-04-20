@@ -17,9 +17,9 @@ public abstract class Flow
     public StatusType _status { get; set; }
     public bool _paused { get; set; }
 
-    public List<Participation> _participants = [];
-    
-    public List<FlowNode> _flowNodes = [];
+    public List<Participation> _participants = new();
+
+    public List<FlowNode> _flowNodes = new();
 
     protected Flow(string name, string description, string createdBy)
     {
@@ -29,7 +29,6 @@ public abstract class Flow
         _createdOn = DateTime.Now;
         _status = StatusType.Draft;
         _paused = false;
-        _flowNodes.Add(GetCurrentNode());
     }
 
     public List<FlowNode> GetFlowNodes() => _flowNodes;

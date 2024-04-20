@@ -22,6 +22,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
     public DbSet<Flow> flowDb { get; set; }
     public DbSet<FlowNode> flowNodeDb { get; set; }
     public DbSet<AnswerOption> answerOptionDb { get; set; }
+    public DbSet<Note> noteDb { get; set; }
     public DbSet<Question> questionDb { get; set; }
     public DbSet<Participation> participationDb { get; set; }
     public DbSet<ParticipationQuestionAnswer> ParticipationQuestionAnswerDb { get; set; }
@@ -96,8 +97,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
             .ToTable("tblFlows")
             .HasKey(f => f._id);
         modelBuilder.Entity<Flow>()
-            .HasMany(flow => flow._flowNodes)
-            .WithOne();
+            .HasMany(flow => flow._flowNodes).WithOne(fn => fn.Flow).HasForeignKey(fn => fn.FlowId);;
         modelBuilder.Entity<Flow>()
             .HasMany(flow => flow._participants)
             .WithMany();
@@ -184,6 +184,18 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
             .HasOne(i => i._nextNode)
             .WithMany()
             .HasForeignKey(i => i.NextNodeId);
+
+        #endregion
+        
+        #region Note
+
+        modelBuilder.Entity<Note>()
+            .ToTable("tblNotes")
+            .HasKey(f => f._id);
+        modelBuilder.Entity<Note>().Property(n => n._text).IsRequired().HasMaxLength(500);
+        modelBuilder.Entity<Note>().Property(n => n._time).IsRequired();
+        modelBuilder.Entity<Note>().HasOne(n => n._flowNode).WithMany().HasForeignKey(k => k.flowNodeId);
+        modelBuilder.Entity<Note>().HasOne(n => n.guide).WithMany().HasForeignKey(k => k.guideId);
 
         #endregion
         

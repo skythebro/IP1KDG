@@ -2,11 +2,24 @@
 @using Microsoft.AspNetCore.Mvc.TagHelpers
 @model Domain.Flows.Flow
 
-<!-- Section for taking notes -->
+@{
+    ViewData["Title"] = "Guide Notes";
+}
+
+
+<!DOCTYPE html>
+
+<html lang="">
+<head>
+    <title>title</title>
+</head>
+<body>
 <div id="takeNotesSection">
     <h2>Take Notes</h2>
-    <form id="startFlowForm" asp-action="GuideControl" asp-controller="UserFlow" method="get">
-        <select id="questionDropdown">
+    <form id="startFlowForm" asp-action="GuidePostNote" asp-controller="UserFlow" method="post">
+        <input type="hidden" name="flowId" value="@Model._id"/>
+        <input type="hidden" name="flowaction" value="nothing"/>
+        <select class="form-select" name="nodeId" id="questionDropdown">
             @foreach (var node in Model.GetFlowNodes())
             {
                 switch (node)
@@ -20,8 +33,9 @@
                 }
             }
         </select>
-        <textarea id="noteTextArea" rows="5"></textarea>
+        <textarea name="note" id="noteTextArea" rows="5" maxlength="500" ></textarea>
         <button type="submit" class="btn btn-primary" id="saveNoteBtn">Save Note</button>
-
     </form>
 </div>
+</body>
+</html>

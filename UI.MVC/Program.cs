@@ -52,18 +52,10 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var userManager = scope.ServiceProvider.GetRequiredService<IUsersManager>();
-    
-    var guide = await userManager.RegisterUser("Guide123", "Guide@123", "Guide123@example.com", "Guide", true);
-    if (!guide)
-    {
-        throw new Exception("Failed to create default user");
-    }
+
+    await userManager.RegisterUser("Guide123", "Guide@123", "Guide123@example.com", "Guide", true);
     
     var headAdmin = await userManager.RegisterUser("HeadMan", "Admin123*", "Head.manager@example.com", "PlatformManager", true);
-    if (!headAdmin)
-    {
-        throw new Exception("Failed to create default user");
-    }
 }
 
 

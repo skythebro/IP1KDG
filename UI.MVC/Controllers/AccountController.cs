@@ -1,6 +1,7 @@
 using System.Web;
 using BL;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using UI.MVC.Models;
@@ -9,15 +10,16 @@ namespace UI.MVC.Controllers;
 
 public class AccountController : Controller
 {
-    private readonly IUsersManager _usersesManager;
+
+    private readonly IUsersManager _customUsersManager;
     private readonly UnitOfWork _uow;
     private readonly IEmailSender _emailSender;
     private readonly UserManager<IdentityUser> _userManager;
-
-    public AccountController(IUsersManager usersesManager, UnitOfWork uow, IEmailSender emailSender,
+    
+    public AccountController(IUsersManager customUsersManager, UnitOfWork uow, IEmailSender emailSender,
         UserManager<IdentityUser> userManager)
     {
-        _usersesManager = usersesManager;
+        _customUsersManager = customUsersManager;
         _uow = uow;
         _emailSender = emailSender;
         _userManager = userManager;
@@ -52,7 +54,7 @@ public class AccountController : Controller
         }
 
         _uow.BeginTransaction();
-        await _usersesManager.RegisterUser(model.UserName, model.Password,
+        await _customUsersManager.RegisterUser(model.UserName, model.Password,
             model.Email, model.Role);
         _uow.Commit();
 
@@ -71,7 +73,7 @@ public class AccountController : Controller
     [Authorize]
     public async Task<ActionResult> Logout()
     {
-        await _usersesManager.Logout();
+        await _customUsersManager.Logout();
         return RedirectToAction("Index", "Home");
     }
 
@@ -84,7 +86,7 @@ public class AccountController : Controller
     [HttpPost]
     public async Task<ActionResult> Login(LoginViewModel model)
     {
-        var result = await _usersesManager.Login(model.Inlog, model.Password);
+        var result = await _customUsersManager.Login(model.Inlog, model.Password);
 
         if (result != "")
         {
@@ -92,11 +94,11 @@ public class AccountController : Controller
             return View("Login", new LoginViewModel());
         }
 
-        if (await _usersesManager.GetCurrentRoleAsync() == "Guide")
+        if (await _customUsersManager.GetCurrentRoleAsync() == "Guide")
         {
-            return RedirectToAction("GuideControl", "UserFlow");
+            return RedirectToAction("GuideSelect", "UserFlow");
         }
-        else if (await _usersesManager.GetCurrentRoleAsync() == "PlatformManager")
+        else if (await _customUsersManager.GetCurrentRoleAsync() == "PlatformManager")
         {
             return RedirectToAction("PlatformManagerIndex", "Account");
         }
@@ -229,22 +231,43 @@ public class AccountController : Controller
     }
     
     [HttpPost]
-    public async Task<ActionResult> PlatformManagerAdd(NewManagerViewModel model)
+    public async Task<IActionResult> PlatformManagerAdd(NewManagerViewModel model)
     {
         
         var token = Guid.NewGuid().ToString();
-        var link = Url.Action("ManagerAdd", "Account", new { token, email = model.mail, model.name}, Request.Scheme);
+        var link = Url.Action("ManagerAdd", "Account", new { token, email = model.Mail, name = model.Name}, Request.Scheme);
 
-        await _emailSender.SendEmailAsync(model.mail!, "Maak je account aan",
-            $"Beste {model.name} <br> Je account is aangemaakt maar er moetten nog een paar stappen gebeuren <br> Klik op de <a href='{link}'>link</a> om je account in orde te brengen");
+        await _emailSender.SendEmailAsync(model.Mail!, "Maak je account aan",
+            $"Beste {model.Name} <br> Je account is aangemaakt maar er moetten nog een paar stappen gebeuren <br> Klik op de <a href='{link}'>link</a> om je account in orde te brengen");
         
         return RedirectToAction("PlatformManagerIndex", "Account");
     }
     
     //manager
-    public IActionResult ManagerAdd()
+    public IActionResult ManagerAdd(string name, string email)
     {
-        return View();
+        var model = new ManagerViewModel() { Name = name, Mail = email };
+        return View(model);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> ManagerAdd(ManagerViewModel model)
+    {
+        _uow.BeginTransaction();
+        await _customUsersManager.RegisterUser(model.Name, model.Password,
+            model.Mail, "Manager");
+        _uow.Commit();
+
+        var account = await _userManager.FindByEmailAsync(model.Mail);
+
+        var token = await _userManager.GenerateEmailConfirmationTokenAsync(account);
+        var verificationLink = Url.Action("Confirmation", "Account",
+            new { email = account.Email, token = token }, protocol: HttpContext.Request.Scheme);
+
+        await _emailSender.SendEmailAsync(model.Mail, "Verify email",
+            $"Please verify your email <a href='{verificationLink}'>link</a>");
+
+        return RedirectToAction("Index", "UserFlow");
     }
     
 }

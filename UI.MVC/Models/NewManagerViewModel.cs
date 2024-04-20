@@ -5,7 +5,7 @@ namespace UI.MVC.Models;
 public class NewManagerViewModel
 {
     [Required]
-    public string name;
+    public string Name { get; set; }
     [Required]
-    public string mail;
+    public string Mail { get; set; }
 }

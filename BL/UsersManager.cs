@@ -15,20 +15,28 @@ namespace BL
         private readonly RoleManager<IdentityRole> _roleManager;
         private readonly SignInManager<IdentityUser> _signInManager;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly ILookupNormalizer _normalizer;
 
         public UsersManager(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager,
-            SignInManager<IdentityUser> signInManager,IHttpContextAccessor httpContextAccessor)
+            SignInManager<IdentityUser> signInManager,IHttpContextAccessor httpContextAccessor, ILookupNormalizer normalizer)
         {
             _userManager = userManager;
             _roleManager = roleManager;
             _signInManager = signInManager;
             _httpContextAccessor = httpContextAccessor;
+            _normalizer = normalizer;
         }
         
-        public async Task<bool> RegisterUser(string userName, string password, string email, string role, bool seeding = false)
+        public async Task<bool> RegisterUser(string userName, string password, string email, string role, bool seeding = false, bool autoVerify = false)
         {
-            var userExist = await _userManager.FindByNameAsync(email);
+            var userExist = await _userManager.FindByNameAsync(userName);
             if (userExist != null)
+            {
+                return false;
+            }
+            
+            var userExist2 = await _userManager.FindByEmailAsync(email);
+            if (userExist2 != null)
             {
                 return false;
             }
@@ -40,9 +48,11 @@ namespace BL
                     account = new PlatformManager
                     {
                         Email = email,
+                        NormalizedEmail = _normalizer.NormalizeEmail(email),
                         UserName = userName,
+                        NormalizedUserName = _normalizer.NormalizeName(userName),
                         SecurityStamp = Guid.NewGuid().ToString(),
-                        EmailConfirmed = false,
+                        EmailConfirmed = autoVerify,
                         PhoneNumberConfirmed = true
                     };
                     break;
@@ -51,9 +61,11 @@ namespace BL
                     {
                         _organisation = "test",
                         Email = email,
+                        NormalizedEmail = _normalizer.NormalizeEmail(email),
                         UserName = userName,
+                        NormalizedUserName = _normalizer.NormalizeName(userName),
                         SecurityStamp = Guid.NewGuid().ToString(),
-                        EmailConfirmed = false,
+                        EmailConfirmed = autoVerify,
                         PhoneNumberConfirmed = true
                     };
                     break;
@@ -61,9 +73,11 @@ namespace BL
                     account = new Guide
                     {
                         Email = email,
+                        NormalizedEmail = _normalizer.NormalizeEmail(email),
                         UserName = userName,
+                        NormalizedUserName = _normalizer.NormalizeName(userName),
                         SecurityStamp = Guid.NewGuid().ToString(),
-                        EmailConfirmed = false,
+                        EmailConfirmed = autoVerify,
                         PhoneNumberConfirmed = true
                     };
                     break;
@@ -71,9 +85,11 @@ namespace BL
                     account = new User
                     {
                         Email = email,
+                        NormalizedEmail = _normalizer.NormalizeEmail(email),
                         UserName = userName,
+                        NormalizedUserName = _normalizer.NormalizeName(userName),
                         SecurityStamp = Guid.NewGuid().ToString(),
-                        EmailConfirmed = false,
+                        EmailConfirmed = autoVerify,
                         PhoneNumberConfirmed = true
                     };
                     break;

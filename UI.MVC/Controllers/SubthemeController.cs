@@ -1,0 +1,89 @@
+using BL;
+using Domain.Projects;
+using Microsoft.AspNetCore.Mvc;
+
+namespace UI.MVC.Controllers
+{
+    public class SubthemeController : Controller
+    {
+        private readonly IFlowManager _context;
+        private readonly UnitOfWork _uow;
+    
+        public SubthemeController(IFlowManager context, UnitOfWork uow)
+        {
+            _context = context;
+            _uow = uow;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var subThemes = _context.GetAllSubThemes();
+            return View(subThemes);
+        }
+        public async Task<IActionResult> CreateSubtheme()
+        {
+            return View();
+        }
+        [HttpPost]
+        public IActionResult CreateSubtheme(CreateSubthemeViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                _uow.BeginTransaction();
+                _context.AddSubTheme(new SubTheme(model.Name,model.Description,model.Content));
+                _uow.Commit();
+                return RedirectToAction("Index", "Subtheme");
+            }
+            return View(model);
+        }
+        [HttpGet]
+        public IActionResult EditSubtheme(int id)
+        {
+            // Fetch the subtheme with the given ID from your database
+            SubTheme subtheme = _context.GetSubTheme(id);
+
+            // If the subtheme is not found, return a 404 Not Found error
+            if (subtheme == null)
+            {
+                return NotFound();
+            }
+
+            // Map the SubTheme to the EditSubthemeViewModel
+            EditSubthemeViewModel model = new EditSubthemeViewModel
+            {
+                Id = subtheme._id,
+                Name = subtheme._name,
+                Description = subtheme._description,
+                Content = subtheme._content
+            };
+
+            // Pass the model to the view
+            return View(model);
+        }
+
+        [HttpPost]
+        public IActionResult EditSubtheme(EditSubthemeViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                // Map the EditSubthemeViewModel back to a SubTheme
+                SubTheme subtheme = new SubTheme
+                {
+                    _id = model.Id,
+                    _name = model.Name,
+                    _description = model.Description,
+                    _content = model.Content
+                };
+
+                // Update the subtheme in your database
+                _context.ChangeSubTheme(subtheme);
+
+                // Redirect the user to the Index action in the Subtheme controller
+                return RedirectToAction("Index", "Subtheme");
+            }
+
+            // If the model is not valid, return the user to the EditSubtheme view
+            return View(model);
+        }
+    }
+}

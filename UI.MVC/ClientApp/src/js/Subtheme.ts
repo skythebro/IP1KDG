@@ -46,34 +46,22 @@ if (searchInput) {
     console.error('searchInput not found');
 }
 
-function deleteSubtheme(subthemeId: string) {
-    const confirmDelete = confirm('Are you sure you want to delete this subtheme?');
+export function confirmDelete(subthemeId: string) {
+    const userConfirmation = confirm('Are you sure you want to delete this subtheme?');
 
-    if (confirmDelete) {
-        fetch(`/api/subtheme/${subthemeId}`, {
-            method: 'DELETE'
+    if (userConfirmation) {
+        fetch('/Subtheme/DeleteSubtheme', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ id: subthemeId }),
         })
-            .then(response => {
-                if (response.ok) {
-                    window.location.reload();
-                } else {
-                    alert('Failed to delete subtheme');
-                }
-            })
-            .catch(error => {
-                console.error('Failed to delete subtheme', error);
-                alert('Failed to delete subtheme');
+            .then(response => response.json())
+            .then(data => {
+                location.reload();
             });
     }
 }
-function editSubtheme(subthemeId: string) {
-    window.location.href = `/Subtheme/Edit/${subthemeId}`;
-}
-
-const createSubthemeButton = document.getElementById('createSubthemeButton');
 
 
-createSubthemeButton?.addEventListener('click', () => {
-
-    window.location.href = '/Subtheme/Create';
-});

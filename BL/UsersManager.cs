@@ -59,7 +59,6 @@ namespace BL
                 case "Manager":
                     account = new Manager
                     {
-                        _organisation = "test",
                         Email = email,
                         NormalizedEmail = _normalizer.NormalizeEmail(email),
                         UserName = userName,

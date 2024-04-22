@@ -218,7 +218,7 @@ public class AccountController : Controller
     {
         return View();
     }
-
+    
     //platform manager
     public IActionResult PlatformManagerIndex()
     {
@@ -233,9 +233,7 @@ public class AccountController : Controller
     [HttpPost]
     public async Task<IActionResult> PlatformManagerAdd(NewManagerViewModel model)
     {
-        
-        var token = Guid.NewGuid().ToString();
-        var link = Url.Action("ManagerAdd", "Account", new { token, email = model.Mail, name = model.Name}, Request.Scheme);
+        var link = Url.Action("ManagerAdd", "Account", new { email = model.Mail, name = model.Name}, Request.Scheme);
 
         await _emailSender.SendEmailAsync(model.Mail!, "Maak je account aan",
             $"Beste {model.Name} <br> Je account is aangemaakt maar er moetten nog een paar stappen gebeuren <br> Klik op de <a href='{link}'>link</a> om je account in orde te brengen");
@@ -262,12 +260,11 @@ public class AccountController : Controller
 
         var token = await _userManager.GenerateEmailConfirmationTokenAsync(account);
         var verificationLink = Url.Action("Confirmation", "Account",
-            new { email = account.Email, token = token }, protocol: HttpContext.Request.Scheme);
+            new { email = account.Email, token }, protocol: HttpContext.Request.Scheme);
 
         await _emailSender.SendEmailAsync(model.Mail, "Verify email",
             $"Please verify your email <a href='{verificationLink}'>link</a>");
 
         return RedirectToAction("Index", "UserFlow");
     }
-    
 }

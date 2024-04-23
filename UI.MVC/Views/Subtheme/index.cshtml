@@ -1,5 +1,6 @@
 @using UI.MVC.Models.Interfaces.ViewModels
 @{
+    ViewData["Title"] = "Index";
     Layout = "_Layout";
 }
 @section Scripts
@@ -7,20 +8,6 @@
     <script src="~/dist/Subtheme.entry.js" defer></script>
 }
 <!DOCTYPE html>
-
-<html>
-<head>
-    <title>title</title>
-    <style>
-        /* Add custom CSS for container outline */
-        .container-outline {
-            border: 2px solid #000;
-            padding: 20px;
-            margin-top: 20px; /* Add margin to separate from search bar */
-        }
-    </style>
-</head>
-<body>
 <div>
     <!-- Search bar and button -->
     <div class="container mt-3">
@@ -70,5 +57,4 @@
     </div>
    
 </div>
-</body>
-</html>
+

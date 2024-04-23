@@ -86,7 +86,7 @@ function initializeNodeTemplates() {
                 fill: "#dbf6cb",
                 stroke: "#d785fa",
                 strokeWidth: 2,
-                minSize: new go.Size(125, 50)
+                minSize: new go.Size(150, 50)
             }),
             $(go.TextBlock, {
                 name: "TEXTBLOCK",
@@ -202,7 +202,8 @@ function initializeNodeTemplates() {
             }
         )
     );
-
+    
+    /*
     //Node Templates other than default
     let questionTextBlock = $(go.TextBlock, {
         name: "TEXTBLOCK",
@@ -252,10 +253,12 @@ function initializeNodeTemplates() {
     templateMap.add("", defaultNode);
 
     myDiagram.nodeTemplateMap = templateMap;
-
+    */
+    myDiagram.nodeTemplate = defaultNode;
+    
     // an orthogonal link template, reshapable and relinkable
     myDiagram.linkTemplate =
-        $(/*Custom*/go.Link,  // TODO: Revert toCustomLink
+        $(go.Link,  // TODO: Revert toCustomLink
             {
                 routing: go.Routing.AvoidsNodes,
                 corner: 4,
@@ -353,6 +356,9 @@ function initializeNodeMenu() {
 }
 
 class CustomLink extends go.Link {
+    constructor() {
+        super();
+    }
     findSidePortIndexAndCount(node: go.Node, port: go.Panel) {
         const nodedata = node.data;
         const portdata = port.data;

@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using BL;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using UI.MVC.Models;
@@ -8,10 +9,12 @@ namespace UI.MVC.Controllers;
 public class FlowController : Controller
 {
     private readonly ILogger<FlowController> _logger;
+    private readonly IFlowManager _flowManager;
 
-    public FlowController(ILogger<FlowController> logger)
+    public FlowController(ILogger<FlowController> logger, IFlowManager flowManager)
     {
         _logger = logger;
+        _flowManager = flowManager;
     }
 
     public IActionResult Index()
@@ -32,7 +35,14 @@ public class FlowController : Controller
 
     public IActionResult FlowEditor()
     {
-        return View();
+        _flowManager.GetAllFlowNodes();
+        return View(new FlowEditorViewModel());
+    }
+    
+    [HttpPost]
+    public IActionResult SaveFlow()
+    {
+        return Ok();
     }
     
     public IActionResult Start()

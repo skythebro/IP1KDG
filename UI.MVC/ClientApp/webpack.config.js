@@ -5,6 +5,7 @@ module.exports = {
     entry: {
         site: './src/js/site.js',
         UserFlow: './src/js/UserFlow.js',
+        FlowEditor: './src/js/FlowEditor.ts',
         Subtheme: './src/js/Subtheme.ts'
     },
     output: {

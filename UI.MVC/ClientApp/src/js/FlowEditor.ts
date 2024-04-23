@@ -1,15 +1,54 @@
 ﻿import * as go from 'gojs';
 
-let myDiagram;
+let myDiagram: go.Diagram;
+let defaultNode: go.Node;
+let questionNode: go.Node;
+let titleNode: go.Node;
+let informationNode: go.Node;
+let portMenu: go.Adornment;
+let nodeMenu: go.Adornment;
+const $ = go.GraphObject.make; //for conciseness in defining node templates
 
-function init() {
-    
-    const $ = go.GraphObject.make;  //for conciseness in defining node templates
+export default function init() {
 
     myDiagram =
         new go.Diagram("myDiagramDiv",  //Diagram refers to its DIV HTML element by id
             {"undoManager.isEnabled": true});
-    // when the document is modified, add a "*" to the title and enable the "Save" button
+    //Init Listeners
+    initializeManagers();
+
+    initializeContextMenu();
+    initializeNodeMenu();
+    initializePortMenu();
+    initializeNodeTemplates();
+
+    myDiagram.toolManager.clickCreatingTool.archetypeNodeData = {
+        name: "Unit",
+        leftArray: [],
+        rightArray: [],
+        topArray: [],
+        bottomArray: []
+    };
+
+    load();
+
+    myDiagram.nodes.each(node => {
+            console.log("Node data name: " + node.data.name);
+            console.log("TextBlock text: " + (node.findObject("TEXTBLOCK") as go.TextBlock)?.text);
+    });
+}
+
+function makeButton(text: string,
+                    action: (e: go.InputEvent, obj: go.GraphObject) => void,
+                    visiblePredicate?: (o: go.GraphObject, e: go.InputEvent) => boolean) {
+    return $("ContextMenuButton",
+        $(go.TextBlock, text),
+        {click: action},
+        // don't bother with binding GraphObject.visible if there's no predicate
+        visiblePredicate ? new go.Binding("visible", "", (o, e) => o.diagram ? visiblePredicate(o, e) : false).ofObject() : {});
+}
+
+function initializeManagers() {
     myDiagram.addDiagramListener("Modified", e => {
         const button = document.getElementById("SaveButton") as HTMLButtonElement
         if (button) button.disabled = !myDiagram.isModified;
@@ -20,52 +59,15 @@ function init() {
             if (idx >= 0) document.title = document.title.slice(0, idx);
         }
     });
+}
 
-    // To simplify this code we define a function for creating a context menu button:
-    function makeButton(text, 
-                        action: (e: go.InputEvent, obj: go.GraphObject) => void,
-                        visiblePredicate?: (o: go.GraphObject, e: go.InputEvent) => boolean) {
-        return $("ContextMenuButton",
-            $(go.TextBlock, text),
-            { click: action },
-            // don't bother with binding GraphObject.visible if there's no predicate
-            visiblePredicate ? new go.Binding("visible", "", (o, e) => o.diagram ? visiblePredicate(o, e) : false).ofObject() : {});
-    }
-
-    const nodeMenu =  // context menu for each Node
-        $("ContextMenu",
-            makeButton("Copy", (e, obj) => e.diagram.commandHandler.copySelection()),
-            makeButton("Delete",
-                (e, obj) => e.diagram.commandHandler.deleteSelection()),
-            $(go.Shape, "LineH", { strokeWidth: 2, height: 1, stretch: go.GraphObject.Horizontal }),
-            makeButton("Add top port",
-                (e, obj) => addPort("top")),
-            makeButton("Add left port",
-                (e, obj) => addPort("left")),
-            makeButton("Add right port",
-                (e, obj) => addPort("right")),
-            makeButton("Add bottom port",
-                (e, obj) => addPort("bottom"))
-        );
-
+function initializeNodeTemplates() {
     const portSize = new go.Size(8, 8);
     
-    const portMenu =  // context menu for each port
-        $("ContextMenu",
-            makeButton("Swap order",
-                (e, obj) => swapOrder(obj.part.adornments)),
-            makeButton("Remove port",
-                // in the click event handler, the obj.part is the Adornment;
-                // its adornedObject is the port
-                (e, obj) => removePort(obj.part.adornments)),
-            makeButton("Change color",
-                (e, obj) => changeColor(obj.part.adornments)),
-            makeButton("Remove side ports",
-                (e, obj) => removeAll(obj.part.adornments))
-        );
-
+    
+    
     // Different Node Templates
-    const defaultNode = $(go.Node, "Table", {
+    defaultNode = $(go.Node, "Table", {
             locationObjectName: "BODY",
             locationSpot: go.Spot.Center,
             selectionObjectName: "BODY",
@@ -77,22 +79,23 @@ function init() {
                 row: 1,
                 column: 1,
                 name: "BODY",
-                stretch: go.GraphObject.Fill
+                stretch: go.Stretch.Fill
             },
             $(go.Shape, "RoundedRectangle", {
+                name: "SHAPE",
                 fill: "#dbf6cb",
                 stroke: "#d785fa",
                 strokeWidth: 2,
                 minSize: new go.Size(125, 50)
-            }), $(go.TextBlock, {
-                    margin: 10,
-                    textAlign: "center",
-                    font: "bold 13px Segoe UI,sans-serif",
-                    stroke: "#484848",
-                    editable: true
-                },
-                new go.Binding("text", "name").makeTwoWay())
-        ), // end Auto Panel body
+            }),
+            $(go.TextBlock, {
+                name: "TEXTBLOCK",
+                margin: 10,
+                textAlign: "center",
+                font: "bold 13px Segoe UI,sans-serif",
+                stroke: "#484848",
+                editable: true
+            },new go.Binding("text", "name").makeTwoWay())), // end Auto Panel body
 
         // Each side of the node gets its own itemArray of port elements:
         // Left ports
@@ -199,74 +202,164 @@ function init() {
             }
         )
     );
-    
-    //Node Templates other than default
-    const questionNode = defaultNode.copy();
-    questionNode.findObject("BODY")["fill"] = "#09c2ff";
-    const titleNode = defaultNode.copy();
-    titleNode.findObject("BODY")["fill"] = "#f9c2ff";
-    const informationNode =  defaultNode.copy();
-    informationNode.findObject("BODY")["fill"] = "#f9c20f";
 
-    const templateMap = new go.Map<string, go.Node>(); //TODO Change JS in this file to seperate TS file
+    //Node Templates other than default
+    let questionTextBlock = $(go.TextBlock, {
+        name: "TEXTBLOCK",
+        margin: 10,
+        textAlign: "center",
+        font: "bold 13px Segoe UI,sans-serif",
+        stroke: "#484848",
+        editable: true
+    },new go.Binding("text", "name").makeTwoWay());
+    questionNode = defaultNode.copy();
+    (questionNode.findObject("BODY") as go.Panel).add(questionTextBlock);
+    (questionNode.findObject("SHAPE") as go.Shape).fill = "#09c2ff";
+    questionNode.name = "DEFAULT QUESTION";
+
+
+    let informationTextBlock = $(go.TextBlock, {
+        name: "TEXTBLOCK",
+        margin: 10,
+        textAlign: "center",
+        font: "bold 13px Segoe UI,sans-serif",
+        stroke: "#484848",
+        editable: true
+    },new go.Binding("text", "name").makeTwoWay());
+    titleNode = defaultNode.copy();
+    (questionNode.findObject("BODY") as go.Panel).add(informationTextBlock);
+    (titleNode.findObject("SHAPE") as go.Shape).fill = "#f9c2ff";
+    titleNode.name = "DEFAULT TITLE";
+
+
+    let titleTextBlock = $(go.TextBlock, {
+        name: "TEXTBLOCK",
+        margin: 10,
+        textAlign: "center",
+        font: "bold 13px Segoe UI,sans-serif",
+        stroke: "#484848",
+        editable: true
+    },new go.Binding("text", "name").makeTwoWay());
+    informationNode = defaultNode.copy();
+    (questionNode.findObject("BODY") as go.Panel).add(titleTextBlock);
+    (informationNode.findObject("SHAPE") as go.Shape).fill = "#f9f9c2";
+    informationNode.name = "DEFAULT INFORMATION";
+
+    let templateMap = new go.Map<string, go.Node>(); //TODO Change JS in this file to seperate TS file
     templateMap.add("Question", questionNode);
     templateMap.add("Title", titleNode);
     templateMap.add("Information", informationNode);
     templateMap.add("", defaultNode);
 
-
     myDiagram.nodeTemplateMap = templateMap;
 
     // an orthogonal link template, reshapable and relinkable
     myDiagram.linkTemplate =
-        $(CustomLink,  // defined below
+        $(/*Custom*/go.Link,  // TODO: Revert toCustomLink
             {
-                routing: go.Link.AvoidsNodes,
+                routing: go.Routing.AvoidsNodes,
                 corner: 4,
-                curve: go.Link.JumpGap,
+                curve: go.Curve.JumpGap,
                 reshapable: true,
                 resegmentable: true,
                 relinkableFrom: true,
                 relinkableTo: true
             },
             new go.Binding("points").makeTwoWay(),
-            $(go.Shape, { stroke: "#2F4F4F", strokeWidth: 2 })
+            $(go.Shape, {stroke: "#2F4F4F", strokeWidth: 2})
         );
+}
 
-    // support double-clicking in the background to add a copy of this data as a node
-    myDiagram.toolManager.clickCreatingTool.archetypeNodeData = {
-        name: "Unit",
-        leftArray: [],
-        rightArray: [],
-        topArray: [],
-        bottomArray: []
-    };
-
+function initializeContextMenu() {
     myDiagram.contextMenu =
         $("ContextMenu",
             makeButton("Paste",
-                (e, obj) => e.diagram.commandHandler.pasteSelection(e.diagram.toolManager.contextMenuTool.mouseDownPoint),
-                o => o.diagram.commandHandler.canPasteSelection(o.diagram.toolManager.contextMenuTool.mouseDownPoint)),
+                (e, obj) =>
+                    e.diagram.commandHandler.pasteSelection(e.diagram.toolManager.contextMenuTool.mouseDownPoint),
+                o => {
+                    if (o.diagram) {
+                        o.diagram.commandHandler.canPasteSelection(o.diagram.toolManager.contextMenuTool.mouseDownPoint);
+                        return true;
+                    } else return false;
+                }),
+
             makeButton("Undo",
                 (e, obj) => e.diagram.commandHandler.undo(),
-                o => o.diagram.commandHandler.canUndo()),
+                o => {
+                    if (o.diagram) {
+                        o.diagram.commandHandler.canUndo();
+                        return true;
+                    } else return false;
+                }),
             makeButton("Redo",
                 (e, obj) => e.diagram.commandHandler.redo(),
-                o => o.diagram.commandHandler.canRedo())
+                o => {
+                    if (o.diagram) {
+                        o.diagram.commandHandler.canRedo();
+                        return true;
+                    } else return false;
+                })
         );
-
-    // load the diagram from JSON data
-    load();
 }
 
+function initializePortMenu() {
+    portMenu =  // context menu for each port
+        $("ContextMenu",
+            makeButton("Swap order",
+                (e, obj) => {
+                    if (obj.part) {
+                        swapOrder(obj.part)
+                    }
+                }),
+            makeButton("Remove port",
+                // in the click event handler, the obj.part is the Adornment;
+                // its adornedObject is the port
+                (e, obj) => {
+                    if (obj.part) {
+                        removePort(obj.part)
+                    }
+                }),
+            makeButton("Change color",
+                (e, obj) => {
+                    if (obj.part) {
+                        changeColor(obj.part)
+                    }
+                }),
+            makeButton("Remove side ports",
+                (e, obj) => {
+                    if (obj.part) {
+                        removeAll(obj.part)
+                    }
+                })
+        );
+}
 
-// This custom-routing Link class tries to separate parallel links from each other.
-// This assumes that ports are lined up in a row/column on a side of the node.
+function initializeNodeMenu() {
+    nodeMenu =  // context menu for each Node
+        $("ContextMenu",
+            makeButton("Copy", (e, obj) => e.diagram.commandHandler.copySelection()),
+            makeButton("Delete",
+                (e, obj) => e.diagram.commandHandler.deleteSelection()),
+            $(go.Shape, "LineH", {strokeWidth: 2, height: 1, stretch: go.GraphObject.Horizontal}),
+            makeButton("Add top port",
+                (e, obj) => addPort("top")),
+            makeButton("Add left port",
+                (e, obj) => addPort("left")),
+            makeButton("Add right port",
+                (e, obj) => addPort("right")),
+            makeButton("Add bottom port",
+                (e, obj) => addPort("bottom"))
+        );
+}
+
 class CustomLink extends go.Link {
-    findSidePortIndexAndCount(node, port) {
+    findSidePortIndexAndCount(node: go.Node, port: go.Panel) {
         const nodedata = node.data;
         const portdata = port.data;
-        const side = port._side;
+        let side;
+        if ('_side' in port) {
+            side = port._side;
+        }
         const arr = nodedata[side + "Array"];
         const len = arr.length;
         if (nodedata !== null) {
@@ -278,7 +371,7 @@ class CustomLink extends go.Link {
     }
 
 
-    computeEndSegmentLength(node, port, spot, from) {
+    computeEndSegmentLength(node: go.Node, port: go.Panel, spot: go.Spot, from: boolean) {
         const esl = super.computeEndSegmentLength(node, port, spot, from);
         const other = this.getOtherPort(port);
         if (port !== null && other !== null) {
@@ -288,17 +381,19 @@ class CustomLink extends go.Link {
                 const info = this.findSidePortIndexAndCount(node, port);
                 const idx = info[0];
                 const count = info[1];
-                if (port._side == "top" || port._side == "bottom") {
-                    if (otherpt.x < thispt.x) {
-                        return esl + 4 + idx * 8;
-                    } else {
-                        return esl + (count - idx - 1) * 8;
-                    }
-                } else {  // left or right
-                    if (otherpt.y < thispt.y) {
-                        return esl + 4 + idx * 8;
-                    } else {
-                        return esl + (count - idx - 1) * 8;
+                if ('_side' in port) {
+                    if (port._side == "top" || port._side == "bottom") {
+                        if (otherpt.x < thispt.x) {
+                            return esl + 4 + idx * 8;
+                        } else {
+                            return esl + (count - idx - 1) * 8;
+                        }
+                    } else {  // left or right
+                        if (otherpt.y < thispt.y) {
+                            return esl + 4 + idx * 8;
+                        } else {
+                            return esl + (count - idx - 1) * 8;
+                        }
                     }
                 }
             }
@@ -316,29 +411,31 @@ class CustomLink extends go.Link {
             const fromnode = this.fromNode;
             const fromport = this.fromPort;
             const fromspot = this.computeSpot(true);
-            const frompt = fromport.getDocumentPoint(fromspot);
+            const frompt = fromport?.getDocumentPoint(fromspot);
             const tonode = this.toNode;
             const toport = this.toPort;
             const tospot = this.computeSpot(false);
-            const topt = toport.getDocumentPoint(tospot);
-            if (Math.abs(frompt.x - topt.x) > 20 || Math.abs(frompt.y - topt.y) > 20) {
-                if ((fromspot.equals(go.Spot.Left) || fromspot.equals(go.Spot.Right)) &&
-                    (tospot.equals(go.Spot.Left) || tospot.equals(go.Spot.Right))) {
-                    const fromseglen = this.computeEndSegmentLength(fromnode, fromport, fromspot, true);
-                    const toseglen = this.computeEndSegmentLength(tonode, toport, tospot, false);
-                    const c = (fromseglen - toseglen) / 2;
-                    if (frompt.x + fromseglen >= topt.x - toseglen) {
-                        if (frompt.y < topt.y) return c;
-                        if (frompt.y > topt.y) return -c;
-                    }
-                } else if ((fromspot.equals(go.Spot.Top) || fromspot.equals(go.Spot.Bottom)) &&
-                    (tospot.equals(go.Spot.Top) || tospot.equals(go.Spot.Bottom))) {
-                    const fromseglen = this.computeEndSegmentLength(fromnode, fromport, fromspot, true);
-                    const toseglen = this.computeEndSegmentLength(tonode, toport, tospot, false);
-                    const c = (fromseglen - toseglen) / 2;
-                    if (frompt.x + fromseglen >= topt.x - toseglen) {
-                        if (frompt.y < topt.y) return c;
-                        if (frompt.y > topt.y) return -c;
+            const topt = toport?.getDocumentPoint(tospot);
+            if (frompt && topt && fromnode && tonode && fromport instanceof go.Panel && toport instanceof go.Panel) {
+                if (Math.abs(frompt.x - topt.x) > 20 || Math.abs(frompt.y - topt.y) > 20) {
+                    if ((fromspot.equals(go.Spot.Left) || fromspot.equals(go.Spot.Right)) &&
+                        (tospot.equals(go.Spot.Left) || tospot.equals(go.Spot.Right))) {
+                        const fromseglen = this.computeEndSegmentLength(fromnode, fromport, fromspot, true);
+                        const toseglen = this.computeEndSegmentLength(tonode, toport, tospot, false);
+                        const c = (fromseglen - toseglen) / 2;
+                        if (frompt.x + fromseglen >= topt.x - toseglen) {
+                            if (frompt.y < topt.y) return c;
+                            if (frompt.y > topt.y) return -c;
+                        }
+                    } else if ((fromspot.equals(go.Spot.Top) || fromspot.equals(go.Spot.Bottom)) &&
+                        (tospot.equals(go.Spot.Top) || tospot.equals(go.Spot.Bottom))) {
+                        const fromseglen = this.computeEndSegmentLength(fromnode, fromport, fromspot, true);
+                        const toseglen = this.computeEndSegmentLength(tonode, toport, tospot, false);
+                        const c = (fromseglen - toseglen) / 2;
+                        if (frompt.x + fromseglen >= topt.x - toseglen) {
+                            if (frompt.y < topt.y) return c;
+                            if (frompt.y > topt.y) return -c;
+                        }
                     }
                 }
             }
@@ -347,11 +444,8 @@ class CustomLink extends go.Link {
     }
 
 }
-// end CustomLink class
 
-
-// Add a port to the specified side of the selected nodes.
-function addPort(side) {
+function addPort(side: string) {
     myDiagram.startTransaction("addPort");
     myDiagram.selection.each(node => {
         // skip any selected Links
@@ -376,73 +470,84 @@ function addPort(side) {
     myDiagram.commitTransaction("addPort");
 }
 
-// Exchange the position/order of the given port with the next one.
-// If it's the last one, swap with the previous one.
-function swapOrder(port) {
-    const arr = port.panel.itemArray;
-    if (arr.length >= 2) {  // only if there are at least two ports!
-        for (let i = 0; i < arr.length; i++) {
-            if (arr[i].portId === port.portId) {
-                myDiagram.startTransaction("swap ports");
-                if (i >= arr.length - 1) i--;  // now can swap I and I+1, even if it's the last port
-                const newarr = arr.slice(0);  // copy Array
-                newarr[i] = arr[i + 1];  // swap items
-                newarr[i + 1] = arr[i];
-                // remember the new Array in the model
-                myDiagram.model.setDataProperty(port.part.data, port._side + "Array", newarr);
-                port.part.findLinksConnected(newarr[i].portId).each(l => l.invalidateRoute());
-                port.part.findLinksConnected(newarr[i+1].portId).each(l => l.invalidateRoute());
-                myDiagram.commitTransaction("swap ports");
-                break;
+function swapOrder(port: go.Part) {
+    let arr;
+    if (port.panel) {
+        arr = port.panel.itemArray;
+        if (arr != null && arr.length >= 2 && port.part != null) {  // only if there are at least two ports!
+            for (let i = 0; i < arr.length; i++) {
+                if (arr[i].portId === port.portId) {
+                    myDiagram.startTransaction("swap ports");
+                    if (i >= arr.length - 1) i--;  // now can swap I and I+1, even if it's the last port
+                    const newarr = arr.slice(0);  // copy Array
+                    newarr[i] = arr[i + 1];  // swap items
+                    newarr[i + 1] = arr[i];
+                    // remember the new Array in the model
+                    if ('_side' in port) {
+                        myDiagram.model.setDataProperty(port.part.data, port._side + "Array", newarr);
+                    }
+                    if (port.part instanceof go.Node) {
+                        port.part.findLinksConnected(newarr[i].portId).each(l => l.invalidateRoute());
+                        port.part.findLinksConnected(newarr[i + 1].portId).each(l => l.invalidateRoute());
+                    }
+                    myDiagram.commitTransaction("swap ports");
+                    break;
+                }
             }
         }
     }
 }
 
-// Remove the clicked port from the node.
-// Links to the port will be redrawn to the node's shape.
-function removePort(port) {
+function removePort(port: go.Part) {
     myDiagram.startTransaction("removePort");
     const pid = port.portId;
-    const arr = port.panel.itemArray;
-    for (let i = 0; i < arr.length; i++) {
-        if (arr[i].portId === pid) {
-            myDiagram.model.removeArrayItem(arr, i);
-            break;
+    if (port.panel) {
+        let arr = port.panel.itemArray;
+        if (arr != null && arr.length >= 2 && port.part != null) {
+            for (let i = 0; i < arr.length; i++) {
+                if (arr[i].portId === pid) {
+                    myDiagram.model.removeArrayItem(arr, i);
+                    break;
+                }
+            }
         }
+        myDiagram.commitTransaction("removePort");
     }
-    myDiagram.commitTransaction("removePort");
 }
 
-// Remove all ports from the same side of the node as the clicked port.
-function removeAll(port) {
+function removeAll(port: go.Part) {
     myDiagram.startTransaction("removePorts");
-    const nodedata = port.part.data;
-    const side = port._side;  // there are four property names, all ending in "Array"
+    let nodedata
+    let side;
+
+    if (port.part) {
+        nodedata = port.part.data;
+    }
+    if ('_side' in port) {
+        side = port._side;
+    }  // there are four property names, all ending in "Array"
     myDiagram.model.setDataProperty(nodedata, side + "Array", []);  // an empty Array
     myDiagram.commitTransaction("removePorts");
 }
 
-// Change the color of the clicked port.
-function changeColor(port) {
+function changeColor(port: go.Part) {
     myDiagram.startTransaction("colorPort");
     const data = port.data;
     myDiagram.model.setDataProperty(data, "portColor", getPortColor());
     myDiagram.commitTransaction("colorPort");
 }
 
-// Use some pastel colors for ports
 function getPortColor() {
     const portColors = ["#fae3d7", "#d6effc", "#ebe3fc", "#eaeef8", "#fadfe5", "#6cafdb", "#66d6d1"]
     return portColors[Math.floor(Math.random() * portColors.length)];
 }
 
-// Save the model to / load it from JSON text shown on the page itself, not in a database.
 function save() {
     let savedModel = document.getElementById("mySavedModel") as HTMLInputElement;
     savedModel.value = myDiagram.model.toJson();
     myDiagram.isModified = false;
 }
+
 function load() {
     let savedModel = document.getElementById("mySavedModel") as HTMLInputElement;
     myDiagram.model = go.Model.fromJson(savedModel.value);
@@ -457,4 +562,5 @@ function load() {
     // so the GraphLinksModel needs to set these property names:
     // linkFromPortIdProperty and linkToPortIdProperty.
 }
+
 window.addEventListener('DOMContentLoaded', init);

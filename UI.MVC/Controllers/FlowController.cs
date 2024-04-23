@@ -29,6 +29,11 @@ public class FlowController : Controller
     {
         return View();
     }
+
+    public IActionResult FlowEditor()
+    {
+        return View();
+    }
     
     public IActionResult Start()
     {

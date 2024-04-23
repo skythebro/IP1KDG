@@ -24,6 +24,8 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddScoped<IFlowManager, FlowManager>();
 builder.Services.AddScoped<IFlowNodeRepository, EF_FlowRepository>();
+builder.Services.AddScoped<IThemeManager, ThemeManager>();
+builder.Services.AddScoped<IThemeRepository, ThemeRepository>();
 /*builder.Services.AddDbContext<FlowDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("FlowDatabase")));*/
 /*builder.Services.AddScoped<IFlowNodeRepository, FlowRepository>();

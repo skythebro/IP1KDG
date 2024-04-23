@@ -20,13 +20,15 @@ public class UserFlowController : Controller
     private readonly IFlowManager _flowManager;
     private readonly UnitOfWork _uow;
     private readonly UserManager<IdentityUser> _userManager;
+    private readonly IThemeManager _themeManager;
 
-    public UserFlowController(ILogger<UserFlowController> logger, IFlowManager flowManager, UnitOfWork uow, UserManager<IdentityUser> userManager)
+    public UserFlowController(ILogger<UserFlowController> logger, IFlowManager flowManager, UnitOfWork uow, UserManager<IdentityUser> userManager, IThemeManager themeManager)
     {
         _logger = logger;
         _flowManager = flowManager;
         _uow = uow;
         _userManager = userManager;
+        _themeManager = themeManager;
     }
 
     private IFlowViewModel CreateViewModel(int? id, Participation participation)
@@ -312,7 +314,7 @@ public class UserFlowController : Controller
     {
         subthemeId = 1;
         //todo: niet hard coded maken, haal alle flows op die de guide mag starten
-        SubTheme subtheme = _flowManager.GetSubTheme((int)subthemeId);
+        SubTheme subtheme = _themeManager.GetSubTheme((int)subthemeId);
         return View(subtheme);
     }
 

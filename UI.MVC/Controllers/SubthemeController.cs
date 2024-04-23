@@ -8,16 +8,18 @@ namespace UI.MVC.Controllers
     {
         private readonly IFlowManager _context;
         private readonly UnitOfWork _uow;
+        private readonly IThemeManager _themeManager;
     
-        public SubthemeController(IFlowManager context, UnitOfWork uow)
+        public SubthemeController(IFlowManager context, UnitOfWork uow, IThemeManager themeManager)
         {
             _context = context;
             _uow = uow;
+            _themeManager = themeManager;
         }
 
         public async Task<IActionResult> Index()
         {
-            var subThemes = _context.GetAllSubThemes();
+            var subThemes = _themeManager.GetAllSubThemes();
             return View(subThemes);
         }
         public async Task<IActionResult> CreateSubtheme()
@@ -36,7 +38,7 @@ namespace UI.MVC.Controllers
                     _content = model.Content
                 };
                 _uow.BeginTransaction();
-                _context.AddSubTheme(subtheme);
+                _themeManager.AddSubTheme(subtheme);
                 _uow.Commit();
                 return RedirectToAction("Index", "Subtheme");
             }
@@ -46,7 +48,7 @@ namespace UI.MVC.Controllers
         public IActionResult EditSubtheme(int id)
         {
             // Fetch the subtheme with the given ID from your database
-            SubTheme subtheme = _context.GetSubTheme(id);
+            SubTheme subtheme = _themeManager.GetSubTheme(id);
 
             // If the subtheme is not found, return a 404 Not Found error
             if (subtheme == null)
@@ -83,7 +85,7 @@ namespace UI.MVC.Controllers
 
                 // Update the subtheme in your database
                 _uow.BeginTransaction();
-                _context.ChangeSubTheme(subtheme);
+                _themeManager.ChangeSubTheme(subtheme);
                 _uow.Commit();
                 // Redirect the user to the Index action in the Subtheme controller
                 return RedirectToAction("Index", "Subtheme");
@@ -95,11 +97,11 @@ namespace UI.MVC.Controllers
         public IActionResult DeleteSubtheme(int id)
         {
             // Fetch the subtheme with the given ID from your database
-            SubTheme subtheme = _context.GetSubTheme(id);
+            SubTheme subtheme = _themeManager.GetSubTheme(id);
 
             // Delete the subtheme from your database
             _uow.BeginTransaction();
-            _context.DeleteSubTheme(subtheme);
+            _themeManager.DeleteSubTheme(subtheme);
             _uow.Commit();
 
             // Redirect the user to the Index action in the Subtheme controller

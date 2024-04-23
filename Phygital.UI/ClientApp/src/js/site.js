@@ -10,6 +10,7 @@ import './Subtheme.ts'
 import './GuideJS.js'
 import './Guide.ts'
 
+import './TensorflowTest.js'
 
 import 'jquery'
 import 'jquery-validation'

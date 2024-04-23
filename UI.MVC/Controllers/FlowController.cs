@@ -32,11 +32,11 @@ public class FlowController : Controller
     {
         return View();
     }
-
+    
+    [HttpGet]
     public IActionResult FlowEditor()
     {
-        _flowManager.GetAllFlowNodes();
-        return View(new FlowEditorViewModel());
+        return View(new FlowEditorViewModel(_flowManager.GetFlow(1)));
     }
     
     [HttpPost]

@@ -1,15 +1,14 @@
-@{
-    ViewBag.Title = "Flow Editor";
-}
+@model FlowEditorViewModel
 
-<!DOCTYPE html>
+@{
+    ViewData["Title"] = "Flow Editor";
+}
 
 <html>
 <head>
     <title>title</title>
 </head>
 <body>
-<!--<script src="https://cdn.jsdelivr.net/npm/gojs/release/go.js"></script>-->
 <div class="md:flex flex-col md:flex-row md:min-h-screen w-full max-w-screen-xl mx-auto">
     <div id="navSide" class="flex flex-col w-full md:w-48 text-gray-700 bg-white flex-shrink-0"></div>
     
@@ -17,11 +16,6 @@
         <script src="~/dist/FlowEditor.entry.js"></script>
         <div id="sample">
             <div id="myDiagramDiv" style="width:600px; height:500px; border:1px solid black" class="w-100"></div>
-            Add port to selected nodes:
-            <button onclick="addPort('top')">Top</button>
-            <button onclick="addPort('bottom')">Bottom</button>
-            <button onclick="addPort('left')">Left</button>
-            <button onclick="addPort('right')">Right</button>
             <p>
                 Double-click in the diagram background in order to add a new node there.
                 In this sample you can add ports to a selected node by clicking the above buttons or by using the context menu.
@@ -34,47 +28,132 @@
                 using overridden <a>Link.computeEndSegmentLength</a>, <a>Link.hasCurviness</a>, and <a>Link.computeCurviness</a>
                 functions.
             </p>
+            <>
             <div>
-                <div>
-                    <button id="SaveButton" onclick="save()">Save</button>
-                    <button onclick="load()">Load</button>
-                    Diagram Model saved in JSON format:
-                </div>
-                <textarea id="mySavedModel" style="width:100%;height:250px">
-{ "class": "go.GraphLinksModel",
-  "copiesArrays": true,
-  "copiesArrayObjects": true,
-  "linkFromPortIdProperty": "fromPort",
-  "linkToPortIdProperty": "toPort",
-  "nodeDataArray": [
-{"key":1, "name":"Title", "loc":"100 100",
- "leftArray":[  ],
- "topArray":[  ],
- "bottomArray":[ {"portColor":"#ebe3fc", "portId":"bottom0"} ],
- "rightArray":[  ],
- "category": "Title" },
-{"key":2, "name":"Information", "loc":"100 200",
- "leftArray":[  ],
- "topArray":[  ],
- "bottomArray":[ {"portColor":"#eaeef8", "portId":"bottom0"} ],
- "rightArray":[  ],
- "category": "Information" },
-{"key":3, "name":"Question 1", "loc":"20 350",
- "leftArray":[  ],
- "topArray":[  ],
- "bottomArray":[ {"portColor":"#6cafdb", "portId":"bottom0"} ],
- "rightArray":[  ],
- "category": "Question" },
-{"key":4, "name":"Question 2", "loc":"180 350",
- "leftArray":[  ],
- "topArray":[  ],
- "bottomArray":[ {"portColor":"#6cafdb", "portId":"bottom0"} ],
- "rightArray":[  ] }
- ],
-  "linkDataArray": [
-{"from":1, "to":2, "fromPort":"bottom0", "toPort":""},
-{"from":2, "to":3, "fromPort":"bottom0", "toPort":""},
-{"from":2, "to":4, "fromPort":"bottom0", "toPort":""}]}
+                <button id="SaveButton" onclick="save()">Save</button>
+                <button onclick="load()">Load</button>
+                Diagram Model saved in JSON format:
+            </div>
+            <div>
+                
+            
+                <textarea id="mySavedModel" style="width:100%;height:250px">{
+    "class": "go.GraphLinksModel",
+    "copiesArrays": true,
+    "copiesArrayObjects": true,
+    "linkFromPortIdProperty": "fromPort",
+    "linkToPortIdProperty": "toPort",
+    "nodeDataArray": [
+        {
+            "key": 1,
+            "name": "De lokale verkiezingen komen er aan! Om je te helpen om een keuze te maken,  en een algemeen beeld te krijgen over de mening van de gemiddelde Antwerpenaar,  hebben wij deze vragenlijst opgesteld.  Deze vragenlijst is volledig anoniem en zal ongeveer 5 minuten van je tijd in beslag nemen.  Alvast bedankt voor je medewerking!",
+            "loc": "0 100",
+            "leftArray": [],
+            "topArray": [],
+            "bottomArray": [],
+            "rightArray": [],
+            "category": "Information"
+        },
+        {
+            "key": 4,
+            "name": "Op welke partij zal u hoogstwaarschijnlijk stemmen?",
+            "loc": "-99 10100",
+            "leftArray": [],
+            "topArray": [],
+            "bottomArray": [
+                {
+                    "portColor": "#6cafdb",
+                    "portId": "5"
+                },
+                {
+                    "portColor": "#6cafdb",
+                    "portId": "6"
+                },
+                {
+                    "portColor": "#6cafdb",
+                    "portId": "7"
+                },
+                {
+                    "portColor": "#6cafdb",
+                    "portId": "8"
+                },
+                {
+                    "portColor": "#6cafdb",
+                    "portId": "9"
+                },
+                {
+                    "portColor": "#6cafdb",
+                    "portId": "10"
+                }
+            ],
+            "rightArray": [],
+            "category": "Question"
+        },
+        {
+            "key": 6,
+            "name": "Bent u tevreden met de huidige politieke situatie in Antwerpen?",
+            "loc": "-250 1010100",
+            "leftArray": [],
+            "topArray": [],
+            "bottomArray": [
+                {
+                    "portColor": "#6cafdb",
+                    "portId": "12"
+                },
+                {
+                    "portColor": "#6cafdb",
+                    "portId": "13"
+                }
+            ],
+            "rightArray": [],
+            "category": "Question"
+        }
+    ],
+    "linkDataArray": [
+        {
+            "from": 1,
+            "to": 3,
+            "fromPort": "",
+            "toPort": ""
+        },
+        {
+            "from": 4,
+            "to": 5,
+            "fromPort": "5",
+            "toPort": ""
+        },
+        {
+            "from": 4,
+            "to": 5,
+            "fromPort": "6",
+            "toPort": ""
+        },
+        {
+            "from": 4,
+            "to": 5,
+            "fromPort": "7",
+            "toPort": ""
+        },
+        {
+            "from": 4,
+            "to": 5,
+            "fromPort": "8",
+            "toPort": ""
+        },
+        {
+            "from": 4,
+            "to": 5,
+            "fromPort": "9",
+            "toPort": ""
+        },
+        {
+            "from": 4,
+            "to": 5,
+            "fromPort": "10",
+            "toPort": ""
+        }
+    ]
+}
     </textarea>
             </div>
         </div>
@@ -83,3 +162,41 @@
 
 </body>
 </html>
+<!--
+<p>
+    { "class": "go.GraphLinksModel",
+      "copiesArrays": true,
+      "copiesArrayObjects": true,
+      "linkFromPortIdProperty": "fromPort",
+      "linkToPortIdProperty": "toPort",
+      "nodeDataArray": [
+    {"key":1, "name":"Title", "loc":"100 100",
+     "leftArray":[  ],
+     "topArray":[  ],
+     "bottomArray":[ {"portColor":"#ebe3fc", "portId":"bottom0"} ],
+     "rightArray":[  ],
+     "category": "Title" },
+    {"key":2, "name":"Information", "loc":"100 200",
+     "leftArray":[  ],
+     "topArray":[  ],
+     "bottomArray":[ {"portColor":"#eaeef8", "portId":"bottom0"} ],
+     "rightArray":[  ],
+     "category": "Information" },
+    {"key":3, "name":"Question 1", "loc":"20 350",
+     "leftArray":[  ],
+     "topArray":[  ],
+     "bottomArray":[ {"portColor":"#6cafdb", "portId":"bottom0"} ],
+     "rightArray":[  ],
+     "category": "Question" },
+    {"key":4, "name":"Question 2", "loc":"180 350",
+     "leftArray":[  ],
+     "topArray":[  ],
+     "bottomArray":[ {"portColor":"#6cafdb", "portId":"bottom0"} ],
+     "rightArray":[  ] }
+     ],
+      "linkDataArray": [
+    {"from":1, "to":2, "fromPort":"bottom0", "toPort":""},
+    {"from":2, "to":3, "fromPort":"bottom0", "toPort":""},
+    {"from":2, "to":4, "fromPort":"bottom0", "toPort":""}]}
+</p>
+-->

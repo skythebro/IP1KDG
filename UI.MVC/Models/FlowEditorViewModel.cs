@@ -1,35 +1,38 @@
+using Domain.Flows;
 using Domain.Flows.FlowComponents;
-using Attribute = Org.BouncyCastle.Asn1.Cms.Attribute;
 
 namespace UI.MVC.Models;
 
 public class FlowEditorViewModel
 {
-    private string userId { get; set; }
-    private SortedDictionary<int, FlowNode> _flowNodes { get; set; }
+    private string UserId { get; set; }
+    private List<FlowNode> FlowNodes { get; set; }
     
-    private string linkDataArray { get; set; }
-    private bool firstLink = true;
-    private bool firstNode = true;
-    private string nodeDataArray = "";
+    private string LinkDataArray { get; set; }
+    private bool _firstLink = true;
+    private bool _firstNode = true;
+    private string _nodeDataArray = "";
     
-    public FlowEditorViewModel()
+    public string Json { get; set; }
+    
+    public FlowEditorViewModel(Flow flow)
     {
-        _flowNodes = new SortedDictionary<int, FlowNode>();
-        FlowToJson();
+        Console.WriteLine("EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"+flow.GetFlowNodes().Count);
+        FlowNodes = flow.GetFlowNodes();
+        Json = GetJson();
     }
 
-    private string FlowToJson()
+    public string GetJson()
     {
         int x = 0;
         int height = 1;
-        NodeToJson(_flowNodes[0], x, height);
+        NodeToJson(FlowNodes[0], x, height);
         string json = "{ \"class\": \"go.GraphLinksModel\"," +
                       "\"copiesArrays\": true,\"copiesArrayObjects\": true," +
                       "\"linkFromPortIdProperty\": \"fromPort\"," +
                       "\"linkToPortIdProperty\": \"toPort\"," +
-                      $"\"nodeDataArray\": [{nodeDataArray}]," +
-                      $"\"linkDataArray\": [{linkDataArray}]}}";
+                      $"\"nodeDataArray\": [{_nodeDataArray}]," +
+                      $"\"linkDataArray\": [{LinkDataArray}]}}";
         
         return json;
     }
@@ -38,27 +41,30 @@ public class FlowEditorViewModel
     {
         int y = height * 100;
         
-        if (!firstNode)
+        if (!_firstNode)
         {
-            nodeDataArray += ",";
+            _nodeDataArray += ",";
         }
         else
         {
-            firstNode = false;
+            _firstNode = false;
         }
         switch (node)
         {
             case Title value:
-                nodeDataArray += TitleNodeToJson(value, x, y);
+                _nodeDataArray += TitleNodeToJson(value, x, y);
                 if (value.NextNodeId != null)
                 {
-                    NodeToJson(_flowNodes[(int)value.NextNodeId], x, y + 1);
+                    NodeToJson(FlowNodes[(int)value.NextNodeId], x, y + 1);
                 }
                  
                 break;
             case Information value:
-                nodeDataArray += InformationNodeToJson(value, x, y);
-                NodeToJson(_flowNodes[(int)value.NextNodeId], x, y + 1);
+                _nodeDataArray += InformationNodeToJson(value, x, y);
+                if (value.NextNodeId != null)
+                {
+                    NodeToJson(FlowNodes[(int)value.NextNodeId], x, y + 1);
+                }
                 break;
             case Question value:
                 List<int> totalNextNodes = new List<int>();
@@ -66,20 +72,23 @@ public class FlowEditorViewModel
                 {
                     foreach (var answer in value.GetAnswerNodes())
                     {
-                        int nextNodeId = (int)answer.NextNodeId;
-                        if (!totalNextNodes.Contains(nextNodeId))
+                        if (answer.NextNodeId != null)
                         {
-                            totalNextNodes.Add(nextNodeId);
+                            int nextNodeId = (int)answer.NextNodeId;
+                            if (!totalNextNodes.Contains(nextNodeId))
+                            {
+                                totalNextNodes.Add(nextNodeId);
+                            }
                         }
                     }
                 }
 
                 int totalNodes = totalNextNodes.Count();
                 
-                nodeDataArray += QuestionNodeToJson(value, x + (totalNodes - 1) * 150 + (totalNodes - 2 * 50), y);
+                _nodeDataArray += QuestionNodeToJson(value, x + (totalNodes - 1) * 150 + (totalNodes - 2 * 50), y);
                 for (int i = 0; i < totalNodes; i++)
                 {
-                    NodeToJson(_flowNodes[totalNextNodes[i]], x + i * 250, y + 1);
+                    NodeToJson(FlowNodes[totalNextNodes[i]], x + i * 250, y + 1);
                 }
                 break;
         }
@@ -115,6 +124,9 @@ public class FlowEditorViewModel
     }
     private string QuestionNodeToJson(Question node, int x, int y)
     {
+        Console.WriteLine(
+            "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF\n Question with # answers: " +
+            node._answerNodes.Count);
         string color = "#6cafdb"; // blue
         string answerNodes = "";
         bool firstAnswer = true;
@@ -145,15 +157,15 @@ public class FlowEditorViewModel
 
     private void AddLink(int from, int to, string fromPort = "")
     {
-        if (!firstLink)
+        if (!_firstLink)
         {
-            linkDataArray += ",";
+            LinkDataArray += ",";
         }
         else
         {
-            firstLink = false;
+            _firstLink = false;
         }
-        linkDataArray += $"{{\"from\":{from}, \"to\":{to}, \"fromPort\":\"{fromPort}\", \"toPort\":\"\"}}";
+        LinkDataArray += $"{{\"from\":{from}, \"to\":{to}, \"fromPort\":\"{fromPort}\", \"toPort\":\"\"}}";
     }
     /*
      "key":1, "name":"Title", "loc":"100 100",

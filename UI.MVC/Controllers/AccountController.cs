@@ -1,7 +1,5 @@
-using System.Web;
 using BL;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using UI.MVC.Models;
@@ -298,8 +296,20 @@ public class AccountController : Controller
     }
     
     //guides
-    public IActionResult ManagerIndex()
+    public async Task<IActionResult> ManagerIndex()
     {
-        return View();
+        var guides = await _userManager.GetUsersInRoleAsync("Guide");
+        return View(guides);
+    }
+
+    public async Task<IActionResult> DeleteGuide(string id)
+    {
+        var user = await _userManager.FindByIdAsync(id);
+        
+        _uow.BeginTransaction();
+        await _userManager.DeleteAsync(user);
+        _uow.Commit();
+
+        return RedirectToAction("ManagerIndex");
     }
 }

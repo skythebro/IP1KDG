@@ -17,7 +17,6 @@ public class FlowEditorViewModel
     
     public FlowEditorViewModel(Flow flow)
     {
-        Console.WriteLine("EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"+flow.GetFlowNodes().Count);
         FlowNodes = flow.GetFlowNodes();
         Json = GetJson();
     }
@@ -25,8 +24,8 @@ public class FlowEditorViewModel
     public string GetJson()
     {
         int x = 0;
-        int height = 1;
-        NodeToJson(FlowNodes[0], x, height);
+        int y = 1;
+        NodeToJson(FlowNodes[0], x, y);
         string json = "{ \"class\": \"go.GraphLinksModel\"," +
                       "\"copiesArrays\": true,\"copiesArrayObjects\": true," +
                       "\"linkFromPortIdProperty\": \"fromPort\"," +
@@ -37,9 +36,10 @@ public class FlowEditorViewModel
         return json;
     }
     
-    private void NodeToJson(FlowNode node, int x, int height)
+    private void NodeToJson(FlowNode node, int x, int y)
     {
-        int y = height * 100;
+        Console.WriteLine(node.GetType() + "  " + node._id + "  " + x + "  " + y);
+        y++;
         
         if (!_firstNode)
         {
@@ -52,18 +52,18 @@ public class FlowEditorViewModel
         switch (node)
         {
             case Title value:
-                _nodeDataArray += TitleNodeToJson(value, x, y);
+                _nodeDataArray += TitleNodeToJson(value, x, y-1);
                 if (value.NextNodeId != null)
                 {
-                    NodeToJson(FlowNodes[(int)value.NextNodeId], x, y + 1);
+                    NodeToJson(FlowNodes[(int)value.NextNodeId], x, y);
                 }
                  
                 break;
             case Information value:
-                _nodeDataArray += InformationNodeToJson(value, x, y);
+                _nodeDataArray += InformationNodeToJson(value, x, y-1);
                 if (value.NextNodeId != null)
                 {
-                    NodeToJson(FlowNodes[(int)value.NextNodeId], x, y + 1);
+                    NodeToJson(FlowNodes[(int)value.NextNodeId], x, y);
                 }
                 break;
             case Question value:
@@ -85,10 +85,11 @@ public class FlowEditorViewModel
 
                 int totalNodes = totalNextNodes.Count();
                 
-                _nodeDataArray += QuestionNodeToJson(value, x + (totalNodes - 1) * 150 + (totalNodes - 2 * 50), y);
+                _nodeDataArray += QuestionNodeToJson(value, x + (totalNodes > 0 ? totalNodes - 1: 0) * 150 + (totalNodes > 1? totalNodes - 2: 0) * 50, y-1);
                 for (int i = 0; i < totalNodes; i++)
                 {
-                    NodeToJson(FlowNodes[totalNextNodes[i]], x + i * 250, y + 1);
+                    Console.WriteLine("height: "+ (y + 1));
+                    NodeToJson(FlowNodes[totalNextNodes[i]], x + i * 250, y);
                 }
                 break;
         }
@@ -96,12 +97,13 @@ public class FlowEditorViewModel
     
     private string TitleNodeToJson(Title node, int x, int y)
     {
+        Console.WriteLine("Title: " + node.GetText());
         if (node.NextNodeId != null)
         {
             AddLink(node._id, (int)node.NextNodeId);
         }
         
-        return $"{{\"key\":{node._id}, \"name\":\"{node.GetText()}\", \"loc\":\"{x} {y}\"," +
+        return $"{{\"key\":{node._id}, \"name\":\"{node.GetText()}\", \"loc\":\"{x} {y * 100}\"," +
                $"\"leftArray\":[  ]," +
                $"\"topArray\":[  ]," +
                $"\"bottomArray\":[  ]," +
@@ -110,12 +112,14 @@ public class FlowEditorViewModel
     }
     private string InformationNodeToJson(Information node, int x, int y)
     {
+        Console.WriteLine("Information: " + node.GetText());
         if (node.NextNodeId != null)
         {
             AddLink(node._id, (int)node.NextNodeId);
         }
         
-        return $"{{\"key\":{node._id}, \"name\":\"{node.GetText()}\", \"loc\":\"{x} {y}\"," +
+        return $"{{\"key\":{node._id}, \"name\":\"{node.GetText().Trim().Split(new[] { ' ', '\n', '\r', '\t' }, StringSplitOptions.RemoveEmptyEntries)}"+
+                $"\", \"loc\":\"{x} {y * 100}\"," +
                $"\"leftArray\":[  ]," +
                $"\"topArray\":[  ]," +
                $"\"bottomArray\":[  ]," +
@@ -125,7 +129,7 @@ public class FlowEditorViewModel
     private string QuestionNodeToJson(Question node, int x, int y)
     {
         Console.WriteLine(
-            "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF\n Question with # answers: " +
+            "Question with # answers: " +
             node._answerNodes.Count);
         string color = "#6cafdb"; // blue
         string answerNodes = "";
@@ -147,7 +151,7 @@ public class FlowEditorViewModel
                 AddLink(node._id, (int)answer.NextNodeId, answer._id.ToString());
             }
         }
-        return $"{{\"key\":{node._id}, \"name\":\"{node.GetQuestionText()}\", \"loc\":\"{x} {y}\"," +
+        return $"{{\"key\":{node._id}, \"name\":\"{node.GetQuestionText()}\", \"loc\":\"{x} {y * 100}\"," +
                $"\"leftArray\":[  ]," +
                $"\"topArray\":[  ]," +
                $"\"bottomArray\":[ {answerNodes} ]," +

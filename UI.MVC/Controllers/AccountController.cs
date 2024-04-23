@@ -233,27 +233,56 @@ public class AccountController : Controller
     [HttpPost]
     public async Task<IActionResult> PlatformManagerAdd(NewManagerViewModel model)
     {
-        var link = Url.Action("ManagerAdd", "Account", new { email = model.Mail, name = model.Name}, Request.Scheme);
+        var userByEmail = await _userManager.FindByEmailAsync(model.Mail);
+        var userByUsername = await _userManager.FindByNameAsync(model.Name);
+
+        if (userByUsername != null)
+        {
+            TempData["Errormessage"] = "Username already exists";
+            return View("PlatformManagerAdd", new NewManagerViewModel());
+        }
+
+        if (userByEmail != null)
+        {
+            TempData["Errormessage"] = "Email already exists";
+            return View("PlatformManagerAdd", new NewManagerViewModel());
+        }
+        
+        
+        var link = Url.Action("ManagerAdd", "Account", new { email = model.Mail, name = model.Name, role = model.Role}, Request.Scheme);
 
         await _emailSender.SendEmailAsync(model.Mail!, "Maak je account aan",
             $"Beste {model.Name} <br> Je account is aangemaakt maar er moetten nog een paar stappen gebeuren <br> Klik op de <a href='{link}'>link</a> om je account in orde te brengen");
+
+        if (User.IsInRole("Manager"))
+        {
+            return RedirectToAction("ManagerIndex", "Account");
+        }
         
         return RedirectToAction("PlatformManagerIndex", "Account");
     }
     
     //manager
-    public IActionResult ManagerAdd(string name, string email)
+    public IActionResult ManagerAdd(string name, string email, string role)
     {
-        var model = new ManagerViewModel() { Name = name, Mail = email };
+        var model = new ManagerViewModel() { Name = name, Mail = email, Role = role};
         return View(model);
     }
 
     [HttpPost]
     public async Task<IActionResult> ManagerAdd(ManagerViewModel model)
     {
+        var userByUsername = await _userManager.FindByNameAsync(model.Name);
+
+        if (userByUsername != null)
+        {
+            TempData["ErrorMessage"] = "Username already exists";
+            return View("ManagerAdd", model);
+        }
+        
         _uow.BeginTransaction();
         await _customUsersManager.RegisterUser(model.Name, model.Password,
-            model.Mail, "Manager");
+            model.Mail, model.Role);
         _uow.Commit();
 
         var account = await _userManager.FindByEmailAsync(model.Mail);
@@ -266,5 +295,11 @@ public class AccountController : Controller
             $"Please verify your email <a href='{verificationLink}'>link</a>");
 
         return RedirectToAction("Index", "UserFlow");
+    }
+    
+    //guides
+    public IActionResult ManagerIndex()
+    {
+        return View();
     }
 }

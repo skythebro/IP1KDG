@@ -3,23 +3,28 @@
 <h1>Maak je account</h1>
 
 <div class="centered-content border-black border-2 p-3 border border rounded my-2">
-<form asp-controller="Account" asp-action="ManagerAdd" method="post">
-    <input type="hidden" name="Mail" value="@Model.Mail"/>
-    <div>
-        <label for="Name" asp-for="Name">Verander je Naam(optioneel):</label>
-        <input type="text" class="form-control" id="Name" asp-for="Name">
-        <span asp-validation-for="Name" class="text-danger"></span>
-    </div>
-    <div>
-        <label for="Password" asp-for="Password">Wachtwoord:</label>
-        <input type="password" class="form-control" id="Password" asp-for="Password">
-        <span asp-validation-for="Password" class="text-danger"></span>
-    </div>
-    <div>
-        <label for="ConfirmPassword" asp-for="ConfirmPassword">Confirmeer wachtwoord:</label>
-        <input type="password" class="form-control" id="ConfirmPassword" asp-for="Name">
-        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
-    </div>
-    <button type="submit" class="btn btn-primary my-3">Maak uw account aan!</button>
-</form>
+    <form asp-controller="Account" asp-action="ManagerAdd" method="post">
+        <input type="hidden" name="Mail" value="@Model.Mail"/>
+        <input type="hidden" name="Role" value="@Model.Role"/>
+        <div>
+            <label for="Name" asp-for="Name">Verander je Naam(optioneel):</label>
+            <input type="text" class="form-control" id="Name" asp-for="Name">
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div>
+            <label for="Password" asp-for="Password">Wachtwoord:</label>
+            <input type="password" class="form-control" id="Password" asp-for="Password">
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <div>
+            <label for="ConfirmPassword" asp-for="ConfirmPassword">Confirmeer wachtwoord:</label>
+            <input type="password" class="form-control" id="ConfirmPassword" asp-for="ConfirmPassword">
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="text-danger">@TempData["ErrorMessage"]</div>
+        }
+        <button type="submit" class="btn btn-primary my-3">Maak uw account aan!</button>
+    </form>
 </div>

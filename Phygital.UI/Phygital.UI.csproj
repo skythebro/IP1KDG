@@ -57,6 +57,7 @@
 
     <ItemGroup>
       <Folder Include="wwwroot\GeneratedQrCode\" />
+      <PackageReference Include="TensorFlow.NET" Version="0.150.0" />
     </ItemGroup>
 
 

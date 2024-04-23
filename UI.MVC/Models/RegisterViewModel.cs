@@ -4,12 +4,17 @@ namespace UI.MVC.Models;
 
 public class RegisterViewModel
 {
-    [Required(ErrorMessage = "Last name required")]
-    public string _userName { get; set; }
+    [Required(ErrorMessage = "username is required")]
+    public string UserName { get; set; }
 
-    [Required] [EmailAddress] public string _email { get; set; }
+    [Required] [EmailAddress] public string Email { get; set; }
     [Required]
     [DataType(DataType.Password)]
-    public string _password { get; set; }
-    public string _role { get; set; }
+    public string Password { get; set; }
+    [Required]
+    [DataType(DataType.Password)]
+    [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
+    public string ConfirmPassword { get; set; }
+    public string Role { get; set; }
+    public string ErrorMessage { get; set; }
 }   

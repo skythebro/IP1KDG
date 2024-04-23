@@ -1,9 +1,8 @@
-﻿namespace Domain.Users;
+﻿using Microsoft.AspNetCore.Identity;
 
-public class User : Account
+namespace Domain.Users;
+
+public class User : IdentityUser
 {
     public User(){}
-    public User(string userName, string password, string email, bool verified, string role) : base(userName, password, email, verified, role)
-    {
-    }
 }

@@ -33,7 +33,7 @@ builder.Services.AddScoped<IFlowManager,FlowManager>();*/
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 
-builder.Services.AddIdentity<Account, IdentityRole>()
+builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<FlowDbContext>()
     .AddDefaultTokenProviders();
 builder.Services.AddScoped<IUsersManager, UsersManager>();
@@ -52,12 +52,10 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var userManager = scope.ServiceProvider.GetRequiredService<IUsersManager>();
+
+    await userManager.RegisterUser("Guide123", "Guide@123", "Guide123@example.com", "Guide", true);
     
-    var result = await userManager.RegisterUser("Guide123", "Guide@123", "Guide123@example.com", "Guide", true);
-    if (!result)
-    {
-        throw new Exception("Failed to create default user");
-    }
+    await userManager.RegisterUser("HeadMan", "Admin123*", "Head.manager@example.com", "PlatformManager", true);
 }
 
 

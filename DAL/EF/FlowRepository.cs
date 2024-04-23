@@ -73,7 +73,6 @@ public class FlowRepository : IFlowNodeRepository
 
     #endregion
 
-
     #region IflownNode
 
     public FlowNode ReadFlowNode(int id)
@@ -126,6 +125,32 @@ public class FlowRepository : IFlowNodeRepository
 
     #endregion
 
+    #region Note
+
+    public Note ReadNote(int id)
+    {
+        return _dbContext.noteDb.Include(n => n._flowNode).SingleOrDefault(q => q._id == id);
+    }
+
+    public IEnumerable<Note> ReadAllNotes()
+    {
+        return _dbContext.noteDb.Include(n => n._flowNode);
+    }
+
+    public void CreateNote(Note note)
+    {
+        _dbContext.noteDb.Add(note);
+        _dbContext.SaveChanges();
+    }
+
+    public void UpdateNote(Note note)
+    {
+        _dbContext.noteDb.Update(note);
+        _dbContext.SaveChanges();
+    }
+
+    #endregion
+    
     #region Question
 
     public Question ReadQuestion(int id)

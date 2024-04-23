@@ -44,6 +44,15 @@ public interface IFlowNodeRepository
     
     #endregion
    
+    #region Note
+    
+    public Note ReadNote(int id);
+    public IEnumerable<Note> ReadAllNotes();
+    public void CreateNote(Note note);
+    public void UpdateNote(Note note);
+    
+    #endregion
+    
     #region Question
     
     public Question ReadQuestion(int id);

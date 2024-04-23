@@ -11,89 +11,84 @@ namespace BL
 {
     public class UsersManager : IUsersManager
     {
-        private readonly UserManager<Account> _userManager;
+        private readonly UserManager<IdentityUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
-        private readonly SignInManager<Account> _signInManager;
+        private readonly SignInManager<IdentityUser> _signInManager;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly ILookupNormalizer _normalizer;
 
-        public UsersManager(UserManager<Account> userManager, RoleManager<IdentityRole> roleManager,
-            SignInManager<Account> signInManager,IHttpContextAccessor httpContextAccessor)
+        public UsersManager(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager,
+            SignInManager<IdentityUser> signInManager,IHttpContextAccessor httpContextAccessor, ILookupNormalizer normalizer)
         {
             _userManager = userManager;
             _roleManager = roleManager;
             _signInManager = signInManager;
             _httpContextAccessor = httpContextAccessor;
+            _normalizer = normalizer;
         }
         
-        public async Task<bool> RegisterUser(string userName, string password, string email, string role, bool seeding = false)
+        public async Task<bool> RegisterUser(string userName, string password, string email, string role, bool seeding = false, bool autoVerify = false)
         {
-            var userExist = await _userManager.FindByNameAsync(email);
+            var userExist = await _userManager.FindByNameAsync(userName);
             if (userExist != null)
             {
                 return false;
             }
+            
+            var userExist2 = await _userManager.FindByEmailAsync(email);
+            if (userExist2 != null)
+            {
+                return false;
+            }
 
-            Account account;
+            IdentityUser account;
             switch (role)
             {
                 case "PlatformManager":
                     account = new PlatformManager
                     {
-                        _userName = userName,
-                        _email = email,
-                        _password = password,
-                        _verified = false,
-                        Role = role,
                         Email = email,
+                        NormalizedEmail = _normalizer.NormalizeEmail(email),
                         UserName = userName,
+                        NormalizedUserName = _normalizer.NormalizeName(userName),
                         SecurityStamp = Guid.NewGuid().ToString(),
-                        EmailConfirmed = false,
+                        EmailConfirmed = autoVerify,
                         PhoneNumberConfirmed = true
                     };
                     break;
                 case "Manager":
                     account = new Manager
                     {
-                        _userName = userName,
-                        _email = email,
-                        _password = password,
-                        _verified = false,
-                        _organisation = "test",
-                        Role = role,
                         Email = email,
+                        NormalizedEmail = _normalizer.NormalizeEmail(email),
                         UserName = userName,
+                        NormalizedUserName = _normalizer.NormalizeName(userName),
                         SecurityStamp = Guid.NewGuid().ToString(),
-                        EmailConfirmed = false,
+                        EmailConfirmed = autoVerify,
                         PhoneNumberConfirmed = true
                     };
                     break;
                 case "Guide":
                     account = new Guide
                     {
-                        _userName = userName,
-                        _email = email,
-                        _password = password,
-                        _verified = false,
-                        Role = role,
                         Email = email,
+                        NormalizedEmail = _normalizer.NormalizeEmail(email),
                         UserName = userName,
+                        NormalizedUserName = _normalizer.NormalizeName(userName),
                         SecurityStamp = Guid.NewGuid().ToString(),
-                        EmailConfirmed = false,
+                        EmailConfirmed = autoVerify,
                         PhoneNumberConfirmed = true
                     };
                     break;
                 default:
                     account = new User
                     {
-                        _userName = userName,
-                        _email = email,
-                        _password = password,
-                        _verified = false,
-                        Role = role,
                         Email = email,
+                        NormalizedEmail = _normalizer.NormalizeEmail(email),
                         UserName = userName,
+                        NormalizedUserName = _normalizer.NormalizeName(userName),
                         SecurityStamp = Guid.NewGuid().ToString(),
-                        EmailConfirmed = false,
+                        EmailConfirmed = autoVerify,
                         PhoneNumberConfirmed = true
                     };
                     break;
@@ -128,25 +123,30 @@ namespace BL
         public async Task<string> Login(string username, string password)
         {
             var user = await _userManager.FindByNameAsync(username);
-            
+
             if (user == null)
             {
-                return "Gebruikersnaam bestaat niet";
+                user = await _userManager.FindByEmailAsync(username);
+            }
+
+            if (user == null)
+            {
+                return "User not found.";
             }
 
             if (!await _userManager.CheckPasswordAsync(user, password))
             {
-                return "Foutief wachtwoord";
+                return "Invalid password.";
             }
 
             var signInUser = await _signInManager.PasswordSignInAsync(user, password, false, true);
 
             if (!signInUser.Succeeded)
             {
-                return "Login mislukt";
+                return "Failed to sign in.";
             }
 
-            return "Success";
+            return "";
 
         }
         
@@ -157,7 +157,7 @@ namespace BL
             if (user != null)
             {
                 
-                return user._userName; // Assuming a user can have only one role
+                return user.UserName; // Assuming a user can have only one role
             }
             else
             {
@@ -168,7 +168,6 @@ namespace BL
         public async Task<string> GetCurrentRoleAsync()
         {
             var user = await _userManager.GetUserAsync(_httpContextAccessor.HttpContext.User);
-            Console.WriteLine(user.Role);
             if (user != null)
             {
                 var roles = await _userManager.GetRolesAsync(user);

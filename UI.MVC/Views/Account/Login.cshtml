@@ -4,18 +4,25 @@
     ViewBag.Title = "Inloggen";
 }
 
-<form asp-controller="Account" asp-action="Login" method="post">
-    <h1 class="fw-bolder">Inloggen</h1>
-    <div class="form-group">
-        <label for="username" asp-for="_username">Username:</label>
-        <input type="text" class="form-control" asp-for="_username" id="username">
-    </div>
-    <div class="form-group">
-        <label for="password" asp-for="_password">Wachtwoord: </label>
-        <input type="password" class="form-control" asp-for="_password" id="password">
-    </div>
-    <div>
-        <a asp-controller="Account" asp-action="ForgotPassword">Wachtwoord vergeten?</a>
-    </div>
-    <button type="submit" class="btn btn-primary my-3">Log in!</button>
-</form>
+<div class="centered-content border-black border-2 p-3 border border rounded my-2">
+    <form asp-controller="Account" asp-action="Login" method="post">
+        <h1 class="fw-bolder">Inloggen</h1>
+        <div class="form-group">
+            <label for="username" asp-for="Inlog">Username of email:</label>
+            <input type="text" class="form-control" asp-for="Inlog" id="username">
+            <span asp-validation-for="Inlog" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label for="password" asp-for="Password">Wachtwoord: </label>
+            <input type="password" class="form-control" asp-for="Password" id="password">
+        </div>
+        <div>
+            <a asp-controller="Account" asp-action="ForgotPassword">Wachtwoord vergeten?</a>
+        </div>
+        @if (TempData["Errormessage"] != null)
+        {
+            <div class="text-danger">@TempData["Errormessage"]</div>
+        }
+        <button type="submit" class="btn btn-primary my-3">Log in!</button>
+    </form>
+</div>

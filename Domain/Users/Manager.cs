@@ -1,13 +1,9 @@
-﻿namespace Domain.Users;
+﻿using Microsoft.AspNetCore.Identity;
 
-public class Manager : Account
-{
-    public string _organisation { get; set; }
+namespace Domain.Users;
 
-    public Manager(){}
+public class Manager : IdentityUser
     
-    public Manager(string userName, string password, string email, bool verified, string role, string organisation) : base(userName, password, email, verified, role)
-    {
-        _organisation = organisation;
-    }
+{
+    public Manager(){}
 }

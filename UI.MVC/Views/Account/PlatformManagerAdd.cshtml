@@ -1,0 +1,24 @@
+@model NewManagerViewModel
+
+@{
+    ViewBag.Title = "Manager aanmaken";
+}
+
+<h1>Nieuwe manager aanmaken</h1>
+
+<div class="centered-content border-black border-2 p-3 border border rounded my-2">
+    <form asp-action="PlatformManagerAdd" asp-controller="Account"  method="post">
+        <h2>Account aanmaken</h2>
+        <div>
+            <label for="Name" asp-for="Name">Naam:</label>
+            <input type="text" class="form-control" id="Name" asp-for="Name">
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div>
+            <label for="Mail" asp-for="Mail">E-mail:</label>
+            <input type="text" class="form-control" id="Mail" asp-for="Mail">
+            <span asp-validation-for="Mail" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Voeg toe</button>
+    </form>
+</div>

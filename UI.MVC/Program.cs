@@ -53,8 +53,9 @@ using (var scope = app.Services.CreateScope())
 {
     var userManager = scope.ServiceProvider.GetRequiredService<IUsersManager>();
 
-    await userManager.RegisterUser("Guide123", "Guide@123", "Guide123@example.com", "Guide", true, true);
+    await userManager.RegisterUser("Guide123", "Guide@123", "Guide123@example.com", "Guide", true);
     
+    await userManager.RegisterUser("HeadMan", "Admin123*", "Head.manager@example.com", "PlatformManager", true);
 }
 
 

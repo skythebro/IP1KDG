@@ -56,6 +56,8 @@ using (var scope = app.Services.CreateScope())
     await userManager.RegisterUser("Guide123", "Guide@123", "Guide123@example.com", "Guide", true);
     
     await userManager.RegisterUser("HeadMan", "Admin123*", "Head.manager@example.com", "PlatformManager", true);
+    
+    await userManager.RegisterUser("Manager", "Mana123*", "manager@example.com", "Manager", true);
 }
 
 

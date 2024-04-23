@@ -12,6 +12,7 @@ public interface IFlowManager
     public IEnumerable<SubTheme> GetAllSubThemes();
     public void AddSubTheme(SubTheme subTheme);
     public void ChangeSubTheme(SubTheme subTheme);
+    public void DeleteSubTheme(SubTheme subTheme);
 
     #endregion
     

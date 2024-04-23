@@ -12,6 +12,7 @@ public interface IFlowNodeRepository
     public IEnumerable<SubTheme> ReadAllSubThemes();
     public void CreateSubTheme(SubTheme subTheme);
     public void UpdateSubTheme(SubTheme subTheme);
+    public void RemoveSubTheme(SubTheme subTheme);
 
     #endregion
     

@@ -29,8 +29,14 @@ namespace UI.MVC.Controllers
         {
             if (ModelState.IsValid)
             {
+                SubTheme subtheme = new SubTheme
+                {
+                    _name = model.Name,
+                    _description = model.Description,
+                    _content = model.Content
+                };
                 _uow.BeginTransaction();
-                _context.AddSubTheme(new SubTheme(model.Name,model.Description,model.Content));
+                _context.AddSubTheme(subtheme);
                 _uow.Commit();
                 return RedirectToAction("Index", "Subtheme");
             }
@@ -76,14 +82,28 @@ namespace UI.MVC.Controllers
                 };
 
                 // Update the subtheme in your database
+                _uow.BeginTransaction();
                 _context.ChangeSubTheme(subtheme);
-
+                _uow.Commit();
                 // Redirect the user to the Index action in the Subtheme controller
                 return RedirectToAction("Index", "Subtheme");
             }
 
             // If the model is not valid, return the user to the EditSubtheme view
             return View(model);
+        }
+        public IActionResult DeleteSubtheme(int id)
+        {
+            // Fetch the subtheme with the given ID from your database
+            SubTheme subtheme = _context.GetSubTheme(id);
+
+            // Delete the subtheme from your database
+            _uow.BeginTransaction();
+            _context.DeleteSubTheme(subtheme);
+            _uow.Commit();
+
+            // Redirect the user to the Index action in the Subtheme controller
+            return RedirectToAction("Index", "Subtheme");
         }
     }
 }

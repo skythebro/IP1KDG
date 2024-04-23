@@ -37,7 +37,6 @@ public class FlowDbContext : IdentityDbContext<Account>
     {
         if (!optionsBuilder.IsConfigured)
         {
-            // Todo: edit this to point to your own database
             // optionsBuilder.UseNpgsql("Host=localhost;Database=Flow;Username=postgres;Password=postgres");
             optionsBuilder.UseSqlite("Data Source=../../Flow.db");
         }

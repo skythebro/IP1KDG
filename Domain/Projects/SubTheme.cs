@@ -22,7 +22,7 @@ public class SubTheme
 
     public SubTheme()
     {
-        throw new NotImplementedException();
+        subThemeFlows = new List<Flow>();
     }
 
     public string GetName() => _name;

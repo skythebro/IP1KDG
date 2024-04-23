@@ -45,23 +45,10 @@ if (searchInput) {
 } else {
     console.error('searchInput not found');
 }
-
-export function confirmDelete(subthemeId: string) {
-    const userConfirmation = confirm('Are you sure you want to delete this subtheme?');
-
-    if (userConfirmation) {
-        fetch('/Subtheme/DeleteSubtheme', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ id: subthemeId }),
-        })
-            .then(response => response.json())
-            .then(data => {
-                location.reload();
-            });
-    }
+function confirmDelete() {
+    return confirm("Are you sure you want to delete this subtheme?");
 }
+
+
 
 

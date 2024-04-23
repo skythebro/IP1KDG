@@ -38,6 +38,11 @@ public class FlowManager : IFlowManager
         _repo.UpdateSubTheme(subTheme);
     }
 
+    public void DeleteSubTheme(SubTheme subTheme)
+    {
+        _repo.RemoveSubTheme(subTheme);
+    }
+
     public Flow GetFlow(int id)
     {
         return _repo.ReadFlow(id);

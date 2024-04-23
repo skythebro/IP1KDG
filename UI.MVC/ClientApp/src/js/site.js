@@ -5,6 +5,7 @@ import '@popperjs/core';
 import * as bootstrap from 'bootstrap'
 import './flow.ts'
 import './MultipleAnswerSelection.ts'
+import './Subtheme.ts'
 
 
 import 'jquery'
@@ -16,3 +17,4 @@ import '../css/site.css';
 import '../css/Flow.scss';
 import '../css/Privacy.scss'
 import '../css/UserFlow.scss';
+import '../css/Subtheme.scss';

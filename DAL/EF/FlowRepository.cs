@@ -38,6 +38,13 @@ public class FlowRepository : IFlowNodeRepository
         _dbContext.SaveChanges();
     }
 
+    public void RemoveSubTheme(SubTheme subTheme)
+    {
+        _dbContext.subThemeDb.Remove(subTheme);
+        _dbContext.SaveChanges();
+    }
+    
+
     #endregion
 
     #region Flow

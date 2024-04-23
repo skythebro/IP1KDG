@@ -6,7 +6,7 @@ import * as bootstrap from 'bootstrap'
 import './flow.ts'
 import './MultipleAnswerSelection.ts'
 import './Subtheme.ts'
-
+import './TensorflowTest.js'
 
 import 'jquery'
 import 'jquery-validation'

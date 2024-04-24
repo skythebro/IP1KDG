@@ -7,6 +7,8 @@ public interface IThemeManager
 {
     #region Theme
 
+    public Theme GetTheme(int id);
+    public IEnumerable<Theme> GetAllThemes();
     public void AddTheme(Theme theme);
 
     #endregion

@@ -16,6 +16,17 @@ public class ThemeManager: IThemeManager
 
     #region Theme
 
+    public Theme GetTheme(int id)
+    {
+        return _repo.ReadTheme(id);
+    }
+    
+    public IEnumerable<Theme> GetAllThemes()
+    {
+        return _repo.ReadAllThemes();
+    }
+    
+    
     public void AddTheme(Theme theme)
     {
         _repo.CreateTheme(theme);

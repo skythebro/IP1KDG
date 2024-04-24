@@ -11,7 +11,6 @@ public class Theme
     public string _name { get; set; }
     public string _description { get; set; }
     public bool _state { get; set; }
-    public ICollection<Manager> Managers { get; set; }
     public ICollection<SubTheme> SubThemes { get; set; }
 
     public Theme(string name, string description, bool state)

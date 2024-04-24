@@ -1,5 +1,6 @@
 using BL;
 using Domain.Projects;
+using Domain.Themes;
 using Microsoft.AspNetCore.Mvc;
 
 namespace UI.MVC.Controllers
@@ -31,11 +32,15 @@ namespace UI.MVC.Controllers
         {
             if (ModelState.IsValid)
             {
+                
+                var theme = _themeManager.GetTheme(model.ThemeId);
+                
                 SubTheme subtheme = new SubTheme
                 {
                     _name = model.Name,
                     _description = model.Description,
-                    _content = model.Content
+                    _content = model.Content,
+                    Theme = theme
                 };
                 _uow.BeginTransaction();
                 _themeManager.AddSubTheme(subtheme);

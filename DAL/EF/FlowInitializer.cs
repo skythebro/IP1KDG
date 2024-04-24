@@ -2,6 +2,7 @@ using Castle.Core.Logging;
 using Domain.Flows;
 using Domain.Flows.FlowComponents;
 using Domain.Projects;
+using Domain.Themes;
 using Domain.Users;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -179,8 +180,10 @@ public class FlowInitializer
         info1._nextNode = question1;
         info2._nextNode = question1;
 
+        Theme theme = new Theme("Verkiezingen", "Deze theme bevat alles te maken met verkiezingen", true);
+        
         SubTheme subTheme =
-            new SubTheme("Verkiezingen", "deze subtheme bevat alles te maken met verkiezingen", "Content");
+            new SubTheme("Verkiezingen", "deze subtheme bevat alles te maken met verkiezingen", "Content", theme);
         
         Flow flow = flows[0];
         

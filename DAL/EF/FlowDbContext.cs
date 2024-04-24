@@ -88,9 +88,6 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         modelBuilder.Entity<Theme>().Property(f => f._description).IsRequired();
 
         modelBuilder.Entity<Theme>()
-            .HasMany(t => t.Managers)
-            .WithMany(m => m.Themes);
-        modelBuilder.Entity<Theme>()
             .HasMany(t => t.SubThemes)
             .WithOne(st => st.Theme)
             .HasForeignKey(st => st.ThemeId);

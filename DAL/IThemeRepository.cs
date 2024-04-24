@@ -7,6 +7,8 @@ public interface IThemeRepository
 {
     #region Theme
 
+    public Theme ReadTheme(int id);
+    public IEnumerable<Theme> ReadAllThemes();
     public void CreateTheme(Theme theme);
 
     #endregion

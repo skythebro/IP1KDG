@@ -16,6 +16,16 @@ public class ThemeRepository: IThemeRepository
 
     #region Theme
 
+    public Theme ReadTheme(int id)
+    {
+        return _dbContext.ThemeDB.SingleOrDefault(f => f._id == id);
+    }
+    
+    public IEnumerable<Theme> ReadAllThemes()
+    {
+        return _dbContext.ThemeDB;
+    }
+
     public void CreateTheme(Theme theme)
     {
         _dbContext.ThemeDB.Add(theme);
@@ -33,7 +43,7 @@ public class ThemeRepository: IThemeRepository
 
     public IEnumerable<SubTheme> ReadAllSubThemes()
     {
-        return _dbContext.subThemeDb.Include(s => s.subThemeFlows);
+        return _dbContext.subThemeDb.Include(s => s.subThemeFlows).Include(t => t.Theme);
     }
 
     public void CreateSubTheme(SubTheme subTheme)

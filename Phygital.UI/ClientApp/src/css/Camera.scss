@@ -35,15 +35,15 @@ header, footer {
   font-size: 130%;
 }
 
-.videoView {
+.videoView, .classifyOnClick {
   position: relative;
   float: left;
-  width: 100%;
+  width: 48%;
   margin: 2% 1%;
   cursor: pointer;
 }
 
-.videoView p {
+.videoView p, .classifyOnClick p {
   position: absolute;
   padding: 5px;
   background-color: rgba(255, 111, 0, 0.85);
@@ -61,6 +61,13 @@ header, footer {
   position: absolute;
 }
 
+.classifyOnClick {
+  z-index: 0;
+}
+
+.classifyOnClick img {
+  width: 100%;
+}
 #webcam {
   position: absolute;
   width: 100%;
@@ -86,12 +93,9 @@ header, footer {
   right: 0;
   bottom: 0;
 }
-header, footer {
-  display: none;
-}
 #container {
   position: relative;
-  width: 100vw;
-  height: 100vh;
+  width: 600px; /* Adjust as needed */
+  height: 600px; /* Adjust as needed */
   margin: 0 auto;
 }

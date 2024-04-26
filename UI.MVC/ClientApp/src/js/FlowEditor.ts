@@ -1,4 +1,5 @@
 ﻿import * as go from 'gojs';
+import {Brush} from "gojs";
 
 let myDiagram: go.Diagram;
 let defaultNode: go.Node;
@@ -31,11 +32,6 @@ export default function init() {
     };
 
     load();
-
-    myDiagram.nodes.each(node => {
-            console.log("Node data name: " + node.data.name);
-            console.log("TextBlock text: " + (node.findObject("TEXTBLOCK") as go.TextBlock)?.text);
-    });
 }
 
 function makeButton(text: string,
@@ -269,7 +265,8 @@ function initializeNodeTemplates() {
                 relinkableTo: true
             },
             new go.Binding("points").makeTwoWay(),
-            $(go.Shape, {stroke: "#2F4F4F", strokeWidth: 2})
+            $(go.Shape, {stroke: "#2F4F4F", strokeWidth: 2}), 
+            $(go.Shape, { toArrow: "Standard" , fill: "#2F4F4F", strokeWidth: 5, stroke: null})
         );
 }
 

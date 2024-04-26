@@ -1,0 +1,26 @@
+using Phygital.Domain.Projects;
+using Phygital.Domain.Themes;
+
+namespace Phygital.BL;
+
+public interface IThemeManager
+{
+    #region Theme
+
+    public Theme GetTheme(int id);
+    public IEnumerable<Theme> GetAllThemes();
+    public void AddTheme(Theme theme);
+
+    #endregion
+    
+    
+    #region SubTheme
+    
+    public SubTheme GetSubTheme(int id);
+    Task<IEnumerable<SubTheme>> GetAllSubThemes();
+    public void AddSubTheme(SubTheme subTheme);
+    public void ChangeSubTheme(SubTheme subTheme);
+    public void DeleteSubTheme(SubTheme subTheme);
+
+    #endregion
+}

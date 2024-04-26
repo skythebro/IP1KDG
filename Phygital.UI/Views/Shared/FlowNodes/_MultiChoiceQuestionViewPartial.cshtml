@@ -1,0 +1,42 @@
+@model Phygital.UI.Models.Interfaces.ViewModels.QuestionViewModel
+
+<body>
+<div class="centered-content">
+    <h1 class="question-text fw-bold">@Model.Question.GetQuestionText()</h1>
+    <div class="btn-group-md mb-2 row" data-toggle="buttons">
+        @foreach (var choice in Model.Question.GetAnswerNodes()!)
+        {
+            <div class="col-6 d-flex align-items-center justify-content-center">
+                <label class="btn answerOption-button fw-semibold m-1" style="font-size: 110%">
+                    <input type="checkbox" value="@choice._id"> @choice.GetText()
+                </label>
+            </div>
+            @* NON KIOSK MODE ANSWER NODES
+            <div class="answerOption-div col-6 justify-content-center">
+                <div class="form-check form-check-multi">
+                    <label class="form-check-label check-label-user-flow" for="@choice.GetText()">
+                        @choice.GetText()
+                    </label>
+    
+                    <input class="form-check-input" type="checkbox" value="" id="@choice.GetText()">
+    
+                </div>
+            </div>
+            *@
+            @* <div class="answerOption-div col-md-6 d-flex justify-content-center"> *@
+            @*     <button class="answerOption-button" onclick="submitAnswerOption('@choice')">@choice.GetText()</button> *@
+            @* </div> *@
+        }
+    </div>
+    <form id="multiQuestionForm" asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
+        <input type="hidden" name="answerOptionId" value="-1"/>
+        <input type="hidden" name="participationId" value="@Model.Participation._id"/>
+        <input type="hidden" name="nodeId" value="@Model.Question._id"/>
+        <input type="hidden" name="selectedAnswers" id="selectedAnswers" value=""/>
+        <div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
+            <button type="submit" class="btn btn-primary btn-primary-create-flow btn-primary-create-flow-multi">Volgende vraag</Button>
+        </div>
+    </form>
+
+</div>
+</body>

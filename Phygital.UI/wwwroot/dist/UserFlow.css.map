@@ -1,0 +1,1 @@
+{"version":3,"file":"UserFlow.css","mappings":";;;AAAA;EACE;AACF;;AAEA;EACE;AACF,C","sources":["webpack://5_expected-on-line-5/./src/css/UserFlowCustom.scss"],"sourcesContent":["header, footer {\r\n  background-color: #5F946D;\r\n}\r\n\r\nbody{\r\n  background-color: #A4BFAB;\r\n}"],"names":[],"sourceRoot":""}

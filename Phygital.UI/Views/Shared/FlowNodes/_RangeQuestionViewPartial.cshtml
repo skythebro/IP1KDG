@@ -1,0 +1,22 @@
+@model Phygital.UI.Models.Interfaces.ViewModels.QuestionViewModel
+
+<div class="mb-5">
+    <h1 class="question-text">@Model.Question.GetQuestionText()</h1>
+</div>
+
+<div class="row">
+    <div class="col-4 text-end">@Model.MinValue</div>
+    <div class="col-4">
+        <input type="range" id="volume" name="volume" class="form-range" min="@Model.MinValue" max="@Model.MaxValue" value="@Model.MinValue" oninput="rangeValue.innerText = this.value"/>
+        <p id="rangeValue" class="text-center">@Model.MinValue</p>
+    </div>
+    <div class="col-4">@Model.MaxValue</div>
+    <form asp-controller="UserFlow" asp-action="FlowNodeView" method="get"> 
+        <input type="hidden" name="participationId" value="@Model.Participation._id"/>
+        <input type="hidden" name="answerOptionId" value="@Model.Question._answerNodes.FirstOrDefault()._id"/>
+        <input type="hidden" name="nodeId" value="@Model.Question._id"/>
+        <div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
+            <input type="submit" class="btn btn-primary btn-primary-create-flow" value="Afronden"/>
+        </div>
+    </form>
+</div>

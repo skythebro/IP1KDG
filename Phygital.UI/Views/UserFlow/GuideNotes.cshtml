@@ -1,0 +1,33 @@
+@using Phygital.Domain.Flows.FlowComponents
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model Phygital.Domain.Flows.Flow
+
+@{
+    ViewData["Title"] = "Guide Notes";
+}
+
+
+
+<div id="takeNotesSection">
+    <h2>Take Notes</h2>
+    <form id="startFlowForm" asp-action="GuidePostNote" asp-controller="UserFlow" method="post">
+        <input type="hidden" name="flowId" value="@Model._id"/>
+        <input type="hidden" name="flowaction" value="nothing"/>
+        <select class="form-select" name="nodeId" id="questionDropdown">
+            @foreach (var node in Model.GetFlowNodes())
+            {
+                switch (node)
+                {
+                    case Question questionObj:
+                        <option value="@questionObj._id">@questionObj._question</option>
+                        break;
+                    case Information informationObj:
+                        <option value="@informationObj._id">@informationObj._text</option>
+                        break;
+                }
+            }
+        </select>
+        <textarea name="note" id="noteTextArea" rows="5" maxlength="500" ></textarea>
+        <button type="submit" class="btn btn-primary" id="saveNoteBtn">Save Note</button>
+    </form>
+</div>

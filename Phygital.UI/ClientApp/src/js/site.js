@@ -7,6 +7,7 @@ import './HubConnectionFlows.js'
 import './flow.ts'
 import './MultipleAnswerSelection.ts'
 import './Subtheme.ts'
+import './CameraAi.ts'
 import './GuideJS.js'
 import './Guide.ts'
 

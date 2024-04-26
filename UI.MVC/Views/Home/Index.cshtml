@@ -1,5 +1,4 @@
-﻿
-<!-- 
+﻿<!-- 
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -168,13 +167,13 @@
 }
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <title>Multiple object detection using pre trained model in TensorFlow.js</title>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="author" content="Jason Mayes">
-    
+
     <!-- Import the webpage's stylesheet -->
     <style>
         body {
@@ -256,15 +255,55 @@
         .classifyOnClick img {
           width: 100%;
         }
+        #webcam {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .split {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            border: 2px solid red; /* Adjust as needed */
+        }
+        
+        .split:nth-child(2) {
+            right: 0;
+        }
+        
+        .split:nth-child(3) {
+            bottom: 0;
+        }
+        
+        .split:nth-child(4) {
+            right: 0;
+            bottom: 0;
+        }
+        #container {
+            position: relative;
+            width: 600px; /* Adjust as needed */
+            height: 600px; /* Adjust as needed */
+            margin: 0 auto;
+        }
     </style>
-   
-  </head>  
-  <body>
-  <section id="demos" class="invisible">
-      <div id="liveView" class="videoView">
-          <button id="webcamButton">Enable Webcam</button>
-          <video id="webcam" autoplay></video>
-      </div>
-  </section>
-  </body>
+<!--zoals gemerkt moet de style naar een scss gaan en de camera layout moet nog wat veranderen voor de flows-->
+</head>
+<body>
+<section id="demos" class="invisible">
+    <div>
+        <p id="coord"></p>
+    </div>
+    <div id="liveView" class="videoView">
+        <button id="webcamButton">Enable Webcam</button>
+        <div id="container">
+            <video id="webcam" autoplay></video>
+            <div class="split"></div>
+            <div class="split"></div>
+            <div class="split"></div>
+            <div class="split"></div>
+        </div>
+    </div>
+</section>
+</body>
 </html>

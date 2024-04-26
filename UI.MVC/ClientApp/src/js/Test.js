@@ -80,7 +80,23 @@ function predictWebcam() {
                 const [x, y, width, height] = predictions[n].bbox;
                 const midX = x + width / 2;
                 const midY = y + height / 2;
-                console.log(`Detected ${predictions[n].class} at middle point (${midX}, ${midY}) with dimensions ${width}x${height} and confidence ${predictions[n].score}`);
+                
+                //ToDo - Add logic to anwser the question based on the position of the person
+                if (midX < video.videoWidth / 2 && midY < video.videoHeight / 2) {
+                    console.log('Person is in quadrant 1');
+                    // Trigger action for answer 1
+                } else if (midX >= video.videoWidth / 2 && midY < video.videoHeight / 2) {
+                    console.log('Person is in quadrant 2');
+                    // Trigger action for answer 2
+                } else if (midX < video.videoWidth / 2 && midY >= video.videoHeight / 2) {
+                    console.log('Person is in quadrant 3');
+                    // Trigger action for answer 3
+                } else if (midX >= video.videoWidth / 2 && midY >= video.videoHeight / 2) {
+                    console.log('Person is in quadrant 4');
+                    // Trigger action for answer 4
+                }
+                const coordElement = document.getElementById('coord');
+                coordElement.innerText = `Detected ${predictions[n].class} at middle point (${midX}, ${midY}) with dimensions ${width}x${height} and confidence ${predictions[n].score}`;
 
                 const p = document.createElement('p');
                 p.innerText = predictions[n].class + ' - with '

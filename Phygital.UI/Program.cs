@@ -1,19 +1,10 @@
-using System;
 using System.Security.Claims;
-using BL;
-using DAL;
-using DAL.EF;
-using Domain.Users;
-using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
-using UI.MVC.Data;
-using UI.MVC.Hubs;
-using EF_FlowRepository = DAL.EF.FlowRepository;
+using Phygital.BL;
+using Phygital.DAL;
+using Phygital.DAL.EF;
+using Phygital.UI.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,7 +16,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddScoped<IFlowManager, FlowManager>();
-builder.Services.AddScoped<IFlowNodeRepository, EF_FlowRepository>();
+builder.Services.AddScoped<IFlowNodeRepository, FlowRepository>();
 builder.Services.AddScoped<IThemeManager, ThemeManager>();
 builder.Services.AddScoped<IThemeRepository, ThemeRepository>();
 /*builder.Services.AddDbContext<FlowDbContext>(options =>
@@ -51,7 +42,7 @@ builder.Services.AddSession(options =>
 builder.Services.Configure<IdentityOptions>(options => 
     options.ClaimsIdentity.UserIdClaimType = ClaimTypes.NameIdentifier);
 builder.Services.AddSignalR();
-builder.Services.AddScoped<BL.UnitOfWork>();
+builder.Services.AddScoped<UnitOfWork>();
 builder.Services.AddTransient<IEmailSender, EmailSender>();
 var app = builder.Build();
 

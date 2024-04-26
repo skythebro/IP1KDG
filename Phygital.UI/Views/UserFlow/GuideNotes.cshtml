@@ -1,12 +1,11 @@
-@using Domain.Flows.FlowComponents
-@model Domain.Flows.Flow
+@using Phygital.Domain.Flows.FlowComponents
+@model Phygital.Domain.Flows.Flow
 
 @{
     ViewData["Title"] = "Guide Notes";
 }
 
 
-<!DOCTYPE html>
 
 <html lang="">
 <head>
@@ -15,7 +14,7 @@
 <body class="guide-body" id="takeNotesSection">
     <h2>Take Notes</h2>
     <form id="startFlowForm" asp-action="GuidePostNote" asp-controller="UserFlow" method="post">
-        <input type="hidden" name="flowId" value="@Model._id"/>
+        <input type="hidden" name="flowId" value="@Model.Id"/>
         <input type="hidden" name="flowaction" value="nothing"/>
         <select class="form-select longDropdown" name="nodeId" id="questionDropdown">
             @foreach (var node in Model.GetFlowNodes())
@@ -23,10 +22,10 @@
                 switch (node)
                 {
                     case Question questionObj:
-                        <option value="@questionObj._id">Q: @questionObj._question</option>
+                        <option value="@questionObj.Id">@questionObj.QuestionName</option>
                         break;
                     case Information informationObj:
-                        <option value="@informationObj._id">I: @informationObj._text</option>
+                        <option value="@informationObj.Id">@informationObj.Text</option>
                         break;
                 }
             }

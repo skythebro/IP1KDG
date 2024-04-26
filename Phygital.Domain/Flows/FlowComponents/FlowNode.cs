@@ -1,10 +1,13 @@
-﻿namespace Phygital.Domain.Flows.FlowComponents;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Phygital.Domain.Flows.FlowComponents;
 [Serializable]
 public abstract class FlowNode
 {
-    public int Id { get; set; }
+    [Key]
+    public int _id { get; set; }
     
-    public bool Active { get; set; }
+    public bool _active { get; set; }
     
     public int Order { get; set; }
     

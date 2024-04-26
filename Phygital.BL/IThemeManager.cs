@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Http;
+using Phygital.Domain.Projects;
 using Phygital.Domain.Themes;
 
 namespace Phygital.BL;
@@ -9,10 +9,7 @@ public interface IThemeManager
 
     public Theme GetTheme(int id);
     public IEnumerable<Theme> GetAllThemes();
-    public Task<Theme> GetThemeByName(string name);
-    public Task AddTheme(Theme theme);
-    public void ChangeTheme(Theme theme);
-    public void DeleteTheme(int id);
+    public void AddTheme(Theme theme);
 
     #endregion
     
@@ -21,7 +18,7 @@ public interface IThemeManager
     
     public SubTheme GetSubTheme(int id);
     Task<IEnumerable<SubTheme>> GetAllSubThemes();
-    public Task AddSubTheme(SubTheme subTheme);
+    public void AddSubTheme(SubTheme subTheme);
     public void ChangeSubTheme(SubTheme subTheme);
     public void DeleteSubTheme(SubTheme subTheme);
 

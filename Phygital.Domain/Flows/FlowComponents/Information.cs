@@ -2,10 +2,10 @@
 
 public class Information : FlowNode
 {
-    public string Text { get; set; }
-    public new bool Active { get; set; }
+    public string _text { get; set; }
+    public FlowNode _nextNode { get; set; }
+    public new bool _active { get; set; }
     public int? NextNodeId { get; set; }
-    public FlowNode NextNode { get; set; }
     
     public new int Order { get; set; }
 
@@ -19,24 +19,24 @@ public class Information : FlowNode
     {
     }
 
-    public string GetText() => Text;
+    public string GetText() => _text;
     
     public void SetText(string newText)
     {
-        Text = newText;
+        _text = newText;
     }
     
-    public FlowNode GetNextNode() => NextNode;
+    public FlowNode GetNextNode() => _nextNode;
     
     public void SetNextNode(FlowNode nextNode)
     {
-        NextNode = nextNode;
+        _nextNode = nextNode;
     }
     
-    public bool IsActive() => Active;
+    public bool IsActive() => _active;
     
     public void ToggleActivation()
     {
-        Active = !Active;
+        _active = !_active;
     }
 }

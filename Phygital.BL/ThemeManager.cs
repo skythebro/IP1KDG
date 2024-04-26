@@ -1,22 +1,16 @@
-using FluentValidation;
-using Phygital.BL.Validation;
+using Phygital.Domain.Projects;
 using Phygital.Domain.Themes;
 using Phygital.DAL;
-using Phygital.DAL.EF;
 
 namespace Phygital.BL;
 
 public class ThemeManager: IThemeManager
 {
     private readonly IThemeRepository _repo;
-    private readonly ThemeValidator _themeValidator;
-    private readonly SubThemeValidator _subThemeValidator;
     
-    public ThemeManager(IThemeRepository repo, SubThemeValidator subThemeValidator, FlowDbContext context)
+    public ThemeManager(IThemeRepository repo)
     {
         _repo = repo;
-        _themeValidator = new ThemeValidator(context);
-        _subThemeValidator = subThemeValidator;
     }
 
     #region Theme
@@ -31,47 +25,10 @@ public class ThemeManager: IThemeManager
         return _repo.ReadAllThemes();
     }
     
-    public async Task<Theme> GetThemeByName(string name)
-    {
-        return await _repo.ReadThemeByName(name);
-    }
     
-    public async Task AddTheme(Theme theme)
+    public void AddTheme(Theme theme)
     {
-            var validation = await _themeValidator.ValidateAsync(theme);
-            // If validation fails
-            if (!validation.IsValid)
-            {
-                // Handle validation errors as needed
-                // For example, you could throw an exception, log errors, or return validation results
-                throw new ValidationException(validation.Errors);
-            }
-
-            // If validation succeeds, proceed with adding the theme to the repository
-            await _repo.CreateTheme(theme);
-    }
-    
-    public void ChangeTheme(Theme theme)
-    {
-        _repo.UpdateTheme(theme);
-    }
-    
-    public void DeleteTheme(int id)
-    {
-        // Fetch the theme with the given ID from your database
-        Theme theme = GetTheme(id);
-
-        if (theme != null)
-        {
-            // Delete all SubThemes linked to the Theme
-            foreach (var subTheme in theme.SubThemes.ToList())
-            {
-                DeleteSubTheme(subTheme);
-            }
-
-            // Delete the Theme
-            _repo.RemoveTheme(theme);
-        }
+        _repo.CreateTheme(theme);
     }
 
     #endregion
@@ -89,13 +46,9 @@ public class ThemeManager: IThemeManager
 
     }
 
-    public async Task AddSubTheme(SubTheme subTheme)
+    public void AddSubTheme(SubTheme subTheme)
     {
-        var validation = await _subThemeValidator.ValidateAsync(subTheme);
-        if (validation.IsValid)
-        {
-            await _repo.CreateSubTheme(subTheme);
-        }
+        _repo.CreateSubTheme(subTheme);
     }
 
     public void ChangeSubTheme(SubTheme subTheme)

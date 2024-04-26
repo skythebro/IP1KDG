@@ -1,25 +1,32 @@
-﻿using Phygital.Domain.Flows;
+﻿using System.ComponentModel.DataAnnotations;
+using Phygital.Domain.Flows;
+using Phygital.Domain.Themes;
 
-namespace Phygital.Domain.Themes;
+namespace Phygital.Domain.Projects;
 
 public class SubTheme
 {
-    public int Id { get; set; }
-    public string Name { get; set; }
-    public string Description { get; set; }
-    public string Content { get; set; }
-    public int ThemeId { get; set; }
+    [Key] public int _id { get; set; }
+    public string _name { get; set; }
+    public string _description { get; set; }
+    public string _content { get; set; }
     public Theme Theme { get; set; }
+    public int ThemeId { get; set; }
 
-    public List<Flow> subThemeFlows;
+    private List<Flow> _subThemeFlows;
+
+    public List<Flow> subThemeFlows
+    {
+        get { return _subThemeFlows; }
+        set { _subThemeFlows = value; }
+    }
 
     public SubTheme(string name, string description, string content, Theme theme)
     {
-        Name = name;
-        Description = description;
-        Content = content;
+        _name = name;
+        _description = description;
+        _content = content;
         Theme = theme;
-        ThemeId = theme.Id;
         subThemeFlows = new List<Flow>();
     }
 
@@ -27,6 +34,13 @@ public class SubTheme
     {
         subThemeFlows = new List<Flow>();
     }
+
+    public string GetName() => _name;
+
+    public string GetDescription() => _description;
+
+    public string GetContent() => _content;
+
 
     public List<Flow> GetSubThemeFlows()
     {

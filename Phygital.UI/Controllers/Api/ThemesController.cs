@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Mvc;
 using Phygital.BL;
 using Phygital.UI.Models.Dto;
@@ -26,8 +27,8 @@ public class ThemesController : ControllerBase
 
         return Ok(themes.Select(theme => new ThemeDto()
         {
-            Id = theme.Id,
-            Name = theme.Name
+            Id = theme._id,
+            Name = theme._name
         }));
     }
 }

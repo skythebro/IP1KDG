@@ -1,31 +1,28 @@
-using BL;
-using Domain.Projects;
-using Domain.Themes;
+using Phygital.Domain.Projects;
 using Microsoft.AspNetCore.Mvc;
+using Phygital.BL;
 
-namespace UI.MVC.Controllers
+namespace Phygital.UI.Controllers
 {
     public class SubthemeController : Controller
     {
-        private readonly IFlowManager _context;
         private readonly UnitOfWork _uow;
         private readonly IThemeManager _themeManager;
     
-        public SubthemeController(IFlowManager context, UnitOfWork uow, IThemeManager themeManager)
+        public SubthemeController(UnitOfWork uow, IThemeManager themeManager)
         {
-            _context = context;
             _uow = uow;
             _themeManager = themeManager;
         }
 
-        public Task<IActionResult> Index()
+        public async Task<IActionResult> Index()
         {
-            var subThemes = _themeManager.GetAllSubThemes();
-            return Task.FromResult<IActionResult>(View(subThemes));
+            var subThemes = await _themeManager.GetAllSubThemes();
+            return View(subThemes);
         }
-        public Task<IActionResult> CreateSubtheme()
+        public IActionResult CreateSubtheme()
         {
-           return Task.FromResult<IActionResult>(View());
+            return View();
         }
         [HttpPost]
         public IActionResult CreateSubtheme(CreateSubthemeViewModel model)

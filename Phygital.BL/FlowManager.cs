@@ -1,17 +1,14 @@
-using System.Security.Claims;
-using DAL;
-using Domain.Flows;
-using Domain.Flows.FlowComponents;
-using Domain.Projects;
-using Domain.Users;
+using Phygital.Domain.Flows;
+using Phygital.Domain.Flows.FlowComponents;
+using Phygital.Domain.Users;
 using Microsoft.AspNetCore.Identity;
+using Phygital.DAL;
 
-namespace BL;
+namespace Phygital.BL;
 
 public class FlowManager : IFlowManager
 {
     private readonly IFlowNodeRepository _repo;
-    private readonly UserManager<IdentityUser> _userManager;
     public FlowManager(IFlowNodeRepository repo)
     {
         _repo = repo;
@@ -93,7 +90,7 @@ public class FlowManager : IFlowManager
         return _repo.ReadAllAnswerOptions();
     }
 
-    public void AddAnswerOption(string? answer)
+    public void AddAnswerOption(string answer)
     {
         _repo.CreateAnswerOption(new AnswerOption(answer));
     }
@@ -108,12 +105,12 @@ public class FlowManager : IFlowManager
         return _repo.ReadAllInformation();
     }
 
-    public void AddInformation(string? text)
+    public void AddInformation(string text)
     {
         _repo.CreateInformation(new Information(text));
     }
 
-    public FlowNode GetFlowNode(int id)
+    public FlowNode GetFlowNode(int? id)
     {
         return _repo.ReadFlowNode(id);
     }

@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Phygital.Domain.Flows.FlowComponents;
 
@@ -5,11 +6,13 @@ namespace Phygital.Domain.Flows;
 
 public class ParticipationQuestionAnswer
 {
-    public int Id { get; set; }
-    public int QuestionId { get; set; }
-    public Question Question { get; set; }
+    [Key]
+    public int _id { get; set; }
     public int ParticipationId { get; set; }
+    public int QuestionId { get; set; }
+    
     public Participation Participation { get; set; }
+    public Question Question { get; set; }
     [NotMapped]
     public IEnumerable<ParticipationQuestionAnswerOption> ParticipationQuestionAnswerOptions { get; set; }
     

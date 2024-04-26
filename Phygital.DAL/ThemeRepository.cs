@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Phygital.DAL.EF;
+using Phygital.Domain.Projects;
 using Phygital.Domain.Themes;
 
 namespace Phygital.DAL;
@@ -17,30 +18,18 @@ public class ThemeRepository: IThemeRepository
 
     public Theme ReadTheme(int id)
     {
-        return _dbContext.ThemeDb.Include(t => t.SubThemes).SingleOrDefault(f => f.Id == id);
+        return _dbContext.ThemeDB.SingleOrDefault(f => f._id == id);
     }
     
     public IEnumerable<Theme> ReadAllThemes()
     {
-        return _dbContext.ThemeDb;
+        return _dbContext.ThemeDB;
     }
 
-    public async Task CreateTheme(Theme theme)
+    public void CreateTheme(Theme theme)
     {
-            _dbContext.ThemeDb.Add(theme);
-            await _dbContext.SaveChangesAsync();
-    }
-    
-    public void UpdateTheme(Theme theme)
-    {
-        _dbContext.ThemeDb.Update(theme);
+        _dbContext.ThemeDB.Add(theme);
         _dbContext.SaveChanges();
-    }
-    
-    public void RemoveTheme(Theme theme)
-    {
-            _dbContext.Remove(theme);
-            _dbContext.SaveChanges();
     }
 
     #endregion
@@ -49,39 +38,29 @@ public class ThemeRepository: IThemeRepository
 
     public SubTheme ReadSubTheme(int id)
     {
-        return _dbContext.SubThemeDb.Include(s => s.subThemeFlows).SingleOrDefault(f => f.Id == id);
+        return _dbContext.subThemeDb.Include(s => s.subThemeFlows).SingleOrDefault(f => f._id == id);
     }
 
     public async Task<IEnumerable<SubTheme>> ReadAllSubThemes()
     {
-        return await _dbContext.SubThemeDb.Include(s => s.subThemeFlows).Include(t => t.Theme).ToListAsync();
-    }
-    
-    public Task<Theme> ReadThemeByName(string name)
-    {
-        return _dbContext.ThemeDb.SingleOrDefaultAsync(t => t.Name == name);
+        return await _dbContext.subThemeDb.Include(s => s.subThemeFlows).Include(t => t.Theme).ToListAsync();
     }
 
-    public async Task CreateSubTheme(SubTheme subTheme)
+    public void CreateSubTheme(SubTheme subTheme)
     {
-        _dbContext.SubThemeDb.Add(subTheme);
-        await _dbContext.SaveChangesAsync();
+        _dbContext.subThemeDb.Add(subTheme);
+        _dbContext.SaveChanges();
     }
 
     public void UpdateSubTheme(SubTheme subTheme)
     {
-        _dbContext.SubThemeDb.Update(subTheme);
+        _dbContext.subThemeDb.Update(subTheme);
         _dbContext.SaveChanges();
     }
 
     public void RemoveSubTheme(SubTheme subTheme)
     {
-        foreach (var flow in subTheme.subThemeFlows.ToList())
-        {
-            _dbContext.FlowDb.Remove(flow);
-            _dbContext.SaveChanges();
-        }
-        _dbContext.SubThemeDb.Remove(subTheme);
+        _dbContext.subThemeDb.Remove(subTheme);
         _dbContext.SaveChanges();
     }
     

@@ -1,26 +1,24 @@
 using System.Diagnostics;
-using System.Security.Claims;
-using BL;
-using Domain.Flows;
-using Domain.Flows.FlowComponents;
-using Domain.Projects;
-using Domain.Users;
+using Phygital.Domain.Flows;
+using Phygital.Domain.Flows.FlowComponents;
+using Phygital.Domain.Users;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
+using Phygital.BL;
+using Phygital.Domain.Themes;
+using Phygital.UI.Models;
+using Phygital.UI.Models.Interfaces;
+using Phygital.UI.Models.Interfaces.ViewModels;
 using QRCoder;
 using SixLabors.ImageSharp;
 using UI.MVC.Hubs;
-using UI.MVC.Models;
-using UI.MVC.Models.Interfaces;
-using UI.MVC.Models.Interfaces.ViewModels;
 
-namespace UI.MVC.Controllers;
+namespace Phygital.UI.Controllers;
 
 public class UserFlowController : Controller
 {
-    private readonly ILogger<UserFlowController> _logger;
     private readonly IFlowManager _flowManager;
     private readonly UnitOfWork _uow;
     private readonly UserManager<IdentityUser> _userManager;
@@ -34,7 +32,6 @@ public class UserFlowController : Controller
         UserManager<IdentityUser> userManager, IThemeManager themeManager, IWebHostEnvironment environment,
         IHubContext<FlowHub> hubContext, IHttpContextAccessor httpContextAccessor)
     {
-        _logger = logger;
         _flowManager = flowManager;
         _uow = uow;
         _userManager = userManager;
@@ -59,7 +56,45 @@ public class UserFlowController : Controller
                 return new InformationViewModel(informationNode, "Verkiezingen", participation);
             case Question questionNode:
                 // Load associated answer nodes for question node
-                questionNode = _flowManager.GetQuestion(questionNode._id);
+                questionNode = _flowManager.GetQuestion(questionNode.Id);
+
+                if (questionNode.Type == QuestionType.Range)
+                {
+                    // If the question is a range, calculate the min and max values
+                    int minValue = 0;
+                    int maxValue = 0;
+                    bool isFirstValue = true;
+
+                    foreach (var answer in questionNode.GetAnswerNodes()!)
+                    {
+                        if (int.TryParse(answer.GetText(), out int value))
+                        {
+                            if (isFirstValue)
+                            {
+                                minValue = value;
+                                maxValue = value;
+                                isFirstValue = false;
+                            }
+                            else
+                            {
+                                if (value > maxValue)
+                                {
+                                    maxValue = value;
+                                }
+                                else if (value < minValue)
+                                {
+                                    minValue = value;
+                                }
+                            }
+                        }
+                    }
+
+                    return new QuestionViewModel(questionNode, participation)
+                    {
+                        MinValue = minValue,
+                        MaxValue = maxValue
+                    };
+                }
 
                 return new QuestionViewModel(questionNode, participation);
             default:
@@ -88,7 +123,7 @@ public class UserFlowController : Controller
     }
 
     [HttpGet]
-    public IActionResult FlowNodeView(int answerOptionId, int participationId, int nodeId, string? selectedAnswers)
+    public IActionResult FlowNodeView(int answerOptionId, int participationId, int nodeId, string selectedAnswers)
     {
         Flow flow = _flowManager.GetFlow(nodeId);
         if (flow.GetStatus() == StatusType.Inactive)
@@ -134,19 +169,19 @@ public class UserFlowController : Controller
         else
         {
             // If the node is an information node, the answerOptionId is the next node
-            return HandleInformationNode(nodeId, participationId, answerOptionId);
+            return HandleInformationNode( participationId, answerOptionId);
         }
     }
 
     #region HandleMethods
 
-    private IActionResult HandleZeroAnswerOptionId(int nodeId, int participationId)
+    private ViewResult HandleZeroAnswerOptionId(int nodeId, int participationId)
     {
         var viewModel = CreateViewModel(nodeId, _flowManager.GetParticipation(participationId));
         return View(viewModel);
     }
 
-    private IActionResult HandleMinusOneAnswerOptionId(int participationId, int nodeId, string? selectedAnswers)
+    private IActionResult HandleMinusOneAnswerOptionId(int participationId, int nodeId, string selectedAnswers)
     {
         if (string.IsNullOrEmpty(selectedAnswers))
         {
@@ -164,11 +199,11 @@ public class UserFlowController : Controller
         return View(viewModel);
     }
 
-    private IActionResult HandlePositiveAnswerOptionId(int participationId, int nodeId, int answerOptionId)
+    private ViewResult HandlePositiveAnswerOptionId(int participationId, int nodeId, int answerOptionId)
     {
         var currentQuestion = _flowManager.GetQuestion(nodeId);
 
-        if (currentQuestion._type == QuestionType.Open)
+        if (currentQuestion.Type == QuestionType.Open)
         {
             // If the question is open, retrieve the answer from the form
             var openQuestionAnswer = HttpContext.Request.Query["openQuestionAnswer"];
@@ -180,7 +215,7 @@ public class UserFlowController : Controller
             // Save the ParticipationQuestionAnswer
             SaveParticipationQuestionAnswer(participationQuestionAnswer);
             // Create and save the ParticipationQuestionAnswerOption
-            var option = CreateParticipationQuestionAnswerOption(answerOptionId, participationQuestionAnswer._id);
+            var option = CreateParticipationQuestionAnswerOption(answerOptionId, participationQuestionAnswer.Id);
             SaveParticipationQuestionAnswerOption(option);
         }
         else
@@ -191,21 +226,23 @@ public class UserFlowController : Controller
             // Save the ParticipationQuestionAnswer
             SaveParticipationQuestionAnswer(participationQuestionAnswer);
             // Create and save the ParticipationQuestionAnswerOption
-            var option = CreateParticipationQuestionAnswerOption(answerOptionId, participationQuestionAnswer._id);
+            var option = CreateParticipationQuestionAnswerOption(answerOptionId, participationQuestionAnswer.Id);
             SaveParticipationQuestionAnswerOption(option);
         }
 
         // create the view model for the next node
-        var viewModel = CreateViewModel(_flowManager.GetAnswerOption(answerOptionId).NextNodeId,
-            _flowManager.GetParticipation(participationId));
+        var nextNode = _flowManager.GetAnswerOption(answerOptionId).NextNodeId;
+        var participation = _flowManager.GetParticipation(participationId);
+
+        var viewModel = CreateViewModel(nextNode, participation);
         return View(viewModel);
     }
 
-    private IActionResult HandleInformationNode(int nodeId, int participationId, int answerOptionId)
+    private ViewResult HandleInformationNode(int participationId, int answerOptionId)
     {
         int nextNodeId = answerOptionId;
         var nextNode = _flowManager.GetFlowNode(nextNodeId);
-        var viewModel = CreateViewModel(nextNode._id, _flowManager.GetParticipation(participationId));
+        var viewModel = CreateViewModel(nextNode.Id, _flowManager.GetParticipation(participationId));
         return View(viewModel);
     }
 
@@ -237,7 +274,7 @@ public class UserFlowController : Controller
         return new ParticipationQuestionAnswerOption
         {
             AnswerOptionId = answerOptionId,
-            ParticipationQuestionAnswer_id = participationQuestionAnswerId
+            ParticipationQuestionAnswerId = participationQuestionAnswerId
         };
     }
 
@@ -253,7 +290,7 @@ public class UserFlowController : Controller
     {
         foreach (var answerOptionId in answerOptionIds)
         {
-            var option = CreateParticipationQuestionAnswerOption(answerOptionId, participationQuestionAnswer._id);
+            var option = CreateParticipationQuestionAnswerOption(answerOptionId, participationQuestionAnswer.Id);
             SaveParticipationQuestionAnswerOption(option);
         }
     }
@@ -270,7 +307,7 @@ public class UserFlowController : Controller
     private AnswerOption GetMajorityAnswerOptions(List<int> answerOptionIds)
     {
         return GetMajorityAnswer(_flowManager.GetAllAnswerOptions()
-            .Where(option => answerOptionIds.Contains(option._id))
+            .Where(option => answerOptionIds.Contains(option.Id))
             .ToList());
     }
 
@@ -405,8 +442,7 @@ public class UserFlowController : Controller
         IdentityUser user = await _userManager.GetUserAsync(User);
         string userId = user.Id;
         
-        Console.WriteLine("USERID: " + userId);
-        _flowManager.AddNote(note, _flowManager.GetFlowNode((int)nodeId), userId, user);
+        Console.WriteLine("USERID: " + userId);_flowManager.AddNote(note, _flowManager.GetFlowNode((int)nodeId), userId, user);
         _uow.Commit();
         return RedirectToAction("GuideControl", new { flowId, flowaction });
     }
@@ -418,20 +454,20 @@ public class UserFlowController : Controller
         var currentUser = await _userManager.GetUserAsync(User);
         List<NoteViewModel> notes = _flowManager.GetAllNotes()
             .Join(_flowManager.GetAllFlowNodes(),
-                note => note.flowNodeId,
-                flowNode => flowNode._id,
+                note => note.FlowNodeId,
+                flowNode => flowNode.Id,
                 (note, flowNode) => new { Note = note, FlowNode = flowNode })
             .Join(_flowManager.GetAllFlows(),
                 noteFlowNode => noteFlowNode.FlowNode.FlowId,
-                flow => flow._id,
+                flow => flow.Id,
                 (noteFlowNode, flow) => new { NoteFlowNode = noteFlowNode, Flow = flow })
-            .Where(n => n.NoteFlowNode.Note.guide == (Guide)currentUser
-                        && n.Flow._id == flowId)
+            .Where(n => n.NoteFlowNode.Note.Guide == (Guide)currentUser
+                        && n.Flow.Id == flowId)
             .Select(n => new NoteViewModel
             {
                 Note = n.NoteFlowNode.Note,
-                FlowNodeName = n.NoteFlowNode.FlowNode is Question q ? q._question :
-                    n.NoteFlowNode.FlowNode is Information i ? i._text :
+                FlowNodeName = n.NoteFlowNode.FlowNode is Question q ? q.QuestionName :
+                    n.NoteFlowNode.FlowNode is Information i ? i.Text :
                     "Unknown"
             })
             .ToList();

@@ -1,64 +1,80 @@
-﻿using Phygital.Domain.Flows.FlowComponents;
-using Phygital.Domain.Themes;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using Phygital.Domain.Flows.FlowComponents;
 
 namespace Phygital.Domain.Flows;
 
 public abstract class Flow
 {
-    public int Id { get; set; }
-    public string Name { get; set; }
-    public string Description { get; set; }
-    public string CreatedBy { get; set; }
-    public DateTime CreatedOn { get; set; }
-    public StatusType Status { get; set; }
-    public bool Paused { get; set; }
-    public List<Participation> Participants = new();
+    [Key]
+    public int _id { get; set; }
+    public string _name { get; set; }
+    public string _description { get; set; }
+    public string _createdBy { get; set; }
+    public DateTime _createdOn { get; set; }
+    public StatusType _status { get; set; }
+    public bool _paused { get; set; }
 
-    public List<FlowNode> FlowNodes = new();
+    private List<Participation> _participants = new();
+
+    public List<Participation> Participants
+    {
+        get { return _participants; }
+        set { _participants = value; }
+    }
+
+    private List<FlowNode> _flowNodes = new();
+    public List<FlowNode> FlowNodes
+    {
+        get { return _flowNodes; }
+        set { _flowNodes = value; }
+    }
 
     protected Flow(string name, string description, string createdBy)
     {
-        Name = name;
-        Description = description;
-        CreatedBy = createdBy;
-        CreatedOn = DateTime.Now;
-        Status = StatusType.Draft;
-        Paused = false;
+        _name = name;
+        _description = description;
+        _createdBy = createdBy;
+        _createdOn = DateTime.Now;
+        _status = StatusType.Draft;
+        _paused = false;
     }
 
-    public List<FlowNode> GetFlowNodes() => FlowNodes;
+    public List<FlowNode> GetFlowNodes() => _flowNodes;
     
     public void AddFlowNode(FlowNode flowNode)
     {
-        FlowNodes.Add(flowNode);
-        FlowNodes = FlowNodes.OrderBy(e => e.Order).ToList();
+        _flowNodes.Add(flowNode);
+        _flowNodes = _flowNodes.OrderBy(e => e.Order).ToList();
     }
     
     public void RemoveFlowNode(FlowNode flowNode)
     {
-        FlowNodes.Remove(flowNode);
+        _flowNodes.Remove(flowNode);
 
     }
 
-    public string GetName() => Name;
+    public string GetName() => _name;
 
-    public string GetDescription() => Description;
+    public string GetDescription() => _description;
 
-    public string GetCreatedBy() => CreatedBy;
+    public string GetCreatedBy() => _createdBy;
 
-    public DateTime GetCreatedOn() => CreatedOn;
+    public DateTime GetCreatedOn() => _createdOn;
 
-    public StatusType GetStatus() => Status;
+    public StatusType GetStatus() => _status;
 
-    public bool IsPaused() => Paused;
+    public bool IsPaused() => _paused;
     
-    public void TogglePaused() => Paused = !Paused;
+    public void TogglePaused() => _paused = !_paused;
     
     private FlowNode GetCurrentNode()
     { 
         FlowNode flow = CreateFlowNode(NodeTypes.Title);
     
-        if (FlowNodes.Count == 0)
+        if (_flowNodes.Count == 0)
         {
             flow.FirstNode = true;
         }
@@ -90,17 +106,17 @@ public abstract class Flow
 
     public void SetName(string newName)
     {
-        Name = newName;
+        _name = newName;
     }
 
     public void SetDescription(string newDescription)
     {
-        Description = newDescription;
+        _description = newDescription;
     }
 
     public void AddParticipant(Participation participant)
     {
-        Participants.Add(participant);
+        _participants.Add(participant);
     }
 
     //this method gets the next node based on all participants answers to the current question
@@ -112,7 +128,7 @@ public abstract class Flow
         {
             // Retrieve everyone's answers to the current question
             List<AnswerOption> allAnswers = new List<AnswerOption>();
-            foreach (Participation participant in Participants)
+            foreach (Participation participant in _participants)
             {
                 // Check if the participant has answered the current question
                 //todo: change this to use the new ParticipationQuestionAnswer table or differently if necessary
@@ -170,28 +186,28 @@ public abstract class Flow
     
     public void SetStatus(StatusType newStatus)
     {
-        Status = newStatus;
+        _status = newStatus;
     }
     
     public void SetCreatedBy(string newCreatedBy)
     {
-        CreatedBy = newCreatedBy;
+        _createdBy = newCreatedBy;
     }
 
     public void SetCreatedOn(DateTime newCreatedOn)
     {
-        CreatedOn = newCreatedOn;
+        _createdOn = newCreatedOn;
     }
 
     public void SetParticipants(List<Participation> newParticipants)
     {
-        Participants = newParticipants;
+        _participants = newParticipants;
     }
     
     public void SetFlowNodes(List<FlowNode> newFlowNodes)
     {
-        FlowNodes = newFlowNodes;
+        _flowNodes = newFlowNodes;
     }
     
-    public List<Participation> GetParticipants() => Participants;
+    public List<Participation> GetParticipants() => _participants;
 }

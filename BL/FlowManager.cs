@@ -17,32 +17,6 @@ public class FlowManager : IFlowManager
         _repo = repo;
     }
 
-    public SubTheme GetSubTheme(int id)
-    {
-        return _repo.ReadSubTheme(id);
-    }
-
-    public IEnumerable<SubTheme> GetAllSubThemes()
-    {
-        return _repo.ReadAllSubThemes();
-
-    }
-
-    public void AddSubTheme(SubTheme subTheme)
-    {
-        _repo.CreateSubTheme(subTheme);
-    }
-
-    public void ChangeSubTheme(SubTheme subTheme)
-    {
-        _repo.UpdateSubTheme(subTheme);
-    }
-
-    public void DeleteSubTheme(SubTheme subTheme)
-    {
-        _repo.RemoveSubTheme(subTheme);
-    }
-
     public Flow GetFlow(int id)
     {
         return _repo.ReadFlow(id);

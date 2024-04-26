@@ -9,16 +9,6 @@ namespace BL;
 
 public interface IFlowManager
 {
-    #region SubTheme
-    
-    public SubTheme GetSubTheme(int id);
-    public IEnumerable<SubTheme> GetAllSubThemes();
-    public void AddSubTheme(SubTheme subTheme);
-    public void ChangeSubTheme(SubTheme subTheme);
-    public void DeleteSubTheme(SubTheme subTheme);
-
-    #endregion
-    
     #region Flow
     
     public Flow GetFlow(int id);

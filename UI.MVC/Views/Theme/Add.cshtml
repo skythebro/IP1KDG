@@ -1,0 +1,21 @@
+@model ThemeViewModel
+
+@{
+    ViewData["Title"] = "Nieuw thema";
+}
+
+<h1>Voeg thema toe</h1>
+<div class="centered-content border-black border-2 p-3 border border rounded my-2">
+    <form asp-action="Add" asp-controller="Theme" method="post">
+        <div class="form-group">
+            <label for="Name">Naam:</label>
+            <input type="text" class="form-control" id="Name" name="Name">
+        </div>
+        <div class="form-group">
+            <label for="Description">Beschrijving:</label>
+            <input type="text" class="form-control" id="Description" name="Description">
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Voeg thema toe</button>
+    </form>
+</div>

@@ -1,10 +1,11 @@
 import * as tf from '@tensorflow/tfjs';
 import * as cocoSsd from '@tensorflow-models/coco-ssd';
 
-tf.setBackend('webgl').then(() => {
-    console.log('webgl backend initialized');
-})
+
 if (window.location.pathname === '/Home') {
+    tf.setBackend('webgl').then(() => {
+        console.log('webgl backend initialized');
+    })
     const demosSection = document.getElementById('demos');
 
     var model = undefined;

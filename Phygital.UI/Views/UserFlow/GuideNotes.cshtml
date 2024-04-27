@@ -11,7 +11,7 @@
 <div id="takeNotesSection">
     <h2>Take Notes</h2>
     <form id="startFlowForm" asp-action="GuidePostNote" asp-controller="UserFlow" method="post">
-        <input type="hidden" name="flowId" value="@Model._id"/>
+        <input type="hidden" name="flowId" value="@Model.Id"/>
         <input type="hidden" name="flowaction" value="nothing"/>
         <select class="form-select" name="nodeId" id="questionDropdown">
             @foreach (var node in Model.GetFlowNodes())
@@ -19,10 +19,10 @@
                 switch (node)
                 {
                     case Question questionObj:
-                        <option value="@questionObj._id">@questionObj._question</option>
+                        <option value="@questionObj.Id">@questionObj.QuestionName</option>
                         break;
                     case Information informationObj:
-                        <option value="@informationObj._id">@informationObj._text</option>
+                        <option value="@informationObj.Id">@informationObj.Text</option>
                         break;
                 }
             }

@@ -1,12 +1,12 @@
 using System.Diagnostics;
 using Phygital.Domain.Flows;
 using Phygital.Domain.Flows.FlowComponents;
-using Phygital.Domain.Projects;
 using Phygital.Domain.Users;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Phygital.BL;
+using Phygital.Domain.Themes;
 using Phygital.UI.Models;
 using Phygital.UI.Models.Interfaces;
 using Phygital.UI.Models.Interfaces.ViewModels;
@@ -44,9 +44,9 @@ public class UserFlowController : Controller
                 return new InformationViewModel(informationNode, "Verkiezingen", participation);
             case Question questionNode:
                 // Load associated answer nodes for question node
-                questionNode = _flowManager.GetQuestion(questionNode._id);
+                questionNode = _flowManager.GetQuestion(questionNode.Id);
 
-                if (questionNode._type == QuestionType.Range)
+                if (questionNode.Type == QuestionType.Range)
                 {
                     // If the question is a range, calculate the min and max values
                     int minValue = 0;
@@ -183,7 +183,7 @@ public class UserFlowController : Controller
     {
         var currentQuestion = _flowManager.GetQuestion(nodeId);
 
-        if (currentQuestion._type == QuestionType.Open)
+        if (currentQuestion.Type == QuestionType.Open)
         {
             // If the question is open, retrieve the answer from the form
             var openQuestionAnswer = HttpContext.Request.Query["openQuestionAnswer"];
@@ -195,7 +195,7 @@ public class UserFlowController : Controller
             // Save the ParticipationQuestionAnswer
             SaveParticipationQuestionAnswer(participationQuestionAnswer);
             // Create and save the ParticipationQuestionAnswerOption
-            var option = CreateParticipationQuestionAnswerOption(answerOptionId, participationQuestionAnswer._id);
+            var option = CreateParticipationQuestionAnswerOption(answerOptionId, participationQuestionAnswer.Id);
             SaveParticipationQuestionAnswerOption(option);
         }
         else
@@ -206,7 +206,7 @@ public class UserFlowController : Controller
             // Save the ParticipationQuestionAnswer
             SaveParticipationQuestionAnswer(participationQuestionAnswer);
             // Create and save the ParticipationQuestionAnswerOption
-            var option = CreateParticipationQuestionAnswerOption(answerOptionId, participationQuestionAnswer._id);
+            var option = CreateParticipationQuestionAnswerOption(answerOptionId, participationQuestionAnswer.Id);
             SaveParticipationQuestionAnswerOption(option);
         }
 
@@ -222,7 +222,7 @@ public class UserFlowController : Controller
     {
         int nextNodeId = answerOptionId;
         var nextNode = _flowManager.GetFlowNode(nextNodeId);
-        var viewModel = CreateViewModel(nextNode._id, _flowManager.GetParticipation(participationId));
+        var viewModel = CreateViewModel(nextNode.Id, _flowManager.GetParticipation(participationId));
         return View(viewModel);
     }
 
@@ -254,7 +254,7 @@ public class UserFlowController : Controller
         return new ParticipationQuestionAnswerOption
         {
             AnswerOptionId = answerOptionId,
-            ParticipationQuestionAnswer_id = participationQuestionAnswerId
+            ParticipationQuestionAnswerId = participationQuestionAnswerId
         };
     }
 
@@ -270,7 +270,7 @@ public class UserFlowController : Controller
     {
         foreach (var answerOptionId in answerOptionIds)
         {
-            var option = CreateParticipationQuestionAnswerOption(answerOptionId, participationQuestionAnswer._id);
+            var option = CreateParticipationQuestionAnswerOption(answerOptionId, participationQuestionAnswer.Id);
             SaveParticipationQuestionAnswerOption(option);
         }
     }
@@ -287,7 +287,7 @@ public class UserFlowController : Controller
     private AnswerOption GetMajorityAnswerOptions(List<int> answerOptionIds)
     {
         return GetMajorityAnswer(_flowManager.GetAllAnswerOptions()
-            .Where(option => answerOptionIds.Contains(option._id))
+            .Where(option => answerOptionIds.Contains(option.Id))
             .ToList());
     }
 
@@ -352,7 +352,7 @@ public class UserFlowController : Controller
     {
         subthemeId = 1;
         //todo: niet hard coded maken, haal alle flows op die de guide mag starten
-        SubTheme subtheme = _themeManager.GetSubTheme((int)subthemeId);
+        SubTheme subtheme = _themeManager.GetSubTheme(subthemeId);
         return View(subtheme);
     }
 
@@ -429,20 +429,20 @@ public class UserFlowController : Controller
         var currentUser = await _userManager.GetUserAsync(User);
         List<NoteViewModel> notes = _flowManager.GetAllNotes()
             .Join(_flowManager.GetAllFlowNodes(),
-                note => note.flowNodeId,
-                flowNode => flowNode._id,
+                note => note.FlowNodeId,
+                flowNode => flowNode.Id,
                 (note, flowNode) => new { Note = note, FlowNode = flowNode })
             .Join(_flowManager.GetAllFlows(),
                 noteFlowNode => noteFlowNode.FlowNode.FlowId,
-                flow => flow._id,
+                flow => flow.Id,
                 (noteFlowNode, flow) => new { NoteFlowNode = noteFlowNode, Flow = flow })
-            .Where(n => n.NoteFlowNode.Note.guide == (Guide)currentUser
-                        && n.Flow._id == flowId)
+            .Where(n => n.NoteFlowNode.Note.Guide == (Guide)currentUser
+                        && n.Flow.Id == flowId)
             .Select(n => new NoteViewModel
             {
                 Note = n.NoteFlowNode.Note,
-                FlowNodeName = n.NoteFlowNode.FlowNode is Question q ? q._question :
-                    n.NoteFlowNode.FlowNode is Information i ? i._text :
+                FlowNodeName = n.NoteFlowNode.FlowNode is Question q ? q.QuestionName :
+                    n.NoteFlowNode.FlowNode is Information i ? i.Text :
                     "Unknown"
             })
             .ToList();

@@ -50,10 +50,10 @@ public class FlowManager : IFlowManager
         DateTime nowWithoutMilliseconds = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
         _repo.CreateNote(new Note()
         {
-            _text = text,
-            _time = nowWithoutMilliseconds,
-            _flowNode = flowNode,
-            guide = (Guide)user
+            Text = text,
+            Time = nowWithoutMilliseconds,
+            FlowNode = flowNode,
+            Guide = (Guide)user
             
         });
     }
@@ -61,7 +61,7 @@ public class FlowManager : IFlowManager
     public void ChangeNote(int id, string text)
     {
         Note note = _repo.ReadNote(id);
-        note._text = text;
+        note.Text = text;
         _repo.UpdateNote(note);
     }
 

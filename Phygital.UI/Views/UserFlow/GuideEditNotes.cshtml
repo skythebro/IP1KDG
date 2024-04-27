@@ -24,7 +24,7 @@
             <select class="form-select" name="noteId" id="noteDropdown" onchange="showNoteText(this)">
                 @foreach (var note in Model)
                 {
-                    <option value="@note.Note._id">@note.Note._text (@note.FlowNodeName) </option>
+                    <option value="@note.Note.Id">@note.Note.Text (@note.FlowNodeName) </option>
                 }
             </select>
             <textarea name="note" id="noteTextArea" rows="5" maxlength="500" ></textarea>

@@ -1,4 +1,4 @@
-@model Phygital.Domain.Projects.SubTheme
+@model Phygital.Domain.Themes.SubTheme
 
 
 <h2>Flow Selection</h2>
@@ -11,7 +11,7 @@
     {
         @foreach (var flow in Model.GetSubThemeFlows())
         {
-            <option value="@flow._id">@flow._name</option>
+            <option value="@flow.Id">@flow.Name</option>
         }
     }
 

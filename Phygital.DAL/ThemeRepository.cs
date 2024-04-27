@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using Phygital.DAL.EF;
-using Phygital.Domain.Projects;
 using Phygital.Domain.Themes;
 
 namespace Phygital.DAL;
@@ -18,17 +17,17 @@ public class ThemeRepository: IThemeRepository
 
     public Theme ReadTheme(int id)
     {
-        return _dbContext.ThemeDB.SingleOrDefault(f => f._id == id);
+        return _dbContext.ThemeDb.SingleOrDefault(f => f.Id == id);
     }
     
     public IEnumerable<Theme> ReadAllThemes()
     {
-        return _dbContext.ThemeDB;
+        return _dbContext.ThemeDb;
     }
 
     public void CreateTheme(Theme theme)
     {
-        _dbContext.ThemeDB.Add(theme);
+        _dbContext.ThemeDb.Add(theme);
         _dbContext.SaveChanges();
     }
 
@@ -38,29 +37,29 @@ public class ThemeRepository: IThemeRepository
 
     public SubTheme ReadSubTheme(int id)
     {
-        return _dbContext.subThemeDb.Include(s => s.subThemeFlows).SingleOrDefault(f => f._id == id);
+        return _dbContext.SubThemeDb.Include(s => s.subThemeFlows).SingleOrDefault(f => f.Id == id);
     }
 
     public async Task<IEnumerable<SubTheme>> ReadAllSubThemes()
     {
-        return await _dbContext.subThemeDb.Include(s => s.subThemeFlows).Include(t => t.Theme).ToListAsync();
+        return await _dbContext.SubThemeDb.Include(s => s.subThemeFlows).Include(t => t.Theme).ToListAsync();
     }
 
     public void CreateSubTheme(SubTheme subTheme)
     {
-        _dbContext.subThemeDb.Add(subTheme);
+        _dbContext.SubThemeDb.Add(subTheme);
         _dbContext.SaveChanges();
     }
 
     public void UpdateSubTheme(SubTheme subTheme)
     {
-        _dbContext.subThemeDb.Update(subTheme);
+        _dbContext.SubThemeDb.Update(subTheme);
         _dbContext.SaveChanges();
     }
 
     public void RemoveSubTheme(SubTheme subTheme)
     {
-        _dbContext.subThemeDb.Remove(subTheme);
+        _dbContext.SubThemeDb.Remove(subTheme);
         _dbContext.SaveChanges();
     }
     

@@ -12,7 +12,7 @@
     <div id="flowControlSection">
         <h2>@Model.GetName()</h2>
         <form asp-action="GuideControl" asp-controller="UserFlow" method="get">
-            <input type="hidden" name="flowId" value="@Model._id"/>
+            <input type="hidden" name="flowId" value="@Model.Id"/>
             <input type="hidden" name="flowaction" value="pause"/>
             @if (Model.IsPaused())
             {
@@ -24,13 +24,13 @@
             }
         </form>
         <form asp-action="GuideControl" asp-controller="UserFlow" method="get">
-            <input type="hidden" name="flowId" value="@Model._id"/>
+            <input type="hidden" name="flowId" value="@Model.Id"/>
             <input type="hidden" name="flowaction" value="stop"/>
             <button class="btn btn-primary" id="stopBtn">Stop</button>
 
         </form>
         <form asp-action="GuideNotes" asp-controller="UserFlow" method="get">
-            <input type="hidden" name="flowId" value="@Model._id"/>
+            <input type="hidden" name="flowId" value="@Model.Id"/>
             <button type="submit" class="btn btn-primary" id="takeNotesBtn">Take Notes</button>
         </form>
     </div>

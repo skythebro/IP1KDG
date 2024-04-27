@@ -2,10 +2,10 @@
 
 public class Question : FlowNode
 {
-    public new bool _active { get; set; }
-    public QuestionType _type { get; set; }
-    public string _question { get; set; }
-    public ICollection<AnswerOption> _answerNodes { get; set; }
+    public new bool Active { get; set; }
+    public QuestionType Type { get; set; }
+    public string QuestionName { get; set; }
+    public ICollection<AnswerOption> AnswerNodes { get; set; }
 
     public Question(QuestionType type, string question)
     {
@@ -23,13 +23,13 @@ public class Question : FlowNode
     {
         SetQuestionType(QuestionType.Open);
         SetQuestionText("Unknown Question");
-        _answerNodes = answerNodes;
+        AnswerNodes = answerNodes;
     }
 
     public Question(bool active, QuestionType type, string question, ICollection<AnswerOption> answerNodes)
     {
-        _active = active;
-        _answerNodes = answerNodes;
+        Active = active;
+        AnswerNodes = answerNodes;
         SetQuestionType(type);
         SetQuestionText(question);
     }
@@ -38,11 +38,11 @@ public class Question : FlowNode
     {
     }
     
-    public bool IsActive() => _active;
+    public bool IsActive() => Active;
     
     public void ToggleActivation()
     {
-        _active = !_active;
+        Active = !Active;
     }
     
     public int GetOrder() => Order;
@@ -59,28 +59,28 @@ public class Question : FlowNode
             throw new ArgumentNullException(nameof(answerOption), "AnswerOption cannot be null.");
         }
 
-        if (_answerNodes.Contains(answerOption))
+        if (AnswerNodes.Contains(answerOption))
         {
             throw new ArgumentException("AnswerOption already exists for this question.");
         }
 
-        _answerNodes.Add(answerOption);
+        AnswerNodes.Add(answerOption);
     }
 
 
     public ICollection<AnswerOption> GetAnswerNodes()
     {
-        return _answerNodes;
+        return AnswerNodes;
     }
 
-    public QuestionType GetQuestionType() => _type;
+    public QuestionType GetQuestionType() => Type;
 
     public void SetQuestionType(QuestionType newType)
     {
-        _type = newType;
+        Type = newType;
     }
 
-    public string GetQuestionText() => _question;
+    public string GetQuestionText() => QuestionName;
 
     public void SetQuestionText(string newQuestion)
     {
@@ -89,6 +89,6 @@ public class Question : FlowNode
             throw new ArgumentException("Question text cannot be null or empty.");
         }
 
-        _question = newQuestion;
+        QuestionName = newQuestion;
     }
 }

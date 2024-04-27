@@ -372,7 +372,7 @@ public class UserFlowController : Controller
     {
         subthemeId = 1;
         //todo: niet hard coded maken, haal alle flows op die de guide mag starten
-        SubTheme subtheme = _themeManager.GetSubTheme((int)subthemeId);
+        SubTheme subtheme = _themeManager.GetSubTheme(subthemeId);
         return View(subtheme);
     }
 

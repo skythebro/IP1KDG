@@ -1,20 +1,16 @@
-﻿using System.ComponentModel.DataAnnotations;
-using Phygital.Domain.Users;
+﻿using Phygital.Domain.Users;
 
 namespace Phygital.Domain.Flows.FlowComponents;
 
 public class Note
 {
-    [Key]
-    public int _id { get; set; }
-    public string _text { get; set; }
-    public DateTime _time { get; set; }
-    public FlowNode _flowNode { get; set; }
-    public int flowNodeId { get; set; }
-    
-    public Guide guide { get; set; }
-    
-    public string guideId { get; set; }
+    public int Id { get; set; }
+    public string Text { get; set; }
+    public DateTime Time { get; set; }
+    public int FlowNodeId { get; set; }
+    public FlowNode FlowNode { get; set; }
+    public string GuideId { get; set; }
+    public Guide Guide { get; set; }
     
     public Note()
     {
@@ -22,48 +18,48 @@ public class Note
 
     public Note(string text, DateTime time)
     {
-        _text = text;
-        _time = time;
+        Text = text;
+        Time = time;
     }
     
     public string GetText()
     {
-        return _text;
+        return Text;
     }
     
     public DateTime GetTime()
     {
-        return _time;
+        return Time;
     }
     
     public void SetText(string text)
     {
-        _text = text;
+        Text = text;
     }
     
     public void SetTime(DateTime time)
     {
-        _time = time;
+        Time = time;
     }
     
     public void SetConnectedFlowNode(FlowNode flowNode)
     {
-        _flowNode = flowNode;
+        FlowNode = flowNode;
     }
     
     public FlowNode GetConnectedFlowNode()
     {
-        return _flowNode;
+        return FlowNode;
     }
     
     public void SetGuide(Guide guide)
     {
-        this.guide = guide;
+        this.Guide = guide;
     }
     
     public Guide GetGuide()
     {
-        return guide;
+        return Guide;
     }
 
     

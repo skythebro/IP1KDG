@@ -1,31 +1,30 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using Phygital.Domain.Flows.FlowComponents;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Phygital.Domain.Flows;
 
 public class Participation
 {
-    [Key]
-    public int _id { get; set; }
-    public List<ParticipationQuestionAnswer> _participationQuestionAnswers { get; set; }
-    public DateTime _timeStarted { get; set; }
-    public DateTime _timeStopped { get; set; }
+    public int Id { get; set; }
+    public List<ParticipationQuestionAnswer> ParticipationQuestionAnswers { get; set; }
+    public DateTime TimeStarted { get; set; }
+    public DateTime TimeStopped { get; set; }
+    public int ParticipationQuestionAnswersId { get; set; }
+    [NotMapped]
+    public ParticipationQuestionAnswer ParticipationQuestionAnswer { get; set; }
     
     public Participation()
     {
-        _participationQuestionAnswers = new List<ParticipationQuestionAnswer>();
+        ParticipationQuestionAnswers = new List<ParticipationQuestionAnswer>();
         DateTime now = DateTime.Now;
-        _timeStarted = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
+        TimeStarted = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
     }
-    public List<ParticipationQuestionAnswer> GetAnswers() => _participationQuestionAnswers;
+    public List<ParticipationQuestionAnswer> GetAnswers() => ParticipationQuestionAnswers;
 
     public void StopParticipation()
     {
         DateTime now = DateTime.Now;
-        _timeStopped = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
+        TimeStopped = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
     }
     
-    public void AddParticipationQuestionAnswer (ParticipationQuestionAnswer participationQuestionAnswer) => _participationQuestionAnswers.Add(participationQuestionAnswer);
+    public void AddParticipationQuestionAnswer (ParticipationQuestionAnswer participationQuestionAnswer) => ParticipationQuestionAnswers.Add(participationQuestionAnswer);
 }

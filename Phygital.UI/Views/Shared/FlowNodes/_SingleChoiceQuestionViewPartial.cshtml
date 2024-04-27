@@ -14,10 +14,10 @@
             </label>*@
                 <div class="col-6 d-flex align-items-center justify-content-center">
                     <label class="btn answerOption-button fw-semibold m-1" style="font-size: 110%">
-                        <input type="hidden" name="participationId" value="@Model.Participation._id"/>
-                        <input type="hidden" name="answerOptionId" value="@choice._id"/>
-                        <input type="hidden" name="nodeId" value="@Model.Question._id"/>
-                        <button style="font-size: 150%; width: 300px" type="submit" class="answerOption-button fw-semibold" name="button" value="@choice._id">@choice._text</button>
+                        <input type="hidden" name="participationId" value="@Model.Participation.Id"/>
+                        <input type="hidden" name="answerOptionId" value="@choice.Id"/>
+                        <input type="hidden" name="nodeId" value="@Model.Question.Id"/>
+                        <button style="font-size: 150%; width: 300px" type="submit" class="answerOption-button fw-semibold" name="button" value="@choice.Id">@choice.Text</button>
                     </label>
                 </div>
             }

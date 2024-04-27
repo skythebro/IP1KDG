@@ -1,4 +1,3 @@
-using Phygital.Domain.Projects;
 using Phygital.Domain.Themes;
 
 namespace Phygital.DAL;

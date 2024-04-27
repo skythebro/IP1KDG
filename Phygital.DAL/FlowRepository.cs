@@ -18,23 +18,23 @@ public class FlowRepository : IFlowNodeRepository
 
     public Flow ReadFlow(int id)
     {
-        return _dbContext.flowDb.Include(f => f.FlowNodes).Include(f => f.Participants).SingleOrDefault(f => f._id == id);
+        return _dbContext.FlowDb.Include(f => f.FlowNodes).Include(f => f.Participants).SingleOrDefault(f => f.Id == id);
     }
 
     public IEnumerable<Flow> ReadAllFlows()
     {
-        return _dbContext.flowDb.Include(f => f.FlowNodes).Include(f => f.Participants);
+        return _dbContext.FlowDb.Include(f => f.FlowNodes).Include(f => f.Participants);
     }
 
     public void CreateFlow(Flow flow)
     {
-        _dbContext.flowDb.Add(flow);
+        _dbContext.FlowDb.Add(flow);
         _dbContext.SaveChanges();
     }
 
     public void UpdateFlow(Flow flow)
     {
-        _dbContext.flowDb.Update(flow);
+        _dbContext.FlowDb.Update(flow);
         _dbContext.SaveChanges();
     }
 
@@ -44,23 +44,23 @@ public class FlowRepository : IFlowNodeRepository
 
     public FlowNode ReadFlowNode(int? id)
     {
-        return _dbContext.flowNodeDb.SingleOrDefault(f => f._id == id);
+        return _dbContext.FlowNodeDb.SingleOrDefault(f => f.Id == id);
     }
 
     public IEnumerable<FlowNode> ReadAllFlowNodes()
     {
-        return _dbContext.flowNodeDb;
+        return _dbContext.FlowNodeDb;
     }
 
     public void CreateFlowNode(FlowNode flowNode)
     {
-        _dbContext.flowNodeDb.Add(flowNode);
+        _dbContext.FlowNodeDb.Add(flowNode);
         _dbContext.SaveChanges();
     }
 
     public void UpdateFlowNode(FlowNode flowNode)
     {
-        _dbContext.flowNodeDb.Update(flowNode);
+        _dbContext.FlowNodeDb.Update(flowNode);
         _dbContext.SaveChanges();
     }
 
@@ -70,23 +70,23 @@ public class FlowRepository : IFlowNodeRepository
 
     public AnswerOption ReadAnswerOption(int id)
     {
-        return _dbContext.answerOptionDb.SingleOrDefault(a => a._id == id);
+        return _dbContext.AnswerOptionDb.SingleOrDefault(a => a.Id == id);
     }
 
     public IEnumerable<AnswerOption> ReadAllAnswerOptions()
     {
-        return _dbContext.answerOptionDb;
+        return _dbContext.AnswerOptionDb;
     }
 
     public void CreateAnswerOption(AnswerOption answerOption)
     {
-        _dbContext.answerOptionDb.Add(answerOption);
+        _dbContext.AnswerOptionDb.Add(answerOption);
         _dbContext.SaveChanges();
     }
 
     public void UpdateAnswerOption(AnswerOption answerOption)
     {
-        _dbContext.answerOptionDb.Update(answerOption);
+        _dbContext.AnswerOptionDb.Update(answerOption);
         _dbContext.SaveChanges();
     }
 
@@ -96,23 +96,23 @@ public class FlowRepository : IFlowNodeRepository
 
     public Note ReadNote(int id)
     {
-        return _dbContext.noteDb.Include(n => n._flowNode).SingleOrDefault(q => q._id == id);
+        return _dbContext.NoteDb.Include(n => n.FlowNode).SingleOrDefault(q => q.Id == id);
     }
 
     public IEnumerable<Note> ReadAllNotes()
     {
-        return _dbContext.noteDb.Include(n => n._flowNode);
+        return _dbContext.NoteDb.Include(n => n.FlowNode);
     }
 
     public void CreateNote(Note note)
     {
-        _dbContext.noteDb.Add(note);
+        _dbContext.NoteDb.Add(note);
         _dbContext.SaveChanges();
     }
 
     public void UpdateNote(Note note)
     {
-        _dbContext.noteDb.Update(note);
+        _dbContext.NoteDb.Update(note);
         _dbContext.SaveChanges();
     }
 
@@ -122,23 +122,23 @@ public class FlowRepository : IFlowNodeRepository
 
     public Question ReadQuestion(int id)
     {
-        return _dbContext.questionDb.Include(q => q._answerNodes).SingleOrDefault(q => q._id == id);
+        return _dbContext.QuestionDb.Include(q => q.AnswerNodes).SingleOrDefault(q => q.Id == id);
     }
 
     public IEnumerable<Question> ReadAllQuestions()
     {
-        return _dbContext.questionDb.Include(q => q._answerNodes);
+        return _dbContext.QuestionDb.Include(q => q.AnswerNodes);
     }
 
     public void CreateQuestion(Question question)
     {
-        _dbContext.questionDb.Add(question);
+        _dbContext.QuestionDb.Add(question);
         _dbContext.SaveChanges();
     }
 
     public void UpdateQuestion(Question question)
     {
-        _dbContext.questionDb.Update(question);
+        _dbContext.QuestionDb.Update(question);
         _dbContext.SaveChanges();
     }
 
@@ -148,23 +148,23 @@ public class FlowRepository : IFlowNodeRepository
 
     public Information ReadInformation(int id)
     {
-        return _dbContext.informationDb.SingleOrDefault(i => i._id == id);
+        return _dbContext.InformationDb.SingleOrDefault(i => i.Id == id);
     }
 
     public IEnumerable<Information> ReadAllInformation()
     {
-        return _dbContext.informationDb;
+        return _dbContext.InformationDb;
     }
 
     public void CreateInformation(Information information)
     {
-        _dbContext.informationDb.Add(information);
+        _dbContext.InformationDb.Add(information);
         _dbContext.SaveChanges();
     }
 
     public void UpdateInformation(Information information)
     {
-        _dbContext.informationDb.Update(information);
+        _dbContext.InformationDb.Update(information);
         _dbContext.SaveChanges();
     }
 
@@ -174,24 +174,24 @@ public class FlowRepository : IFlowNodeRepository
 
     public Participation ReadParticipation(int id)
     {
-        return _dbContext.participationDb.Include(p => p._participationQuestionAnswers)
-            .SingleOrDefault(i => i._id == id);
+        return _dbContext.ParticipationDb.Include(p => p.ParticipationQuestionAnswers)
+            .SingleOrDefault(i => i.Id == id);
     }
 
     public IEnumerable<Participation> ReadAllParticipations()
     {
-        return _dbContext.participationDb.Include(p => p._participationQuestionAnswers);
+        return _dbContext.ParticipationDb.Include(p => p.ParticipationQuestionAnswers);
     }
 
     public void CreateParticipation(Participation participation)
     {
-        _dbContext.participationDb.Add(participation);
+        _dbContext.ParticipationDb.Add(participation);
         _dbContext.SaveChanges();
     }
 
     public void UpdateParticipation(Participation participation)
     {
-        _dbContext.participationDb.Update(participation);
+        _dbContext.ParticipationDb.Update(participation);
         _dbContext.SaveChanges();
     }
 
@@ -202,7 +202,7 @@ public class FlowRepository : IFlowNodeRepository
     public ParticipationQuestionAnswer ReadParticipationQuestionAnswer(int id)
     {
         return _dbContext.ParticipationQuestionAnswerDb.Include(e => e.ParticipationQuestionAnswerOptions)
-            .SingleOrDefault(i => i._id == id);
+            .SingleOrDefault(i => i.Id == id);
     }
 
     public IEnumerable<ParticipationQuestionAnswer> ReadAllParticipationQuestionAnswers()
@@ -228,7 +228,7 @@ public class FlowRepository : IFlowNodeRepository
 
     public ParticipationQuestionAnswerOption ReadParticipationQuestionAnswerOption(int id)
     {
-        return _dbContext.ParticipationQuestionAnswerOptionDb.SingleOrDefault(i => i._id == id);
+        return _dbContext.ParticipationQuestionAnswerOptionDb.SingleOrDefault(i => i.Id == id);
     }
 
     public IEnumerable<ParticipationQuestionAnswerOption> ReadAllParticipationQuestionAnswerOptions()

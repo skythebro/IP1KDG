@@ -21,9 +21,4 @@ public class FlowController : Controller
     {
         return View();
     }
-    
-    public IActionResult Start()
-    {
-        return View();
-    }
 }

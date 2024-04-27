@@ -1,6 +1,6 @@
-using Phygital.Domain.Projects;
 using Microsoft.AspNetCore.Mvc;
 using Phygital.BL;
+using Phygital.Domain.Themes;
 
 namespace Phygital.UI.Controllers
 {
@@ -34,9 +34,9 @@ namespace Phygital.UI.Controllers
                 
                 SubTheme subtheme = new SubTheme
                 {
-                    _name = model.Name,
-                    _description = model.Description,
-                    _content = model.Content,
+                    Name = model.Name,
+                    Description = model.Description,
+                    Content = model.Content,
                     Theme = theme
                 };
                 _uow.BeginTransaction();
@@ -61,10 +61,10 @@ namespace Phygital.UI.Controllers
             // Map the SubTheme to the EditSubthemeViewModel
             EditSubthemeViewModel model = new EditSubthemeViewModel
             {
-                Id = subtheme._id,
-                Name = subtheme._name,
-                Description = subtheme._description,
-                Content = subtheme._content
+                Id = subtheme.Id,
+                Name = subtheme.Name,
+                Description = subtheme.Description,
+                Content = subtheme.Content
             };
 
             // Pass the model to the view
@@ -79,10 +79,10 @@ namespace Phygital.UI.Controllers
                 // Map the EditSubthemeViewModel back to a SubTheme
                 SubTheme subtheme = new SubTheme
                 {
-                    _id = model.Id,
-                    _name = model.Name,
-                    _description = model.Description,
-                    _content = model.Content
+                    Id = model.Id,
+                    Name = model.Name,
+                    Description = model.Description,
+                    Content = model.Content
                 };
 
                 // Update the subtheme in your database

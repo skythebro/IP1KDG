@@ -29,7 +29,7 @@ function enableCam(event: Event) {
         video.addEventListener('loadeddata', predictWebcam);
     });
 }
-
+let quadrant = 0;
 function predictWebcam() {
     model!.detect(video).then(function (predictions) {
         for (let i = 0; i < children.length; i++) {
@@ -42,16 +42,18 @@ function predictWebcam() {
                 const [x, y, width, height] = predictions[n].bbox;
                 const midX = x + width / 2;
                 const midY = y + height / 2;
-
+                
+                
                 if (midX < video.videoWidth / 2 && midY < video.videoHeight / 2) {
-                    console.log('Person is in quadrant 1');
+                    quadrant = 1;
                 } else if (midX >= video.videoWidth / 2 && midY < video.videoHeight / 2) {
-                    console.log('Person is in quadrant 2');
+                    quadrant = 2;
                 } else if (midX < video.videoWidth / 2 && midY >= video.videoHeight / 2) {
-                    console.log('Person is in quadrant 3');
+                    quadrant = 3;
                 } else if (midX >= video.videoWidth / 2 && midY >= video.videoHeight / 2) {
-                    console.log('Person is in quadrant 4');
+                    quadrant = 4;
                 }
+                console.log("Quadrant: ", quadrant);
                 const coordElement: HTMLElement = document.getElementById('coord') as HTMLElement;
                 coordElement.innerText = `Detected ${predictions[n].class} at middle point (${midX}, ${midY}) with dimensions ${width}x${height} and confidence ${predictions[n].score}`;
 

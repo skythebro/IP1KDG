@@ -106,4 +106,10 @@ public interface IFlowManager
     void ChangeParticipationQuestionAnswerOption(ParticipationQuestionAnswerOption participationQuestionAnswerOption);
 
     #endregion
+
+    #region JsonFlow
+
+    string GetFlowAsJson(int id);
+
+    #endregion
 }

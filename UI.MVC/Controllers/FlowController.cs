@@ -36,7 +36,7 @@ public class FlowController : Controller
     [HttpGet]
     public IActionResult FlowEditor()
     {
-        return View(new FlowEditorViewModel(_flowManager.GetFlow(1)));
+        return View(new FlowEditorViewModel(_flowManager.GetFlowAsJson(1)));
     }
     
     [HttpPost]

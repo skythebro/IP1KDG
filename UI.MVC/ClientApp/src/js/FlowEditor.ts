@@ -198,58 +198,6 @@ function initializeNodeTemplates() {
             }
         )
     );
-    
-    /*
-    //Node Templates other than default
-    let questionTextBlock = $(go.TextBlock, {
-        name: "TEXTBLOCK",
-        margin: 10,
-        textAlign: "center",
-        font: "bold 13px Segoe UI,sans-serif",
-        stroke: "#484848",
-        editable: true
-    },new go.Binding("text", "name").makeTwoWay());
-    questionNode = defaultNode.copy();
-    (questionNode.findObject("BODY") as go.Panel).add(questionTextBlock);
-    (questionNode.findObject("SHAPE") as go.Shape).fill = "#09c2ff";
-    questionNode.name = "DEFAULT QUESTION";
-
-
-    let informationTextBlock = $(go.TextBlock, {
-        name: "TEXTBLOCK",
-        margin: 10,
-        textAlign: "center",
-        font: "bold 13px Segoe UI,sans-serif",
-        stroke: "#484848",
-        editable: true
-    },new go.Binding("text", "name").makeTwoWay());
-    titleNode = defaultNode.copy();
-    (questionNode.findObject("BODY") as go.Panel).add(informationTextBlock);
-    (titleNode.findObject("SHAPE") as go.Shape).fill = "#f9c2ff";
-    titleNode.name = "DEFAULT TITLE";
-
-
-    let titleTextBlock = $(go.TextBlock, {
-        name: "TEXTBLOCK",
-        margin: 10,
-        textAlign: "center",
-        font: "bold 13px Segoe UI,sans-serif",
-        stroke: "#484848",
-        editable: true
-    },new go.Binding("text", "name").makeTwoWay());
-    informationNode = defaultNode.copy();
-    (questionNode.findObject("BODY") as go.Panel).add(titleTextBlock);
-    (informationNode.findObject("SHAPE") as go.Shape).fill = "#f9f9c2";
-    informationNode.name = "DEFAULT INFORMATION";
-
-    let templateMap = new go.Map<string, go.Node>(); //TODO Change JS in this file to seperate TS file
-    templateMap.add("Question", questionNode);
-    templateMap.add("Title", titleNode);
-    templateMap.add("Information", informationNode);
-    templateMap.add("", defaultNode);
-
-    myDiagram.nodeTemplateMap = templateMap;
-    */
     myDiagram.nodeTemplate = defaultNode;
     
     // an orthogonal link template, reshapable and relinkable

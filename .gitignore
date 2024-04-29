@@ -493,5 +493,3 @@ Flow.db
 
 # SonarQube
 .sonarqube/
-.sonar/
-.scannerwork/

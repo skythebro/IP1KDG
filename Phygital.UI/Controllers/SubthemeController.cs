@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Phygital.BL;
 using Phygital.Domain.Themes;
+using Phygital.UI.Models;
 
 namespace Phygital.UI.Controllers
 {

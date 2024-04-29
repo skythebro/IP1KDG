@@ -12,7 +12,7 @@
 <header class="border-bottom border-dark">
     <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light mb-2">
         <div class="container-fluid">
-            <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Expected on line 5</a>
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">Expected on line 5</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                     aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -20,46 +20,46 @@
             <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                 <ul class="navbar-nav flex-grow-1">
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Home</a>
                     </li>
                     @if (User.IsInRole("PlatformManager"))
                     {
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="PlatformManagerIndex">Manager toevoegen</a>
+                            <a class="nav-link text-dark" asp-controller="Account" asp-action="PlatformManagerIndex">Manager toevoegen</a>
                         </li>
                     }
                     @if (User.IsInRole("Manager"))
                     {
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="ManagerIndex">Manager/begeleider toevoegen</a>
+                            <a class="nav-link text-dark" asp-controller="Account" asp-action="ManagerIndex">Manager/begeleider toevoegen</a>
                         </li>
                     }
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Contact">Organization</a>
+                        <a class="nav-link text-dark" asp-controller="Home" asp-action="Contact">Organization</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Flow" asp-action="Index">Flows</a>
+                        <a class="nav-link text-dark" asp-controller="Flow" asp-action="Index">Flows</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Theme" asp-action="Index">Themes</a>
+                        <a class="nav-link text-dark" asp-controller="Theme" asp-action="Index">Themes</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Subtheme" asp-action="Index">Subtheme</a>
+                        <a class="nav-link text-dark" asp-controller="Subtheme" asp-action="Index">Subtheme</a>
                     </li>
                     @if (!User.Identity.IsAuthenticated)
                     {
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Login">Inloggen</a>
+                            <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Inloggen</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Register">Registreren</a>
+                            <a class="nav-link text-dark" asp-controller="Account" asp-action="Register">Registreren</a>
                         </li>
                     }
 
                     @if (User.Identity.IsAuthenticated)
                     {
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Logout">Logout</a>
+                            <a class="nav-link text-dark" asp-controller="Account" asp-action="Logout">Logout</a>
                         </li>
                     }
 
@@ -84,7 +84,7 @@
             else
             {
                 <div>
-                    &copy; @DateTime.Now.Year - Expected On Line 5 - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                    &copy; @DateTime.Now.Year - Expected On Line 5 - <a asp-controller="Home" asp-action="Privacy">Privacy</a>
                 </div>
             }
         }

@@ -1,12 +1,9 @@
-@using Phygital.Domain.Flows.FlowComponents
 @using Microsoft.AspNetCore.Mvc.TagHelpers
 @model List<NoteViewModel>
 
 @{
     ViewData["Title"] = "Guide Edit Notes";
 }
-
-
 
 <div id="takeNotesSection">
     <h2>Edit Notes</h2>
@@ -33,29 +30,3 @@
     }
 
 </div>
-
-<script>
-    function showNoteText(selectElement) {
-        var selectedOption = selectElement.options[selectElement.selectedIndex];
-        var noteTextArea = document.getElementById('noteTextArea');
-        
-        // Split the selected option text by the space character and remove the last element (the unique identifier)
-        var noteTextParts = selectedOption.text.split(' ');
-        noteTextParts.pop();
-        var noteText = noteTextParts.join(' ');
-        
-        noteTextArea.value = noteText;
-    }
-    document.addEventListener('DOMContentLoaded', (event) => {
-            var selectElement = document.getElementById('noteDropdown');
-            var selectedOption = selectElement.options[selectElement.selectedIndex];
-            var noteTextArea = document.getElementById('noteTextArea');
-            
-            var noteTextParts = selectedOption.text.split(' ');
-            noteTextParts.pop();
-            var noteText = noteTextParts.join(' ');
-            noteTextArea.value = noteText;
-            
-            
-        });
-</script>

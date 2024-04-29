@@ -72,9 +72,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
 
         #region Theme
 
-        builder.Entity<Theme>().ToTable("tblThemes").HasKey(t => t.Id);
-        builder.Entity<Theme>().Property(f => f.Name).IsRequired();
-        builder.Entity<Theme>().Property(f => f.Description).IsRequired();
+        builder.Entity<Theme>().ToTable("tblThemes");
 
         #endregion
 
@@ -165,7 +163,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
 
         builder.Entity<Note>()
             .ToTable("tblNotes");
-        builder.Entity<Note>().Property(n => n.Text).IsRequired().HasMaxLength(500);
+        builder.Entity<Note>().Property(n => n.Text).HasMaxLength(500);
         builder.Entity<Note>().Property(n => n.Time).IsRequired();
 
         #endregion

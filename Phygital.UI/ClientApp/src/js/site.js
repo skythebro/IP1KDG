@@ -5,6 +5,7 @@ import '@popperjs/core';
 import './flow.ts'
 import './MultipleAnswerSelection.ts'
 import './Subtheme.ts'
+import './Guide.ts'
 
 
 import 'jquery'

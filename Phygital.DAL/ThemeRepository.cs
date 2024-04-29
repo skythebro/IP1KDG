@@ -17,12 +17,12 @@ public class ThemeRepository: IThemeRepository
 
     public Theme ReadTheme(int id)
     {
-        return _dbContext.ThemeDb.SingleOrDefault(f => f.Id == id);
+        return _dbContext.ThemeDb.AsNoTracking().SingleOrDefault(f => f.Id == id);
     }
     
     public IEnumerable<Theme> ReadAllThemes()
     {
-        return _dbContext.ThemeDb;
+        return _dbContext.ThemeDb.AsNoTracking();
     }
 
     public void CreateTheme(Theme theme)
@@ -37,12 +37,12 @@ public class ThemeRepository: IThemeRepository
 
     public SubTheme ReadSubTheme(int id)
     {
-        return _dbContext.SubThemeDb.Include(s => s.subThemeFlows).SingleOrDefault(f => f.Id == id);
+        return _dbContext.SubThemeDb.AsNoTracking().Include(s => s.subThemeFlows).SingleOrDefault(f => f.Id == id);
     }
 
     public async Task<IEnumerable<SubTheme>> ReadAllSubThemes()
     {
-        return await _dbContext.SubThemeDb.Include(s => s.subThemeFlows).Include(t => t.Theme).ToListAsync();
+        return await _dbContext.SubThemeDb.AsNoTracking().Include(s => s.subThemeFlows).Include(t => t.Theme).ToListAsync();
     }
 
     public void CreateSubTheme(SubTheme subTheme)

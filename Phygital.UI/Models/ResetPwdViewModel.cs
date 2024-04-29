@@ -4,6 +4,8 @@ namespace Phygital.UI.Models;
 
 public class ResetPwdViewModel
 {
+    [Required]
+    [EmailAddress]
     public string Email { get; set; }
     public string Token { get; set; }
     [Required]

@@ -1,8 +1,7 @@
-@using Phygital.UI.Models.Interfaces.ViewModels
+@model CreateSubthemeViewModel
 
 @{
     ViewData["Title"] = "Create Subtheme";
-    Layout = "_Layout"; // Use the layout page for consistent styling across your application
 }
 
 <div class="container py-5">
@@ -13,15 +12,15 @@
             <form asp-action="CreateSubtheme" asp-controller="Subtheme" method="post">
                 <div class="form-group">
                     <label for="name">Name</label>
-                    <input type="text" class="form-control" id="name" name="Name" required>
+                    <input type="text" class="form-control" id="name" name="Name">
                 </div>
                 <div class="form-group">
                     <label for="description">Description</label>
-                    <input type="text" class="form-control" id="description" name="Description" required>
+                    <input type="text" class="form-control" id="description" name="Description">
                 </div>
                 <div class="form-group">
                     <label for="content">Content</label>
-                    <textarea class="form-control" id="content" name="Content" required></textarea>
+                    <textarea class="form-control" id="content" name="Content"></textarea>
                 </div>
                 <div>
                     <label for="theme">Kies bijhorige thema</label>

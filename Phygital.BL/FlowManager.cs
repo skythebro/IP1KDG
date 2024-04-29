@@ -47,7 +47,7 @@ public class FlowManager : IFlowManager
     public void AddNote(string text, FlowNode flowNode, IdentityUser user)
     {
         DateTime now = DateTime.Now;
-        DateTime nowWithoutMilliseconds = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
+        DateTime nowWithoutMilliseconds = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second, DateTimeKind.Local);
         _repo.CreateNote(new Note()
         {
             Text = text,

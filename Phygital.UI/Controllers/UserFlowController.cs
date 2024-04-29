@@ -137,7 +137,7 @@ public class UserFlowController : Controller
                 }
 
                 // If the answerOptionId is positive, the user has selected a single answer
-                return HandlePositiveAnswerOptionId(participationId, nodeId, answerOptionId);
+                return HandlePositiveAnswerOptionId(participationId, nodeId, answerOptionId, selectedAnswers);
             }
         }
 
@@ -179,15 +179,12 @@ public class UserFlowController : Controller
         return View(viewModel);
     }
 
-    private ViewResult HandlePositiveAnswerOptionId(int participationId, int nodeId, int answerOptionId)
+    private ViewResult HandlePositiveAnswerOptionId(int participationId, int nodeId, int answerOptionId, string openQuestionAnswer)
     {
         var currentQuestion = _flowManager.GetQuestion(nodeId);
 
         if (currentQuestion.Type == QuestionType.Open)
         {
-            // If the question is open, retrieve the answer from the form
-            var openQuestionAnswer = HttpContext.Request.Query["openQuestionAnswer"];
-
             // Create a new ParticipationQuestionAnswer for the open question
             var participationQuestionAnswer =
                 CreateParticipationQuestionAnswer(participationId, nodeId, openQuestionAnswer);

@@ -18,12 +18,12 @@ public class FlowRepository : IFlowNodeRepository
 
     public Flow ReadFlow(int id)
     {
-        return _dbContext.FlowDb.Include(f => f.FlowNodes).Include(f => f.Participants).SingleOrDefault(f => f.Id == id);
+        return _dbContext.FlowDb.AsNoTracking().Include(f => f.FlowNodes).Include(f => f.Participants).SingleOrDefault(f => f.Id == id);
     }
 
     public IEnumerable<Flow> ReadAllFlows()
     {
-        return _dbContext.FlowDb.Include(f => f.FlowNodes).Include(f => f.Participants);
+        return _dbContext.FlowDb.AsNoTracking().Include(f => f.FlowNodes).Include(f => f.Participants);
     }
 
     public void CreateFlow(Flow flow)
@@ -44,12 +44,12 @@ public class FlowRepository : IFlowNodeRepository
 
     public FlowNode ReadFlowNode(int? id)
     {
-        return _dbContext.FlowNodeDb.SingleOrDefault(f => f.Id == id);
+        return _dbContext.FlowNodeDb.AsNoTracking().SingleOrDefault(f => f.Id == id);
     }
 
     public IEnumerable<FlowNode> ReadAllFlowNodes()
     {
-        return _dbContext.FlowNodeDb;
+        return _dbContext.FlowNodeDb.AsNoTracking();
     }
 
     public void CreateFlowNode(FlowNode flowNode)
@@ -70,12 +70,12 @@ public class FlowRepository : IFlowNodeRepository
 
     public AnswerOption ReadAnswerOption(int id)
     {
-        return _dbContext.AnswerOptionDb.SingleOrDefault(a => a.Id == id);
+        return _dbContext.AnswerOptionDb.AsNoTracking().SingleOrDefault(a => a.Id == id);
     }
 
     public IEnumerable<AnswerOption> ReadAllAnswerOptions()
     {
-        return _dbContext.AnswerOptionDb;
+        return _dbContext.AnswerOptionDb.AsNoTracking();
     }
 
     public void CreateAnswerOption(AnswerOption answerOption)
@@ -96,12 +96,12 @@ public class FlowRepository : IFlowNodeRepository
 
     public Note ReadNote(int id)
     {
-        return _dbContext.NoteDb.Include(n => n.FlowNode).SingleOrDefault(q => q.Id == id);
+        return _dbContext.NoteDb.AsNoTracking().Include(n => n.FlowNode).SingleOrDefault(q => q.Id == id);
     }
 
     public IEnumerable<Note> ReadAllNotes()
     {
-        return _dbContext.NoteDb.Include(n => n.FlowNode);
+        return _dbContext.NoteDb.AsNoTracking().Include(n => n.FlowNode);
     }
 
     public void CreateNote(Note note)
@@ -122,12 +122,12 @@ public class FlowRepository : IFlowNodeRepository
 
     public Question ReadQuestion(int id)
     {
-        return _dbContext.QuestionDb.Include(q => q.AnswerNodes).SingleOrDefault(q => q.Id == id);
+        return _dbContext.QuestionDb.AsNoTracking().Include(q => q.AnswerNodes).SingleOrDefault(q => q.Id == id);
     }
 
     public IEnumerable<Question> ReadAllQuestions()
     {
-        return _dbContext.QuestionDb.Include(q => q.AnswerNodes);
+        return _dbContext.QuestionDb.AsNoTracking().Include(q => q.AnswerNodes);
     }
 
     public void CreateQuestion(Question question)
@@ -148,12 +148,12 @@ public class FlowRepository : IFlowNodeRepository
 
     public Information ReadInformation(int id)
     {
-        return _dbContext.InformationDb.SingleOrDefault(i => i.Id == id);
+        return _dbContext.InformationDb.AsNoTracking().SingleOrDefault(i => i.Id == id);
     }
 
     public IEnumerable<Information> ReadAllInformation()
     {
-        return _dbContext.InformationDb;
+        return _dbContext.InformationDb.AsNoTracking();
     }
 
     public void CreateInformation(Information information)
@@ -174,13 +174,13 @@ public class FlowRepository : IFlowNodeRepository
 
     public Participation ReadParticipation(int id)
     {
-        return _dbContext.ParticipationDb.Include(p => p.ParticipationQuestionAnswers)
+        return _dbContext.ParticipationDb.AsNoTracking().Include(p => p.ParticipationQuestionAnswers)
             .SingleOrDefault(i => i.Id == id);
     }
 
     public IEnumerable<Participation> ReadAllParticipations()
     {
-        return _dbContext.ParticipationDb.Include(p => p.ParticipationQuestionAnswers);
+        return _dbContext.ParticipationDb.AsNoTracking().Include(p => p.ParticipationQuestionAnswers);
     }
 
     public void CreateParticipation(Participation participation)
@@ -201,13 +201,13 @@ public class FlowRepository : IFlowNodeRepository
 
     public ParticipationQuestionAnswer ReadParticipationQuestionAnswer(int id)
     {
-        return _dbContext.ParticipationQuestionAnswerDb.Include(e => e.ParticipationQuestionAnswerOptions)
+        return _dbContext.ParticipationQuestionAnswerDb.AsNoTracking().Include(e => e.ParticipationQuestionAnswerOptions)
             .SingleOrDefault(i => i.Id == id);
     }
 
     public IEnumerable<ParticipationQuestionAnswer> ReadAllParticipationQuestionAnswers()
     {
-        return _dbContext.ParticipationQuestionAnswerDb.Include(e => e.ParticipationQuestionAnswerOptions);
+        return _dbContext.ParticipationQuestionAnswerDb.AsNoTracking().Include(e => e.ParticipationQuestionAnswerOptions);
     }
 
     public void CreateParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer)
@@ -228,12 +228,12 @@ public class FlowRepository : IFlowNodeRepository
 
     public ParticipationQuestionAnswerOption ReadParticipationQuestionAnswerOption(int id)
     {
-        return _dbContext.ParticipationQuestionAnswerOptionDb.SingleOrDefault(i => i.Id == id);
+        return _dbContext.ParticipationQuestionAnswerOptionDb.AsNoTracking().SingleOrDefault(i => i.Id == id);
     }
 
     public IEnumerable<ParticipationQuestionAnswerOption> ReadAllParticipationQuestionAnswerOptions()
     {
-        return _dbContext.ParticipationQuestionAnswerOptionDb;
+        return _dbContext.ParticipationQuestionAnswerOptionDb.AsNoTracking();
     }
 
     public void CreateParticipationQuestionAnswerOption(

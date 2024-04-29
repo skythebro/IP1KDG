@@ -6,12 +6,13 @@
 
 <h1>Alle begeleiders</h1>
 <div class="text-center">
-<a asp-controller="Account" asp-action="PlatformManagerAdd" class="btn btn-primary">Voeg Manager of begeleider toe</a>
+    <a asp-controller="Account" asp-action="PlatformManagerAdd" class="btn btn-primary">Voeg Manager of begeleider toe</a>
 </div>
 <div class="container container-outline">
     <div class="row">
         <div class="col-md-12">
             <table class="table">
+                <caption>Alle managers en begeleiders</caption>
                 <thead>
                 <tr>
                     <th>Username</th>
@@ -26,9 +27,11 @@
                         <td>@guide.UserName</td>
                         <td>@guide.Email</td>
                         <td>
-                        <a class="btn btn-danger ms-2" id="deleteSubthemeButton" asp-area="" asp-controller="Account" asp-action="DeleteGuide" asp-route-id="@guide.Id" onclick="return confirm('Are you sure you want to delete this Guide?')">
-                            <i class="bi bi-trash3"></i>
-                        </a>
+                        <form asp-controller="Account" asp-action="DeleteGuide" asp-route-id="@guide.Id" method="post" onsubmit="return confirm('Are you sure you want to delete this Guide?')">
+                            <button type="submit" class="btn btn-danger ms-2" id="deleteSubthemeButton">
+                                <i class="bi bi-trash3"></i>
+                            </button>
+                        </form>
                     </tr>
                 }
                 </tbody>

@@ -8,6 +8,7 @@ import './flow.ts'
 import './MultipleAnswerSelection.ts'
 import './Subtheme.ts'
 import './GuideJS.js'
+import './Guide.ts'
 
 
 import 'jquery'

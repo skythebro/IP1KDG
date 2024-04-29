@@ -20454,6 +20454,56 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./src/js/Guide.ts":
+/*!*************************!*\
+  !*** ./src/js/Guide.ts ***!
+  \*************************/
+/***/ (() => {
+
+"use strict";
+
+function showNoteText(selectElement) {
+    var selectedOption = selectElement.options[selectElement.selectedIndex];
+    var noteTextArea = document.getElementById('noteTextArea');
+    // Split the selected option text by the space character and remove the last element (the unique identifier)
+    var noteTextParts = selectedOption.text.split(' ');
+    noteTextParts.pop();
+    var noteText = noteTextParts.join(' ');
+    noteTextArea.value = noteText;
+}
+document.addEventListener('DOMContentLoaded', function (event) {
+    var selectElement = document.getElementById('noteDropdown');
+    var selectedOption = selectElement.options[selectElement.selectedIndex];
+    var noteTextArea = document.getElementById('noteTextArea');
+    var noteTextParts = selectedOption.text.split(' ');
+    noteTextParts.pop();
+    var noteText = noteTextParts.join(' ');
+    noteTextArea.value = noteText;
+});
+function setFlowId(value) {
+    var startFlowFormFlowId = document.getElementById('startFlowFormFlowId');
+    var editNoteFormFlowId = document.getElementById('editNoteFormFlowId');
+    if (startFlowFormFlowId && editNoteFormFlowId) {
+        startFlowFormFlowId.value = value;
+        editNoteFormFlowId.value = value;
+    }
+    else {
+        console.error("One or both elements not found.");
+    }
+}
+document.addEventListener('DOMContentLoaded', function (event) {
+    var flowDropdown = document.getElementById('flowDropdown');
+    if (flowDropdown && flowDropdown.options.length > 0) {
+        setFlowId(flowDropdown.options[flowDropdown.selectedIndex].value);
+    }
+    else {
+        console.error("Flow dropdown not found or has no options.");
+    }
+});
+
+
+/***/ }),
+
 /***/ "./src/js/MultipleAnswerSelection.ts":
 /*!*******************************************!*\
   !*** ./src/js/MultipleAnswerSelection.ts ***!
@@ -20741,18 +20791,21 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _MultipleAnswerSelection_ts__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_MultipleAnswerSelection_ts__WEBPACK_IMPORTED_MODULE_4__);
 /* harmony import */ var _Subtheme_ts__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./Subtheme.ts */ "./src/js/Subtheme.ts");
 /* harmony import */ var _Subtheme_ts__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(_Subtheme_ts__WEBPACK_IMPORTED_MODULE_5__);
-/* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! jquery */ "./node_modules/jquery/dist/jquery.js");
-/* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(jquery__WEBPACK_IMPORTED_MODULE_6__);
-/* harmony import */ var jquery_validation__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! jquery-validation */ "./node_modules/jquery-validation/dist/jquery.validate.js");
-/* harmony import */ var jquery_validation__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(jquery_validation__WEBPACK_IMPORTED_MODULE_7__);
-/* harmony import */ var jquery_validation_unobtrusive__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! jquery-validation-unobtrusive */ "./node_modules/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.js");
-/* harmony import */ var jquery_validation_unobtrusive__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(jquery_validation_unobtrusive__WEBPACK_IMPORTED_MODULE_8__);
-/* harmony import */ var _css_site_css__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../css/site.css */ "./src/css/site.css");
-/* harmony import */ var _css_Flow_scss__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../css/Flow.scss */ "./src/css/Flow.scss");
-/* harmony import */ var _css_Privacy_scss__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../css/Privacy.scss */ "./src/css/Privacy.scss");
-/* harmony import */ var _css_UserFlow_scss__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../css/UserFlow.scss */ "./src/css/UserFlow.scss");
-/* harmony import */ var _css_Subtheme_scss__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../css/Subtheme.scss */ "./src/css/Subtheme.scss");
+/* harmony import */ var _Guide_ts__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./Guide.ts */ "./src/js/Guide.ts");
+/* harmony import */ var _Guide_ts__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(_Guide_ts__WEBPACK_IMPORTED_MODULE_6__);
+/* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! jquery */ "./node_modules/jquery/dist/jquery.js");
+/* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(jquery__WEBPACK_IMPORTED_MODULE_7__);
+/* harmony import */ var jquery_validation__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! jquery-validation */ "./node_modules/jquery-validation/dist/jquery.validate.js");
+/* harmony import */ var jquery_validation__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(jquery_validation__WEBPACK_IMPORTED_MODULE_8__);
+/* harmony import */ var jquery_validation_unobtrusive__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! jquery-validation-unobtrusive */ "./node_modules/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.js");
+/* harmony import */ var jquery_validation_unobtrusive__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(jquery_validation_unobtrusive__WEBPACK_IMPORTED_MODULE_9__);
+/* harmony import */ var _css_site_css__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../css/site.css */ "./src/css/site.css");
+/* harmony import */ var _css_Flow_scss__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../css/Flow.scss */ "./src/css/Flow.scss");
+/* harmony import */ var _css_Privacy_scss__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../css/Privacy.scss */ "./src/css/Privacy.scss");
+/* harmony import */ var _css_UserFlow_scss__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../css/UserFlow.scss */ "./src/css/UserFlow.scss");
+/* harmony import */ var _css_Subtheme_scss__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../css/Subtheme.scss */ "./src/css/Subtheme.scss");
 ﻿
+
 
 
 

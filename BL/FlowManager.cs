@@ -227,7 +227,7 @@ public class FlowManager : IFlowManager
         _repo.UpdateParticipationQuestionAnswerOption(participationQuestionAnswerOption);
     }
     
-    private static int Yspacing = 150;
+    private static int Yspacing = 200;
     private static int Xspacing = 50;
     private List<FlowNode> FlowNodes { get; set; }
     
@@ -240,7 +240,6 @@ public class FlowManager : IFlowManager
     {
         FlowNodes = GetFlow(id)._flowNodes;
         
-        Console.WriteLine(FlowNodes.ToArray().Length);
         int x = 0;
         int y = 1;
         NodeToJson(FlowNodes[0], x, y);
@@ -250,13 +249,11 @@ public class FlowManager : IFlowManager
                       "\"linkToPortIdProperty\": \"toPort\"," +
                       $"\"nodeDataArray\": [{_nodeDataArray}]," +
                       $"\"linkDataArray\": [{LinkDataArray}]}}";
-        Console.WriteLine(json);
         return json;
     }
     
     private void NodeToJson(FlowNode node, int x, int y)
     {
-        Console.WriteLine("Loop "+y + "\n Node: "+node);
         y++;
 
         bool drawNode = !_nodeDataArray.Contains("\"key\":"+node._id);
@@ -278,7 +275,6 @@ public class FlowManager : IFlowManager
                 if (drawNode)
                 {
                     _nodeDataArray += TitleNodeToJson(value, x, y-1);
-                    Console.WriteLine("NextNode: "+value.NextNodeId);
                 }
                 if (value.NextNodeId != null)
                 {
@@ -290,7 +286,6 @@ public class FlowManager : IFlowManager
                 if (drawNode)
                 {   
                     _nodeDataArray += InformationNodeToJson(value, x, y-1);
-                    Console.WriteLine("NextNode: "+value.NextNodeId);
                 }
                 
                 if (value.NextNodeId != null)
@@ -351,11 +346,6 @@ public class FlowManager : IFlowManager
 
         string nodeText = node.GetText() != null ?
             String.Join(" ", node.GetText().Trim().Split(new[] { ' ', '\n', '\r', '\t' }, StringSplitOptions.RemoveEmptyEntries)) : "";
-        if (nodeText.Length > 50)
-        {
-            nodeText = nodeText.Substring(0, 50);
-            nodeText += "...";
-        }
 
         return $"{{\"key\":{node._id}, \"name\":\"{nodeText}"+
                $"\", \"loc\":\"{x} {y * Yspacing}\"," +
@@ -372,14 +362,15 @@ public class FlowManager : IFlowManager
         bool firstAnswer = true;
         foreach (var answer in node._answerNodes)
         {
+            Console.WriteLine(answer._id + " + " + answer.GetText());
             if (firstAnswer)
             {
-                answerNodes += $"{{\"portColor\":\"{color}\", \"portId\":\"{answer._id}\"}}";
+                answerNodes += $"{{\"portColor\":\"{color}\", \"portId\":\"{answer._id}\", \"portText\":\"{answer.GetText()}\"}}";
                 firstAnswer = false;
             }
             else
             {
-                answerNodes += $", {{\"portColor\":\"{color}\", \"portId\":\"{answer._id}\"}}";
+                answerNodes += $", {{\"portColor\":\"{color}\", \"portId\":\"{answer._id}\", \"portText\":\"{answer.GetText()}\"}}";
             }
 
             if (answer.NextNodeId != null)

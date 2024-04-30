@@ -57,17 +57,83 @@ function initializeManagers() {
     });
 }
 
+function showNodeInfo(tempNode: go.GraphObject) {
+    let node;
+    if (tempNode.part != null){
+        node = myDiagram.findNodeForKey(tempNode.part.key);
+    }
+    const popup = document.createElement('div');
+    
+    popup.style.position = 'fixed';
+    popup.draggable = true;
+    popup.style.top = '50%';
+    popup.style.left = '50%';
+    popup.style.transform = 'translate(-50%, -50%)';
+    popup.style.x = '50%';
+    popup.style.y = '50%';
+    popup.style.width = '50%';
+    popup.style.height = '50%';
+    popup.style.backgroundColor = '#FFF';
+    popup.style.border = '1px solid #000';
+    popup.style.padding = '10px';
+    popup.style.zIndex = '1000';
+    
+    const headerDiv = document.createElement('div');
+    headerDiv.className = "col-md-12";
+    
+    const type = document.createElement('h2');
+    type.textContent = node != null ? node.data.category + " :" : "No category found :";
+    type.className = "col col-md-6";
+    
+    const text = document.createElement('input');
+    text.type = 'text';
+    text.value = node != null ? node.data.name : "No node found";
+    text.className = "col col-md-12";
+    
+    headerDiv.appendChild(type);
+    headerDiv.appendChild(text);
+    popup.appendChild(headerDiv);
+    
+    const answers = document.createElement('div');
+    const answerPorts = node ? node.data.bottomArray : [];
+    let i = 1;
+    for (const answer of answerPorts){
+        const answerLabel = document.createElement('label');
+        answerLabel.className = "row form-label p-2";
+        answerLabel.textContent = "Answer " + i + " :";
+        
+        const answerElement = document.createElement('input');
+        answerElement.type = 'text';
+        answerElement.value = answer.portText.length > 0 ? answer.portText : "No answer found";
+        answerElement.className = "row col col-mb-12 p-2";
+        
+        answers.appendChild(answerLabel);
+        answers.appendChild(answerElement);
+        i++;
+    }popup.appendChild(answers);
+    
+    const closeButton = document.createElement('button');
+    closeButton.textContent = 'Close';
+    closeButton.onclick = function() {
+        document.body.removeChild(popup);
+    };
+    popup.appendChild(closeButton);
+    
+    document.body.prepend(popup);
+}
+
 function initializeNodeTemplates() {
     const portSize = new go.Size(8, 8);
     
-    
-    
-    // Different Node Templates
     defaultNode = $(go.Node, "Table", {
             locationObjectName: "BODY",
             locationSpot: go.Spot.Center,
             selectionObjectName: "BODY",
-            contextMenu: nodeMenu
+            contextMenu: nodeMenu,
+            doubleClick: function (e, node) {
+                showNodeInfo(node);
+                //@ts-ignore   
+            }
         },
         new go.Binding("location", "loc", go.Point.parse).makeTwoWay(go.Point.stringify),
         // Node Body
@@ -82,22 +148,33 @@ function initializeNodeTemplates() {
                 fill: "#dbf6cb",
                 stroke: "#d785fa",
                 strokeWidth: 2,
-                minSize: new go.Size(150, 50)
-            }),
+                minSize: new go.Size(150, 80)
+            }),$(go.Panel, "Vertical",
+            $(go.TextBlock, {
+                    name: "TITLEBLOCK",
+                    margin: 10,
+                    textAlign: "center",
+                    font: "bolder 15px Segoe UI,sans-serif",
+                    stroke: "#484848",
+                    editable: false
+                },new go.Binding("text","category").makeTwoWay()),
             $(go.TextBlock, {
                 name: "TEXTBLOCK",
                 margin: 10,
-                textAlign: "center",
+                textAlign: "left",
+                wrap: go.Wrap.DesiredSize,
+                width: 130,
+                maxLines: 2,
                 font: "bold 13px Segoe UI,sans-serif",
                 stroke: "#484848",
-                editable: true
-            },new go.Binding("text", "name").makeTwoWay())), // end Auto Panel body
+                editable: false
+            },new go.Binding("text", "name").makeTwoWay()))), // end Auto Panel body
 
         // Each side of the node gets its own itemArray of port elements:
         // Left ports
         $(go.Panel, "Vertical",
             new go.Binding("itemArray", "leftArray"), {
-                row: 1,
+                row: 2,
                 column: 0,
                 itemTemplate: $(go.Panel, {
                         _side: "left", // internal property to make it easier to tell which side it's on
@@ -149,7 +226,7 @@ function initializeNodeTemplates() {
         // Right ports
         $(go.Panel, "Vertical",
             new go.Binding("itemArray", "rightArray"), {
-                row: 1,
+                row: 2,
                 column: 2,
                 itemTemplate: $(go.Panel, {
                         _side: "right",
@@ -184,7 +261,10 @@ function initializeNodeTemplates() {
                         fromLinkable: true,
                         toLinkable: true,
                         cursor: "pointer",
-                        contextMenu: portMenu
+                        contextMenu: portMenu,
+                        get toolTip(): go.Adornment | go.HTMLInfo | null {
+                            return $("ToolTip", $(go.TextBlock,new go.Binding("text", "portText")));
+                        }
                     },
                     new go.Binding("portId", "portId"),
                     $(go.Shape, "Rectangle", {
@@ -200,7 +280,6 @@ function initializeNodeTemplates() {
     );
     myDiagram.nodeTemplate = defaultNode;
     
-    // an orthogonal link template, reshapable and relinkable
     myDiagram.linkTemplate =
         $(go.Link,  // TODO: Revert toCustomLink
             {

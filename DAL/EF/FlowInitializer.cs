@@ -11,7 +11,7 @@ namespace DAL.EF;
 
 public class FlowInitializer
 {
-    private static bool _isDatabaseCreated = false;
+    private static bool _isDatabaseCreated = true;
 
     public static void Initialize(FlowDbContext context, bool recreateDatabase)
     {

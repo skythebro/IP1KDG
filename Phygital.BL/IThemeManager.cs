@@ -9,7 +9,10 @@ public interface IThemeManager
 
     public Theme GetTheme(int id);
     public IEnumerable<Theme> GetAllThemes();
+    public Task<Theme> GetThemeByName(string name);
     public Task AddTheme(Theme theme);
+    public void ChangeTheme(Theme theme);
+    public void DeleteTheme(int id);
 
     #endregion
     

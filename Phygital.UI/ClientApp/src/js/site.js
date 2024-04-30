@@ -8,6 +8,7 @@ import './MultipleAnswerSelection.ts'
 import './Subtheme.ts'
 import './Guide.ts'
 import './CameraAi.ts'
+import './ThemeState.ts'
 
 import 'jquery'
 import 'jquery-validation'
@@ -19,3 +20,4 @@ import '../css/Flow.scss';
 import '../css/Privacy.scss'
 import '../css/UserFlow.scss';
 import '../css/Subtheme.scss';
+import '../css/Theme.scss';

@@ -8,7 +8,10 @@ public interface IThemeRepository
 
     public Theme ReadTheme(int id);
     public IEnumerable<Theme> ReadAllThemes();
+    Task<Theme> ReadThemeByName(string name);
     public Task CreateTheme(Theme theme);
+    public void UpdateTheme(Theme theme);
+    public void RemoveTheme(Theme theme);
 
     #endregion
     

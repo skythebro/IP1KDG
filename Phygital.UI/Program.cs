@@ -22,7 +22,7 @@ builder.Services.AddScoped<IThemeRepository, ThemeRepository>();
 builder.Services.AddScoped<ThemeValidator>();
 builder.Services.AddScoped<SubThemeValidator>();
 /*builder.Services.AddDbContext<FlowDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("FlowDatabase")));*/
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));*/
 /*builder.Services.AddScoped<IFlowNodeRepository, FlowRepository>();
 builder.Services.AddScoped<IFlowManager,FlowManager>();*/
 

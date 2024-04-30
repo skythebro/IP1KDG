@@ -1,6 +1,7 @@
 using Phygital.BL.Validation;
 using Phygital.Domain.Themes;
 using Phygital.DAL;
+using Phygital.DAL.EF;
 
 namespace Phygital.BL;
 
@@ -10,10 +11,10 @@ public class ThemeManager: IThemeManager
     private readonly ThemeValidator _themeValidator;
     private readonly SubThemeValidator _subThemeValidator;
     
-    public ThemeManager(IThemeRepository repo, ThemeValidator themeValidator, SubThemeValidator subThemeValidator)
+    public ThemeManager(IThemeRepository repo, SubThemeValidator subThemeValidator, FlowDbContext context)
     {
         _repo = repo;
-        _themeValidator = themeValidator;
+        _themeValidator = new ThemeValidator(context);
         _subThemeValidator = subThemeValidator;
     }
 
@@ -30,9 +31,13 @@ public class ThemeManager: IThemeManager
     }
     
     
-    public void AddTheme(Theme theme)
+    public async Task AddTheme(Theme theme)
     {
-        _repo.CreateTheme(theme);
+            var validation = await _themeValidator.ValidateAsync(theme);
+            if (validation.IsValid)
+            {
+                await _repo.CreateTheme(theme);
+            }
     }
 
     #endregion
@@ -50,12 +55,12 @@ public class ThemeManager: IThemeManager
 
     }
 
-    public void AddSubTheme(SubTheme subTheme)
+    public async Task AddSubTheme(SubTheme subTheme)
     {
-        var validation = _subThemeValidator.Validate(subTheme);
+        var validation = await _subThemeValidator.ValidateAsync(subTheme);
         if (validation.IsValid)
         {
-            _repo.CreateSubTheme(subTheme);    
+            await _repo.CreateSubTheme(subTheme);
         }
     }
 

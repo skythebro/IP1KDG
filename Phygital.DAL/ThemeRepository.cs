@@ -17,18 +17,18 @@ public class ThemeRepository: IThemeRepository
 
     public Theme ReadTheme(int id)
     {
-        return _dbContext.ThemeDb.AsNoTracking().SingleOrDefault(f => f.Id == id);
+        return _dbContext.ThemeDb.SingleOrDefault(f => f.Id == id);
     }
     
     public IEnumerable<Theme> ReadAllThemes()
     {
-        return _dbContext.ThemeDb.AsNoTracking();
+        return _dbContext.ThemeDb;
     }
 
-    public void CreateTheme(Theme theme)
+    public async Task CreateTheme(Theme theme)
     {
-        _dbContext.ThemeDb.Add(theme);
-        _dbContext.SaveChanges();
+            _dbContext.ThemeDb.Add(theme);
+            await _dbContext.SaveChangesAsync();
     }
 
     #endregion
@@ -37,18 +37,18 @@ public class ThemeRepository: IThemeRepository
 
     public SubTheme ReadSubTheme(int id)
     {
-        return _dbContext.SubThemeDb.AsNoTracking().Include(s => s.subThemeFlows).SingleOrDefault(f => f.Id == id);
+        return _dbContext.SubThemeDb.Include(s => s.subThemeFlows).SingleOrDefault(f => f.Id == id);
     }
 
     public async Task<IEnumerable<SubTheme>> ReadAllSubThemes()
     {
-        return await _dbContext.SubThemeDb.AsNoTracking().Include(s => s.subThemeFlows).Include(t => t.Theme).ToListAsync();
+        return await _dbContext.SubThemeDb.Include(s => s.subThemeFlows).Include(t => t.Theme).ToListAsync();
     }
 
-    public void CreateSubTheme(SubTheme subTheme)
+    public async Task CreateSubTheme(SubTheme subTheme)
     {
         _dbContext.SubThemeDb.Add(subTheme);
-        _dbContext.SaveChanges();
+        await _dbContext.SaveChangesAsync();
     }
 
     public void UpdateSubTheme(SubTheme subTheme)

@@ -9,8 +9,9 @@ public class SubThemeValidator : AbstractValidator<SubTheme>
 {
     private readonly FlowDbContext _context;
 
-    public SubThemeValidator()
+    public SubThemeValidator(FlowDbContext context)
     {
+        _context = context;
         RuleFor(x => x.Name).NotEmpty().WithMessage("Name is required").MaximumLength(50)
             .WithMessage("Name must be less than 50 characters").MustAsync(BeUniqueName)
             .WithMessage("Name already exists");

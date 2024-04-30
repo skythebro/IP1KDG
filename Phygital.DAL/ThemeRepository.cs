@@ -17,7 +17,7 @@ public class ThemeRepository: IThemeRepository
 
     public Theme ReadTheme(int id)
     {
-        return _dbContext.ThemeDb.SingleOrDefault(f => f.Id == id);
+        return _dbContext.ThemeDb.Include(t => t.SubThemes).SingleOrDefault(f => f.Id == id);
     }
     
     public IEnumerable<Theme> ReadAllThemes()
@@ -29,6 +29,18 @@ public class ThemeRepository: IThemeRepository
     {
             _dbContext.ThemeDb.Add(theme);
             await _dbContext.SaveChangesAsync();
+    }
+    
+    public void UpdateTheme(Theme theme)
+    {
+        _dbContext.ThemeDb.Update(theme);
+        _dbContext.SaveChanges();
+    }
+    
+    public void RemoveTheme(Theme theme)
+    {
+            _dbContext.Remove(theme);
+            _dbContext.SaveChanges();
     }
 
     #endregion
@@ -43,6 +55,11 @@ public class ThemeRepository: IThemeRepository
     public async Task<IEnumerable<SubTheme>> ReadAllSubThemes()
     {
         return await _dbContext.SubThemeDb.Include(s => s.subThemeFlows).Include(t => t.Theme).ToListAsync();
+    }
+    
+    public Task<Theme> ReadThemeByName(string name)
+    {
+        return _dbContext.ThemeDb.SingleOrDefaultAsync(t => t.Name == name);
     }
 
     public async Task CreateSubTheme(SubTheme subTheme)
@@ -59,6 +76,11 @@ public class ThemeRepository: IThemeRepository
 
     public void RemoveSubTheme(SubTheme subTheme)
     {
+        foreach (var flow in subTheme.subThemeFlows.ToList())
+        {
+            _dbContext.FlowDb.Remove(flow);
+            _dbContext.SaveChanges();
+        }
         _dbContext.SubThemeDb.Remove(subTheme);
         _dbContext.SaveChanges();
     }

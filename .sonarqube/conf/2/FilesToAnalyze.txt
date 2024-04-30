@@ -1,9 +1,0 @@
-﻿C:\Users\lende\OneDrive\Documenten\2022-2023\IP1\Project\dotnet\Phygital.BL\EmailSender.cs
-C:\Users\lende\OneDrive\Documenten\2022-2023\IP1\Project\dotnet\Phygital.BL\FlowManager.cs
-C:\Users\lende\OneDrive\Documenten\2022-2023\IP1\Project\dotnet\Phygital.BL\IEmailSender.cs
-C:\Users\lende\OneDrive\Documenten\2022-2023\IP1\Project\dotnet\Phygital.BL\IFlowManager.cs
-C:\Users\lende\OneDrive\Documenten\2022-2023\IP1\Project\dotnet\Phygital.BL\IThemeManager.cs
-C:\Users\lende\OneDrive\Documenten\2022-2023\IP1\Project\dotnet\Phygital.BL\IUsersManager.cs
-C:\Users\lende\OneDrive\Documenten\2022-2023\IP1\Project\dotnet\Phygital.BL\ThemeManager.cs
-C:\Users\lende\OneDrive\Documenten\2022-2023\IP1\Project\dotnet\Phygital.BL\UnitOfWork.cs
-C:\Users\lende\OneDrive\Documenten\2022-2023\IP1\Project\dotnet\Phygital.BL\UsersManager.cs

@@ -1,0 +1,44 @@
+﻿using Phygital.Domain.Flows;
+
+namespace Phygital.Domain.Themes;
+
+public class SubTheme
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public string Description { get; set; }
+    public string Content { get; set; }
+    public int ThemeId { get; set; }
+    public Theme Theme { get; set; }
+
+    public List<Flow> subThemeFlows;
+
+    public SubTheme(string name, string description, string content, Theme theme)
+    {
+        Name = name;
+        Description = description;
+        Content = content;
+        Theme = theme;
+        subThemeFlows = new List<Flow>();
+    }
+
+    public SubTheme()
+    {
+        subThemeFlows = new List<Flow>();
+    }
+
+    public List<Flow> GetSubThemeFlows()
+    {
+        return subThemeFlows;
+    }
+
+    public bool IsAnyFlowActive()
+    {
+        return subThemeFlows.Exists(f => f.GetStatus() == StatusType.Active);
+    }
+
+    public void AddFlow(Flow flow)
+    {
+        subThemeFlows.Add(flow);
+    }
+}

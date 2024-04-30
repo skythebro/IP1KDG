@@ -1,0 +1,85 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Phygital.BL;
+using Phygital.BL.Validation;
+using Phygital.DAL;
+using Phygital.DAL.EF;
+using Phygital.UI.Data;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ??
+                       throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+builder.Services.AddDbContext<FlowDbContext>(options => options.UseSqlite(connectionString));
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlite(connectionString));
+builder.Services.AddDatabaseDeveloperPageExceptionFilter();
+builder.Services.AddScoped<IFlowManager, FlowManager>();
+builder.Services.AddScoped<IFlowNodeRepository, FlowRepository>();
+builder.Services.AddScoped<IThemeManager, ThemeManager>();
+builder.Services.AddScoped<IThemeRepository, ThemeRepository>();
+builder.Services.AddScoped<ThemeValidator>();
+builder.Services.AddScoped<SubThemeValidator>();
+/*builder.Services.AddDbContext<FlowDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));*/
+/*builder.Services.AddScoped<IFlowNodeRepository, FlowRepository>();
+builder.Services.AddScoped<IFlowManager,FlowManager>();*/
+
+//Todo de connection string van appsettings.json veranderen en den ^^ uncommenten
+builder.Services.AddControllersWithViews();
+builder.Services.AddRazorPages();
+
+builder.Services.AddIdentity<IdentityUser, IdentityRole>()
+    .AddEntityFrameworkStores<FlowDbContext>()
+    .AddDefaultTokenProviders();
+builder.Services.AddScoped<IUsersManager, UsersManager>();
+builder.Services.AddSession(options =>
+{
+    options.Cookie.Name = "Expected";
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+
+builder.Services.AddScoped<UnitOfWork>();
+builder.Services.AddTransient<IEmailSender, EmailSender>();
+var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var userManager = scope.ServiceProvider.GetRequiredService<IUsersManager>();
+
+    await userManager.RegisterUser("Guide123", "Guide@123", "Guide123@example.com", "Guide", true);
+    
+    await userManager.RegisterUser("HeadMan", "Admin123*", "Head.manager@example.com", "PlatformManager", true);
+    
+    await userManager.RegisterUser("Manager", "Mana123*", "manager@example.com", "Manager", true);
+}
+
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.UseMigrationsEndPoint();
+}
+else
+{
+    app.UseExceptionHandler("/Home/Error");
+    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+
+app.UseRouting();
+
+app.UseAuthorization();
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=UserFlow}/{action=Index}");
+app.MapRazorPages();
+
+app.Run();

@@ -1,0 +1,14 @@
+﻿@{
+    ViewData["Title"] = "Flow";
+}
+
+<div class="container-create-flow">
+    <h1 class="header-create-flow-1">Flows</h1>
+    <div class="message-create-flow">
+            <p>No flows found. Create one now!</p>
+        </div>
+    <div>
+        <input type="button" class="btn-primary button-create-flow" value="Create New Flow" onclick="@("window.location.href='" + @Url.Action("Add", "Flow") + "'");"/>
+    </div>
+    
+</div>

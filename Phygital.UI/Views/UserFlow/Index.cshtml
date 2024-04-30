@@ -1,0 +1,44 @@
+﻿@using Phygital.UI.Models.Interfaces.ViewModels
+@model Phygital.UI.Models.Interfaces.IFlowViewModel
+@{
+    ViewData["Title"] = "UserFlow";
+}
+
+<div class="top-left-container mt-3 border border-2 border-black rounded-2 rounded-start-0" style="background-color: #5a8c67">
+    <div>
+        <a class="nav-link text-dark" asp-controller="Home" asp-action="Privacy">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Rickrolling_QR_code.png" alt="not a rick roll">
+        </a>
+        <p class="m-0 fw-semibold">Privacy policy</p>
+    </div>
+</div>
+<div class="main-container">
+    @switch (Model)
+    {
+        case InformationViewModel informationViewModel:
+            <h1>Lokale verkiezingen</h1>
+            <p>Deze serie van vragen gaat over de lokale verkiezingen van antwerpen</p>
+            <form asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
+                <input type="hidden" name="answerOptionId" value="0"/>
+                <input type="hidden" name="nodeId" value="@informationViewModel.Information.Id"/>
+                <input type="hidden" name="participationId" value="@informationViewModel.Participation.Id"/>
+
+                <button type="submit" class="animate-on-load" style="background-color: #A4BFAB">
+                    <img src="https://www.1030.be/sites/default/files/actualit%C3%A9s/illu.png" alt="logo">
+                </button >
+            </form>
+            break;
+        case QuestionViewModel questionViewModel:
+            <h1>Lokale verkiezingen</h1>
+            <p>Deze serie van vragen gaat over de lokale verkiezingen van antwerpen</p>
+            <form asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
+                <input type="hidden" name="answerOptionId" value="0"/>
+                <input type="hidden" name="nodeId" value="@questionViewModel.Question.Id"/>
+                <input type="hidden" name="participationId" value="@questionViewModel.Participation.Id"/>
+                <button type="submit" class="animate-on-load" style="background-color: #A4BFAB">
+                    <img src="https://www.1030.be/sites/default/files/actualit%C3%A9s/illu.png" alt="logo">
+                </button >
+            </form>
+            break;
+    }
+</div>

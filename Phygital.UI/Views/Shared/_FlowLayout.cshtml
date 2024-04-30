@@ -1,0 +1,16 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!DOCTYPE>
+<html lang="en">
+<head>
+    <title>@ViewData["Title"] - Expected on line 5</title>
+    <link rel="stylesheet" href="~/dist/UserFlow.css">
+    @RenderSection("Styles", false)
+</head>
+<body>
+
+@RenderBody()
+</body>
+</html>
+@RenderSection("Scripts", required: false)

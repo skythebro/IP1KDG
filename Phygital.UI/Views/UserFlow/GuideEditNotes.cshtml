@@ -1,0 +1,32 @@
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model List<NoteViewModel>
+
+@{
+    ViewData["Title"] = "Guide Edit Notes";
+}
+
+<div id="takeNotesSection">
+    <h2>Edit Notes</h2>
+    @if (Model.Count == 0)
+    {
+        <form id="startFlowForm" asp-action="GuideSelect" asp-controller="UserFlow" method="get">
+            <p>No notes available</p>
+            <button type="submit" class="btn btn-primary" id="saveEditedNoteBtn">Return to selection page</button>
+        </form>
+    }
+    else
+    {
+        <form id="startFlowForm" asp-action="GuideEditNote" asp-controller="UserFlow" method="post">
+
+            <select class="form-select" name="noteId" id="noteDropdown" onchange="showNoteText(this)">
+                @foreach (var note in Model)
+                {
+                    <option value="@note.Note.Id">@note.Note.Text (@note.FlowNodeName) </option>
+                }
+            </select>
+            <textarea name="note" id="noteTextArea" rows="5" maxlength="500" ></textarea>
+            <button type="submit" class="btn btn-primary" id="saveEditedNoteBtn">Save Note</button>
+        </form>
+    }
+
+</div>

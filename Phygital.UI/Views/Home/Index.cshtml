@@ -1,1 +1,35 @@
-﻿
+﻿@{
+    ViewData["Title"] = "Index";
+    Layout = "_Layout";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Camera</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<section id="demos" class="invisible">
+    <div>
+        <p id="coord"></p>
+    </div>
+    <div id="liveView" class="videoView">
+        <button id="webcamButton">Enable Webcam</button>
+        <div id="container">
+            <video id="webcam" autoplay></video>
+            <div class="split"></div>
+            <div class="split"></div>
+            <div class="split"></div>
+            <div class="split"></div>
+        </div>
+    </div>
+</section>
+<div id="screenshotContainer">
+    <p>time stop :)</p>
+    <img id="screenshot"/>
+</div>
+</body>
+</html>

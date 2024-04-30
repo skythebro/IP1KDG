@@ -2,11 +2,12 @@
 import "bootstrap/dist/css/bootstrap.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import '@popperjs/core';
+import * as bootstrap from 'bootstrap'
 import './flow.ts'
 import './MultipleAnswerSelection.ts'
 import './Subtheme.ts'
 import './Guide.ts'
-
+import './CameraAi.ts'
 
 import 'jquery'
 import 'jquery-validation'

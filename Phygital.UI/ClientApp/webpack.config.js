@@ -5,7 +5,8 @@ module.exports = {
     entry: {
         site: './src/js/site.js',
         UserFlow: './src/js/UserFlow.js',
-        Subtheme: './src/js/Subtheme.ts'
+        Subtheme: './src/js/Subtheme.ts',
+        CameraAi: './src/js/CameraAi.ts'
     },
     output: {
         filename: '[name].entry.js',

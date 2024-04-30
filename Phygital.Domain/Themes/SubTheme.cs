@@ -19,6 +19,7 @@ public class SubTheme
         Description = description;
         Content = content;
         Theme = theme;
+        ThemeId = theme.Id;
         subThemeFlows = new List<Flow>();
     }
 

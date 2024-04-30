@@ -47,6 +47,7 @@ namespace Phygital.UI.Controllers
             }
             return View(model);
         }
+        
         [HttpGet]
         public IActionResult EditSubtheme(int id)
         {

@@ -18,14 +18,14 @@ namespace UI.MVC.Controllers
             _themeManager = themeManager;
         }
 
-        public async Task<IActionResult> Index()
+        public Task<IActionResult> Index()
         {
             var subThemes = _themeManager.GetAllSubThemes();
-            return View(subThemes);
+            return Task.FromResult<IActionResult>(View(subThemes));
         }
-        public async Task<IActionResult> CreateSubtheme()
+        public Task<IActionResult> CreateSubtheme()
         {
-            return View();
+           return Task.FromResult<IActionResult>(View());
         }
         [HttpPost]
         public IActionResult CreateSubtheme(CreateSubthemeViewModel model)

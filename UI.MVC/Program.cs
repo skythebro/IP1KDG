@@ -11,6 +11,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using UI.MVC.Data;
+using UI.MVC.Hubs;
 using EF_FlowRepository = DAL.EF.FlowRepository;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -46,10 +47,13 @@ builder.Services.AddSession(options =>
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
 });
-
+builder.Services.AddSignalR();
 builder.Services.AddScoped<BL.UnitOfWork>();
 builder.Services.AddTransient<IEmailSender, EmailSender>();
 var app = builder.Build();
+
+app.Lifetime.ApplicationStopping.Register(OnApplicationStopping);
+
 
 using (var scope = app.Services.CreateScope())
 {
@@ -82,9 +86,38 @@ app.UseRouting();
 
 app.UseAuthorization();
 
+app.UseEndpoints(endpoints =>
+{
+    endpoints.MapHub<FlowHub>("/flowHub");
+});
+
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=UserFlow}/{action=Index}");
+    pattern: "{controller=UserFlow}/{action=StartFlowGuide}");
 app.MapRazorPages();
 
 app.Run();
+
+void OnApplicationStopping()
+{
+    // Access the wwwroot directory
+    var webRootPath = app.Environment.WebRootPath;
+
+    // Construct the path to the GeneratedQrCode folder
+    string generatedQrCodePath = Path.Combine(webRootPath, "GeneratedQrCode");
+
+    // Check if the directory exists
+    if (Directory.Exists(generatedQrCodePath))
+    {
+        try
+        {
+            // Delete the GeneratedQrCode directory and all its contents
+            Directory.Delete(generatedQrCodePath, true);
+        }
+        catch (Exception ex)
+        {
+            // Handle any errors, e.g., logging
+            Console.WriteLine($"Error deleting GeneratedQrCode directory: {ex.Message}");
+        }
+    }
+}

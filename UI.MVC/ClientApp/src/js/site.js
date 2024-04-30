@@ -3,9 +3,11 @@ import "bootstrap/dist/css/bootstrap.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import '@popperjs/core';
 import * as bootstrap from 'bootstrap'
+import './HubConnectionFlows.js'
 import './flow.ts'
 import './MultipleAnswerSelection.ts'
 import './Subtheme.ts'
+import './GuideJS.js'
 
 
 import 'jquery'
@@ -18,3 +20,4 @@ import '../css/Flow.scss';
 import '../css/Privacy.scss'
 import '../css/UserFlow.scss';
 import '../css/Subtheme.scss';
+import '../css/GuidePages.scss';

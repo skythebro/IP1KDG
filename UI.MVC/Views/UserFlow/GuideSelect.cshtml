@@ -4,11 +4,8 @@
 @{
     ViewData["Title"] = "Guide Select Flow";
 }
-<html lang="">
-<head>
-</head>
-<body>
 
+<body class="guide-body">
 <h2>Flow Selection</h2>
 <select name="flowId" class="form-select" id="flowDropdown" onchange="setFlowId(this.value)">
     @if (!Model.GetSubThemeFlows().Any())
@@ -35,7 +32,7 @@
     <input type="hidden" name="flowId" id="editNoteFormFlowId"/>
     <button type="submit" class="btn btn-primary" id="editNoteforFlowBtn">Edit Notes for Flow</button>
 </form>
-
+</body>
 
 <script>
     function setFlowId(value) {
@@ -51,6 +48,3 @@
     });
 </script>
 
-
-</body>
-</html>

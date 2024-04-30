@@ -7,7 +7,10 @@ using Domain.Users;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.IdentityModel.Tokens;
+using Microsoft.AspNetCore.SignalR;
+using QRCoder;
+using SixLabors.ImageSharp;
+using UI.MVC.Hubs;
 using UI.MVC.Models;
 using UI.MVC.Models.Interfaces;
 using UI.MVC.Models.Interfaces.ViewModels;
@@ -21,14 +24,21 @@ public class UserFlowController : Controller
     private readonly UnitOfWork _uow;
     private readonly UserManager<IdentityUser> _userManager;
     private readonly IThemeManager _themeManager;
+    private readonly IWebHostEnvironment _environment;
+    private readonly IHubContext<FlowHub> _hubContext;
 
-    public UserFlowController(ILogger<UserFlowController> logger, IFlowManager flowManager, UnitOfWork uow, UserManager<IdentityUser> userManager, IThemeManager themeManager)
+
+    public UserFlowController(ILogger<UserFlowController> logger, IFlowManager flowManager, UnitOfWork uow,
+        UserManager<IdentityUser> userManager, IThemeManager themeManager, IWebHostEnvironment environment, IHubContext<FlowHub> hubContext)
     {
         _logger = logger;
         _flowManager = flowManager;
         _uow = uow;
         _userManager = userManager;
         _themeManager = themeManager;
+        _environment = environment;
+        _hubContext = hubContext;
+
     }
 
     private IFlowViewModel CreateViewModel(int? id, Participation participation)
@@ -55,19 +65,21 @@ public class UserFlowController : Controller
     }
 
     [HttpGet]
-    public IActionResult Index()
+    public IActionResult Index(int flowId)
     {
         Participation participation = new Participation();
         _uow.BeginTransaction();
         _flowManager.AddParticipation(participation);
         _uow.Commit();
         var viewModel =
-            CreateViewModel(1, participation); //todo: hard coded, needs to get startingnode from flow eventually
+            CreateViewModel(flowId, participation);
 
         if (viewModel == null)
         {
             return NotFound();
         }
+
+        ViewBag.QrcodePrivacy = GenerateQrCode(Url.Action("Privacy", "Home"));
 
         return View(viewModel);
     }
@@ -75,6 +87,12 @@ public class UserFlowController : Controller
     [HttpGet]
     public IActionResult FlowNodeView(int answerOptionId, int participationId, int nodeId, string? selectedAnswers)
     {
+        Flow flow = _flowManager.GetFlow(nodeId);
+        if (flow.GetStatus() == StatusType.Inactive)
+        {
+            return RedirectToAction("StartFlowGuide");
+        }
+        
         if (answerOptionId == 0)
         {
             // If the answerOptionId is 0, there was no previous answer so this is the start
@@ -328,23 +346,26 @@ public class UserFlowController : Controller
 
     [HttpGet]
     [Authorize(Roles = "Guide")]
-    public IActionResult GuideControl(int? flowId, string flowaction)
+    public async Task<IActionResult> GuideControl(int? flowId, string flowaction)
     {
         Flow flow;
         if (flowId != null)
         {
-            Console.WriteLine("running control");
             flow = _flowManager.GetFlow((int)flowId);
             switch (flowaction)
             {
                 case "start":
                     flow.SetStatus(StatusType.Active);
+                    await _hubContext.Clients.All.SendAsync("ReceiveFlowStatus", flowId, "Active");
                     break;
                 case "pause":
                     flow.TogglePaused();
+                    string newStatus = flow.IsPaused() ? "Paused" : "Active";
+                    await _hubContext.Clients.All.SendAsync("ReceiveFlowStatus", flowId, newStatus);
                     break;
                 case "stop":
                     flow.SetStatus(StatusType.Inactive);
+                    await _hubContext.Clients.All.SendAsync("ReceiveFlowStatus", flowId, "Inactive");
                     _uow.BeginTransaction();
                     _flowManager.ChangeFlow(flow);
                     _uow.Commit();
@@ -354,6 +375,7 @@ public class UserFlowController : Controller
                 default:
                     return NotFound();
             }
+
             _uow.BeginTransaction();
             _flowManager.ChangeFlow(flow);
             _uow.Commit();
@@ -362,13 +384,14 @@ public class UserFlowController : Controller
         {
             return NotFound();
         }
+
         return View(flow);
     }
 
 
     [HttpPost]
     [Authorize(Roles = "Guide")]
-    public async Task<IActionResult> GuidePostNote(int flowId,int? nodeId, string note, string flowaction)
+    public async Task<IActionResult> GuidePostNote(int flowId, int? nodeId, string note, string flowaction)
     {
         if (nodeId == null || string.IsNullOrEmpty(note))
         {
@@ -377,13 +400,11 @@ public class UserFlowController : Controller
 
         _uow.BeginTransaction();
         var GuideUser = await _userManager.GetUserAsync(User);
-        _flowManager.AddNote(note,_flowManager.GetFlowNode((int)nodeId),GuideUser);
+        _flowManager.AddNote(note, _flowManager.GetFlowNode((int)nodeId), GuideUser);
         _uow.Commit();
         return RedirectToAction("GuideControl", new { flowId, flowaction });
-
-
     }
-    
+
     [HttpGet]
     [Authorize(Roles = "Guide")]
     public async Task<IActionResult> GuideEditNotes(int? flowId)
@@ -398,9 +419,10 @@ public class UserFlowController : Controller
                 noteFlowNode => noteFlowNode.FlowNode.FlowId,
                 flow => flow._id,
                 (noteFlowNode, flow) => new { NoteFlowNode = noteFlowNode, Flow = flow })
-            .Where(n => n.NoteFlowNode.Note.guide == (Guide) currentUser
+            .Where(n => n.NoteFlowNode.Note.guide == (Guide)currentUser
                         && n.Flow._id == flowId)
-            .Select(n => new NoteViewModel {
+            .Select(n => new NoteViewModel
+            {
                 Note = n.NoteFlowNode.Note,
                 FlowNodeName = n.NoteFlowNode.FlowNode is Question q ? q._question :
                     n.NoteFlowNode.FlowNode is Information i ? i._text :
@@ -409,7 +431,7 @@ public class UserFlowController : Controller
             .ToList();
         return View(notes);
     }
-    
+
     [HttpPost]
     [Authorize(Roles = "Guide")]
     public IActionResult GuideEditNote(int noteId, string note)
@@ -420,8 +442,61 @@ public class UserFlowController : Controller
         return RedirectToAction("GuideSelect");
     }
 
+    [HttpGet]
+    public IActionResult StartFlowGuide()
+    {
+        List<string> url = new List<string>();
+        if (User.Identity.IsAuthenticated && User.IsInRole("Guide"))
+        {
+            url.Add(GenerateQrCode(Url.Action("GuideSelect", "UserFlow", null, Request.Scheme, Request.Host.Value)));
+        }
+        else
+        {
+            url.Add(GenerateQrCode(Url.Action("Login", "Account", new { ReturnUrl = "/UserFlow/GuideSelect" }, Request.Scheme, Request.Host.Value)));        }
+
+        return View(url);
+    }
+
     public IActionResult Error()
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+    }
+
+    public string GenerateQrCode(string inputText)
+    {
+        if (!string.IsNullOrEmpty(inputText))
+        {
+            using (MemoryStream memoryStream = new MemoryStream())
+            {
+                string path = Path.Combine(_environment.WebRootPath, "GeneratedQrCode");
+                if (!Directory.Exists(path))
+                {
+                    Directory.CreateDirectory(path);
+                }
+
+                int fileNumber = 0;
+                string fileName;
+                string filePath;
+
+                do
+                {
+                    fileName = $"qrcode{fileNumber}.png";
+                    filePath = Path.Combine(_environment.WebRootPath, "GeneratedQrCode", fileName);
+                    fileNumber++;
+                } while (System.IO.File.Exists(filePath));
+
+                QRCodeGenerator qrGenerator = new QRCodeGenerator();
+                QRCodeData qrCodeData = qrGenerator.CreateQrCode(inputText, QRCodeGenerator.ECCLevel.Q);
+                QRCode qrCode = new QRCode(qrCodeData);
+                var qrCodeImage = qrCode.GetGraphic(20);
+                qrCodeImage.SaveAsPng(memoryStream);
+                System.IO.File.WriteAllBytes(filePath, memoryStream.ToArray());
+                string imageUrl = $"{Request.Scheme}://{Request.Host}{Request.PathBase}/GeneratedQrCode/{fileName}";
+
+                return imageUrl;
+            }
+        }
+
+        return "";
     }
 }

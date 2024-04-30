@@ -1,15 +1,26 @@
-﻿<!DOCTYPE html>
+﻿
+@{
+    var controller = (string)ViewContext.RouteData.Values["controller"];
+    var action = (string)ViewContext.RouteData.Values["action"];
+    var isNonNavPage = controller == "UserFlow" && action is "Index" or "FlowNodeView" or "EndPage" or "StartFlowGuide" or "GuideSelect" or "GuideControl" or "GuideEditNotes" or "GuideNotes";
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>@ViewData["Title"] - Expected on line 5</title>
     <script src="~/dist/site.entry.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/3.1.9/signalr.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
     <link rel="stylesheet" href="~/dist/site.css">
 </head>
 <body>
+@if (!isNonNavPage)
+{
+
 <header class="border-bottom border-dark">
+
     <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light mb-2">
         <div class="container-fluid">
             <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Expected on line 5</a>
@@ -68,10 +79,10 @@
             </div>
         </div>
     </nav>
+
 </header>
-<main role="main" class="pb-3">
+}
     @RenderBody()
-</main>
 <footer class="border-top border-dark footer text-muted fw-semibold">
     <div class="container">
         @{

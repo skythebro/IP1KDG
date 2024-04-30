@@ -94,11 +94,11 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         builder.Entity<Flow>()
             .ToTable("tblFlows");
         builder.Entity<Flow>()
-            .HasMany(flow => flow.FlowNodes).WithOne(fn => fn.Flow).HasForeignKey(fn => fn.FlowId);
+            .HasMany(flow => flow.FlowNodes).WithOne(fn => fn.Flow).HasForeignKey(fn => fn.FlowId).OnDelete(DeleteBehavior.Cascade);
         builder.Entity<Flow>()
             .HasMany(flow => flow.Participants)
             .WithMany();
-        builder.Entity<Flow>().HasOne<SubTheme>().WithMany(st => st.subThemeFlows);
+        builder.Entity<Flow>().HasOne<SubTheme>().WithMany(st => st.subThemeFlows).OnDelete(DeleteBehavior.Cascade);
 
         #endregion
 

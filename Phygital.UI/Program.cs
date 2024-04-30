@@ -2,6 +2,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Phygital.BL;
+using Phygital.BL.Validation;
 using Phygital.DAL;
 using Phygital.DAL.EF;
 using Phygital.UI.Data;
@@ -19,6 +20,8 @@ builder.Services.AddScoped<IFlowManager, FlowManager>();
 builder.Services.AddScoped<IFlowNodeRepository, FlowRepository>();
 builder.Services.AddScoped<IThemeManager, ThemeManager>();
 builder.Services.AddScoped<IThemeRepository, ThemeRepository>();
+builder.Services.AddScoped<ThemeValidator>();
+builder.Services.AddScoped<SubThemeValidator>();
 /*builder.Services.AddDbContext<FlowDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("FlowDatabase")));*/
 /*builder.Services.AddScoped<IFlowNodeRepository, FlowRepository>();

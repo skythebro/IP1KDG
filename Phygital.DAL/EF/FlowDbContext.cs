@@ -73,6 +73,8 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         #region Theme
 
         builder.Entity<Theme>().ToTable("tblThemes");
+        builder.Entity<Theme>().Property(t => t.Name).HasMaxLength(50);
+        builder.Entity<Theme>().Property(t => t.Description).HasMaxLength(100);
 
         #endregion
 
@@ -80,9 +82,9 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
 
         builder.Entity<SubTheme>()
             .ToTable("tblSubThemes");
-        builder.Entity<SubTheme>().Property(f => f.Name).IsRequired();
-        builder.Entity<SubTheme>().Property(f => f.Description).IsRequired();
-        builder.Entity<SubTheme>().Property(f => f.Content).IsRequired();
+        builder.Entity<SubTheme>().Property(f => f.Name).HasMaxLength(50);
+        builder.Entity<SubTheme>().Property(f => f.Description).HasMaxLength(100);
+        builder.Entity<SubTheme>().Property(f => f.Content).HasMaxLength(500);
 
         #endregion
 
@@ -130,7 +132,6 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
 
         builder.Entity<FlowNode>()
             .ToTable("tblFlowNodes");
-        builder.Entity<FlowNode>().Property(f => f.Active).IsRequired();
 
         #endregion
 
@@ -164,7 +165,6 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         builder.Entity<Note>()
             .ToTable("tblNotes");
         builder.Entity<Note>().Property(n => n.Text).HasMaxLength(500);
-        builder.Entity<Note>().Property(n => n.Time).IsRequired();
 
         #endregion
 
@@ -193,8 +193,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         });
 
         #endregion
-
-
+        
         #region ParticipationQuestionAnswerOption
 
         builder.Entity<ParticipationQuestionAnswerOption>().ToTable("tblParticipationQuestionAnswerOption");

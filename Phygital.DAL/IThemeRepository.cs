@@ -8,7 +8,7 @@ public interface IThemeRepository
 
     public Theme ReadTheme(int id);
     public IEnumerable<Theme> ReadAllThemes();
-    public void CreateTheme(Theme theme);
+    public Task CreateTheme(Theme theme);
 
     #endregion
     
@@ -16,7 +16,7 @@ public interface IThemeRepository
     
     public SubTheme ReadSubTheme(int id);
     Task<IEnumerable<SubTheme>> ReadAllSubThemes();
-    public void CreateSubTheme(SubTheme subTheme);
+    public Task CreateSubTheme(SubTheme subTheme);
     public void UpdateSubTheme(SubTheme subTheme);
     public void RemoveSubTheme(SubTheme subTheme);
 

@@ -1,0 +1,68 @@
+@model List<NoteViewModel>
+
+@{
+    ViewData["Title"] = "Guide Edit Notes";
+}
+
+
+<!DOCTYPE html>
+
+<html lang="">
+<head>
+    <title>title</title>
+</head>
+<body>
+<div class="guide-body" id="takeNotesSection">
+    <h2>Edit Notes</h2>
+    @if (Model.Count == 0)
+    {
+        <form id="startFlowForm" asp-action="GuideSelect" asp-controller="UserFlow" method="get">
+            <p>No notes available</p>
+            <button type="submit" class="btn btn-primary" id="saveEditedNoteBtn">Return to selection page</button>
+        </form>
+    }
+    else
+    {
+        <form id="startFlowForm" asp-action="GuideEditNote" asp-controller="UserFlow" method="post">
+
+            <select class="longDropdown form-select" name="noteId" id="noteDropdown" onchange="showNoteText(this)">
+                @foreach (var note in Model)
+                {
+                    <option value="@note.Note._id">@note.Note._text (@note.FlowNodeName) </option>
+                }
+            </select>
+            <textarea name="note" id="noteTextArea" rows="5" maxlength="500" ></textarea>
+            <button type="submit" class="btn btn-primary" id="saveEditedNoteBtn">Save Note</button>
+        </form>
+    }
+
+</div>
+
+<script>
+    function showNoteText(selectElement) {
+        var selectedOption = selectElement.options[selectElement.selectedIndex];
+        var noteTextArea = document.getElementById('noteTextArea');
+        
+        // Split the selected option text by the space character and remove the last element (the unique identifier)
+        var noteTextParts = selectedOption.text.split(' ');
+        noteTextParts.pop();
+        var noteText = noteTextParts.join(' ');
+        
+        noteTextArea.value = noteText;
+    }
+    document.addEventListener('DOMContentLoaded', (event) => {
+            var selectElement = document.getElementById('noteDropdown');
+            var selectedOption = selectElement.options[selectElement.selectedIndex];
+            var noteTextArea = document.getElementById('noteTextArea');
+            
+            var noteTextParts = selectedOption.text.split(' ');
+            noteTextParts.pop();
+            var noteText = noteTextParts.join(' ');
+            noteTextArea.value = noteText;
+            
+            
+        });
+</script>
+
+</body>
+</html>

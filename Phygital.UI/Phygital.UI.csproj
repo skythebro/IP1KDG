@@ -58,6 +58,25 @@
     <ItemGroup>
       <Folder Include="wwwroot\GeneratedQrCode\" />
       <PackageReference Include="TensorFlow.NET" Version="0.150.0" />
+=======
+      <PackageReference Include="QRCoder-ImageSharp" Version="0.10.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="wwwroot\GeneratedQrCode\" />
+>>>>>>> a9c9d4d (veel gedaan:):UI.MVC/UI.MVC.csproj
+      <ProjectReference Include="..\Phygital.BL\Phygital.BL.csproj" />
+      <ProjectReference Include="..\Phygital.DAL\Phygital.DAL.csproj" />
+      <ProjectReference Include="..\Phygital.Domain\Phygital.Domain.csproj" />
+      <ProjectReference Include="..\Phygital.BL\Phygital.BL.csproj" />
+      <ProjectReference Include="..\Phygital.DAL\Phygital.DAL.csproj" />
+      <ProjectReference Include="..\Phygital.Domain\Phygital.Domain.csproj" />
+      <PackageReference Include="TensorFlow.NET" Version="0.150.0" />
+      <PackageReference Include="QRCoder-ImageSharp" Version="0.10.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="wwwroot\GeneratedQrCode\" />
     </ItemGroup>
 
 

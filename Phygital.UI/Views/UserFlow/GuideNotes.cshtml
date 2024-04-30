@@ -22,10 +22,10 @@
                 switch (node)
                 {
                     case Question questionObj:
-                        <option value="@questionObj.Id">@questionObj.QuestionName</option>
+                        <option value="@questionObj.Id">Q: @questionObj.QuestionName</option>
                         break;
                     case Information informationObj:
-                        <option value="@informationObj.Id">@informationObj.Text</option>
+                        <option value="@informationObj.Id">I: @informationObj.Text</option>
                         break;
                 }
             }

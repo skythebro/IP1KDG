@@ -6,7 +6,7 @@ import * as bootstrap from 'bootstrap'
 import './flow.ts'
 import './MultipleAnswerSelection.ts'
 import './Subtheme.ts'
-
+import './CameraAi.ts'
 
 import 'jquery'
 import 'jquery-validation'
@@ -18,3 +18,4 @@ import '../css/Flow.scss';
 import '../css/Privacy.scss'
 import '../css/UserFlow.scss';
 import '../css/Subtheme.scss';
+import '../css/Camera.scss';

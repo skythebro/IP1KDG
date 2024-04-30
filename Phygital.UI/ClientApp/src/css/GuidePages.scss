@@ -1,0 +1,80 @@
+
+body.guide-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+
+  h2 {
+    font-size: 4rem;
+    width: 100%;
+    text-align: center;
+    background-color: #5F946D;
+    color: #fff;
+    padding: 20px 0 40px 0;
+  }
+
+  .longDropdown {
+    option {
+      font-size: 1.5rem !important;
+    }
+  }
+  
+  .form-select {
+    font-size: 2.5rem;
+    width: 80%;
+    background-color: #419155;
+    color: #fff;
+    padding: 10px;
+    margin: 40px 0;
+    border: 2px solid #2b5738;
+    border-radius: 5px;
+
+    &:hover {
+      background-color: #2b5738;
+      border: 2px solid #419155;
+    }
+
+    option {
+      background-color: #419155;
+      border: 2px solid #2b5738;
+      border-radius: 5px;
+    }
+  }
+
+  button {
+    font-size: 2.5rem;
+    background-color: #419155;
+    color: #fff;
+    border: #2b5738 2px solid;
+    border-radius: 5px;
+    padding: 20px 20px;
+    margin: 20px 0;
+    cursor: pointer;
+    scale: 100%;
+
+    &:hover {
+      scale: 120%;
+      background-color: #2b5738;
+      border: #419155 2px solid;
+    }
+  }
+
+  #noteTextArea {
+    font-size: 2.5rem;
+    width: 80%;
+    padding: 10px;
+    margin: 20px 0;
+    border: 2px solid #2b5738;
+    border-radius: 5px;
+    background-color: #419155;
+    color: #fff;
+
+    &:focus {
+      outline: none;
+      border-color: #2b5738;
+    }
+  }
+}

@@ -1,29 +1,31 @@
+using BL;
+using Domain.Projects;
+using Domain.Themes;
 using Microsoft.AspNetCore.Mvc;
-using Phygital.BL;
-using Phygital.Domain.Themes;
-using Phygital.UI.Models;
 
-namespace Phygital.UI.Controllers
+namespace UI.MVC.Controllers
 {
     public class SubthemeController : Controller
     {
+        private readonly IFlowManager _context;
         private readonly UnitOfWork _uow;
         private readonly IThemeManager _themeManager;
     
-        public SubthemeController(UnitOfWork uow, IThemeManager themeManager)
+        public SubthemeController(IFlowManager context, UnitOfWork uow, IThemeManager themeManager)
         {
+            _context = context;
             _uow = uow;
             _themeManager = themeManager;
         }
 
-        public async Task<IActionResult> Index()
+        public Task<IActionResult> Index()
         {
-            var subThemes = await _themeManager.GetAllSubThemes();
-            return View(subThemes);
+            var subThemes = _themeManager.GetAllSubThemes();
+            return Task.FromResult<IActionResult>(View(subThemes));
         }
-        public IActionResult CreateSubtheme()
+        public Task<IActionResult> CreateSubtheme()
         {
-            return View();
+           return Task.FromResult<IActionResult>(View());
         }
         [HttpPost]
         public IActionResult CreateSubtheme(CreateSubthemeViewModel model)
@@ -35,9 +37,9 @@ namespace Phygital.UI.Controllers
                 
                 SubTheme subtheme = new SubTheme
                 {
-                    Name = model.Name,
-                    Description = model.Description,
-                    Content = model.Content,
+                    _name = model.Name,
+                    _description = model.Description,
+                    _content = model.Content,
                     Theme = theme
                 };
                 _uow.BeginTransaction();
@@ -47,7 +49,6 @@ namespace Phygital.UI.Controllers
             }
             return View(model);
         }
-        
         [HttpGet]
         public IActionResult EditSubtheme(int id)
         {
@@ -63,10 +64,10 @@ namespace Phygital.UI.Controllers
             // Map the SubTheme to the EditSubthemeViewModel
             EditSubthemeViewModel model = new EditSubthemeViewModel
             {
-                Id = subtheme.Id,
-                Name = subtheme.Name,
-                Description = subtheme.Description,
-                Content = subtheme.Content
+                Id = subtheme._id,
+                Name = subtheme._name,
+                Description = subtheme._description,
+                Content = subtheme._content
             };
 
             // Pass the model to the view
@@ -81,10 +82,10 @@ namespace Phygital.UI.Controllers
                 // Map the EditSubthemeViewModel back to a SubTheme
                 SubTheme subtheme = new SubTheme
                 {
-                    Id = model.Id,
-                    Name = model.Name,
-                    Description = model.Description,
-                    Content = model.Content
+                    _id = model.Id,
+                    _name = model.Name,
+                    _description = model.Description,
+                    _content = model.Content
                 };
 
                 // Update the subtheme in your database

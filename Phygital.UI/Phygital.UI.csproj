@@ -21,9 +21,9 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Phygital.BL\Phygital.BL.csproj" />
-      <ProjectReference Include="..\Phygital.DAL\Phygital.DAL.csproj" />
-      <ProjectReference Include="..\Phygital.Domain\Phygital.Domain.csproj" />
+      <ProjectReference Include="..\BL\BL.csproj" />
+      <ProjectReference Include="..\DAL\DAL.csproj" />
+      <ProjectReference Include="..\Domain\Domain.csproj" />
     </ItemGroup>
 
     <ItemGroup>
@@ -35,13 +35,12 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Phygital.BL\Phygital.BL.csproj" />
-      <ProjectReference Include="..\Phygital.DAL\Phygital.DAL.csproj" />
-      <ProjectReference Include="..\Phygital.Domain\Phygital.Domain.csproj" />
+      <ProjectReference Include="..\BL\BL.csproj" />
+      <ProjectReference Include="..\DAL\DAL.csproj" />
+      <ProjectReference Include="..\Domain\Domain.csproj" />
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="BarCode" Version="2024.4.4" />
       <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="8.0.3" />
       <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.3" />
       <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.3" />
@@ -53,7 +52,11 @@
       <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.3" />
       <PackageReference Include="MySql.Data" Version="8.3.0" />
       <PackageReference Include="MySql.EntityFrameworkCore" Version="8.0.0" />
-      <PackageReference Include="TensorFlow.NET" Version="0.150.0" />
+      <PackageReference Include="QRCoder-ImageSharp" Version="0.10.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="wwwroot\GeneratedQrCode\" />
     </ItemGroup>
 
 

@@ -3,12 +3,12 @@ import "bootstrap/dist/css/bootstrap.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import '@popperjs/core';
 import * as bootstrap from 'bootstrap'
+import './HubConnectionFlows.js'
 import './flow.ts'
 import './MultipleAnswerSelection.ts'
 import './Subtheme.ts'
-import './Guide.ts'
-import './CameraAi.ts'
-import './ThemeState.ts'
+import './GuideJS.js'
+
 
 import 'jquery'
 import 'jquery-validation'
@@ -20,4 +20,4 @@ import '../css/Flow.scss';
 import '../css/Privacy.scss'
 import '../css/UserFlow.scss';
 import '../css/Subtheme.scss';
-import '../css/Theme.scss';
+import '../css/GuidePages.scss';

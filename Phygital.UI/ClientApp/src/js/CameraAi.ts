@@ -51,21 +51,36 @@ function predictWebcam() {
             liveView.removeChild(children[i]);
         }
         children.splice(0);
+        //Todo Fix this code so that the bounding box is drawn at the correct location in all screen sizes!!!
+        const videoWidth = video.videoWidth;
+        const videoHeight = video.videoHeight;
+        const aspectRatio = videoWidth / videoHeight;
 
-        const scaleFactor = video.videoWidth / liveView.offsetWidth;
+        const scaleFactor = document.fullscreenElement ? Math.min(window.innerWidth / videoWidth, window.innerHeight / videoHeight) : liveView.offsetWidth / videoWidth;
+        const offsetX = document.fullscreenElement ? (window.innerWidth - videoWidth * scaleFactor) / 2 : 0;
+        const offsetY = document.fullscreenElement ? (window.innerHeight - videoHeight * scaleFactor) / 2 : 0;
 
         for (let n = 0; n < predictions.length; n++) {
-            if (predictions[n].score > 0.66 && predictions[n].class === 'person') {
+            if (predictions[n].score > 0.50 && ['person', 'another object type'].includes(predictions[n].class)) {
                 const p = document.createElement('p');
                 p.innerText = `${predictions[n].class} - with ${Math.round(parseFloat(predictions[n].score.toString()) * 100)}% confidence.`;
 
                 const highlighter = document.createElement('div');
                 highlighter.setAttribute('class', 'highlighter');
+                highlighter.style.backgroundColor = 'rgba(255, 0, 0, 0.5)';
 
-                const scaledBbox = predictions[n].bbox.map((val: number) => val / scaleFactor);
-                highlighter.style.cssText = `left: ${scaledBbox[0]}px; top: ${scaledBbox[1]}px; width: ${scaledBbox[2]}px; height: ${scaledBbox[3]}px;`;
-                
-                p.style.cssText = `left: ${scaledBbox[0]}px; top: ${scaledBbox[1]}px; z-index: 1;`;
+                const [x, y, width, height] = predictions[n].bbox;
+                const centerX = x + width / 2;
+                const centerY = y + height / 2;
+
+                const scaledWidth = width * scaleFactor;
+                const scaledHeight = height * scaleFactor;
+                const scaledX = (centerX * scaleFactor) + offsetX - (scaledWidth / 2);
+                const scaledY = (centerY * scaleFactor) + offsetY - (scaledHeight / 2);
+
+                highlighter.style.cssText = `left: ${scaledX}px; top: ${scaledY}px; width: ${scaledWidth}px; height: ${scaledHeight}px;`;
+
+                p.style.cssText = `left: ${scaledX}px; top: ${scaledY}px; z-index: 1;`;
 
                 liveView.appendChild(highlighter);
                 liveView.appendChild(p);
@@ -79,7 +94,9 @@ function predictWebcam() {
     });
 }
 
+
 function detectInScreenshot() {
+    //As lang as this code works, we should be able to detect the quadrant in which the person is located in the screenshot, the main issue is with the predictcam function
     const screenshotImg = document.getElementById('screenshot') as HTMLImageElement;
     if (screenshotImg.complete && screenshotImg.naturalHeight !== 0) {
         model!.detect(screenshotImg).then(function (predictions) {
@@ -90,7 +107,7 @@ function detectInScreenshot() {
             ctx.drawImage(screenshotImg, 0, 0, screenshotImg.width, screenshotImg.height);
 
             for (let n = 0; n < predictions.length; n++) {
-                if (predictions[n].score > 0.66 && predictions[n].class === 'person') {
+                if (predictions[n].score > 0.50 && predictions[n].class === 'person') {
                     const [x, y, width, height] = predictions[n].bbox;
 
                     ctx.strokeStyle = 'red';

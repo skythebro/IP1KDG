@@ -5,6 +5,11 @@ using Phygital.BL;
 using Phygital.DAL;
 using Phygital.DAL.EF;
 using Phygital.UI.Data;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Phygital.UI.MVC.Data;
+using Phygital.UI.MVC.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 

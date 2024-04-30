@@ -14,6 +14,7 @@ using Phygital.UI.Models.Interfaces.ViewModels;
 using QRCoder;
 using SixLabors.ImageSharp;
 using UI.MVC.Hubs;
+using Microsoft.AspNetCore.SignalR;
 
 namespace Phygital.UI.Controllers;
 

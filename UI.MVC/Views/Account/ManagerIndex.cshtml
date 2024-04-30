@@ -1,0 +1,38 @@
+@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityUser>
+
+@{
+    ViewBag.Title = "Alle Begeleiders";
+}
+
+<h1>Alle begeleiders</h1>
+<div class="text-center">
+<a asp-controller="Account" asp-action="PlatformManagerAdd" class="btn btn-primary">Voeg Manager of begeleider toe</a>
+</div>
+<div class="container container-outline">
+    <div class="row">
+        <div class="col-md-12">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var guide in Model)
+                {
+                    <tr>
+                        <td>@guide.UserName</td>
+                        <td>@guide.Email</td>
+                        <td>
+                        <a class="btn btn-danger ms-2" id="deleteSubthemeButton" asp-area="" asp-controller="Account" asp-action="DeleteGuide" asp-route-id="@guide.Id" onclick="return confirm('Are you sure you want to delete this Guide?')">
+                            <i class="bi bi-trash3"></i>
+                        </a>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

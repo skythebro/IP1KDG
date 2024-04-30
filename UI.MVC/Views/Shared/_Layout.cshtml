@@ -25,7 +25,13 @@
                     @if (User.IsInRole("PlatformManager"))
                     {
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="PlatformManagerIndex">Accounts manager</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="PlatformManagerIndex">Manager toevoegen</a>
+                        </li>
+                    }
+                    @if (User.IsInRole("Manager"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="ManagerIndex">Manager/begeleider toevoegen</a>
                         </li>
                     }
                     <li class="nav-item">

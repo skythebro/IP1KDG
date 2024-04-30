@@ -13,39 +13,6 @@ public class FlowRepository : IFlowNodeRepository
     {
         _dbContext = context;
     }
-    
-    #region SubTheme
-
-    public SubTheme ReadSubTheme(int id)
-    {
-        return _dbContext.subThemeDb.Include(s => s.subThemeFlows).SingleOrDefault(f => f._id == id);
-    }
-
-    public IEnumerable<SubTheme> ReadAllSubThemes()
-    {
-        return _dbContext.subThemeDb.Include(s => s.subThemeFlows);
-    }
-
-    public void CreateSubTheme(SubTheme subTheme)
-    {
-        _dbContext.subThemeDb.Add(subTheme);
-        _dbContext.SaveChanges();
-    }
-
-    public void UpdateSubTheme(SubTheme subTheme)
-    {
-        _dbContext.subThemeDb.Update(subTheme);
-        _dbContext.SaveChanges();
-    }
-
-    public void RemoveSubTheme(SubTheme subTheme)
-    {
-        _dbContext.subThemeDb.Remove(subTheme);
-        _dbContext.SaveChanges();
-    }
-    
-
-    #endregion
 
     #region Flow
 

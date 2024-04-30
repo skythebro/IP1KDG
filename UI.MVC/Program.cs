@@ -24,6 +24,8 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddScoped<IFlowManager, FlowManager>();
 builder.Services.AddScoped<IFlowNodeRepository, EF_FlowRepository>();
+builder.Services.AddScoped<IThemeManager, ThemeManager>();
+builder.Services.AddScoped<IThemeRepository, ThemeRepository>();
 /*builder.Services.AddDbContext<FlowDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("FlowDatabase")));*/
 /*builder.Services.AddScoped<IFlowNodeRepository, FlowRepository>();
@@ -56,6 +58,8 @@ using (var scope = app.Services.CreateScope())
     await userManager.RegisterUser("Guide123", "Guide@123", "Guide123@example.com", "Guide", true);
     
     await userManager.RegisterUser("HeadMan", "Admin123*", "Head.manager@example.com", "PlatformManager", true);
+    
+    await userManager.RegisterUser("Manager", "Mana123*", "manager@example.com", "Manager", true);
 }
 
 

@@ -6,16 +6,6 @@ namespace DAL;
 
 public interface IFlowNodeRepository
 {
-    #region SubTheme
-    
-    public SubTheme ReadSubTheme(int id);
-    public IEnumerable<SubTheme> ReadAllSubThemes();
-    public void CreateSubTheme(SubTheme subTheme);
-    public void UpdateSubTheme(SubTheme subTheme);
-    public void RemoveSubTheme(SubTheme subTheme);
-
-    #endregion
-    
     #region Flow
     
     public Flow ReadFlow(int id);

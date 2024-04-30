@@ -5,6 +5,7 @@ using System.Text.Json;
 using Domain.Flows;
 using Domain.Flows.FlowComponents;
 using Domain.Projects;
+using Domain.Themes;
 using Domain.Users;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -18,6 +19,7 @@ namespace DAL.EF;
 // Back to IdentityDbContext when we need to use users
 public class FlowDbContext : IdentityDbContext<IdentityUser>
 {
+    public DbSet<Theme> ThemeDB { get; set; }
     public DbSet<SubTheme> subThemeDb { get; set; }
     public DbSet<Flow> flowDb { get; set; }
     public DbSet<FlowNode> flowNodeDb { get; set; }
@@ -77,6 +79,21 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         modelBuilder.Entity<User>().ToTable("User");
         modelBuilder.Entity<User>().HasIndex(u => u.Id).IsUnique();
         
+        #endregion
+
+        #region Theme
+
+        modelBuilder.Entity<Theme>().ToTable("tblThemes").HasKey(t => t._id);
+        modelBuilder.Entity<Theme>().Property(f => f._name).IsRequired();
+        modelBuilder.Entity<Theme>().Property(f => f._description).IsRequired();
+
+        modelBuilder.Entity<Theme>()
+            .HasMany(t => t.SubThemes)
+            .WithOne(st => st.Theme)
+            .HasForeignKey(st => st.ThemeId);
+
+
+
         #endregion
         
         #region SubTheme

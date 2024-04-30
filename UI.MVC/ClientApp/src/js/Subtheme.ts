@@ -53,6 +53,36 @@
         }
         
 }
+interface Theme {
+    id: number;
+    name: string;
+}
+async function fetchThemes(): Promise<Theme[]> {
+    const response = await fetch('/api/themes');
+    if (!response.ok) {
+        throw new Error('Failed to fetch themes');
+    }
+    return await response.json();
+}
 
+async function populateThemesSelect(): Promise<void> {
+    try {
+        const themes = await fetchThemes();
+        const selectElement = document.getElementById('theme') as HTMLSelectElement;
+        selectElement.required = true;
+        selectElement.innerHTML = '';
+        const defaultOption = new Option('Select a theme', '');
+        defaultOption.disabled = true;
+        defaultOption.selected = true;
+        selectElement.appendChild(defaultOption);
+        themes.forEach(theme => {
+            selectElement.appendChild(new Option(theme.name, theme.id.toString()));
+        });
+    } catch (error) {
+        console.error('Error fetching themes:', error);
+    }
+}
 
-
+window.addEventListener('DOMContentLoaded', () => {
+    populateThemesSelect();
+});

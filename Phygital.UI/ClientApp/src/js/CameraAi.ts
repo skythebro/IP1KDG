@@ -18,6 +18,7 @@ function enableCam(event: Event) {
         return;
     }
 
+
     (event.target as HTMLElement).classList.add('removed');
 
     const constraints = {
@@ -27,9 +28,23 @@ function enableCam(event: Event) {
     navigator.mediaDevices.getUserMedia(constraints).then(function (stream) {
         video.srcObject = stream;
         video.addEventListener('loadeddata', predictWebcam);
+        setTimeout(captureScreenshot, 15000);
     });
 }
-let quadrant = 0;
+
+function captureScreenshot() {
+    const canvas = document.createElement('canvas');
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const ctx = canvas.getContext('2d')!;
+    ctx.drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
+
+    const screenshotImg = document.getElementById('screenshot') as HTMLImageElement;
+    screenshotImg.src = canvas.toDataURL('image/png');
+    
+    detectInScreenshot();
+}
+
 function predictWebcam() {
     model!.detect(video).then(function (predictions) {
         for (let i = 0; i < children.length; i++) {
@@ -37,33 +52,20 @@ function predictWebcam() {
         }
         children.splice(0);
 
+        const scaleFactor = video.videoWidth / liveView.offsetWidth;
+
         for (let n = 0; n < predictions.length; n++) {
             if (predictions[n].score > 0.66 && predictions[n].class === 'person') {
-                const [x, y, width, height] = predictions[n].bbox;
-                const midX = x + width / 2;
-                const midY = y + height / 2;
-                
-                
-                if (midX < video.videoWidth / 2 && midY < video.videoHeight / 2) {
-                    quadrant = 1;
-                } else if (midX >= video.videoWidth / 2 && midY < video.videoHeight / 2) {
-                    quadrant = 2;
-                } else if (midX < video.videoWidth / 2 && midY >= video.videoHeight / 2) {
-                    quadrant = 3;
-                } else if (midX >= video.videoWidth / 2 && midY >= video.videoHeight / 2) {
-                    quadrant = 4;
-                }
-                console.log("Quadrant: ", quadrant);
-                const coordElement: HTMLElement = document.getElementById('coord') as HTMLElement;
-                coordElement.innerText = `Detected ${predictions[n].class} at middle point (${midX}, ${midY}) with dimensions ${width}x${height} and confidence ${predictions[n].score}`;
-
                 const p = document.createElement('p');
                 p.innerText = `${predictions[n].class} - with ${Math.round(parseFloat(predictions[n].score.toString()) * 100)}% confidence.`;
-                p.style.cssText = `left: ${predictions[n].bbox[0]}px; top: ${predictions[n].bbox[1]}px; width: ${predictions[n].bbox[2] - 10}px;`;
 
                 const highlighter = document.createElement('div');
                 highlighter.setAttribute('class', 'highlighter');
-                highlighter.style.cssText = `left: ${predictions[n].bbox[0]}px; top: ${predictions[n].bbox[1]}px; width: ${predictions[n].bbox[2]}px; height: ${predictions[n].bbox[3]}px;`;
+
+                const scaledBbox = predictions[n].bbox.map((val: number) => val / scaleFactor);
+                highlighter.style.cssText = `left: ${scaledBbox[0]}px; top: ${scaledBbox[1]}px; width: ${scaledBbox[2]}px; height: ${scaledBbox[3]}px;`;
+                
+                p.style.cssText = `left: ${scaledBbox[0]}px; top: ${scaledBbox[1]}px; z-index: 1;`;
 
                 liveView.appendChild(highlighter);
                 liveView.appendChild(p);
@@ -75,6 +77,47 @@ function predictWebcam() {
 
         window.requestAnimationFrame(predictWebcam);
     });
+}
+
+function detectInScreenshot() {
+    const screenshotImg = document.getElementById('screenshot') as HTMLImageElement;
+    if (screenshotImg.complete && screenshotImg.naturalHeight !== 0) {
+        model!.detect(screenshotImg).then(function (predictions) {
+            const canvas = document.createElement('canvas');
+            canvas.width = screenshotImg.width;
+            canvas.height = screenshotImg.height;
+            const ctx = canvas.getContext('2d')!;
+            ctx.drawImage(screenshotImg, 0, 0, screenshotImg.width, screenshotImg.height);
+
+            for (let n = 0; n < predictions.length; n++) {
+                if (predictions[n].score > 0.66 && predictions[n].class === 'person') {
+                    const [x, y, width, height] = predictions[n].bbox;
+
+                    ctx.strokeStyle = 'red';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(x, y, width, height);
+
+                    const midX = x + width / 2;
+                    const midY = y + height / 2;
+                    let quadrant;
+                    if (midX < screenshotImg.width / 2 && midY < screenshotImg.height / 2) {
+                        quadrant = 1;
+                    } else if (midX >= screenshotImg.width / 2 && midY < screenshotImg.height / 2) {
+                        quadrant = 2;
+                    } else if (midX < screenshotImg.width / 2 && midY >= screenshotImg.height / 2) {
+                        quadrant = 3;
+                    } else if (midX >= screenshotImg.width / 2 && midY >= screenshotImg.height / 2) {
+                        quadrant = 4;
+                    }
+                    console.log("Quadrant in screenshot: ", quadrant);
+                }
+            }
+            
+            screenshotImg.src = canvas.toDataURL('image/png');
+        });
+    } else {
+        setTimeout(detectInScreenshot, 500);
+    }
 }
 
 function initializeModel() {
@@ -95,7 +138,6 @@ function initializeModel() {
     }
 }
 
-// Call the function after the page has loaded
 window.addEventListener('DOMContentLoaded', (event) => {
     initializeModel();
 });

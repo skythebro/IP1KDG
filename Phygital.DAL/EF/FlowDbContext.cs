@@ -33,7 +33,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         if (!optionsBuilder.IsConfigured)
         {
             // optionsBuilder.UseNpgsql("Host=localhost;Database=Flow;Username=postgres;Password=postgres");
-            optionsBuilder.UseSqlite("Data Source=../../Flow.db").EnableDetailedErrors();
+            optionsBuilder.UseSqlite("Data Source=../../Flow.db");
         }
 
         optionsBuilder

@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Phygital.DAL.EF;
+using Phygital.Domain.Posts;
 using Phygital.Domain.Themes;
 
 namespace Phygital.DAL;
@@ -49,7 +50,7 @@ public class ThemeRepository: IThemeRepository
 
     public SubTheme ReadSubTheme(int id)
     {
-        return _dbContext.SubThemeDb.Include(s => s.subThemeFlows).SingleOrDefault(f => f.Id == id);
+        return _dbContext.SubThemeDb.Include(s => s.subThemeFlows).Include(s => s.Reactions).SingleOrDefault(f => f.Id == id);
     }
 
     public async Task<IEnumerable<SubTheme>> ReadAllSubThemes()
@@ -86,5 +87,15 @@ public class ThemeRepository: IThemeRepository
     }
     
 
+    #endregion
+    
+    #region Reaction
+    
+    public async Task CreateReaction(ReactionPost reaction)
+    {
+        _dbContext.ReactionPostsDb.Add(reaction);
+        await _dbContext.SaveChangesAsync();
+    }
+    
     #endregion
 }

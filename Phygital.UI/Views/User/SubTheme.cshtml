@@ -1,0 +1,45 @@
+﻿@model Phygital.Domain.Themes.SubTheme
+
+@{
+    ViewData["Title"] = "Subtheme Details";
+}
+
+<div class="container pb-5 pt-1">
+    <h2>@Model.Name</h2>
+    <p>@Model.Description</p>
+    <p>@Model.Content</p>
+
+    <div class="card my-4">
+        <h3 class="card-header">Reactie's</h3>
+        <div class="card-body">
+            @if (Model.Reactions != null && Model.Reactions.Any())
+            {
+                @foreach (var reaction in Model.Reactions)
+                {
+                    <div class="border border-secondary rounded mb-3">
+                        <div class="p-3">
+                            <p>@reaction.Content</p>
+                            <small class="text-muted">Posted by @reaction.UserName on @reaction.Date.ToString("yyyy-MM-dd HH:mm")</small>
+                        </div>
+                    </div>
+                }
+
+                <hr/>
+            }
+            else
+            {
+                <p>Er zijn nog geen reactie's voor dit subthema.</p>
+            }
+
+            <h3>Laat een reactie achter</h3>
+            <form asp-action="AddReaction" asp-controller="User" method="post">
+                <input type="hidden" name="id" value="@Model.Id"/>
+                <div class="form-group">
+                    <label for="reaction">Jouw reactie:</label>
+                    <textarea class="form-control" id="reaction" name="reaction" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary mt-3">REACT!</button>
+            </form>
+        </div>
+    </div>
+</div>

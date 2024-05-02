@@ -17,7 +17,8 @@ public class UserController : Controller
     public async Task<IActionResult> AllSubThemes()
     {
         var subthemes = await _themeManager.GetAllSubThemes();
-        return View(subthemes);
+        var groupedSubTheme = subthemes.GroupBy(st => st.Theme.Name).ToList();
+        return View(groupedSubTheme);
     }
 
     [HttpGet]

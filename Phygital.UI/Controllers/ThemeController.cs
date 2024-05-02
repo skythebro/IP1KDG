@@ -30,7 +30,7 @@ public class ThemeController : Controller
     }
 
     [HttpPost]
-    public IActionResult Add(ThemeViewModel model)
+    public async Task<IActionResult> Add(ThemeViewModel model)
     {
         Theme theme = new Theme(model.Name, model.Description, false);
     
@@ -42,7 +42,7 @@ public class ThemeController : Controller
         }
     
         _uow.BeginTransaction();
-        _themeManager.AddTheme(theme);
+        await _themeManager.AddTheme(theme);
         _uow.Commit();
 
         return RedirectToAction("index", "Theme");

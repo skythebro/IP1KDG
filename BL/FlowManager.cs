@@ -47,7 +47,7 @@ public class FlowManager : IFlowManager
         return _repo.ReadAllNotes();
     }
 
-    public void AddNote(string text, FlowNode flowNode, IdentityUser user)
+    public void AddNote(string text, FlowNode flowNode, string userid, IdentityUser guide)
     {
         DateTime now = DateTime.Now;
         DateTime nowWithoutMilliseconds = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
@@ -56,8 +56,8 @@ public class FlowManager : IFlowManager
             _text = text,
             _time = nowWithoutMilliseconds,
             _flowNode = flowNode,
-            guide = (Guide)user
-            
+            guideId = userid,
+            guide = (Guide)guide,
         });
     }
 

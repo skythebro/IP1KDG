@@ -1,4 +1,5 @@
 using System;
+using System.Security.Claims;
 using BL;
 using DAL;
 using DAL.EF;
@@ -47,6 +48,8 @@ builder.Services.AddSession(options =>
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
 });
+builder.Services.Configure<IdentityOptions>(options => 
+    options.ClaimsIdentity.UserIdClaimType = ClaimTypes.NameIdentifier);
 builder.Services.AddSignalR();
 builder.Services.AddScoped<BL.UnitOfWork>();
 builder.Services.AddTransient<IEmailSender, EmailSender>();

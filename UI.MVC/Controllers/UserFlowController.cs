@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Security.Claims;
 using BL;
 using Domain.Flows;
 using Domain.Flows.FlowComponents;
@@ -26,10 +27,12 @@ public class UserFlowController : Controller
     private readonly IThemeManager _themeManager;
     private readonly IWebHostEnvironment _environment;
     private readonly IHubContext<FlowHub> _hubContext;
+    private readonly IHttpContextAccessor _httpContextAccessor;
 
 
     public UserFlowController(ILogger<UserFlowController> logger, IFlowManager flowManager, UnitOfWork uow,
-        UserManager<IdentityUser> userManager, IThemeManager themeManager, IWebHostEnvironment environment, IHubContext<FlowHub> hubContext)
+        UserManager<IdentityUser> userManager, IThemeManager themeManager, IWebHostEnvironment environment,
+        IHubContext<FlowHub> hubContext, IHttpContextAccessor httpContextAccessor)
     {
         _logger = logger;
         _flowManager = flowManager;
@@ -38,7 +41,7 @@ public class UserFlowController : Controller
         _themeManager = themeManager;
         _environment = environment;
         _hubContext = hubContext;
-
+        _httpContextAccessor = httpContextAccessor;
     }
 
     private IFlowViewModel CreateViewModel(int? id, Participation participation)
@@ -92,7 +95,7 @@ public class UserFlowController : Controller
         {
             return RedirectToAction("StartFlowGuide");
         }
-        
+
         if (answerOptionId == 0)
         {
             // If the answerOptionId is 0, there was no previous answer so this is the start
@@ -397,10 +400,13 @@ public class UserFlowController : Controller
         {
             return RedirectToAction("GuideNotes", new { flowId });
         }
-
         _uow.BeginTransaction();
-        var GuideUser = await _userManager.GetUserAsync(User);
-        _flowManager.AddNote(note, _flowManager.GetFlowNode((int)nodeId), GuideUser);
+        
+        IdentityUser user = await _userManager.GetUserAsync(User);
+        string userId = user.Id;
+        
+        Console.WriteLine("USERID: " + userId);
+        _flowManager.AddNote(note, _flowManager.GetFlowNode((int)nodeId), userId, user);
         _uow.Commit();
         return RedirectToAction("GuideControl", new { flowId, flowaction });
     }
@@ -452,7 +458,9 @@ public class UserFlowController : Controller
         }
         else
         {
-            url.Add(GenerateQrCode(Url.Action("Login", "Account", new { ReturnUrl = "/UserFlow/GuideSelect" }, Request.Scheme, Request.Host.Value)));        }
+            url.Add(GenerateQrCode(Url.Action("Login", "Account", new { ReturnUrl = "/UserFlow/GuideSelect" },
+                Request.Scheme, Request.Host.Value)));
+        }
 
         return View(url);
     }

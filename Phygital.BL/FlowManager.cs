@@ -61,7 +61,7 @@ public class FlowManager : IFlowManager
         }
 
         // Create the Note entity with the retrieved FlowNode
-        Note note = new Note()
+        Note note = new Note
         {
             Text = text,
             Time = nowWithoutMilliseconds,
@@ -69,7 +69,9 @@ public class FlowManager : IFlowManager
             FlowNodeId = flowNode.Id,
             GuideId = userid,
             Guide = (Guide)guide
-        });
+        };
+        
+        _repo.CreateNote(note);
     }
 
     public void ChangeNote(int id, string text)

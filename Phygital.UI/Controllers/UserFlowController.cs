@@ -444,7 +444,7 @@ public class UserFlowController : Controller
         string userId = user.Id;
         
         Console.WriteLine("USERID: " + userId);
-        _flowManager.AddNote(note, _flowManager.GetFlowNode((int)nodeId), userId, user);
+        _flowManager.AddNote(note, nodeId, userId, user);
         _uow.Commit();
         return RedirectToAction("GuideControl", new { flowId, flowaction });
     }

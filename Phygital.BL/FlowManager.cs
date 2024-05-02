@@ -48,7 +48,6 @@ public class FlowManager : IFlowManager
     {
         DateTime now = DateTime.Now;
         DateTime nowWithoutMilliseconds = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second, DateTimeKind.Local);
-        Console.WriteLine("CREATING NOTE");
 
         // Fetch the existing FlowNode entity from the database based on its ID
         FlowNode flowNode = _repo.ReadFlowNode(flowNodeId);

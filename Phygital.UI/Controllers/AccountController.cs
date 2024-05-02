@@ -50,10 +50,10 @@ public class AccountController : Controller
             TempData[ErrorMessageKey] = "Email already exists";
             return View("Register", new RegisterViewModel());
         }
-
+        
         _uow.BeginTransaction();
         await _customUsersManager.RegisterUser(model.UserName, model.Password,
-            model.Email, model.Role);
+            model.Email, "User");
         _uow.Commit();
 
         var account = await _userManager.FindByEmailAsync(model.Email);

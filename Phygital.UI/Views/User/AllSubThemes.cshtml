@@ -1,14 +1,14 @@
 ﻿@model IEnumerable<IGrouping<string, Phygital.Domain.Themes.SubTheme>>
 
 @{
-    ViewData["Title"] = "All Subthemes";
+    ViewData["Title"] = "Alle subthemas";
 }
 
 <div class="container pb-5 pt-1">
-    <h2>All Subthemes</h2>
+    <h1>Alle subthemas</h1>
     @foreach (var group in Model)
     {
-        <h3>@group.Key</h3> <!-- This is the theme name -->
+        <h3>@group.Key</h3>
         <div class="row">
             @foreach (var subtheme in group)
             {

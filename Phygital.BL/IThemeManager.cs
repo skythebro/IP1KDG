@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Http;
+using Phygital.Domain.Posts;
 using Phygital.Domain.Themes;
 
 namespace Phygital.BL;
@@ -16,7 +17,6 @@ public interface IThemeManager
 
     #endregion
     
-    
     #region SubTheme
     
     public SubTheme GetSubTheme(int id);
@@ -24,6 +24,12 @@ public interface IThemeManager
     public Task AddSubTheme(SubTheme subTheme);
     public void ChangeSubTheme(SubTheme subTheme);
     public void DeleteSubTheme(SubTheme subTheme);
+
+    #endregion
+
+    #region Reaction
+
+    public Task AddReaction(ReactionPost reaction);
 
     #endregion
 }

@@ -8,6 +8,7 @@ public class ReactionPost
     public string UserName { get; set; }
     public string Content { get; set; }
     public DateTime Date { get; set; }
+    public bool IsIdea { get; set; }
     
     public int SubThemeId { get; set; }
     public SubTheme SubTheme { get; set; }

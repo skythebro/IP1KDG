@@ -28,13 +28,14 @@ public class UserController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> AddReaction(int id, string reaction)
+    public async Task<IActionResult> AddReaction(int id, bool isIdea, string reaction)
     {
         ReactionPost reactionPost = new ReactionPost
         {
             SubThemeId = id,
             Content = reaction,
             Date = DateTime.Now,
+            IsIdea = isIdea,
             UserName = User.Identity.IsAuthenticated ? User.Identity.Name : "Anonymous"
         };
 

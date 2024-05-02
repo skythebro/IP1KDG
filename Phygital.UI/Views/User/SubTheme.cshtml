@@ -10,7 +10,7 @@
     <p>@Model.Content</p>
 
     <div class="card my-4">
-        <h3 class="card-header">Reactie's</h3>
+        <h3 class="card-header">Jullie ideëen</h3>
         <div class="card-body">
             @if (Model.Reactions != null && Model.Reactions.Any())
             {
@@ -28,17 +28,18 @@
             }
             else
             {
-                <p>Er zijn nog geen reactie's voor dit subthema.</p>
+                <p>Er zijn nog geen ideëen voor dit subthema.</p>
             }
 
-            <h3>Laat een reactie achter</h3>
+            <h3>Laat een idee achter</h3>
             <form asp-action="AddReaction" asp-controller="User" method="post">
                 <input type="hidden" name="id" value="@Model.Id"/>
+                <input type="hidden" name="IsIdea" value="true"/>
                 <div class="form-group">
-                    <label for="reaction">Jouw reactie:</label>
+                    <label for="reaction">Jouw idee:</label>
                     <textarea class="form-control" id="reaction" name="reaction" rows="3" required></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary mt-3">REACT!</button>
+                <button type="submit" class="btn btn-primary mt-3">Post idee</button>
             </form>
         </div>
     </div>

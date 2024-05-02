@@ -13,7 +13,7 @@ using Phygital.UI.Models.Interfaces;
 using Phygital.UI.Models.Interfaces.ViewModels;
 using QRCoder;
 using SixLabors.ImageSharp;
-using Phygital.UI.MVC.Hubs;
+using Phygital.UI.Hubs;
 
 namespace Phygital.UI.Controllers;
 
@@ -428,18 +428,23 @@ public class UserFlowController : Controller
 
     [HttpPost]
     [Authorize(Roles = "Guide")]
-    public async Task<IActionResult> GuidePostNote(int flowId, int? nodeId, string note, string flowaction)
+    public async Task<IActionResult> GuidePostNote(int flowId, int nodeId, string note, string flowaction)
     {
-        if (nodeId == null || string.IsNullOrEmpty(note))
+        if (string.IsNullOrEmpty(note))
         {
             return RedirectToAction("GuideNotes", new { flowId });
         }
         _uow.BeginTransaction();
         
         IdentityUser user = await _userManager.GetUserAsync(User);
+        if (user == null)
+        {
+            return RedirectToAction("Login","Account");
+        }
         string userId = user.Id;
         
-        Console.WriteLine("USERID: " + userId);_flowManager.AddNote(note, _flowManager.GetFlowNode((int)nodeId), userId, user);
+        Console.WriteLine("USERID: " + userId);
+        _flowManager.AddNote(note, _flowManager.GetFlowNode((int)nodeId), userId, user);
         _uow.Commit();
         return RedirectToAction("GuideControl", new { flowId, flowaction });
     }

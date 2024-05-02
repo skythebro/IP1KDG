@@ -131,7 +131,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         #region IflowNode
 
         builder.Entity<FlowNode>()
-            .ToTable("tblFlowNodes");
+            .ToTable("tblFlowNodes").HasKey(fn => fn.Id);;
 
         #endregion
 

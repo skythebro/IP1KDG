@@ -1,7 +1,6 @@
-namespace UI.MVC.Hubs;
-
 using Microsoft.AspNetCore.SignalR;
-using System.Threading.Tasks;
+
+namespace Phygital.UI.Hubs;
 
 public class FlowHub : Hub
 {

@@ -362,7 +362,6 @@ public class FlowManager : IFlowManager
         bool firstAnswer = true;
         foreach (var answer in node._answerNodes)
         {
-            Console.WriteLine(answer._id + " + " + answer.GetText());
             if (firstAnswer)
             {
                 answerNodes += $"{{\"portColor\":\"{color}\", \"portId\":\"{answer._id}\", \"portText\":\"{answer.GetText()}\"}}";
@@ -378,6 +377,7 @@ public class FlowManager : IFlowManager
                 AddLink(node._id, (int)answer.NextNodeId, answer._id.ToString());
             }
         }
+        
         string questionText = $"{{\"key\":{node._id}, \"name\":\"{node.GetQuestionText()}\", " +
                               $"\"loc\":\"{x} {y * Yspacing}\"," +
                               $"\"leftArray\":[  ]," +

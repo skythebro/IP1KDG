@@ -5,6 +5,7 @@ using Phygital.BL;
 using Phygital.BL.Validation;
 using Phygital.DAL;
 using Phygital.DAL.EF;
+using Phygital.Domain.Users;
 using Phygital.UI.Data;
 using Phygital.UI.Hubs;
 
@@ -57,12 +58,22 @@ app.Lifetime.ApplicationStopping.Register(OnApplicationStopping);
 using (var scope = app.Services.CreateScope())
 {
     var userManager = scope.ServiceProvider.GetRequiredService<IUsersManager>();
+    var DefaultuserManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+    var flowManager = scope.ServiceProvider.GetRequiredService<IFlowManager>();
+    var thememanager = scope.ServiceProvider.GetRequiredService<IThemeManager>();
+    var uow = scope.ServiceProvider.GetRequiredService<UnitOfWork>();
 
     await userManager.RegisterUser("Guide123", "Guide@123", "Guide123@example.com", "Guide", true);
+    
     
     await userManager.RegisterUser("HeadMan", "Admin123*", "Head.manager@example.com", "PlatformManager", true);
     
     await userManager.RegisterUser("Manager", "Mana123*", "manager@example.com", "Manager", true);
+    Guide user = (Guide)await DefaultuserManager.FindByNameAsync("Guide123");
+    uow.BeginTransaction();
+    user.SetSubTheme(thememanager.GetSubTheme(1));
+    flowManager.ChangeGuide(user);
+    uow.Commit();
 }
 
 

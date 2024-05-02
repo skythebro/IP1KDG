@@ -213,4 +213,19 @@ public class FlowManager : IFlowManager
     {
         _repo.UpdateParticipationQuestionAnswerOption(participationQuestionAnswerOption);
     }
+    
+    public Guide GetGuide(string id)
+    {
+        return _repo.ReadGuide(id);
+    }
+        
+    public IEnumerable<Guide> GetAllGuides(string id)
+    {
+        return _repo.ReadAllGuides();
+    }
+        
+    public void ChangeGuide(Guide guide)
+    {
+        _repo.UpdateGuide(guide);
+    }
 }

@@ -1,6 +1,7 @@
 using Phygital.Domain.Flows;
 using Phygital.Domain.Flows.FlowComponents;
 using Microsoft.AspNetCore.Identity;
+using Phygital.Domain.Users;
 
 namespace Phygital.BL;
 
@@ -93,4 +94,10 @@ public interface IFlowManager
     void ChangeParticipationQuestionAnswerOption(ParticipationQuestionAnswerOption participationQuestionAnswerOption);
 
     #endregion
+
+    public Guide GetGuide(string id);
+
+    public IEnumerable<Guide> GetAllGuides(string id);
+
+    public void ChangeGuide(Guide guide);
 }

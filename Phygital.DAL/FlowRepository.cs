@@ -2,6 +2,7 @@ using Phygital.Domain.Flows;
 using Phygital.Domain.Flows.FlowComponents;
 using Microsoft.EntityFrameworkCore;
 using Phygital.DAL.EF;
+using Phygital.Domain.Users;
 
 namespace Phygital.DAL;
 
@@ -251,4 +252,20 @@ public class FlowRepository : IFlowNodeRepository
     }
 
     #endregion
+
+    public Guide ReadGuide(string id)
+    {
+        return _dbContext.Guides.Include(g => g.SubTheme).SingleOrDefault(g => g.Id == id);
+    }
+
+    public IEnumerable<Guide> ReadAllGuides()
+    {
+        return _dbContext.Guides;
+    }
+
+    public void UpdateGuide(Guide guide)
+    {
+        _dbContext.Guides.Update(guide);
+        _dbContext.SaveChanges();
+    }
 }

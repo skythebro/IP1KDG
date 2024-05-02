@@ -365,12 +365,19 @@ public class UserFlowController : Controller
 
     [HttpGet]
     [Authorize(Roles = "Guide")]
-    public IActionResult GuideSelect(int subthemeId)
+    public IActionResult GuideSelect()
     {
-        subthemeId = 1;
-        //todo: niet hard coded maken, haal alle flows op die de guide mag starten
-        SubTheme subtheme = _themeManager.GetSubTheme(subthemeId);
-        return View(subtheme);
+        if (User.Identity.IsAuthenticated)
+        {
+            Guide guide = _flowManager.GetGuide(_userManager.GetUserId(User));
+            if (guide == null)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+            SubTheme subtheme = _themeManager.GetSubTheme(guide.SubTheme.Id);
+            return View(subtheme); 
+        }
+        return RedirectToAction("Login", "Account");
     }
 
     [HttpGet]

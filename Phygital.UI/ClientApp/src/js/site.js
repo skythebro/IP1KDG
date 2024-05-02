@@ -8,11 +8,8 @@ import './flow.ts'
 import './MultipleAnswerSelection.ts'
 import './Subtheme.ts'
 import './GuideJS.js'
-import './Guide.ts'
 import './CameraAi.ts'
 import './ThemeState.ts'
-import './GuideJS.js'
-import './Guide.ts'
 
 import './TensorflowTest.js'
 
@@ -28,5 +25,3 @@ import '../css/UserFlow.scss';
 import '../css/Subtheme.scss';
 import '../css/GuidePages.scss';
 import '../css/Theme.scss';
-import '../css/Camera.scss';
-import '../css/GuidePages.scss';

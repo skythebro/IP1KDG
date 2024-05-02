@@ -102,7 +102,8 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         builder.Entity<Flow>()
             .ToTable("tblFlows");
         builder.Entity<Flow>()
-            .HasMany(flow => flow.FlowNodes).WithOne(fn => fn.Flow).HasForeignKey(fn => fn.FlowId).OnDelete(DeleteBehavior.Cascade);
+            .HasMany(flow => flow.FlowNodes).WithOne(fn => fn.Flow).HasForeignKey(fn => fn.FlowId)
+            .OnDelete(DeleteBehavior.Cascade);
         builder.Entity<Flow>()
             .HasMany(flow => flow.Participants)
             .WithMany();
@@ -201,7 +202,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         });
 
         #endregion
-        
+
         #region ParticipationQuestionAnswerOption
 
         builder.Entity<ParticipationQuestionAnswerOption>().ToTable("tblParticipationQuestionAnswerOption");

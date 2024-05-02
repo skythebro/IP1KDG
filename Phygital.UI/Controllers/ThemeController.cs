@@ -16,6 +16,8 @@ public class ThemeController : Controller
         _themeManager = themeManager;
     }
     
+    
+    
     public IActionResult Index()
     {
         var themes = _themeManager.GetAllThemes();

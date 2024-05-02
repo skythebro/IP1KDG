@@ -30,6 +30,13 @@ public class SubTheme
         subThemeFlows = new List<Flow>();
     }
 
+    public string GetName() => Name;
+
+    public string GetDescription() => Description;
+
+    public string GetContent() => Content;
+
+
     public List<Flow> GetSubThemeFlows()
     {
         return subThemeFlows;

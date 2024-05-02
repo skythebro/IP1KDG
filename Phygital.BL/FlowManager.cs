@@ -44,18 +44,33 @@ public class FlowManager : IFlowManager
         return _repo.ReadAllNotes();
     }
 
-    public void AddNote(string text, FlowNode flowNode, IdentityUser user)
+    public void AddNote(string text, int flowNodeId, string userid, IdentityUser guide)
     {
         DateTime now = DateTime.Now;
         DateTime nowWithoutMilliseconds = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second, DateTimeKind.Local);
-        _repo.CreateNote(new Note()
+
+        // Fetch the existing FlowNode entity from the database based on its ID
+        FlowNode flowNode = _repo.ReadFlowNode(flowNodeId);
+
+        if (flowNode == null)
+        {
+            // Handle the case where the FlowNode with the specified ID is not found
+            // (e.g., throw an exception, log an error, or handle it based on your application logic)
+            throw new ArgumentException($"FlowNode with ID {flowNodeId} not found.");
+        }
+
+        // Create the Note entity with the retrieved FlowNode
+        Note note = new Note
         {
             Text = text,
             Time = nowWithoutMilliseconds,
             FlowNode = flowNode,
-            Guide = (Guide)user
-            
-        });
+            FlowNodeId = flowNode.Id,
+            GuideId = userid,
+            Guide = (Guide)guide
+        };
+        
+        _repo.CreateNote(note);
     }
 
     public void ChangeNote(int id, string text)
@@ -196,5 +211,20 @@ public class FlowManager : IFlowManager
     public void ChangeParticipationQuestionAnswerOption(ParticipationQuestionAnswerOption participationQuestionAnswerOption)
     {
         _repo.UpdateParticipationQuestionAnswerOption(participationQuestionAnswerOption);
+    }
+    
+    public Guide GetGuide(string id)
+    {
+        return _repo.ReadGuide(id);
+    }
+        
+    public IEnumerable<Guide> GetAllGuides(string id)
+    {
+        return _repo.ReadAllGuides();
+    }
+        
+    public void ChangeGuide(Guide guide)
+    {
+        _repo.UpdateGuide(guide);
     }
 }

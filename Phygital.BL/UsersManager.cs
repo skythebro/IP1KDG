@@ -1,6 +1,7 @@
 using Phygital.Domain.Users;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Http;
+using Phygital.DAL;
 
 namespace Phygital.BL
 {
@@ -173,7 +174,6 @@ namespace Phygital.BL
                 return null; // User not found or not logged in
             }
         }
-        
         
     }
 }

@@ -20609,8 +20609,6 @@ body {
   margin-bottom: 60px;
 }
 
-/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-for details on configuring this project to bundle and minify static web assets. */
 a.navbar-brand {
   white-space: normal;
   text-align: center;
@@ -32635,7 +32633,6 @@ h1, .h1 {
 }
 .top-left-container {
   position: absolute;
-  top: 50px;
   left: -2px;
   padding: 15px;
 }
@@ -32749,6 +32746,87 @@ p {
   padding: 20px;
   margin-top: 20px; /* Add margin to separate from search bar */
 }
+/*!******************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js!./node_modules/sass-loader/dist/cjs.js!./src/css/GuidePages.scss ***!
+  \******************************************************************************************************************/
+body.guide-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+}
+body.guide-body h2 {
+  font-size: 4rem;
+  width: 100%;
+  text-align: center;
+  background-color: #5F946D;
+  color: #fff;
+  padding: 20px 0 40px 0;
+}
+body.guide-body #startFlowForm {
+  display: flex;
+  flex-direction: column; /* Stack elements vertically */
+  justify-content: center; /* Horizontally center */
+  align-items: center; /* Vertically center */
+}
+body.guide-body #startFlowForm > * {
+  display: block; /* Make elements block-level */
+  margin: 10px 0; /* Add some vertical spacing between elements */
+}
+body.guide-body .longDropdown option {
+  font-size: 1.5rem !important;
+}
+body.guide-body .form-select {
+  font-size: 2.5rem;
+  width: 80%;
+  background-color: #419155;
+  color: #fff;
+  padding: 10px;
+  margin: 40px 0;
+  border: 2px solid #2b5738;
+  border-radius: 5px;
+}
+body.guide-body .form-select:hover {
+  background-color: #2b5738;
+  border: 2px solid #419155;
+}
+body.guide-body .form-select option {
+  background-color: #419155;
+  border: 2px solid #2b5738;
+  border-radius: 5px;
+}
+body.guide-body button {
+  font-size: 2.5rem;
+  background-color: #419155;
+  color: #fff;
+  border: #2b5738 2px solid;
+  border-radius: 5px;
+  padding: 20px 20px;
+  margin: 20px 0;
+  cursor: pointer;
+  scale: 100%;
+}
+body.guide-body button:hover {
+  scale: 120%;
+  background-color: #2b5738;
+  border: #419155 2px solid;
+}
+body.guide-body #noteTextArea {
+  font-size: 2.5rem;
+  width: 80%;
+  padding: 10px;
+  margin: 20px 0;
+  border: 2px solid #2b5738;
+  border-radius: 5px;
+  background-color: #419155;
+  color: #fff;
+}
+body.guide-body #noteTextArea:focus {
+  outline: none;
+  border-color: #2b5738;
+}
 /*!*************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js!./node_modules/sass-loader/dist/cjs.js!./src/css/Theme.scss ***!
   \*************************************************************************************************************/
@@ -32801,6 +32879,108 @@ input:checked + .slider:before {
 
 .slider.round:before {
   border-radius: 50%;
+}
+/*!**************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js!./node_modules/sass-loader/dist/cjs.js!./src/css/Camera.scss ***!
+  \**************************************************************************************************************/
+body {
+  font-family: helvetica, arial, sans-serif;
+  margin: 2em;
+  color: #3D3D3D;
+}
+
+em {
+  font-weight: bold;
+}
+
+video {
+  clear: both;
+  display: block;
+}
+
+section {
+  opacity: 1;
+  transition: opacity 500ms ease-in-out;
+}
+
+header, footer {
+  clear: both;
+}
+
+.removed {
+  display: none;
+}
+
+.invisible {
+  opacity: 0.2;
+}
+
+.note {
+  font-style: italic;
+  font-size: 130%;
+}
+
+.videoView {
+  position: relative;
+  float: left;
+  width: 100%;
+  margin: 2% 1%;
+  cursor: pointer;
+}
+
+.videoView p {
+  position: absolute;
+  padding: 5px;
+  background-color: rgba(255, 111, 0, 0.85);
+  color: #FFF;
+  border: 1px dashed rgba(255, 255, 255, 0.7);
+  z-index: 2;
+  font-size: 12px;
+  margin: 0;
+}
+
+.highlighter {
+  background: rgba(0, 255, 0, 0.25);
+  border: 1px dashed #fff;
+  z-index: 1;
+  position: absolute;
+}
+
+#webcam {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.split {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  border: 2px solid red; /* Adjust as needed */
+}
+
+.split:nth-child(2) {
+  right: 0;
+}
+
+.split:nth-child(3) {
+  bottom: 0;
+}
+
+.split:nth-child(4) {
+  right: 0;
+  bottom: 0;
+}
+
+header, footer {
+  display: none;
+}
+
+#container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  margin: 0 auto;
 }
 
 /*# sourceMappingURL=site.css.map*/

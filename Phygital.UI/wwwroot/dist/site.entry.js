@@ -189621,10 +189621,36 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./src/css/Camera.scss":
+/*!*****************************!*\
+  !*** ./src/css/Camera.scss ***!
+  \*****************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
 /***/ "./src/css/Flow.scss":
 /*!***************************!*\
   !*** ./src/css/Flow.scss ***!
   \***************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./src/css/GuidePages.scss":
+/*!*********************************!*\
+  !*** ./src/css/GuidePages.scss ***!
+  \*********************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -191018,13 +191044,13 @@ function searchFlows() {
     var rowsArray = Array.from(rows);
     var searchQuery = searchInput.value.toLowerCase();
     rowsArray.forEach(function (row) {
-        var _a;
+        var _a, _b;
         var cell = row.querySelector('td:nth-child(1)');
         if (!cell) {
             console.error('Cell not found');
             return;
         }
-        var flowName = ((_a = cell.textContent) === null || _a === void 0 ? void 0 : _a.toLowerCase()) || '';
+        var flowName = (_b = (_a = cell.textContent) === null || _a === void 0 ? void 0 : _a.toLowerCase()) !== null && _b !== void 0 ? _b : '';
         if (flowName.includes(searchQuery)) {
             // If it matches, display the row
             row.style.display = '';
@@ -191035,17 +191061,15 @@ function searchFlows() {
     });
 }
 // Add event listener to the search input for real-time filtering
+var searchInput = document.getElementById('searchInput');
+if (searchInput) {
+    searchInput.addEventListener('input', searchFlows);
+}
+else {
+    console.error('searchInput not found');
+}
 function confirmDelete() {
     return confirm("Are you sure you want to delete this subtheme?");
-}
-if (window.location.pathname === '/Subtheme') {
-    var searchInput = document.getElementById('searchInput');
-    if (searchInput) {
-        searchInput.addEventListener('input', searchFlows);
-    }
-    else {
-        console.error('searchInput not found');
-    }
 }
 function fetchThemes() {
     return __awaiter(this, void 0, void 0, function () {
@@ -191172,6 +191196,275 @@ window.onload = function () {
     }
 };
 
+
+/***/ }),
+
+/***/ "./src/js/GuideJS.js":
+/*!***************************!*\
+  !*** ./src/js/GuideJS.js ***!
+  \***************************/
+/***/ (() => {
+
+function showNoteText(selectElement) {
+    var selectedOption = selectElement.options[selectElement.selectedIndex];
+    var noteTextArea = document.getElementById('noteTextArea');
+
+    // Find the index of the last occurrence of ' ('
+    var delimiterIndex = selectedOption.text.lastIndexOf(' (');
+
+    // Extract the text before the delimiter index
+    noteTextArea.value = selectedOption.text.slice(0, delimiterIndex).trim();
+}
+
+document.addEventListener('DOMContentLoaded', (event) => {
+    var selectElement = document.getElementById('noteDropdown');
+    if (selectElement) {
+        selectElement.onchange = () => showNoteText(selectElement);
+        showNoteText(selectElement);
+    }
+});
+
+
+window.onload = function () {
+    if (window.location.pathname.includes('GuideNotes') || window.location.pathname.includes('GuideEditNotes')) {
+        var select = document.getElementsByClassName('longDropdown')[0];
+        for (var i = 0; i < select.options.length; i++) {
+            var option = select.options[i];
+            if (option.text.length > 50) {
+                option.text = option.text.substring(0, 50) + '...';
+            }
+        }
+    }
+}
+
+/***/ }),
+
+/***/ "./src/js/HubConnectionFlows.js":
+/*!**************************************!*\
+  !*** ./src/js/HubConnectionFlows.js ***!
+  \**************************************/
+/***/ (() => {
+
+const connection = new signalR.HubConnectionBuilder()
+    .withUrl("/flowHub")
+    .build();
+
+// Create the modal dialog
+let modal = document.createElement('div');
+modal.style.display = 'none';
+modal.style.position = 'fixed';
+modal.style.zIndex = '1';
+modal.style.left = '0';
+modal.style.top = '0';
+modal.style.width = '100%';
+modal.style.height = '100%';
+modal.style.overflow = 'auto';
+modal.style.backgroundColor = 'rgba(0,0,0,0.4)';
+
+// Create the modal content
+let modalContent = document.createElement('div');
+modalContent.style.backgroundColor = '#fefefe';
+modalContent.style.margin = '15% auto';
+modalContent.style.padding = '20px';
+modalContent.style.border = '1px solid #888';
+modalContent.style.width = '80%';
+
+// Add the modal content to the modal
+modal.appendChild(modalContent);
+
+// Add the modal to the body
+document.body.appendChild(modal);
+
+connection.on("ReceiveFlowStatus", async (flowId, status) => {
+    switch (status) {
+        case "Active":
+            if (window.location.pathname === '/UserFlow/StartFlowGuide' || window.location.pathname === '/') {
+                await new Promise(resolve => setTimeout(resolve, 1000)); // Wait for 1 second
+                window.location.href = `/UserFlow/Index?flowId=${flowId}`;
+            }
+            modal.style.display = 'none';
+            break;
+        case "Inactive":
+            if (window.location.pathname.includes(`/UserFlow/FlowNodeView`)) {
+                await new Promise(resolve => setTimeout(resolve, 1000)); // Wait for 1 second
+                window.location.href = `/UserFlow/StartFlowGuide`;
+            }
+            break;
+        case "Paused":
+            if (window.location.pathname === `/UserFlow/FlowNodeView`) {
+                modalContent.textContent = 'The flow is paused';
+                modal.style.display = 'block';
+            }
+            break;
+        default:
+            // Hide the modal for any other status
+            modal.style.display = 'none';
+            break;
+    }
+});
+
+connection.start();
+
+/***/ }),
+
+/***/ "./src/js/TensorflowTest.js":
+/*!**********************************!*\
+  !*** ./src/js/TensorflowTest.js ***!
+  \**********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _tensorflow_tfjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @tensorflow/tfjs */ "./node_modules/@tensorflow/tfjs/dist/index.js");
+/* harmony import */ var _tensorflow_models_coco_ssd__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @tensorflow-models/coco-ssd */ "./node_modules/@tensorflow-models/coco-ssd/dist/coco-ssd.es2017.esm.min.js");
+/* harmony import */ var _tensorflow_models_coco_ssd__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_tensorflow_models_coco_ssd__WEBPACK_IMPORTED_MODULE_1__);
+
+
+
+if (window.location.pathname === '/Home/index') {
+    const demosSection = document.getElementById('demos');
+
+    var model = undefined;
+
+
+    _tensorflow_models_coco_ssd__WEBPACK_IMPORTED_MODULE_1__.load().then(function (loadedModel) {
+        model = loadedModel;
+        // Show demo section now model is ready to use.
+        demosSection.classList.remove('invisible');
+    });
+
+
+    const imageContainers = document.getElementsByClassName('classifyOnClick');
+
+
+    for (let i = 0; i < imageContainers.length; i++) {
+
+        imageContainers[i].children[0].addEventListener('click', handleClick);
+    }
+
+// When an image is clicked, let's classify it and display results!
+    function handleClick(event) {
+        if (!model) {
+            console.log('Wait for model to load before clicking!');
+            return;
+        }
+
+
+        model.detect(event.target).then(function (predictions) {
+
+            console.log(predictions);
+            for (let n = 0; n < predictions.length; n++) {
+
+                const p = document.createElement('p');
+                p.innerText = predictions[n].class + ' - with '
+                    + Math.round(parseFloat(predictions[n].score) * 100)
+                    + '% confidence.';
+
+                p.style = 'left: ' + predictions[n].bbox[0] + 'px;' +
+                    'top: ' + predictions[n].bbox[1] + 'px; ' +
+                    'width: ' + (predictions[n].bbox[2] - 10) + 'px;';
+
+                const highlighter = document.createElement('div');
+                highlighter.setAttribute('class', 'highlighter');
+                highlighter.style = 'left: ' + predictions[n].bbox[0] + 'px;' +
+                    'top: ' + predictions[n].bbox[1] + 'px;' +
+                    'width: ' + predictions[n].bbox[2] + 'px;' +
+                    'height: ' + predictions[n].bbox[3] + 'px;';
+
+                event.target.parentNode.appendChild(highlighter);
+                event.target.parentNode.appendChild(p);
+            }
+        });
+    }
+
+
+    const video = document.getElementById('webcam');
+    const liveView = document.getElementById('liveView');
+
+
+    function hasGetUserMedia() {
+        return !!(navigator.mediaDevices &&
+            navigator.mediaDevices.getUserMedia);
+    }
+
+
+    var children = [];
+
+
+    if (hasGetUserMedia()) {
+        const enableWebcamButton = document.getElementById('webcamButton');
+        enableWebcamButton.addEventListener('click', enableCam);
+    } else {
+        console.warn('getUserMedia() is not supported by your browser');
+    }
+
+
+    function enableCam(event) {
+        if (!model) {
+            console.log('Wait! Model not loaded yet.')
+            return;
+        }
+
+
+        event.target.classList.add('removed');
+
+
+        const constraints = {
+            video: true
+        };
+
+
+        navigator.mediaDevices.getUserMedia(constraints).then(function (stream) {
+            video.srcObject = stream;
+            video.addEventListener('loadeddata', predictWebcam);
+        });
+    }
+
+
+    function predictWebcam() {
+
+        model.detect(video).then(function (predictions) {
+
+            for (let i = 0; i < children.length; i++) {
+                liveView.removeChild(children[i]);
+            }
+            children.splice(0);
+
+
+            for (let n = 0; n < predictions.length; n++) {
+
+                if (predictions[n].score > 0.66) {
+                    const p = document.createElement('p');
+                    p.innerText = predictions[n].class + ' - with '
+                        + Math.round(parseFloat(predictions[n].score) * 100)
+                        + '% confidence.';
+
+                    p.style = 'left: ' + predictions[n].bbox[0] + 'px;' +
+                        'top: ' + predictions[n].bbox[1] + 'px;' +
+                        'width: ' + (predictions[n].bbox[2] - 10) + 'px;';
+
+
+                    const highlighter = document.createElement('div');
+                    highlighter.setAttribute('class', 'highlighter');
+                    highlighter.style = 'left: ' + predictions[n].bbox[0] + 'px; top: '
+                        + predictions[n].bbox[1] + 'px; width: '
+                        + predictions[n].bbox[2] + 'px; height: '
+                        + predictions[n].bbox[3] + 'px;';
+
+                    liveView.appendChild(highlighter);
+                    liveView.appendChild(p);
+
+
+                    children.push(highlighter);
+                    children.push(p);
+                }
+            }
+
+
+            window.requestAnimationFrame(predictWebcam);
+        });
+    }
+}
 
 /***/ }),
 
@@ -191390,29 +191683,36 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var bootstrap__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! bootstrap */ "./node_modules/bootstrap/dist/js/bootstrap.esm.js");
 /* harmony import */ var bootstrap_dist_css_bootstrap_css__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! bootstrap/dist/css/bootstrap.css */ "./node_modules/bootstrap/dist/css/bootstrap.css");
 /* harmony import */ var bootstrap_icons_font_bootstrap_icons_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! bootstrap-icons/font/bootstrap-icons.css */ "./node_modules/bootstrap-icons/font/bootstrap-icons.css");
-/* harmony import */ var _flow_ts__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./flow.ts */ "./src/js/flow.ts");
-/* harmony import */ var _flow_ts__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_flow_ts__WEBPACK_IMPORTED_MODULE_3__);
-/* harmony import */ var _MultipleAnswerSelection_ts__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./MultipleAnswerSelection.ts */ "./src/js/MultipleAnswerSelection.ts");
-/* harmony import */ var _MultipleAnswerSelection_ts__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_MultipleAnswerSelection_ts__WEBPACK_IMPORTED_MODULE_4__);
-/* harmony import */ var _Subtheme_ts__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./Subtheme.ts */ "./src/js/Subtheme.ts");
-/* harmony import */ var _Subtheme_ts__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(_Subtheme_ts__WEBPACK_IMPORTED_MODULE_5__);
-/* harmony import */ var _Guide_ts__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./Guide.ts */ "./src/js/Guide.ts");
-/* harmony import */ var _Guide_ts__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(_Guide_ts__WEBPACK_IMPORTED_MODULE_6__);
-/* harmony import */ var _CameraAi_ts__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./CameraAi.ts */ "./src/js/CameraAi.ts");
-/* harmony import */ var _ThemeState_ts__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./ThemeState.ts */ "./src/js/ThemeState.ts");
-/* harmony import */ var _ThemeState_ts__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(_ThemeState_ts__WEBPACK_IMPORTED_MODULE_8__);
-/* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! jquery */ "./node_modules/jquery/dist/jquery.js");
-/* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(jquery__WEBPACK_IMPORTED_MODULE_9__);
-/* harmony import */ var jquery_validation__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! jquery-validation */ "./node_modules/jquery-validation/dist/jquery.validate.js");
-/* harmony import */ var jquery_validation__WEBPACK_IMPORTED_MODULE_10___default = /*#__PURE__*/__webpack_require__.n(jquery_validation__WEBPACK_IMPORTED_MODULE_10__);
-/* harmony import */ var jquery_validation_unobtrusive__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! jquery-validation-unobtrusive */ "./node_modules/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.js");
-/* harmony import */ var jquery_validation_unobtrusive__WEBPACK_IMPORTED_MODULE_11___default = /*#__PURE__*/__webpack_require__.n(jquery_validation_unobtrusive__WEBPACK_IMPORTED_MODULE_11__);
-/* harmony import */ var _css_site_css__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../css/site.css */ "./src/css/site.css");
-/* harmony import */ var _css_Flow_scss__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../css/Flow.scss */ "./src/css/Flow.scss");
-/* harmony import */ var _css_Privacy_scss__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../css/Privacy.scss */ "./src/css/Privacy.scss");
-/* harmony import */ var _css_UserFlow_scss__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../css/UserFlow.scss */ "./src/css/UserFlow.scss");
-/* harmony import */ var _css_Subtheme_scss__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../css/Subtheme.scss */ "./src/css/Subtheme.scss");
-/* harmony import */ var _css_Theme_scss__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../css/Theme.scss */ "./src/css/Theme.scss");
+/* harmony import */ var _HubConnectionFlows_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./HubConnectionFlows.js */ "./src/js/HubConnectionFlows.js");
+/* harmony import */ var _HubConnectionFlows_js__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_HubConnectionFlows_js__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _flow_ts__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./flow.ts */ "./src/js/flow.ts");
+/* harmony import */ var _flow_ts__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_flow_ts__WEBPACK_IMPORTED_MODULE_4__);
+/* harmony import */ var _MultipleAnswerSelection_ts__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./MultipleAnswerSelection.ts */ "./src/js/MultipleAnswerSelection.ts");
+/* harmony import */ var _MultipleAnswerSelection_ts__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(_MultipleAnswerSelection_ts__WEBPACK_IMPORTED_MODULE_5__);
+/* harmony import */ var _Subtheme_ts__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./Subtheme.ts */ "./src/js/Subtheme.ts");
+/* harmony import */ var _Subtheme_ts__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(_Subtheme_ts__WEBPACK_IMPORTED_MODULE_6__);
+/* harmony import */ var _GuideJS_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./GuideJS.js */ "./src/js/GuideJS.js");
+/* harmony import */ var _GuideJS_js__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(_GuideJS_js__WEBPACK_IMPORTED_MODULE_7__);
+/* harmony import */ var _Guide_ts__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./Guide.ts */ "./src/js/Guide.ts");
+/* harmony import */ var _Guide_ts__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(_Guide_ts__WEBPACK_IMPORTED_MODULE_8__);
+/* harmony import */ var _CameraAi_ts__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./CameraAi.ts */ "./src/js/CameraAi.ts");
+/* harmony import */ var _ThemeState_ts__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./ThemeState.ts */ "./src/js/ThemeState.ts");
+/* harmony import */ var _ThemeState_ts__WEBPACK_IMPORTED_MODULE_10___default = /*#__PURE__*/__webpack_require__.n(_ThemeState_ts__WEBPACK_IMPORTED_MODULE_10__);
+/* harmony import */ var _TensorflowTest_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./TensorflowTest.js */ "./src/js/TensorflowTest.js");
+/* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! jquery */ "./node_modules/jquery/dist/jquery.js");
+/* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_12___default = /*#__PURE__*/__webpack_require__.n(jquery__WEBPACK_IMPORTED_MODULE_12__);
+/* harmony import */ var jquery_validation__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! jquery-validation */ "./node_modules/jquery-validation/dist/jquery.validate.js");
+/* harmony import */ var jquery_validation__WEBPACK_IMPORTED_MODULE_13___default = /*#__PURE__*/__webpack_require__.n(jquery_validation__WEBPACK_IMPORTED_MODULE_13__);
+/* harmony import */ var jquery_validation_unobtrusive__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! jquery-validation-unobtrusive */ "./node_modules/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.js");
+/* harmony import */ var jquery_validation_unobtrusive__WEBPACK_IMPORTED_MODULE_14___default = /*#__PURE__*/__webpack_require__.n(jquery_validation_unobtrusive__WEBPACK_IMPORTED_MODULE_14__);
+/* harmony import */ var _css_site_css__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../css/site.css */ "./src/css/site.css");
+/* harmony import */ var _css_Flow_scss__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../css/Flow.scss */ "./src/css/Flow.scss");
+/* harmony import */ var _css_Privacy_scss__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../css/Privacy.scss */ "./src/css/Privacy.scss");
+/* harmony import */ var _css_UserFlow_scss__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../css/UserFlow.scss */ "./src/css/UserFlow.scss");
+/* harmony import */ var _css_Subtheme_scss__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../css/Subtheme.scss */ "./src/css/Subtheme.scss");
+/* harmony import */ var _css_GuidePages_scss__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../css/GuidePages.scss */ "./src/css/GuidePages.scss");
+/* harmony import */ var _css_Theme_scss__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../css/Theme.scss */ "./src/css/Theme.scss");
+/* harmony import */ var _css_Camera_scss__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../css/Camera.scss */ "./src/css/Camera.scss");
 ﻿
 
 
@@ -191429,7 +191729,16 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
+
+
+
+
+
 // Custom CSS imports
+
+
+
 
 
 

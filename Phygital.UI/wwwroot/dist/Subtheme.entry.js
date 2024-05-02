@@ -55,13 +55,13 @@ function searchFlows() {
     var rowsArray = Array.from(rows);
     var searchQuery = searchInput.value.toLowerCase();
     rowsArray.forEach(function (row) {
-        var _a;
+        var _a, _b;
         var cell = row.querySelector('td:nth-child(1)');
         if (!cell) {
             console.error('Cell not found');
             return;
         }
-        var flowName = ((_a = cell.textContent) === null || _a === void 0 ? void 0 : _a.toLowerCase()) || '';
+        var flowName = (_b = (_a = cell.textContent) === null || _a === void 0 ? void 0 : _a.toLowerCase()) !== null && _b !== void 0 ? _b : '';
         if (flowName.includes(searchQuery)) {
             // If it matches, display the row
             row.style.display = '';
@@ -72,17 +72,15 @@ function searchFlows() {
     });
 }
 // Add event listener to the search input for real-time filtering
+var searchInput = document.getElementById('searchInput');
+if (searchInput) {
+    searchInput.addEventListener('input', searchFlows);
+}
+else {
+    console.error('searchInput not found');
+}
 function confirmDelete() {
     return confirm("Are you sure you want to delete this subtheme?");
-}
-if (window.location.pathname === '/Subtheme') {
-    var searchInput = document.getElementById('searchInput');
-    if (searchInput) {
-        searchInput.addEventListener('input', searchFlows);
-    }
-    else {
-        console.error('searchInput not found');
-    }
 }
 function fetchThemes() {
     return __awaiter(this, void 0, void 0, function () {

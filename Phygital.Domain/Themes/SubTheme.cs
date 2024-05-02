@@ -1,4 +1,5 @@
 ﻿using Phygital.Domain.Flows;
+using Phygital.Domain.Posts;
 
 namespace Phygital.Domain.Themes;
 
@@ -12,6 +13,7 @@ public class SubTheme
     public Theme Theme { get; set; }
 
     public List<Flow> subThemeFlows;
+    public ICollection<ReactionPost> Reactions { get; set; }
 
     public SubTheme(string name, string description, string content, Theme theme)
     {

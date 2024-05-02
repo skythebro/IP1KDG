@@ -31,6 +31,15 @@
                     @if (User.IsInRole("Manager"))
                     {
                         <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Flow" asp-action="Index">Flows</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Theme" asp-action="Index">Themes</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Subtheme" asp-action="Index">Subtheme</a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link text-dark" asp-controller="Account" asp-action="ManagerIndex">Manager/begeleider toevoegen</a>
                         </li>
                     }
@@ -38,14 +47,10 @@
                         <a class="nav-link text-dark" asp-controller="Home" asp-action="Contact">Organization</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-controller="Flow" asp-action="Index">Flows</a>
+                        <a class="nav-link text-dark" asp-controller="User" asp-action="AllSubThemes">Subthema's</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-controller="Theme" asp-action="Index">Themes</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-controller="Subtheme" asp-action="Index">Subtheme</a>
-                    </li>
+
+
                     @if (!User.Identity.IsAuthenticated)
                     {
                         <li class="nav-item">

@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using Phygital.Domain.Posts;
 
 namespace Phygital.DAL.EF;
 
@@ -14,6 +15,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
 {
     public DbSet<Theme> ThemeDb { get; set; }
     public DbSet<SubTheme> SubThemeDb { get; set; }
+    public DbSet<ReactionPost> ReactionPostsDb { get; set; }
     public DbSet<Flow> FlowDb { get; set; }
     public DbSet<FlowNode> FlowNodeDb { get; set; }
     public DbSet<AnswerOption> AnswerOptionDb { get; set; }
@@ -85,6 +87,12 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         builder.Entity<SubTheme>().Property(f => f.Name).HasMaxLength(50);
         builder.Entity<SubTheme>().Property(f => f.Description).HasMaxLength(100);
         builder.Entity<SubTheme>().Property(f => f.Content).HasMaxLength(500);
+
+        #endregion
+
+        #region Reaction
+
+        builder.Entity<ReactionPost>().ToTable("tblReactionPost");
 
         #endregion
 

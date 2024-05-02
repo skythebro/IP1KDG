@@ -1,14 +1,17 @@
-using Phygital.Domain.Flows;
-using Phygital.Domain.Flows.FlowComponents;
-using Phygital.Domain.Users;
+using System.Security.Claims;
+using DAL;
+using Domain.Flows;
+using Domain.Flows.FlowComponents;
+using Domain.Projects;
+using Domain.Users;
 using Microsoft.AspNetCore.Identity;
-using Phygital.DAL;
 
-namespace Phygital.BL;
+namespace BL;
 
 public class FlowManager : IFlowManager
 {
     private readonly IFlowNodeRepository _repo;
+    private readonly UserManager<IdentityUser> _userManager;
     public FlowManager(IFlowNodeRepository repo)
     {
         _repo = repo;
@@ -44,24 +47,24 @@ public class FlowManager : IFlowManager
         return _repo.ReadAllNotes();
     }
 
-    public void AddNote(string text, FlowNode flowNode, IdentityUser user)
+    public void AddNote(string text, FlowNode flowNode, string userid, IdentityUser guide)
     {
         DateTime now = DateTime.Now;
-        DateTime nowWithoutMilliseconds = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second, DateTimeKind.Local);
+        DateTime nowWithoutMilliseconds = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
         _repo.CreateNote(new Note()
         {
-            Text = text,
-            Time = nowWithoutMilliseconds,
-            FlowNode = flowNode,
-            Guide = (Guide)user
-            
+            _text = text,
+            _time = nowWithoutMilliseconds,
+            _flowNode = flowNode,
+            guideId = userid,
+            guide = (Guide)guide,
         });
     }
 
     public void ChangeNote(int id, string text)
     {
         Note note = _repo.ReadNote(id);
-        note.Text = text;
+        note._text = text;
         _repo.UpdateNote(note);
     }
 
@@ -90,7 +93,7 @@ public class FlowManager : IFlowManager
         return _repo.ReadAllAnswerOptions();
     }
 
-    public void AddAnswerOption(string answer)
+    public void AddAnswerOption(string? answer)
     {
         _repo.CreateAnswerOption(new AnswerOption(answer));
     }
@@ -105,12 +108,12 @@ public class FlowManager : IFlowManager
         return _repo.ReadAllInformation();
     }
 
-    public void AddInformation(string text)
+    public void AddInformation(string? text)
     {
         _repo.CreateInformation(new Information(text));
     }
 
-    public FlowNode GetFlowNode(int? id)
+    public FlowNode GetFlowNode(int id)
     {
         return _repo.ReadFlowNode(id);
     }

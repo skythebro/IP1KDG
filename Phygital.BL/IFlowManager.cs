@@ -20,7 +20,7 @@ public interface IFlowManager
     Note GetNote(int id);
     IEnumerable<Note> GetAllNotes();
 
-    void AddNote(string text, FlowNode flowNode, IdentityUser user);
+    void AddNote(string text, FlowNode flowNode, string userid, IdentityUser guide);
     
     void ChangeNote(int id, string text);
 

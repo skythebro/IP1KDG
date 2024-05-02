@@ -7,10 +7,12 @@ namespace Phygital.UI.Controllers;
 public class UserController : Controller
 {
     private readonly IThemeManager _themeManager;
+    private readonly UnitOfWork _uow;
 
-    public UserController(IThemeManager themeManager)
+    public UserController(IThemeManager themeManager, UnitOfWork uow)
     {
         _themeManager = themeManager;
+        _uow = uow;
     }
 
 
@@ -40,7 +42,10 @@ public class UserController : Controller
             UserName = User.Identity.IsAuthenticated ? User.Identity.Name : "Anonymous"
         };
 
+        _uow.BeginTransaction();
         await _themeManager.AddReaction(reactionPost);
+        _uow.Commit();
+        
         return RedirectToAction("SubTheme", new { id });
     }
 }

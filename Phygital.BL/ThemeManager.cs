@@ -3,6 +3,7 @@ using Phygital.BL.Validation;
 using Phygital.Domain.Themes;
 using Phygital.DAL;
 using Phygital.DAL.EF;
+using Phygital.Domain.Posts;
 
 namespace Phygital.BL;
 
@@ -108,5 +109,14 @@ public class ThemeManager: IThemeManager
         _repo.RemoveSubTheme(subTheme);
     }
     
+    #endregion
+
+    #region 
+
+    public async Task AddReaction(ReactionPost reaction)
+    {
+        await _repo.CreateReaction(reaction);
+    }
+
     #endregion
 }

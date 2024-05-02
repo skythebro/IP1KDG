@@ -6,7 +6,8 @@
 
 <h1>Voeg thema toe</h1>
 <div class="centered-content border-black border-2 p-3 border border rounded my-2">
-    <form asp-action="Add" asp-controller="Theme" method="post">
+    <form asp-action="Update" asp-controller="Theme" method="post">
+        <input type="hidden" name="Id" value="@Model.Id">
         <!-- Display model-level errors here -->
         @if (!ViewData.ModelState.IsValid)
         {
@@ -17,7 +18,7 @@
                 }
             </div>
         }
-        
+
         <div class="form-group">
             <label for="Name">Naam:</label>
             <input asp-for="Name" type="text" class="form-control" id="Name" name="Name">
@@ -28,7 +29,7 @@
             <input asp-for="Description" type="text" class="form-control" id="Description" name="Description">
             <span asp-validation-for="Description" class="text-danger"></span>
         </div>
-        
-        <button type="submit" class="btn btn-primary" id="submitButton">Voeg thema toe</button>
+
+        <button type="submit" class="btn btn-primary" id="submitButton">Edit thema</button>
     </form>
 </div>

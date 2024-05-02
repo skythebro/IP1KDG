@@ -66,7 +66,8 @@ namespace Phygital.UI.Controllers
                 Id = subtheme.Id,
                 Name = subtheme.Name,
                 Description = subtheme.Description,
-                Content = subtheme.Content
+                Content = subtheme.Content,
+                ThemeId = subtheme.ThemeId
             };
 
             // Pass the model to the view
@@ -84,7 +85,8 @@ namespace Phygital.UI.Controllers
                     Id = model.Id,
                     Name = model.Name,
                     Description = model.Description,
-                    Content = model.Content
+                    Content = model.Content,
+                    ThemeId = model.ThemeId
                 };
 
                 // Update the subtheme in your database

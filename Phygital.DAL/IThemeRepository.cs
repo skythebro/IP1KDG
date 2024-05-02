@@ -1,3 +1,4 @@
+using Phygital.Domain.Posts;
 using Phygital.Domain.Themes;
 
 namespace Phygital.DAL;
@@ -22,6 +23,12 @@ public interface IThemeRepository
     public Task CreateSubTheme(SubTheme subTheme);
     public void UpdateSubTheme(SubTheme subTheme);
     public void RemoveSubTheme(SubTheme subTheme);
+
+    #endregion
+
+    #region 
+
+    public Task CreateReaction(ReactionPost reaction);
 
     #endregion
 }

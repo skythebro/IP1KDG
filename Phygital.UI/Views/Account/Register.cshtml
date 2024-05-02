@@ -28,16 +28,6 @@
             <input type="password" class="form-control" id="ConfirmPassword" asp-for="ConfirmPassword">
             <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
         </div>
-        <!-- TODO: Dit verwijderen na dat elke rol apart kan gemaakt worden -->
-        <div class="form-group">
-            <label for="role" asp-for="Role">Role</label>
-            <select class="form-control" id="role" asp-for="Role">
-                <option value="User">User</option>
-                <option value="Manager">Manager</option>
-                <option value="PlatformManager">Platform Manager</option>
-                <option value="Guide">Guide</option>
-            </select>
-        </div>
         @if (TempData["ErrorMessage"] != null)
         {
             <div class="text-danger">@TempData["ErrorMessage"]</div>

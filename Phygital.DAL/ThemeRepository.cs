@@ -21,9 +21,9 @@ public class ThemeRepository: IThemeRepository
         return _dbContext.ThemeDb.Include(t => t.SubThemes).SingleOrDefault(f => f.Id == id);
     }
     
-    public IEnumerable<Theme> ReadAllThemes()
+    public IEnumerable<Theme> ReadAllThemes(int subPlatformId)
     {
-        return _dbContext.ThemeDb;
+        return _dbContext.ThemeDb.Where(t => t.SubPlatformId == subPlatformId).Include(t => t.SubThemes).ToList();
     }
 
     public async Task CreateTheme(Theme theme)
@@ -53,14 +53,18 @@ public class ThemeRepository: IThemeRepository
         return _dbContext.SubThemeDb.Include(s => s.subThemeFlows).Include(s => s.Reactions).SingleOrDefault(f => f.Id == id);
     }
 
-    public async Task<IEnumerable<SubTheme>> ReadAllSubThemes()
+    public async Task<IEnumerable<SubTheme>> ReadAllSubThemes(int userPlatformId)
     {
-        return await _dbContext.SubThemeDb.Include(s => s.subThemeFlows).Include(t => t.Theme).ToListAsync();
+        return await _dbContext.SubThemeDb
+            .Include(s => s.subThemeFlows)
+            .Include(t => t.Theme)
+            .Where(s => s.Theme.SubPlatformId == userPlatformId)
+            .ToListAsync();
     }
     
-    public Task<Theme> ReadThemeByName(string name)
+    public Task<Theme> ReadThemeByName(string name, int subPlatformId)
     {
-        return _dbContext.ThemeDb.SingleOrDefaultAsync(t => t.Name == name);
+        return _dbContext.ThemeDb.SingleOrDefaultAsync(t => t.Name == name && t.SubPlatformId == subPlatformId);
     }
 
     public async Task CreateSubTheme(SubTheme subTheme)

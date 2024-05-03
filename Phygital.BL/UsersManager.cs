@@ -1,7 +1,9 @@
+using System.Security.Claims;
 using Phygital.Domain.Users;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Http;
 using Phygital.DAL;
+using Phygital.Domain.Platforms;
 
 namespace Phygital.BL
 {
@@ -23,7 +25,7 @@ namespace Phygital.BL
             _normalizer = normalizer;
         }
         
-        public async Task<bool> RegisterUser(string userName, string password, string email, string role, bool seeding = false, bool autoVerify = false)
+        public async Task<bool> RegisterUser(string userName, string password, string email, string role, SubPlatform subPlatform,bool seeding = false, bool autoVerify = false)
         {
             var userExist = await _userManager.FindByNameAsync(userName);
             if (userExist != null)
@@ -61,7 +63,8 @@ namespace Phygital.BL
                         NormalizedUserName = _normalizer.NormalizeName(userName),
                         SecurityStamp = Guid.NewGuid().ToString(),
                         EmailConfirmed = autoVerify,
-                        PhoneNumberConfirmed = true
+                        PhoneNumberConfirmed = true,
+                        SubPlatform = subPlatform
                     };
                     break;
                 case "Guide":
@@ -73,7 +76,8 @@ namespace Phygital.BL
                         NormalizedUserName = _normalizer.NormalizeName(userName),
                         SecurityStamp = Guid.NewGuid().ToString(),
                         EmailConfirmed = autoVerify,
-                        PhoneNumberConfirmed = true
+                        PhoneNumberConfirmed = true,
+                        SubPlatform = subPlatform
                     };
                     break;
                 default:
@@ -85,7 +89,8 @@ namespace Phygital.BL
                         NormalizedUserName = _normalizer.NormalizeName(userName),
                         SecurityStamp = Guid.NewGuid().ToString(),
                         EmailConfirmed = autoVerify,
-                        PhoneNumberConfirmed = true
+                        PhoneNumberConfirmed = true,
+                        SubPlatform = subPlatform
                     };
                     break;
             }
@@ -173,6 +178,20 @@ namespace Phygital.BL
             {
                 return null; // User not found or not logged in
             }
+        }
+        
+        public async Task<int> GetSubplatformByUser(ClaimsPrincipal user)
+        {
+            var currentUser = await _userManager.GetUserAsync(user);
+            if (currentUser != null)
+            {
+                var manager = currentUser as Manager;
+                if (manager != null)
+                {
+                    return manager.SubPlatformId;
+                }
+            }
+            return 0;
         }
         
     }

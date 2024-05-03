@@ -36,6 +36,9 @@
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-controller="Account" asp-action="PlatformManagerIndex">Manager toevoegen</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="SubPlatform" asp-action="Index">Sub platforms</a>
+                            </li>
                         }
                         @if (User.IsInRole("Manager"))
                         {

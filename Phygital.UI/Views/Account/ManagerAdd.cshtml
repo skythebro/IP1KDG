@@ -6,6 +6,7 @@
     <form asp-controller="Account" asp-action="ManagerAdd" method="post">
         <input type="hidden" name="Mail" value="@Model.Mail"/>
         <input type="hidden" name="Role" value="@Model.Role"/>
+        <input type="hidden" name="SubPlatformId" value="@Model.SubPlatformId"/>
         <div>
             <label for="Name" asp-for="Name">Verander je Naam(optioneel):</label>
             <input type="text" class="form-control" id="Name" asp-for="Name">

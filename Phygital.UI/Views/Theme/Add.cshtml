@@ -7,7 +7,6 @@
 <h1>Voeg thema toe</h1>
 <div class="centered-content border-black border-2 p-3 border border rounded my-2">
     <form asp-action="Add" asp-controller="Theme" method="post">
-        <!-- Display model-level errors here -->
         @if (!ViewData.ModelState.IsValid)
         {
             <div class="alert alert-danger" role="alert">

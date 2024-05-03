@@ -9,8 +9,8 @@ public interface IThemeManager
     #region Theme
 
     public Theme GetTheme(int id);
-    public IEnumerable<Theme> GetAllThemes();
-    public Task<Theme> GetThemeByName(string name);
+    public IEnumerable<Theme> GetAllThemes(int subPlatformId);
+    public Task<Theme> GetThemeByName(string name, int subPlatformId);
     public Task AddTheme(Theme theme);
     public void ChangeTheme(Theme theme);
     public void DeleteTheme(int id);
@@ -20,7 +20,7 @@ public interface IThemeManager
     #region SubTheme
     
     public SubTheme GetSubTheme(int id);
-    Task<IEnumerable<SubTheme>> GetAllSubThemes();
+    Task<IEnumerable<SubTheme>> GetAllSubThemes(int userPlatformId);
     public Task AddSubTheme(SubTheme subTheme);
     public void ChangeSubTheme(SubTheme subTheme);
     public void DeleteSubTheme(SubTheme subTheme);

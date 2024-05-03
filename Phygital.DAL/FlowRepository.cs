@@ -268,4 +268,10 @@ public class FlowRepository : IFlowNodeRepository
         _dbContext.Guides.Update(guide);
         _dbContext.SaveChanges();
     }
+    
+    public void UpdateManager(Manager manager)
+    {
+        _dbContext.Managers.Update(manager);
+        _dbContext.SaveChanges();
+    }
 }

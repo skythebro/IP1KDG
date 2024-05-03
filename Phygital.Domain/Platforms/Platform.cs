@@ -2,6 +2,10 @@
 
 public class Platform
 {
-    private string _name;
-    private string _description;
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public string Description { get; set; }
+    
+    public int PlatformStyleId { get; set; }
+    public PlatformStyle PlatformStyle { get; set; }
 }

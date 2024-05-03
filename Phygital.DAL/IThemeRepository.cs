@@ -8,8 +8,8 @@ public interface IThemeRepository
     #region Theme
 
     public Theme ReadTheme(int id);
-    public IEnumerable<Theme> ReadAllThemes();
-    Task<Theme> ReadThemeByName(string name);
+    public IEnumerable<Theme> ReadAllThemes(int subPlatformId);
+    Task<Theme> ReadThemeByName(string name, int subPlatformId);
     public Task CreateTheme(Theme theme);
     public void UpdateTheme(Theme theme);
     public void RemoveTheme(Theme theme);
@@ -19,7 +19,7 @@ public interface IThemeRepository
     #region SubTheme
     
     public SubTheme ReadSubTheme(int id);
-    Task<IEnumerable<SubTheme>> ReadAllSubThemes();
+    Task<IEnumerable<SubTheme>> ReadAllSubThemes(int userPlatformId);
     public Task CreateSubTheme(SubTheme subTheme);
     public void UpdateSubTheme(SubTheme subTheme);
     public void RemoveSubTheme(SubTheme subTheme);

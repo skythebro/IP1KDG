@@ -7,18 +7,21 @@ namespace Phygital.UI.Controllers;
 public class UserController : Controller
 {
     private readonly IThemeManager _themeManager;
+    private readonly IUsersManager _usersManager;
     private readonly UnitOfWork _uow;
 
-    public UserController(IThemeManager themeManager, UnitOfWork uow)
+    public UserController(IThemeManager themeManager, UnitOfWork uow, IUsersManager usersManager)
     {
         _themeManager = themeManager;
         _uow = uow;
+        _usersManager = usersManager;
     }
 
 
     public async Task<IActionResult> AllSubThemes()
     {
-        var subthemes = await _themeManager.GetAllSubThemes();
+        var platformId = await _usersManager.GetSubplatformByUser(User);
+        var subthemes = await _themeManager.GetAllSubThemes(platformId);
         var groupedSubTheme = subthemes.GroupBy(st => st.Theme.Name).ToList();
         return View(groupedSubTheme);
     }

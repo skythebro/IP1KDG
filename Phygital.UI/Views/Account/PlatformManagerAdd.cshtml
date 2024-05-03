@@ -27,7 +27,7 @@
         @if (User.IsInRole("Manager"))
         {
             <div>
-                <label for="Role" asp-for="Role">Selecteer the rol waar het account is </label>
+                <label for="Role" asp-for="Role">Selecteer de rol voor het nieuwe account</label>
                 <select name="Role" id="Role" asp-for="Role">
                     <option value="Manager">Manager</option>
                     <option value="Guide">Begeleider</option>

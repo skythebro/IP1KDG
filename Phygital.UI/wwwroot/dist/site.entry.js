@@ -190891,6 +190891,44 @@ window.addEventListener('DOMContentLoaded', function (event) {
 
 /***/ }),
 
+/***/ "./src/js/ChangeErrorPwd.ts":
+/*!**********************************!*\
+  !*** ./src/js/ChangeErrorPwd.ts ***!
+  \**********************************/
+/***/ (() => {
+
+"use strict";
+
+document.addEventListener("DOMContentLoaded", function () {
+    var passwordInput = document.querySelector("input[name='Password']");
+    var passwordValidationSpan = document.querySelector("[data-valmsg-for='Password']");
+    var passwordHelp = document.getElementById("passwordHelp");
+    if (passwordInput && passwordValidationSpan && passwordHelp) {
+        var observer_1 = new MutationObserver(function () {
+            if (passwordValidationSpan.textContent) {
+                passwordHelp.setAttribute("hidden", "true");
+            }
+            else {
+                passwordHelp.removeAttribute("hidden");
+            }
+        });
+        observer_1.observe(passwordValidationSpan, { childList: true });
+        passwordInput.addEventListener("input", function () {
+            observer_1.disconnect();
+            if (passwordValidationSpan.textContent) {
+                passwordHelp.setAttribute("hidden", "true");
+            }
+            else {
+                passwordHelp.removeAttribute("hidden");
+            }
+            observer_1.observe(passwordValidationSpan, { childList: true });
+        });
+    }
+});
+
+
+/***/ }),
+
 /***/ "./src/js/MultipleAnswerSelection.ts":
 /*!*******************************************!*\
   !*** ./src/js/MultipleAnswerSelection.ts ***!
@@ -191633,21 +191671,24 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _CameraAi_ts__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./CameraAi.ts */ "./src/js/CameraAi.ts");
 /* harmony import */ var _ThemeState_ts__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./ThemeState.ts */ "./src/js/ThemeState.ts");
 /* harmony import */ var _ThemeState_ts__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(_ThemeState_ts__WEBPACK_IMPORTED_MODULE_9__);
-/* harmony import */ var _TensorflowTest_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./TensorflowTest.js */ "./src/js/TensorflowTest.js");
-/* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! jquery */ "./node_modules/jquery/dist/jquery.js");
-/* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_11___default = /*#__PURE__*/__webpack_require__.n(jquery__WEBPACK_IMPORTED_MODULE_11__);
-/* harmony import */ var jquery_validation__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! jquery-validation */ "./node_modules/jquery-validation/dist/jquery.validate.js");
-/* harmony import */ var jquery_validation__WEBPACK_IMPORTED_MODULE_12___default = /*#__PURE__*/__webpack_require__.n(jquery_validation__WEBPACK_IMPORTED_MODULE_12__);
-/* harmony import */ var jquery_validation_unobtrusive__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! jquery-validation-unobtrusive */ "./node_modules/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.js");
-/* harmony import */ var jquery_validation_unobtrusive__WEBPACK_IMPORTED_MODULE_13___default = /*#__PURE__*/__webpack_require__.n(jquery_validation_unobtrusive__WEBPACK_IMPORTED_MODULE_13__);
-/* harmony import */ var _css_site_css__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../css/site.css */ "./src/css/site.css");
-/* harmony import */ var _css_Flow_scss__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../css/Flow.scss */ "./src/css/Flow.scss");
-/* harmony import */ var _css_Privacy_scss__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../css/Privacy.scss */ "./src/css/Privacy.scss");
-/* harmony import */ var _css_UserFlow_scss__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../css/UserFlow.scss */ "./src/css/UserFlow.scss");
-/* harmony import */ var _css_Subtheme_scss__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../css/Subtheme.scss */ "./src/css/Subtheme.scss");
-/* harmony import */ var _css_GuidePages_scss__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../css/GuidePages.scss */ "./src/css/GuidePages.scss");
-/* harmony import */ var _css_Theme_scss__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../css/Theme.scss */ "./src/css/Theme.scss");
+/* harmony import */ var _ChangeErrorPwd_ts__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./ChangeErrorPwd.ts */ "./src/js/ChangeErrorPwd.ts");
+/* harmony import */ var _ChangeErrorPwd_ts__WEBPACK_IMPORTED_MODULE_10___default = /*#__PURE__*/__webpack_require__.n(_ChangeErrorPwd_ts__WEBPACK_IMPORTED_MODULE_10__);
+/* harmony import */ var _TensorflowTest_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./TensorflowTest.js */ "./src/js/TensorflowTest.js");
+/* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! jquery */ "./node_modules/jquery/dist/jquery.js");
+/* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_12___default = /*#__PURE__*/__webpack_require__.n(jquery__WEBPACK_IMPORTED_MODULE_12__);
+/* harmony import */ var jquery_validation__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! jquery-validation */ "./node_modules/jquery-validation/dist/jquery.validate.js");
+/* harmony import */ var jquery_validation__WEBPACK_IMPORTED_MODULE_13___default = /*#__PURE__*/__webpack_require__.n(jquery_validation__WEBPACK_IMPORTED_MODULE_13__);
+/* harmony import */ var jquery_validation_unobtrusive__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! jquery-validation-unobtrusive */ "./node_modules/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.js");
+/* harmony import */ var jquery_validation_unobtrusive__WEBPACK_IMPORTED_MODULE_14___default = /*#__PURE__*/__webpack_require__.n(jquery_validation_unobtrusive__WEBPACK_IMPORTED_MODULE_14__);
+/* harmony import */ var _css_site_css__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../css/site.css */ "./src/css/site.css");
+/* harmony import */ var _css_Flow_scss__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../css/Flow.scss */ "./src/css/Flow.scss");
+/* harmony import */ var _css_Privacy_scss__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../css/Privacy.scss */ "./src/css/Privacy.scss");
+/* harmony import */ var _css_UserFlow_scss__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../css/UserFlow.scss */ "./src/css/UserFlow.scss");
+/* harmony import */ var _css_Subtheme_scss__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../css/Subtheme.scss */ "./src/css/Subtheme.scss");
+/* harmony import */ var _css_GuidePages_scss__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../css/GuidePages.scss */ "./src/css/GuidePages.scss");
+/* harmony import */ var _css_Theme_scss__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../css/Theme.scss */ "./src/css/Theme.scss");
 ﻿
+
 
 
 

@@ -40,9 +40,10 @@ public class FlowController : Controller
     }
     
     [HttpPost]
-    public IActionResult SaveFlow()
+    public IActionResult SaveFlow(string flowJson)
     {
-        return Ok();
+        _flowManager.SaveFlow(1, flowJson);
+        return View();
     }
     
     public IActionResult Start()

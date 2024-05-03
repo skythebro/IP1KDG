@@ -17,7 +17,6 @@
         <None Include="$(MpaRoot)**" Exclude="$(MpaRoot)node_modules\**"/>
         <Content Remove="obj\**" />
         <None Remove="obj\**" />
-        <None Include="wwwroot\dist\UserFlow.css" />
     </ItemGroup>
 
     <ItemGroup>
@@ -74,6 +73,19 @@
 
     <ItemGroup>
       <Folder Include="wwwroot\GeneratedQrCode\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="wwwroot\dist\39795c0b4513de014cf8.woff" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\b7bcc075b395c14ce8c2.woff2" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\CameraAi.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\CameraAi.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\site.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\site.css.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\Subtheme.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\Subtheme.entry.js.map" />
     </ItemGroup>
 
 

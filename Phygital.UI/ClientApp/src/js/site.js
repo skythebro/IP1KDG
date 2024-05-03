@@ -10,6 +10,7 @@ import './Subtheme.ts'
 import './GuideJS.js'
 import './CameraAi.ts'
 import './ThemeState.ts'
+import './ChangeErrorPwd.ts'
 
 import './TensorflowTest.js'
 

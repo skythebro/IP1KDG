@@ -8,6 +8,7 @@ import './flow.ts'
 import './MultipleAnswerSelection.ts'
 import './Subtheme.ts'
 import './GuideJS.js'
+import './UserFlow.js'
 import './CameraAi.ts'
 import './ThemeState.ts'
 

@@ -45,7 +45,7 @@ connection.on("ReceiveFlowStatus", async (flowId, status) => {
             break;
         case "Paused":
             if (window.location.pathname === `/UserFlow/FlowNodeView`) {
-                modalContent.textContent = 'The flow is paused';
+                modalContent.textContent = 'The guide has paused the questionnaire. Please wait for the guide to resume the questionnaire.';
                 modal.style.display = 'block';
             }
             break;

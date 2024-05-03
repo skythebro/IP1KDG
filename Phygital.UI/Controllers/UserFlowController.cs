@@ -117,7 +117,7 @@ public class UserFlowController : Controller
             return NotFound();
         }
 
-        ViewBag.QrcodePrivacy = GenerateQrCode(Url.Action("Privacy", "Home"));
+        ViewBag.QrcodePrivacy = GenerateQrCode(Url.Action("Privacy", "Home", null, Request.Scheme, Request.Host.Value));
 
         return View(viewModel);
     }
@@ -125,12 +125,17 @@ public class UserFlowController : Controller
     [HttpGet]
     public IActionResult FlowNodeView(int answerOptionId, int participationId, int nodeId, string selectedAnswers)
     {
-        Flow flow = _flowManager.GetFlow(nodeId);
-        if (flow.GetStatus() == StatusType.Inactive)
+        var kioskmode = false; //toggle kiosk mode
+        if (kioskmode)
         {
-            return RedirectToAction("StartFlowGuide");
+            ViewBag.kioskMode = true;
         }
-
+        else
+        {
+            ViewBag.kioskMode = false;
+        }
+        
+        
         if (answerOptionId == 0)
         {
             // If the answerOptionId is 0, there was no previous answer so this is the start
@@ -145,20 +150,18 @@ public class UserFlowController : Controller
                 // If the answerOptionId is -1, the user has selected multiple answers
                 return HandleMinusOneAnswerOptionId(participationId, nodeId, selectedAnswers);
             }
-            else
+
+            // Get the next node based on the answerOptionId
+            var nextNode = _flowManager.GetAnswerOption(answerOptionId).NextNodeId;
+
+            // If there is no next node, redirect to the end page
+            if (nextNode == null)
             {
-                // Get the next node based on the answerOptionId
-                var nextNode = _flowManager.GetAnswerOption(answerOptionId).NextNodeId;
-
-                // If there is no next node, redirect to the end page
-                if (nextNode == null)
-                {
-                    return RedirectToAction("EndPage", new { participationId });
-                }
-
-                // If the answerOptionId is positive, the user has selected a single answer
-                return HandlePositiveAnswerOptionId(participationId, nodeId, answerOptionId, selectedAnswers);
+                return RedirectToAction("EndPage", new { participationId });
             }
+
+            // If the answerOptionId is positive, the user has selected a single answer
+            return HandlePositiveAnswerOptionId(participationId, nodeId, answerOptionId, selectedAnswers);
         }
 
         if (_flowManager.GetFlowNode(nodeId) is not Information)
@@ -169,7 +172,7 @@ public class UserFlowController : Controller
         else
         {
             // If the node is an information node, the answerOptionId is the next node
-            return HandleInformationNode( participationId, answerOptionId);
+            return HandleInformationNode(participationId, answerOptionId);
         }
     }
 
@@ -185,7 +188,10 @@ public class UserFlowController : Controller
     {
         if (string.IsNullOrEmpty(selectedAnswers))
         {
-            return RedirectToAction("FlowNodeView", new { answerOptionId = -1, participationId, nodeId });
+            // Get the current viewModel
+            var viewModelsame = CreateViewModel(nodeId, _flowManager.GetParticipation(participationId));
+            // Return the View with the current viewModel
+            return View(viewModelsame);
         }
 
         var participationQuestionAnswer = CreateParticipationQuestionAnswer(participationId, nodeId);
@@ -199,7 +205,8 @@ public class UserFlowController : Controller
         return View(viewModel);
     }
 
-    private ViewResult HandlePositiveAnswerOptionId(int participationId, int nodeId, int answerOptionId, string openQuestionAnswer)
+    private ViewResult HandlePositiveAnswerOptionId(int participationId, int nodeId, int answerOptionId,
+        string openQuestionAnswer)
     {
         var currentQuestion = _flowManager.GetQuestion(nodeId);
 
@@ -374,9 +381,18 @@ public class UserFlowController : Controller
             {
                 return RedirectToAction("Login", "Account");
             }
+
             SubTheme subtheme = _themeManager.GetSubTheme(guide.SubTheme.Id);
-            return View(subtheme); 
+            if (subtheme == null)
+            {
+                subtheme = new SubTheme("Name",
+                    "Description",
+                    "Content");
+            }
+
+            return View(subtheme);
         }
+
         return RedirectToAction("Login", "Account");
     }
 
@@ -441,15 +457,17 @@ public class UserFlowController : Controller
         {
             return RedirectToAction("GuideNotes", new { flowId });
         }
+
         _uow.BeginTransaction();
-        
+
         IdentityUser user = await _userManager.GetUserAsync(User);
         if (user == null)
         {
-            return RedirectToAction("Login","Account");
+            return RedirectToAction("Login", "Account");
         }
+
         string userId = user.Id;
-        
+
         Console.WriteLine("USERID: " + userId);
         _flowManager.AddNote(note, nodeId, userId, user);
         _uow.Commit();

@@ -25,6 +25,24 @@ function enableCam(event: Event) {
         video: true
     };
 
+    video.addEventListener('loadedmetadata', function () {
+        const container: HTMLElement = document.getElementById('container') as HTMLElement;
+        const liveView: HTMLElement = document.getElementById('liveView') as HTMLElement;
+        // Set the width and height of the container based on the aspect ratio
+        liveView.style.width = (video.videoWidth) + 'px';
+        liveView.style.height = (video.videoHeight) + 'px';
+        container.style.width = (video.videoWidth) + 'px';
+        container.style.height = (video.videoHeight) + 'px';
+
+        const splits: NodeListOf<HTMLElement> = document.querySelectorAll('.split');
+        splits.forEach(split => {
+            split.style.width = (video.videoWidth / 2) + 'px'; // Half of the container's width
+            split.style.height = (video.videoHeight / 2) + 'px'; // Half of the container's height
+        });
+
+
+    });
+
     navigator.mediaDevices.getUserMedia(constraints).then(function (stream) {
         video.srcObject = stream;
         video.addEventListener('loadeddata', predictWebcam);
@@ -43,7 +61,7 @@ function captureScreenshot() {
 
     const screenshotImg = document.getElementById('screenshot') as HTMLImageElement;
     screenshotImg.src = canvas.toDataURL('image/png');
-    
+
     detectInScreenshot();
 }
 
@@ -97,7 +115,14 @@ function stopTimer() {
         window.clearInterval(timerInterval);
         timerInterval = undefined;
     }
+    // Hide liveView and show screenshotContainer when timer reaches 0
+    liveView.style.display = 'none';
+    const screenshotContainer = document.getElementById('screenshotContainer');
+    if (screenshotContainer) {
+        screenshotContainer.style.display = 'block';
+    }
 }
+
 function detectInScreenshot() {
     //As lang as this code works, we should be able to detect the quadrant in which the person is located in the screenshot, the main issue is with the predictcam function
     const screenshotImg = document.getElementById('screenshot') as HTMLImageElement;
@@ -109,6 +134,8 @@ function detectInScreenshot() {
             const ctx = canvas.getContext('2d')!;
             ctx.drawImage(screenshotImg, 0, 0, screenshotImg.width, screenshotImg.height);
 
+            let quadrants: number[] = []; // Array to store quadrants where people are detected
+
             for (let n = 0; n < predictions.length; n++) {
                 if (predictions[n].score > 0.50 && predictions[n].class === 'person') {
                     const [x, y, width, height] = predictions[n].bbox;
@@ -119,7 +146,7 @@ function detectInScreenshot() {
 
                     const midX = x + width / 2;
                     const midY = y + height / 2;
-                    let quadrant;
+                    let quadrant: number = 0;
                     if (midX < screenshotImg.width / 2 && midY < screenshotImg.height / 2) {
                         quadrant = 1;
                     } else if (midX >= screenshotImg.width / 2 && midY < screenshotImg.height / 2) {
@@ -130,10 +157,20 @@ function detectInScreenshot() {
                         quadrant = 4;
                     }
                     console.log("Quadrant in screenshot: ", quadrant);
+                    quadrants.push(quadrant); // Add quadrant to the array
+
                 }
             }
-            
+
             screenshotImg.src = canvas.toDataURL('image/png');
+
+            // Set the value of the selectedAnswers input field to the quadrants joined by a comma
+            const selectedAnswersInput = document.getElementById('selectedAnswers') as HTMLInputElement;
+            if (selectedAnswersInput) {
+                selectedAnswersInput.value = quadrants.join(',');
+            }
+            const form: HTMLFormElement = document.querySelector('form') as HTMLFormElement;
+            form.submit();
         });
     } else {
         setTimeout(detectInScreenshot, 500);
@@ -141,19 +178,23 @@ function detectInScreenshot() {
 }
 
 function initializeModel() {
-    if (window.location.pathname === '/Home') {
-        tf.setBackend('webgl').then(() => {
-            console.log('webgl backend initialized');
-        });
-        cocoSsd.load().then(function (loadedModel) {
-            model = loadedModel;
-            demosSection.classList.remove('invisible');
-        });
-        if (hasGetUserMedia()) {
-            const enableWebcamButton: HTMLElement = document.getElementById('webcamButton') as HTMLElement;
-            enableWebcamButton.addEventListener('click', enableCam);
-        } else {
-            console.warn('getUserMedia() is not supported by your browser');
+    if (window.location.pathname.includes(`/UserFlow/FlowNodeView`)) {
+        if (demosSection) {
+            tf.setBackend('webgl').then(() => {
+                console.log('webgl backend initialized');
+            });
+            cocoSsd.load().then(function (loadedModel) {
+                model = loadedModel;
+
+                demosSection.classList.remove('invisible');
+
+            });
+            if (hasGetUserMedia()) {
+                const enableWebcamButton: HTMLElement = document.getElementById('webcamButton') as HTMLElement;
+                enableWebcamButton.addEventListener('click', enableCam);
+            } else {
+                console.warn('getUserMedia() is not supported by your browser');
+            }
         }
     }
 }

@@ -6,11 +6,12 @@
 }
 
 <body class="guide-body">
-<h2>Flow Selection</h2>
+<h2>Flow kiezen</h2>
+<label class="form-label" for="flowDropdown">Selecteer een vragenlijst:</label>
 <select name="flowId" class="form-select" id="flowDropdown" onchange="setFlowId(this.value)">
     @if (!Model.GetSubThemeFlows().Any())
     {
-        <option>No Flows Available</option>
+        <option>Geen vragenlijsten beschikbaar</option>
     }
     else
     {
@@ -25,12 +26,12 @@
 <form id="startFlowForm" asp-action="GuideControl" asp-controller="UserFlow" method="get">
     <input type="hidden" name="flowId" id="startFlowFormFlowId"/>
     <input type="hidden" name="flowaction" value="start"/>
-    <button type="submit" class="btn btn-primary" id="startFlowBtn">Start Flow</button>
+    <button type="submit" class="btn btn-primary" id="startFlowBtn">Start de vragenlijst</button>
 </form>
 
 <form id="editNoteForm" asp-action="GuideEditNotes" asp-controller="UserFlow" method="get">
     <input type="hidden" name="flowId" id="editNoteFormFlowId"/>
-    <button type="submit" class="btn btn-primary" id="editNoteforFlowBtn">Edit Notes for Flow</button>
+    <button type="submit" class="btn btn-primary" id="editNoteforFlowBtn">Pas je notities aan. Voor de geselecteerde vragenlijst.</button>
 </form>
 </body>
 

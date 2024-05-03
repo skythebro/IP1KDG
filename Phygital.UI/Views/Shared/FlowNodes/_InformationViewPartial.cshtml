@@ -1,4 +1,5 @@
 @model Phygital.UI.Models.Interfaces.ViewModels.InformationViewModel
+@if (ViewBag.kioskMode) {
 
 <h1>@Model.Title</h1>
 <p>@Model.Information.GetText()</p>
@@ -6,7 +7,19 @@
     <input type="hidden" name="participationId" value="@Model.Participation.Id"/>
     <input type="hidden" name="answerOptionId" value="@Model.Information.NextNodeId"/>
     <input type="hidden" name="nodeId" value="@Model.Information.Id"/>
-    <div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
-        <input type="submit" class="btn btn-primary btn-primary-create-flow" value="Volgende vraag" />
-    </div>
+<div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
+    <input type="submit" class="btn btn-primary btn-primary-create-flow" value="Volgende vraag" />
+</div>
 </form>
+}
+else
+{
+    <h1>@Model.Title</h1>
+    <p id="informationText">@Model.Information.GetText()</p>
+    <form asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
+        <input type="hidden" name="participationId" value="@Model.Participation.Id"/>
+        <input type="hidden" name="answerOptionId" value="@Model.Information.NextNodeId"/>
+        <input type="hidden" name="nodeId" value="@Model.Information.Id"/>
+        <p id="information-timer"></p>
+    </form>
+}

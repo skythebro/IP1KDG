@@ -227,4 +227,9 @@ public class FlowManager : IFlowManager
     {
         _repo.UpdateGuide(guide);
     }
+
+    public void AddParticipantEmail(int participantId, string email)
+    {
+        _repo.CreateParticipantEmail(new ParticipantEmail { Id = participantId, Email = email });
+    }
 }

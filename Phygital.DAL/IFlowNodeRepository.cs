@@ -101,5 +101,5 @@ public interface IFlowNodeRepository
     public Guide ReadGuide(string id);
     public IEnumerable<Guide> ReadAllGuides();
     public void UpdateGuide(Guide guide);
-    
+    public void CreateParticipantEmail(ParticipantEmail participantEmail);
 }

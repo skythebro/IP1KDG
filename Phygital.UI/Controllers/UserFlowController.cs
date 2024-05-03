@@ -125,12 +125,6 @@ public class UserFlowController : Controller
     [HttpGet]
     public IActionResult FlowNodeView(int answerOptionId, int participationId, int nodeId, string selectedAnswers)
     {
-        Flow flow = _flowManager.GetFlow(nodeId);
-        if (flow.GetStatus() == StatusType.Inactive)
-        {
-            return RedirectToAction("StartFlowGuide");
-        }
-
         if (answerOptionId == 0)
         {
             // If the answerOptionId is 0, there was no previous answer so this is the start
@@ -145,20 +139,18 @@ public class UserFlowController : Controller
                 // If the answerOptionId is -1, the user has selected multiple answers
                 return HandleMinusOneAnswerOptionId(participationId, nodeId, selectedAnswers);
             }
-            else
+
+            // Get the next node based on the answerOptionId
+            var nextNode = _flowManager.GetAnswerOption(answerOptionId).NextNodeId;
+
+            // If there is no next node, redirect to the end page
+            if (nextNode == null)
             {
-                // Get the next node based on the answerOptionId
-                var nextNode = _flowManager.GetAnswerOption(answerOptionId).NextNodeId;
-
-                // If there is no next node, redirect to the end page
-                if (nextNode == null)
-                {
-                    return RedirectToAction("EndPage", new { participationId });
-                }
-
-                // If the answerOptionId is positive, the user has selected a single answer
-                return HandlePositiveAnswerOptionId(participationId, nodeId, answerOptionId, selectedAnswers);
+                return RedirectToAction("EndPage", new { participationId });
             }
+
+            // If the answerOptionId is positive, the user has selected a single answer
+            return HandlePositiveAnswerOptionId(participationId, nodeId, answerOptionId, selectedAnswers);
         }
 
         if (_flowManager.GetFlowNode(nodeId) is not Information)
@@ -169,7 +161,7 @@ public class UserFlowController : Controller
         else
         {
             // If the node is an information node, the answerOptionId is the next node
-            return HandleInformationNode( participationId, answerOptionId);
+            return HandleInformationNode(participationId, answerOptionId);
         }
     }
 
@@ -517,6 +509,14 @@ public class UserFlowController : Controller
     public IActionResult CollectEmail()
     {
         return View();
+    }
+    [HttpPost]
+    public IActionResult CollectEmail(ParticipantEmailViewModel model)
+    {
+        _uow.BeginTransaction();
+        _flowManager.AddParticipantEmail(model.ParticipantId, model.Email);
+        _uow.Commit();
+        return RedirectToAction("GuideSelect");
     }
     
     public IActionResult Error()

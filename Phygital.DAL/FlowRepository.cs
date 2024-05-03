@@ -268,4 +268,9 @@ public class FlowRepository : IFlowNodeRepository
         _dbContext.Guides.Update(guide);
         _dbContext.SaveChanges();
     }
+    public void CreateParticipantEmail(ParticipantEmail participantEmail)
+    {
+        _dbContext.ParticipantEmails.Add(participantEmail);
+        _dbContext.SaveChanges();
+    }
 }

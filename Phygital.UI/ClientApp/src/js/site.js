@@ -19,4 +19,3 @@ import '../css/Flow.scss';
 import '../css/Privacy.scss'
 import '../css/UserFlow.scss';
 import '../css/Subtheme.scss';
-import '../css/Camera.scss';

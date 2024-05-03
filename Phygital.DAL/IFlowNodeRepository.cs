@@ -1,5 +1,6 @@
 using Phygital.Domain.Flows;
 using Phygital.Domain.Flows.FlowComponents;
+using Phygital.Domain.Users;
 
 namespace Phygital.DAL;
 
@@ -97,5 +98,8 @@ public interface IFlowNodeRepository
 
     #endregion
     
+    public Guide ReadGuide(string id);
+    public IEnumerable<Guide> ReadAllGuides();
+    public void UpdateGuide(Guide guide);
     
 }

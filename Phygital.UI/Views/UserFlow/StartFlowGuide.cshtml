@@ -1,0 +1,24 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model List<string>
+@{
+    ViewData["Title"] = "Scan QrCode";
+}
+
+@section Scripts
+{
+    <script src="~/dist/index.entry.js" defer></script>
+}
+
+<div class="main-container">
+    <h1>Start een flow door de qr code te scannen</h1>
+    <form asp-controller="UserFlow" asp-action="GuideSelect" method="get">
+        @foreach (var qrCodeUrl in Model)
+        {
+            <button type="submit" class="animate-on-load" style="background-color: #A4BFAB">
+                <img src="@qrCodeUrl" alt="qr code guide">
+            </button>
+        }
+    </form>
+
+
+</div>

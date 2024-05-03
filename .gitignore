@@ -483,13 +483,14 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 
-UI.MVC/wwwroot/dist/
-Domain/obj
-BL/obj
-DAL/obj
-UI.MVC/obj
-Domain/obj/Debug/
+Phygital.UI/wwwroot/dist/
+Phygital.Domain/obj
+Phygital.BL/obj
+Phygital.DAL/obj
+Phygital.UI/obj
+Phygital.Domain/obj/Debug/
 Flow.db
+
 
 # SonarQube
 .sonarqube/

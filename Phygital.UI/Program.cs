@@ -1,10 +1,14 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Phygital.BL;
 using Phygital.BL.Validation;
 using Phygital.DAL;
 using Phygital.DAL.EF;
+using Phygital.Domain.Users;
 using Phygital.UI.Data;
+using Phygital.UI.Hubs;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -41,20 +45,35 @@ builder.Services.AddSession(options =>
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
 });
-
+builder.Services.Configure<IdentityOptions>(options => 
+    options.ClaimsIdentity.UserIdClaimType = ClaimTypes.NameIdentifier);
+builder.Services.AddSignalR();
 builder.Services.AddScoped<UnitOfWork>();
 builder.Services.AddTransient<IEmailSender, EmailSender>();
 var app = builder.Build();
 
+app.Lifetime.ApplicationStopping.Register(OnApplicationStopping);
+
+
 using (var scope = app.Services.CreateScope())
 {
     var userManager = scope.ServiceProvider.GetRequiredService<IUsersManager>();
+    var DefaultuserManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+    var flowManager = scope.ServiceProvider.GetRequiredService<IFlowManager>();
+    var thememanager = scope.ServiceProvider.GetRequiredService<IThemeManager>();
+    var uow = scope.ServiceProvider.GetRequiredService<UnitOfWork>();
 
     await userManager.RegisterUser("Guide123", "Guide@123", "Guide123@example.com", "Guide", true);
+    
     
     await userManager.RegisterUser("HeadMan", "Admin123*", "Head.manager@example.com", "PlatformManager", true);
     
     await userManager.RegisterUser("Manager", "Mana123*", "manager@example.com", "Manager", true);
+    Guide user = (Guide)await DefaultuserManager.FindByNameAsync("Guide123");
+    uow.BeginTransaction();
+    user.SetSubTheme(thememanager.GetSubTheme(1));
+    flowManager.ChangeGuide(user);
+    uow.Commit();
 }
 
 
@@ -77,9 +96,38 @@ app.UseRouting();
 
 app.UseAuthorization();
 
+app.UseEndpoints(endpoints =>
+{
+    endpoints.MapHub<FlowHub>("/flowHub");
+});
+
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=UserFlow}/{action=Index}");
+    pattern: "{controller=UserFlow}/{action=StartFlowGuide}");
 app.MapRazorPages();
 
 app.Run();
+
+void OnApplicationStopping()
+{
+    // Access the wwwroot directory
+    var webRootPath = app.Environment.WebRootPath;
+
+    // Construct the path to the GeneratedQrCode folder
+    string generatedQrCodePath = Path.Combine(webRootPath, "GeneratedQrCode");
+
+    // Check if the directory exists
+    if (Directory.Exists(generatedQrCodePath))
+    {
+        try
+        {
+            // Delete the GeneratedQrCode directory and all its contents
+            Directory.Delete(generatedQrCodePath, true);
+        }
+        catch (Exception ex)
+        {
+            // Handle any errors, e.g., logging
+            Console.WriteLine($"Error deleting GeneratedQrCode directory: {ex.Message}");
+        }
+    }
+}

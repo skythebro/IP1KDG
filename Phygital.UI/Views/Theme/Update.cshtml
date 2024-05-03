@@ -1,0 +1,35 @@
+﻿@model EditThemeViewModel
+
+@{
+    ViewData["Title"] = "Nieuw thema";
+}
+
+<h1>Voeg thema toe</h1>
+<div class="centered-content border-black border-2 p-3 border border rounded my-2">
+    <form asp-action="Update" asp-controller="Theme" method="post">
+        <input type="hidden" name="Id" value="@Model.Id">
+        <!-- Display model-level errors here -->
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-danger" role="alert">
+                @foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <div>@modelError.ErrorMessage</div>
+                }
+            </div>
+        }
+
+        <div class="form-group">
+            <label for="Name">Naam:</label>
+            <input asp-for="Name" type="text" class="form-control" id="Name" name="Name">
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label for="Description">Beschrijving:</label>
+            <input asp-for="Description" type="text" class="form-control" id="Description" name="Description">
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submitButton">Edit thema</button>
+    </form>
+</div>

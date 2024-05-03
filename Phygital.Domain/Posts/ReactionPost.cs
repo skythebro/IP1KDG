@@ -1,6 +1,15 @@
-﻿namespace Phygital.Domain.Posts;
+﻿using Phygital.Domain.Themes;
+
+namespace Phygital.Domain.Posts;
 
 public class ReactionPost
 {
-    private string _text { get; set; }
+    public int Id { get; set; }
+    public string UserName { get; set; }
+    public string Content { get; set; }
+    public DateTime Date { get; set; }
+    public bool IsIdea { get; set; }
+    
+    public int SubThemeId { get; set; }
+    public SubTheme SubTheme { get; set; }
 }

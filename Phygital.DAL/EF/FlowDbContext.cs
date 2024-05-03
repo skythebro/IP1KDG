@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using Phygital.Domain.Posts;
 
 namespace Phygital.DAL.EF;
 
@@ -14,6 +15,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
 {
     public DbSet<Theme> ThemeDb { get; set; }
     public DbSet<SubTheme> SubThemeDb { get; set; }
+    public DbSet<ReactionPost> ReactionPostsDb { get; set; }
     public DbSet<Flow> FlowDb { get; set; }
     public DbSet<FlowNode> FlowNodeDb { get; set; }
     public DbSet<AnswerOption> AnswerOptionDb { get; set; }
@@ -88,17 +90,24 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
 
         #endregion
 
+        #region Reaction
+
+        builder.Entity<ReactionPost>().ToTable("tblReactionPost");
+
+        #endregion
+
         #region Flow
 
         //TODO: aanpassen an dat een flow kan aangemaakt worden en uit de seed verwijderen
         builder.Entity<Flow>()
             .ToTable("tblFlows");
         builder.Entity<Flow>()
-            .HasMany(flow => flow.FlowNodes).WithOne(fn => fn.Flow).HasForeignKey(fn => fn.FlowId);
+            .HasMany(flow => flow.FlowNodes).WithOne(fn => fn.Flow).HasForeignKey(fn => fn.FlowId)
+            .OnDelete(DeleteBehavior.Cascade);
         builder.Entity<Flow>()
             .HasMany(flow => flow.Participants)
             .WithMany();
-        builder.Entity<Flow>().HasOne<SubTheme>().WithMany(st => st.subThemeFlows);
+        builder.Entity<Flow>().HasOne<SubTheme>().WithMany(st => st.subThemeFlows).OnDelete(DeleteBehavior.Cascade);
 
         #endregion
 
@@ -193,7 +202,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         });
 
         #endregion
-        
+
         #region ParticipationQuestionAnswerOption
 
         builder.Entity<ParticipationQuestionAnswerOption>().ToTable("tblParticipationQuestionAnswerOption");

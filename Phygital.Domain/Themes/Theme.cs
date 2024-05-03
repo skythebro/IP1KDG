@@ -14,4 +14,8 @@ public class Theme
         Description = description;
         State = state;
     }
+    
+    public Theme()
+    {
+    }
 }

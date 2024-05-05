@@ -15,6 +15,7 @@
         <div>
             <label for="Password" asp-for="Password">Wachtwoord:</label>
             <input type="password" class="form-control" id="Password" asp-for="Password">
+            <small id="passwordHelp" class="form-text text-muted">Het wachtwoord moet minimaal 6 tekens lang zijn en ten minste 1 hoofdletter, 1 kleine letter, 1 cijfer en 1 speciaal teken bevatten.</small>
             <span asp-validation-for="Password" class="text-danger"></span>
         </div>
         <div>

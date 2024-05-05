@@ -1,0 +1,20 @@
+﻿@model IEnumerable<Phygital.Domain.Platforms.SubPlatform>
+
+<table>
+    <caption>Alle sub platformen</caption>
+    <thead>
+    <tr>
+        <th>Subplatform</th>
+        <th>View Subthemes</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var subplatform in Model)
+    {
+        <tr>
+            <td>@subplatform.Name</td>
+            <td><a href="@Url.Action("AllSubThemes", "User", new { id = subplatform.Id })">View Subthemes</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

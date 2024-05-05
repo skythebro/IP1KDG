@@ -17,132 +17,19 @@ namespace Phygital.DAL.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "8.0.3");
 
-            modelBuilder.Entity("Phygital.Domain.Flows.FlowComponents.Answer", b =>
+            modelBuilder.Entity("FlowParticipation", b =>
                 {
-                    b.Property<int>("_id")
-                        .ValueGeneratedOnAdd()
+                    b.Property<int>("FlowId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int?>("NextNodeId")
+                    b.Property<int>("ParticipantsId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("Question_id")
-                        .HasColumnType("INTEGER");
+                    b.HasKey("FlowId", "ParticipantsId");
 
-                    b.Property<string>("_text")
-                        .HasMaxLength(100)
-                        .HasColumnType("TEXT");
+                    b.HasIndex("ParticipantsId");
 
-                    b.HasKey("_id");
-
-                    b.HasIndex("NextNodeId");
-
-                    b.HasIndex("Question_id");
-
-                    b.ToTable("tblAnswers", (string)null);
-                });
-
-            modelBuilder.Entity("Phygital.Domain.Flows.FlowComponents.FlowNode", b =>
-                {
-                    b.Property<int>("_id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<bool>("_active")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("_id");
-
-                    b.ToTable("tblFlowNodes", (string)null);
-
-                    b.UseTptMappingStrategy();
-                });
-
-            modelBuilder.Entity("Phygital.Domain.Users.Account", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("TEXT");
-
-                    b.Property<int>("AccessFailedCount")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("ConcurrencyStamp")
-                        .IsConcurrencyToken()
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("Email")
-                        .HasMaxLength(256)
-                        .HasColumnType("TEXT");
-
-                    b.Property<bool>("EmailConfirmed")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<bool>("LockoutEnabled")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<DateTimeOffset?>("LockoutEnd")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("NormalizedEmail")
-                        .HasMaxLength(256)
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("NormalizedUserName")
-                        .HasMaxLength(256)
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("PasswordHash")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("PhoneNumber")
-                        .HasColumnType("TEXT");
-
-                    b.Property<bool>("PhoneNumberConfirmed")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("Role")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("SecurityStamp")
-                        .HasColumnType("TEXT");
-
-                    b.Property<bool>("TwoFactorEnabled")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("UserName")
-                        .HasMaxLength(256)
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("_email")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("_password")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("_userName")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<bool>("_verified")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("NormalizedEmail")
-                        .HasDatabaseName("EmailIndex");
-
-                    b.HasIndex("NormalizedUserName")
-                        .IsUnique()
-                        .HasDatabaseName("UserNameIndex");
-
-                    b.HasIndex("_email");
-
-                    b.ToTable("AspNetUsers", (string)null);
-
-                    b.UseTptMappingStrategy();
+                    b.ToTable("FlowParticipation");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -192,6 +79,74 @@ namespace Phygital.DAL.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("AspNetRoleClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUser", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("AccessFailedCount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("LockoutEnabled")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTimeOffset?>("LockoutEnd")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("NormalizedUserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("PhoneNumberConfirmed")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("SecurityStamp")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("TwoFactorEnabled")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("UserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Email");
+
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex");
+
+                    b.ToTable("AspNetUsers", (string)null);
+
+                    b.UseTptMappingStrategy();
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
@@ -273,6 +228,407 @@ namespace Phygital.DAL.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Phygital.Domain.Flows.Flow", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("Paused")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("SubThemeId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SubThemeId");
+
+                    b.ToTable("tblFlows", (string)null);
+
+                    b.UseTptMappingStrategy();
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Flows.FlowComponents.AnswerOption", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("NextNodeId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("QuestionId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Text")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NextNodeId");
+
+                    b.HasIndex("QuestionId");
+
+                    b.ToTable("tblAnswerOptions", (string)null);
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Flows.FlowComponents.FlowNode", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Active")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("FirstNode")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("FlowId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FlowId");
+
+                    b.ToTable("tblFlowNodes", (string)null);
+
+                    b.UseTptMappingStrategy();
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Flows.FlowComponents.Note", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("FlowNodeId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("GuideId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Text")
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("Time")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FlowNodeId");
+
+                    b.HasIndex("GuideId");
+
+                    b.ToTable("tblNotes", (string)null);
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Flows.Participation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ParticipationQuestionAnswersId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("TimeStarted")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("TimeStopped")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("tblParticipation", (string)null);
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Flows.ParticipationQuestionAnswer", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("OpenQuestionAnswer")
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ParticipationId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("QuestionId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ParticipationId");
+
+                    b.HasIndex("QuestionId");
+
+                    b.ToTable("tblParticipationQuestionAnswer", (string)null);
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Flows.ParticipationQuestionAnswerOption", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("AnswerOptionId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ParticipationQuestionAnswerId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AnswerOptionId");
+
+                    b.HasIndex("ParticipationQuestionAnswerId");
+
+                    b.ToTable("tblParticipationQuestionAnswerOption", (string)null);
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Platforms.Platform", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("PlatformStyleId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlatformStyleId");
+
+                    b.ToTable("tblPlatforms", (string)null);
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Platforms.PlatformStyle", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("SubPlatformId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SubPlatformId");
+
+                    b.ToTable("PlatformStyleDb");
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Platforms.SubPlatform", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("tblSubPlatforms", (string)null);
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Posts.ReactionPost", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Content")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsIdea")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("SubThemeId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("UserName")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SubThemeId");
+
+                    b.ToTable("tblReactionPost", (string)null);
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Themes.SubTheme", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Content")
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ThemeId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ThemeId");
+
+                    b.ToTable("tblSubThemes", (string)null);
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Themes.Theme", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("State")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("SubPlatformId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SubPlatformId");
+
+                    b.ToTable("tblThemes", (string)null);
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Users.Guide", b =>
+                {
+                    b.HasBaseType("Microsoft.AspNetCore.Identity.IdentityUser");
+
+                    b.Property<int>("SubPlatformId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("SubThemeId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasIndex("Id")
+                        .IsUnique();
+
+                    b.HasIndex("SubPlatformId");
+
+                    b.HasIndex("SubThemeId");
+
+                    b.ToTable("Guide", (string)null);
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Users.Manager", b =>
+                {
+                    b.HasBaseType("Microsoft.AspNetCore.Identity.IdentityUser");
+
+                    b.Property<int>("SubPlatformId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasIndex("Id")
+                        .IsUnique();
+
+                    b.HasIndex("SubPlatformId");
+
+                    b.ToTable("Manager", (string)null);
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Users.PlatformManager", b =>
+                {
+                    b.HasBaseType("Microsoft.AspNetCore.Identity.IdentityUser");
+
+                    b.HasIndex("Id")
+                        .IsUnique();
+
+                    b.ToTable("PlatformManager", (string)null);
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Users.User", b =>
+                {
+                    b.HasBaseType("Microsoft.AspNetCore.Identity.IdentityUser");
+
+                    b.Property<int>("SubPlatformId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasIndex("Id")
+                        .IsUnique();
+
+                    b.HasIndex("SubPlatformId");
+
+                    b.ToTable("User", (string)null);
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Flows.CircularFlow", b =>
+                {
+                    b.HasBaseType("Phygital.Domain.Flows.Flow");
+
+                    b.ToTable("tblCircularFlows", (string)null);
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Flows.LinearFlow", b =>
+                {
+                    b.HasBaseType("Phygital.Domain.Flows.Flow");
+
+                    b.ToTable("tblLinearFlows", (string)null);
+                });
+
             modelBuilder.Entity("Phygital.Domain.Flows.FlowComponents.Information", b =>
                 {
                     b.HasBaseType("Phygital.Domain.Flows.FlowComponents.FlowNode");
@@ -280,7 +636,7 @@ namespace Phygital.DAL.Migrations
                     b.Property<int?>("NextNodeId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("_text")
+                    b.Property<string>("Text")
                         .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
@@ -293,75 +649,28 @@ namespace Phygital.DAL.Migrations
                 {
                     b.HasBaseType("Phygital.Domain.Flows.FlowComponents.FlowNode");
 
-                    b.Property<int?>("NextNodeId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("_question")
+                    b.Property<string>("QuestionName")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("_type")
+                    b.Property<int>("Type")
                         .HasColumnType("INTEGER");
 
                     b.ToTable("tblQuestions", (string)null);
                 });
 
-            modelBuilder.Entity("Phygital.Domain.Users.Guide", b =>
+            modelBuilder.Entity("FlowParticipation", b =>
                 {
-                    b.HasBaseType("Phygital.Domain.Users.Account");
-
-                    b.HasIndex("Id")
-                        .IsUnique();
-
-                    b.ToTable("Guide", (string)null);
-                });
-
-            modelBuilder.Entity("Phygital.Domain.Users.Manager", b =>
-                {
-                    b.HasBaseType("Phygital.Domain.Users.Account");
-
-                    b.Property<string>("_organisation")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.HasIndex("Id")
-                        .IsUnique();
-
-                    b.ToTable("Manager", (string)null);
-                });
-
-            modelBuilder.Entity("Phygital.Domain.Users.PlatformManager", b =>
-                {
-                    b.HasBaseType("Phygital.Domain.Users.Account");
-
-                    b.HasIndex("Id")
-                        .IsUnique();
-
-                    b.ToTable("PlatformManager", (string)null);
-                });
-
-            modelBuilder.Entity("Phygital.Domain.Users.User", b =>
-                {
-                    b.HasBaseType("Phygital.Domain.Users.Account");
-
-                    b.HasIndex("Id")
-                        .IsUnique();
-
-                    b.ToTable("User", (string)null);
-                });
-
-            modelBuilder.Entity("Phygital.Domain.Flows.FlowComponents.Answer", b =>
-                {
-                    b.HasOne("Phygital.Domain.Flows.FlowComponents.FlowNode", "_nextNode")
+                    b.HasOne("Phygital.Domain.Flows.Flow", null)
                         .WithMany()
-                        .HasForeignKey("NextNodeId");
-
-                    b.HasOne("Phygital.Domain.Flows.FlowComponents.Question", null)
-                        .WithMany("_answerNodes")
-                        .HasForeignKey("Question_id")
+                        .HasForeignKey("FlowId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("_nextNode");
+                    b.HasOne("Phygital.Domain.Flows.Participation", null)
+                        .WithMany()
+                        .HasForeignKey("ParticipantsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -375,7 +684,7 @@ namespace Phygital.DAL.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("Phygital.Domain.Users.Account", null)
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -384,7 +693,7 @@ namespace Phygital.DAL.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("Phygital.Domain.Users.Account", null)
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -399,7 +708,7 @@ namespace Phygital.DAL.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Phygital.Domain.Users.Account", null)
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -408,58 +717,202 @@ namespace Phygital.DAL.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("Phygital.Domain.Users.Account", null)
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Phygital.Domain.Flows.FlowComponents.Information", b =>
+            modelBuilder.Entity("Phygital.Domain.Flows.Flow", b =>
                 {
-                    b.HasOne("Phygital.Domain.Flows.FlowComponents.FlowNode", "_nextNode")
+                    b.HasOne("Phygital.Domain.Themes.SubTheme", null)
+                        .WithMany("subThemeFlows")
+                        .HasForeignKey("SubThemeId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Flows.FlowComponents.AnswerOption", b =>
+                {
+                    b.HasOne("Phygital.Domain.Flows.FlowComponents.FlowNode", "NextNode")
                         .WithMany()
                         .HasForeignKey("NextNodeId");
 
-                    b.HasOne("Phygital.Domain.Flows.FlowComponents.FlowNode", null)
-                        .WithOne()
-                        .HasForeignKey("Phygital.Domain.Flows.FlowComponents.Information", "_id")
+                    b.HasOne("Phygital.Domain.Flows.FlowComponents.Question", "Question")
+                        .WithMany("AnswerNodes")
+                        .HasForeignKey("QuestionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("_nextNode");
+                    b.Navigation("NextNode");
+
+                    b.Navigation("Question");
                 });
 
-            modelBuilder.Entity("Phygital.Domain.Flows.FlowComponents.Question", b =>
+            modelBuilder.Entity("Phygital.Domain.Flows.FlowComponents.FlowNode", b =>
                 {
-                    b.HasOne("Phygital.Domain.Flows.FlowComponents.FlowNode", null)
-                        .WithOne()
-                        .HasForeignKey("Phygital.Domain.Flows.FlowComponents.Question", "_id")
+                    b.HasOne("Phygital.Domain.Flows.Flow", "Flow")
+                        .WithMany("FlowNodes")
+                        .HasForeignKey("FlowId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Flow");
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Flows.FlowComponents.Note", b =>
+                {
+                    b.HasOne("Phygital.Domain.Flows.FlowComponents.FlowNode", "FlowNode")
+                        .WithMany()
+                        .HasForeignKey("FlowNodeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Phygital.Domain.Users.Guide", "Guide")
+                        .WithMany()
+                        .HasForeignKey("GuideId");
+
+                    b.Navigation("FlowNode");
+
+                    b.Navigation("Guide");
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Flows.ParticipationQuestionAnswer", b =>
+                {
+                    b.HasOne("Phygital.Domain.Flows.Participation", "Participation")
+                        .WithMany("ParticipationQuestionAnswers")
+                        .HasForeignKey("ParticipationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Phygital.Domain.Flows.FlowComponents.Question", "Question")
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Participation");
+
+                    b.Navigation("Question");
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Flows.ParticipationQuestionAnswerOption", b =>
+                {
+                    b.HasOne("Phygital.Domain.Flows.FlowComponents.AnswerOption", "AnswerOption")
+                        .WithMany()
+                        .HasForeignKey("AnswerOptionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Phygital.Domain.Flows.ParticipationQuestionAnswer", "ParticipationQuestionAnswer")
+                        .WithMany("GetAnswerOptions")
+                        .HasForeignKey("ParticipationQuestionAnswerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AnswerOption");
+
+                    b.Navigation("ParticipationQuestionAnswer");
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Platforms.Platform", b =>
+                {
+                    b.HasOne("Phygital.Domain.Platforms.PlatformStyle", "PlatformStyle")
+                        .WithMany()
+                        .HasForeignKey("PlatformStyleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("PlatformStyle");
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Platforms.PlatformStyle", b =>
+                {
+                    b.HasOne("Phygital.Domain.Platforms.SubPlatform", "SubPlatform")
+                        .WithMany()
+                        .HasForeignKey("SubPlatformId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SubPlatform");
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Posts.ReactionPost", b =>
+                {
+                    b.HasOne("Phygital.Domain.Themes.SubTheme", "SubTheme")
+                        .WithMany("Reactions")
+                        .HasForeignKey("SubThemeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SubTheme");
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Themes.SubTheme", b =>
+                {
+                    b.HasOne("Phygital.Domain.Themes.Theme", "Theme")
+                        .WithMany("SubThemes")
+                        .HasForeignKey("ThemeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Theme");
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Themes.Theme", b =>
+                {
+                    b.HasOne("Phygital.Domain.Platforms.SubPlatform", "SubPlatform")
+                        .WithMany()
+                        .HasForeignKey("SubPlatformId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SubPlatform");
                 });
 
             modelBuilder.Entity("Phygital.Domain.Users.Guide", b =>
                 {
-                    b.HasOne("Phygital.Domain.Users.Account", null)
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
                         .WithOne()
                         .HasForeignKey("Phygital.Domain.Users.Guide", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("Phygital.Domain.Platforms.SubPlatform", "SubPlatform")
+                        .WithMany()
+                        .HasForeignKey("SubPlatformId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Phygital.Domain.Themes.SubTheme", "SubTheme")
+                        .WithMany()
+                        .HasForeignKey("SubThemeId");
+
+                    b.Navigation("SubPlatform");
+
+                    b.Navigation("SubTheme");
                 });
 
             modelBuilder.Entity("Phygital.Domain.Users.Manager", b =>
                 {
-                    b.HasOne("Phygital.Domain.Users.Account", null)
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
                         .WithOne()
                         .HasForeignKey("Phygital.Domain.Users.Manager", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("Phygital.Domain.Platforms.SubPlatform", "SubPlatform")
+                        .WithMany()
+                        .HasForeignKey("SubPlatformId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SubPlatform");
                 });
 
             modelBuilder.Entity("Phygital.Domain.Users.PlatformManager", b =>
                 {
-                    b.HasOne("Phygital.Domain.Users.Account", null)
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
                         .WithOne()
                         .HasForeignKey("Phygital.Domain.Users.PlatformManager", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -468,16 +921,98 @@ namespace Phygital.DAL.Migrations
 
             modelBuilder.Entity("Phygital.Domain.Users.User", b =>
                 {
-                    b.HasOne("Phygital.Domain.Users.Account", null)
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
                         .WithOne()
                         .HasForeignKey("Phygital.Domain.Users.User", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("Phygital.Domain.Platforms.SubPlatform", "SubPlatform")
+                        .WithMany("Users")
+                        .HasForeignKey("SubPlatformId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SubPlatform");
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Flows.CircularFlow", b =>
+                {
+                    b.HasOne("Phygital.Domain.Flows.Flow", null)
+                        .WithOne()
+                        .HasForeignKey("Phygital.Domain.Flows.CircularFlow", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Flows.LinearFlow", b =>
+                {
+                    b.HasOne("Phygital.Domain.Flows.Flow", null)
+                        .WithOne()
+                        .HasForeignKey("Phygital.Domain.Flows.LinearFlow", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Flows.FlowComponents.Information", b =>
+                {
+                    b.HasOne("Phygital.Domain.Flows.FlowComponents.FlowNode", null)
+                        .WithOne()
+                        .HasForeignKey("Phygital.Domain.Flows.FlowComponents.Information", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Phygital.Domain.Flows.FlowComponents.FlowNode", "NextNode")
+                        .WithMany()
+                        .HasForeignKey("NextNodeId");
+
+                    b.Navigation("NextNode");
                 });
 
             modelBuilder.Entity("Phygital.Domain.Flows.FlowComponents.Question", b =>
                 {
-                    b.Navigation("_answerNodes");
+                    b.HasOne("Phygital.Domain.Flows.FlowComponents.FlowNode", null)
+                        .WithOne()
+                        .HasForeignKey("Phygital.Domain.Flows.FlowComponents.Question", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Flows.Flow", b =>
+                {
+                    b.Navigation("FlowNodes");
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Flows.Participation", b =>
+                {
+                    b.Navigation("ParticipationQuestionAnswers");
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Flows.ParticipationQuestionAnswer", b =>
+                {
+                    b.Navigation("GetAnswerOptions");
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Platforms.SubPlatform", b =>
+                {
+                    b.Navigation("Users");
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Themes.SubTheme", b =>
+                {
+                    b.Navigation("Reactions");
+
+                    b.Navigation("subThemeFlows");
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Themes.Theme", b =>
+                {
+                    b.Navigation("SubThemes");
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Flows.FlowComponents.Question", b =>
+                {
+                    b.Navigation("AnswerNodes");
                 });
 #pragma warning restore 612, 618
         }

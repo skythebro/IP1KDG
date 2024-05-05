@@ -8,19 +8,32 @@ public class UserController : Controller
 {
     private readonly IThemeManager _themeManager;
     private readonly IUsersManager _usersManager;
+    private readonly IPlatformsManager _platformsManager;
     private readonly UnitOfWork _uow;
 
-    public UserController(IThemeManager themeManager, UnitOfWork uow, IUsersManager usersManager)
+    public UserController(IThemeManager themeManager, UnitOfWork uow, IUsersManager usersManager, IPlatformsManager platformsManager)
     {
         _themeManager = themeManager;
         _uow = uow;
         _usersManager = usersManager;
+        _platformsManager = platformsManager;
     }
 
 
-    public async Task<IActionResult> AllSubThemes()
+    [HttpGet]
+    public async Task<IActionResult> AllSubThemes(int id)
     {
-        var platformId = await _usersManager.GetSubplatformByUser(User);
+        int platformId;
+
+        if (id == 0)
+        {
+            platformId = await _usersManager.GetSubplatformByUser(User);
+        }
+        else
+        {
+            platformId = id;
+        }
+
         var subthemes = await _themeManager.GetAllSubThemes(platformId);
         var groupedSubTheme = subthemes.GroupBy(st => st.Theme.Name).ToList();
         return View(groupedSubTheme);
@@ -50,5 +63,11 @@ public class UserController : Controller
         _uow.Commit();
         
         return RedirectToAction("SubTheme", new { id });
+    }
+    
+    public IActionResult AllSubPlatforms()
+    {
+        var subPlatforms = _platformsManager.GetAllSubPlatforms();
+        return View(subPlatforms);
     }
 }

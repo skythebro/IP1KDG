@@ -185,10 +185,9 @@ namespace Phygital.BL
             var currentUser = await _userManager.GetUserAsync(user);
             if (currentUser != null)
             {
-                var manager = currentUser as Manager;
-                if (manager != null)
+                if (currentUser is User || currentUser is Manager || currentUser is Guide)
                 {
-                    return manager.SubPlatformId;
+                    return (currentUser as dynamic).SubPlatformId;
                 }
             }
             return 0;

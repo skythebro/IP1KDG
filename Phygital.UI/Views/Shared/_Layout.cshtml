@@ -45,21 +45,18 @@
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-controller="Account" asp-action="ManagerIndex">Manager/begeleider toevoegen</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Flow" asp-action="Index">Flows</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Theme" asp-action="Index">Themes</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Subtheme" asp-action="Index">Subtheme</a>
+                            </li>
                         }
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-controller="Home" asp-action="Contact">Organization</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Flow" asp-action="Index">Flows</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Theme" asp-action="Index">Themes</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Subtheme" asp-action="Index">Subtheme</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="User" asp-action="AllSubThemes">Subthemes</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-controller="User" asp-action="AllSubPlatforms">Subplatforms</a>
@@ -77,11 +74,12 @@
                         @if (User.Identity.IsAuthenticated)
                         {
                             <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="User" asp-action="AllSubThemes">Subthemes</a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link text-dark" asp-controller="Account" asp-action="Logout">Logout</a>
                             </li>
                         }
-
-
                     </ul>
                 </div>
             </div>

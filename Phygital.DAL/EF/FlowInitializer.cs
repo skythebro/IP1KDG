@@ -181,7 +181,7 @@ public static class FlowInitializer
         context.SubPlatformDb.Add(subPlatform);
         context.SaveChanges();
         
-        Theme theme = new Theme("Verkiezingen", "Deze theme bevat alles te maken met verkiezingen", true, subPlatform);
+        Theme theme = new Theme("Verkiezingen", "Dit thema bevat alles te maken met verkiezingen", true, subPlatform);
         
         SubTheme subTheme =
             new SubTheme("Verkiezingen", "deze subtheme bevat alles te maken met verkiezingen", "Content", theme);

@@ -84,6 +84,12 @@
                                 <a class="nav-link text-dark" asp-controller="Account" asp-action="Logout">Logout</a>
                             </li>
                         }
+                        @if (User.IsInRole("Manager"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="User" asp-action="FlowParticipantsChart">Flow Participants Chart</a>
+                            </li>
+                        }
                     </ul>
                 </div>
             </div>

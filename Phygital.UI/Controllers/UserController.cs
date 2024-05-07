@@ -111,4 +111,18 @@ public class UserController : Controller
         var subPlatforms = _platformsManager.GetAllSubPlatforms();
         return View(subPlatforms);
     }
+    [HttpGet]
+    public IActionResult FlowParticipantsChart()
+    {
+        // Replace this with your actual logic to get the total participants of a flow
+        var flowParticipants = new Dictionary<string, int>
+        {
+            { "Flow 1", 100 },
+            { "Flow 2", 200 },
+            { "Flow 3", 150 },
+            { "Flow 4", 180 },
+        };
+
+        return View("FlowChart", flowParticipants);
+    }
 }

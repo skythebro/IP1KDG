@@ -354,7 +354,11 @@ public class UserFlowController : Controller
         participation.StopParticipation();
         _flowManager.ChangeParticipation(participation);
         _uow.Commit();
-        return View();
+
+        List<string> url = new List<string>();
+        url.Add(GenerateQrCode(Url.Action("CollectEmail", "UserFlow", null, Request.Scheme, Request.Host.Value)));
+
+        return View(url);
     }
 
     [HttpPost]
@@ -520,7 +524,20 @@ public class UserFlowController : Controller
 
         return View(url);
     }
-
+    [HttpGet]
+    public IActionResult CollectEmail()
+    {
+        return View();
+    }
+    [HttpPost]
+    public IActionResult CollectEmail(ParticipantEmailViewModel model)
+    {
+        _uow.BeginTransaction();
+        _flowManager.AddParticipantEmail(model.ParticipantId, model.Email);
+        _uow.Commit();
+        return RedirectToAction("GuideSelect");
+    }
+    
     public IActionResult Error()
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });

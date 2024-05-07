@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using Phygital.Domain.Themes;
 using Microsoft.AspNetCore.Mvc;
 using Phygital.BL;
@@ -9,18 +10,21 @@ public class ThemeController : Controller
 {
     private readonly UnitOfWork _uow;
     private readonly IThemeManager _themeManager;
+    private readonly IUsersManager _userManager;
+    private readonly IPlatformsManager _platformsManager;
 
-    public ThemeController(UnitOfWork uow, IThemeManager themeManager)
+    public ThemeController(UnitOfWork uow, IThemeManager themeManager, IUsersManager userManager, IPlatformsManager platformsManager)
     {
         _uow = uow;
         _themeManager = themeManager;
+        _userManager = userManager;
+        _platformsManager = platformsManager;
     }
     
-    
-    
-    public IActionResult Index()
+    public async Task<IActionResult> Index()
     {
-        var themes = _themeManager.GetAllThemes();
+        var subPlatFormId = await _userManager.GetSubplatformByUser(User);
+        var themes = _themeManager.GetAllThemes(subPlatFormId);
         return View(themes);
     }
 
@@ -32,9 +36,12 @@ public class ThemeController : Controller
     [HttpPost]
     public async Task<IActionResult> Add(ThemeViewModel model)
     {
-        Theme theme = new Theme(model.Name, model.Description, false);
+        var subPlatFormId = await _userManager.GetSubplatformByUser(User);
+        var subPlatform = _platformsManager.GetSubPlatform(subPlatFormId);
+        
+        Theme theme = new Theme(model.Name, model.Description, false, subPlatform);
     
-        var existingTheme = await _themeManager.GetThemeByName(theme.Name);
+        var existingTheme = await _themeManager.GetThemeByName(theme.Name, subPlatFormId);
         if (existingTheme != null)
         {
             ModelState.AddModelError("", "A theme with the same name already exists.");
@@ -71,9 +78,10 @@ public class ThemeController : Controller
     }
 
         [HttpPost]
-        public IActionResult Update(EditThemeViewModel model)
+        public async Task<IActionResult> Update(EditThemeViewModel model)
         {
-            var existingTheme = _themeManager.GetThemeByName(model.Name);
+            var subPlatFormId = await _userManager.GetSubplatformByUser(User);
+            var existingTheme = _themeManager.GetThemeByName(model.Name, subPlatFormId);
             if (existingTheme != null && existingTheme.Id != model.Id)
             {
                 ModelState.AddModelError("", "A theme with the same name already exists.");

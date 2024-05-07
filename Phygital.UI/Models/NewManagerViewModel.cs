@@ -13,4 +13,7 @@ public class NewManagerViewModel
     [Required]
     public string Role { get; set; }
     public string ErrorMessage { get; set; }
+    [Required(ErrorMessage = "Selecteer een sub platform.")]
+    public int SubPlatformId { get; set; }
+
 }

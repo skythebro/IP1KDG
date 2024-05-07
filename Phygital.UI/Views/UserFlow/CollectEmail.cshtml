@@ -1,0 +1,13 @@
+@{
+    ViewBag.Title = "Collect Email";
+}
+
+<h2>Enter your email</h2>
+
+<form asp-action="CollectEmail" asp-controller="UserFlow" method="post">
+    <div class="form-group">
+        <label for="email">Email address:</label>
+        <input type="email" class="form-control" id="email" name="email" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>

@@ -11,6 +11,7 @@ import './GuideJS.js'
 import './UserFlow.js'
 import './CameraAi.ts'
 import './ThemeState.ts'
+import './ChangeErrorPwd.ts'
 
 import './TensorflowTest.js'
 

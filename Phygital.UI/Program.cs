@@ -23,8 +23,12 @@ builder.Services.AddScoped<IFlowManager, FlowManager>();
 builder.Services.AddScoped<IFlowNodeRepository, FlowRepository>();
 builder.Services.AddScoped<IThemeManager, ThemeManager>();
 builder.Services.AddScoped<IThemeRepository, ThemeRepository>();
+builder.Services.AddScoped<IPlatformsManager, PlatformsManager>();
+builder.Services.AddScoped<IPlatformRepository, PlatformRepository>();
 builder.Services.AddScoped<ThemeValidator>();
 builder.Services.AddScoped<SubThemeValidator>();
+builder.Services.AddScoped<SubPlatformValidator>();
+
 /*builder.Services.AddDbContext<FlowDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));*/
 /*builder.Services.AddScoped<IFlowNodeRepository, FlowRepository>();
@@ -61,18 +65,22 @@ using (var scope = app.Services.CreateScope())
     var DefaultuserManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
     var flowManager = scope.ServiceProvider.GetRequiredService<IFlowManager>();
     var thememanager = scope.ServiceProvider.GetRequiredService<IThemeManager>();
+    var platformManager = scope.ServiceProvider.GetRequiredService<IPlatformsManager>();
     var uow = scope.ServiceProvider.GetRequiredService<UnitOfWork>();
 
-    await userManager.RegisterUser("Guide123", "Guide@123", "Guide123@example.com", "Guide", true);
+    var subPlatform = platformManager.GetSubPlatform(1);
     
+    await userManager.RegisterUser("Guide123", "Guide@123", "Guide123@example.com", "Guide",subPlatform, true);
     
-    await userManager.RegisterUser("HeadMan", "Admin123*", "Head.manager@example.com", "PlatformManager", true);
+    await userManager.RegisterUser("HeadMan", "Admin123*", "Head.manager@example.com", "PlatformManager", subPlatform,true);
     
-    await userManager.RegisterUser("Manager", "Mana123*", "manager@example.com", "Manager", true);
-    Guide user = (Guide)await DefaultuserManager.FindByNameAsync("Guide123");
+    await userManager.RegisterUser("Manager", "Mana123*", "manager@example.com", "Manager", subPlatform,true);
+    Guide guide = (Guide)await DefaultuserManager.FindByNameAsync("Guide123");
+    
     uow.BeginTransaction();
-    user.SetSubTheme(thememanager.GetSubTheme(1));
-    flowManager.ChangeGuide(user);
+    guide.SetSubTheme(thememanager.GetSubTheme(1));
+    guide.SetSubPlatform(platformManager.GetSubPlatform(1));
+    flowManager.ChangeGuide(guide);
     uow.Commit();
 }
 

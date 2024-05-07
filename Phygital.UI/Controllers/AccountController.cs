@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Phygital.BL;
 using Phygital.UI.Models;
 
@@ -13,18 +14,22 @@ public class AccountController : Controller
     private readonly UnitOfWork _uow;
     private readonly IEmailSender _emailSender;
     private readonly UserManager<IdentityUser> _userManager;
+    private readonly IPlatformsManager _platformsManager;
     
     public AccountController(IUsersManager customUsersManager, UnitOfWork uow, IEmailSender emailSender,
-        UserManager<IdentityUser> userManager)
+        UserManager<IdentityUser> userManager, IPlatformsManager platformsManager)
     {
         _customUsersManager = customUsersManager;
         _uow = uow;
         _emailSender = emailSender;
         _userManager = userManager;
+        _platformsManager = platformsManager;
     }
 
     public IActionResult Register()
     {
+        var subPlatforms = _platformsManager.GetAllSubPlatforms();
+        ViewBag.SubPlatforms = new SelectList(subPlatforms, "Id", "Name");
         return View();
     }
 
@@ -51,9 +56,11 @@ public class AccountController : Controller
             return View("Register", new RegisterViewModel());
         }
         
+        var platform = _platformsManager.GetSubPlatform(model.SubPlatformId);
+        
         _uow.BeginTransaction();
         await _customUsersManager.RegisterUser(model.UserName, model.Password,
-            model.Email, "User");
+            model.Email, "User", platform);
         _uow.Commit();
 
         var account = await _userManager.FindByEmailAsync(model.Email);
@@ -225,6 +232,9 @@ public class AccountController : Controller
 
     public IActionResult PlatformManagerAdd()
     {
+        var subPlatforms = _platformsManager.GetAllSubPlatforms();
+        ViewBag.SubPlatforms = new SelectList(subPlatforms, "Id", "Name");
+
         return View();
     }
     
@@ -247,7 +257,7 @@ public class AccountController : Controller
         }
         
         
-        var link = Url.Action("ManagerAdd", "Account", new { email = model.Mail, name = model.Name, role = model.Role}, Request.Scheme);
+        var link = Url.Action("ManagerAdd", "Account", new { email = model.Mail, name = model.Name, role = model.Role, subplatformid = model.SubPlatformId}, Request.Scheme);
 
         await _emailSender.SendEmailAsync(model.Mail!, "Maak je account aan",
             $"Beste {model.Name} <br> Je account is aangemaakt maar er moetten nog een paar stappen gebeuren <br> Klik op de <a href='{link}'>link</a> om je account in orde te brengen");
@@ -261,9 +271,9 @@ public class AccountController : Controller
     }
     
     //manager
-    public IActionResult ManagerAdd(string name, string email, string role)
+    public IActionResult ManagerAdd(string name, string email, string role, int subplatformId)
     {
-        var model = new ManagerViewModel() { Name = name, Mail = email, Role = role};
+        var model = new ManagerViewModel() { Name = name, Mail = email, Role = role, SubPlatformId = subplatformId};
         return View(model);
     }
 
@@ -278,9 +288,11 @@ public class AccountController : Controller
             return View("ManagerAdd", model);
         }
         
+        var platform = _platformsManager.GetSubPlatform(model.SubPlatformId);
+        
         _uow.BeginTransaction();
         await _customUsersManager.RegisterUser(model.Name, model.Password,
-            model.Mail, model.Role);
+            model.Mail, model.Role, platform);
         _uow.Commit();
 
         var account = await _userManager.FindByEmailAsync(model.Mail);
@@ -292,7 +304,7 @@ public class AccountController : Controller
         await _emailSender.SendEmailAsync(model.Mail, "Verify email",
             $"Please verify your email <a href='{verificationLink}'>link</a>");
 
-        return RedirectToAction("Index", "UserFlow");
+        return RedirectToAction("Index", "Home");
     }
     
     //guides

@@ -5,7 +5,7 @@
 }
 
 <div class="centered-content border-black border-2 p-3 border border rounded my-2">
-    <form asp-controller="Account" asp-action="Register" method="post">
+    <form asp-controller="Account" asp-action="Register" method="post" id="registrationForm">
         <h1 class="fw-bolder" style="font-size: 150%">Nieuwe gebruiker</h1>
         <div class="form-group">
             <label for="username" asp-for="UserName">Gebruikersnaam</label>
@@ -14,13 +14,14 @@
         </div>
         <div class="form-group">
             <label for="email" asp-for="Email">E-mail</label>
-            <input type="email" class="form-control" id="email"asp-for="Email">
+            <input type="email" class="form-control" id="email" asp-for="Email">
             <span asp-validation-for="Email" class="text-danger d-block"></span>
             <small id="emailHelp" class="form-text text-muted">Uw email wordt verwerkt volgens onze <a asp-controller="Home" asp-action="Privacy">privacy policy</a></small>
         </div>
         <div class="form-group">
             <label for="password" asp-for="Password">Wachtwoord</label>
             <input type="password" class="form-control" id="password" asp-for="Password">
+            <small id="passwordHelp" class="form-text text-muted">Het wachtwoord moet minimaal 6 tekens lang zijn en ten minste 1 hoofdletter, 1 kleine letter, 1 cijfer en 1 speciaal teken bevatten.</small>
             <span asp-validation-for="Password" class="text-danger"></span>
         </div>
         <div class="form-group">
@@ -28,9 +29,16 @@
             <input type="password" class="form-control" id="ConfirmPassword" asp-for="ConfirmPassword">
             <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
         </div>
+        <div>
+            <label for="SubPlatformId">Subplatform:</label>
+            <select id="SubPlatformId" asp-for="SubPlatformId" asp-items="ViewBag.SubPlatforms" class="form-control">
+                <option value="">Kies jouw platform:</option>
+            </select>
+            <span asp-validation-for="SubPlatformId" class="text-danger"></span>
+        </div>
         @if (TempData["ErrorMessage"] != null)
         {
-            <div class="text-danger">@TempData["ErrorMessage"]</div>
+            <div class="text-danger" id="errorMessage">@TempData["ErrorMessage"]</div>
         }
         <button type="submit" class="btn btn-primary my-3">Maak uw account aan!</button>
     </form>

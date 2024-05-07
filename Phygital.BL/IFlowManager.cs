@@ -100,4 +100,6 @@ public interface IFlowManager
     public IEnumerable<Guide> GetAllGuides(string id);
 
     public void ChangeGuide(Guide guide);
+    public void ChangeManager(Manager manager);
+    public void AddParticipantEmail(int participantId, string email);
 }

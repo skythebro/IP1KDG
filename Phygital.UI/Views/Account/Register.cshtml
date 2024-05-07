@@ -29,6 +29,13 @@
             <input type="password" class="form-control" id="ConfirmPassword" asp-for="ConfirmPassword">
             <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
         </div>
+        <div>
+            <label for="SubPlatformId">Subplatform:</label>
+            <select id="SubPlatformId" asp-for="SubPlatformId" asp-items="ViewBag.SubPlatforms" class="form-control">
+                <option value="">Kies jouw platform:</option>
+            </select>
+            <span asp-validation-for="SubPlatformId" class="text-danger"></span>
+        </div>
         @if (TempData["ErrorMessage"] != null)
         {
             <div class="text-danger" id="errorMessage">@TempData["ErrorMessage"]</div>

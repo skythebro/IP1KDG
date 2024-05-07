@@ -18,10 +18,6 @@ section {
   transition: opacity 500ms ease-in-out;
 }
 
-header, footer {
-  clear: both;
-}
-
 .removed {
   display: none;
 }
@@ -85,9 +81,6 @@ header, footer {
 .split:nth-child(4) {
   right: 0;
   bottom: 0;
-}
-header, footer {
-  display: none;
 }
 #container {
   position: relative;

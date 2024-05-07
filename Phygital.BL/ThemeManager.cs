@@ -27,28 +27,23 @@ public class ThemeManager: IThemeManager
         return _repo.ReadTheme(id);
     }
     
-    public IEnumerable<Theme> GetAllThemes()
+    public IEnumerable<Theme> GetAllThemes(int subPlatformId)
     {
-        return _repo.ReadAllThemes();
+        return _repo.ReadAllThemes(subPlatformId);
     }
     
-    public async Task<Theme> GetThemeByName(string name)
+    public async Task<Theme> GetThemeByName(string name, int subPlatformId)
     {
-        return await _repo.ReadThemeByName(name);
+        return await _repo.ReadThemeByName(name, subPlatformId);
     }
     
     public async Task AddTheme(Theme theme)
     {
             var validation = await _themeValidator.ValidateAsync(theme);
-            // If validation fails
             if (!validation.IsValid)
             {
-                // Handle validation errors as needed
-                // For example, you could throw an exception, log errors, or return validation results
                 throw new ValidationException(validation.Errors);
             }
-
-            // If validation succeeds, proceed with adding the theme to the repository
             await _repo.CreateTheme(theme);
     }
     
@@ -59,18 +54,14 @@ public class ThemeManager: IThemeManager
     
     public void DeleteTheme(int id)
     {
-        // Fetch the theme with the given ID from your database
         Theme theme = GetTheme(id);
 
         if (theme != null)
         {
-            // Delete all SubThemes linked to the Theme
             foreach (var subTheme in theme.SubThemes.ToList())
             {
                 DeleteSubTheme(subTheme);
             }
-
-            // Delete the Theme
             _repo.RemoveTheme(theme);
         }
     }
@@ -84,9 +75,9 @@ public class ThemeManager: IThemeManager
         return _repo.ReadSubTheme(id);
     }
 
-    public Task<IEnumerable<SubTheme>> GetAllSubThemes()
+    public Task<IEnumerable<SubTheme>> GetAllSubThemes(int userPlatformId)
     {
-        return _repo.ReadAllSubThemes();
+        return _repo.ReadAllSubThemes(userPlatformId);
 
     }
 
@@ -111,7 +102,7 @@ public class ThemeManager: IThemeManager
     
     #endregion
 
-    #region 
+    #region reaction
 
     public async Task AddReaction(ReactionPost reaction)
     {

@@ -9,16 +9,19 @@ namespace Phygital.UI.Controllers
     {
         private readonly UnitOfWork _uow;
         private readonly IThemeManager _themeManager;
+        private readonly IUsersManager _usersManager;
     
-        public SubthemeController(UnitOfWork uow, IThemeManager themeManager)
+        public SubthemeController(UnitOfWork uow, IThemeManager themeManager, IUsersManager usersManager)
         {
             _uow = uow;
             _themeManager = themeManager;
+            _usersManager = usersManager;
         }
 
         public async Task<IActionResult> Index()
         {
-            var subThemes = await _themeManager.GetAllSubThemes();
+            var platformId = await _usersManager.GetSubplatformByUser(User);
+            var subThemes = await _themeManager.GetAllSubThemes(platformId);
             return View(subThemes);
         }
         public IActionResult CreateSubtheme()

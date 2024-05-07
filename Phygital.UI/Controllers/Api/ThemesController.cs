@@ -9,16 +9,19 @@ namespace Phygital.UI.Controllers.Api;
 public class ThemesController : ControllerBase
 {
     private readonly IThemeManager _themeManager;
+    private readonly IUsersManager _userManager;
     
-    public ThemesController(IThemeManager themeManager)
+    public ThemesController(IThemeManager themeManager, IUsersManager userManager)
     {
         _themeManager = themeManager;
+        _userManager = userManager;
     }
     
     [HttpGet]
-    public ActionResult<IEnumerable<ThemeDto>> GetAllThemes()
+    public async Task<ActionResult<IEnumerable<ThemeDto>>> GetAllThemes()
     {
-        var themes = _themeManager.GetAllThemes();
+        var subPlatFormId = await _userManager.GetSubplatformByUser(User);
+        var themes = _themeManager.GetAllThemes(subPlatFormId);
         if (themes == null)
         {
             return NotFound();

@@ -7,12 +7,16 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using Phygital.Domain.Platforms;
 using Phygital.Domain.Posts;
 
 namespace Phygital.DAL.EF;
 
 public class FlowDbContext : IdentityDbContext<IdentityUser>
 {
+    public DbSet<Platform> PlatformDb { get; set; }
+    public DbSet<SubPlatform> SubPlatformDb { get; set; }
+    public DbSet<PlatformStyle> PlatformStyleDb { get; set; }
     public DbSet<Theme> ThemeDb { get; set; }
     public DbSet<SubTheme> SubThemeDb { get; set; }
     public DbSet<ReactionPost> ReactionPostsDb { get; set; }
@@ -70,6 +74,22 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         builder.Entity<PlatformManager>().HasIndex(pm => (pm).Id).IsUnique();
         builder.Entity<User>().ToTable("User");
         builder.Entity<User>().HasIndex(u => u.Id).IsUnique();
+
+        #endregion
+
+        #region Platform
+
+        builder.Entity<Platform>().ToTable("tblPlatforms");
+        builder.Entity<Platform>().Property(p => p.Name).HasMaxLength(50);
+        builder.Entity<Platform>().Property(p => p.Description).HasMaxLength(100);
+
+        #endregion
+
+        #region SubPlatform
+
+        builder.Entity<SubPlatform>().ToTable("tblSubPlatforms");
+        builder.Entity<SubPlatform>().Property(sp => sp.Name).HasMaxLength(50);
+        builder.Entity<SubPlatform>().Property(sp => sp.Description).HasMaxLength(100);
 
         #endregion
 

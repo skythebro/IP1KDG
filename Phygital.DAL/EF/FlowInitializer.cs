@@ -2,6 +2,7 @@ using Phygital.Domain.Flows;
 using Phygital.Domain.Flows.FlowComponents;
 using Phygital.Domain.Themes;
 using Microsoft.EntityFrameworkCore;
+using Phygital.Domain.Platforms;
 
 namespace Phygital.DAL.EF;
 
@@ -139,6 +140,7 @@ public static class FlowInitializer
         // Save changes again to persist the updated NextNode connections
         context.SaveChanges();
         context.ChangeTracker.Clear();
+        
     }
 
     private static void SetNextNodes(FlowDbContext context)
@@ -175,10 +177,16 @@ public static class FlowInitializer
         info1.NextNode = question1;
         info2.NextNode = question1;
 
-        Theme theme = new Theme("Verkiezingen", "Deze theme bevat alles te maken met verkiezingen", true);
+        SubPlatform subPlatform = new SubPlatform("Antwerpen", "Deze subplatform bevat alles te maken met Antwerpen");
+        context.SubPlatformDb.Add(subPlatform);
+        context.SaveChanges();
+        
+        Theme theme = new Theme("Verkiezingen", "Dit thema bevat alles te maken met verkiezingen", true, subPlatform);
         
         SubTheme subTheme =
             new SubTheme("Verkiezingen", "deze subtheme bevat alles te maken met verkiezingen", "Content", theme);
+        
+        
         
         Flow flow = flows[0];
         

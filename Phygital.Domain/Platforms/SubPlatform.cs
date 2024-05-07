@@ -1,7 +1,19 @@
-﻿namespace Phygital.Domain.Platforms;
+﻿using Phygital.Domain.Users;
+
+namespace Phygital.Domain.Platforms;
 
 public class SubPlatform
 {
-    private string _name;
-    private string _description;
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public string Description { get; set; }
+    
+    public ICollection<User> Users { get; set; }
+    
+    public SubPlatform(string name, string description)
+    {
+        Name = name;
+        Description = description;
+        Users = new List<User>();
+    }
 }

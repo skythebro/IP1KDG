@@ -94,6 +94,12 @@ public interface IFlowManager
     void ChangeParticipationQuestionAnswerOption(ParticipationQuestionAnswerOption participationQuestionAnswerOption);
 
     #endregion
+    
+    #region JsonFlow
+
+    string GetFlowAsJson(int id);
+    void SaveFlow(int id, string json);
+    #endregion
 
     public Guide GetGuide(string id);
 

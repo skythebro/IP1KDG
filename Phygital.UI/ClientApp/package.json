@@ -29,7 +29,8 @@
         "@tensorflow-models/face-detection": "^1.0.2",
         "@tensorflow/tfjs": "^2.8.6",
         "bootstrap": "^5.3.3",
-        "bootstrap-icons": "^1.11.3"
+        "bootstrap-icons": "^1.11.3",
+        "gojs": "^3.0.0"
     },
     "scripts": {
         "build": "webpack",

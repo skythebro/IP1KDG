@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Phygital.BL;
+using Phygital.DAL;
 using Phygital.Domain.Posts;
 
 namespace Phygital.UI.Controllers;
@@ -57,15 +58,45 @@ public class UserController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> AddReaction(int id, bool isIdea, string reaction)
+    public async Task<IActionResult> AddReaction(int id, bool isIdea, string reaction, IFormFile image)
     {
+        string imageUrl = null;
+
+        if (image != null)
+        {
+            // Validate file size (5MB for example)
+            if (image.Length > 5 * 1024 * 1024)
+            {
+                ModelState.AddModelError("image", "The file size can't exceed 5MB.");
+                return RedirectToAction("SubTheme", new { id }); // Redirect back to the SubTheme page
+            }
+
+            // Validate file type
+            var supportedTypes = new[] { "jpg", "jpeg", "png", "gif" };
+            var fileExt = Path.GetExtension(image.FileName).Substring(1);
+            if (!supportedTypes.Contains(fileExt))
+            {
+                ModelState.AddModelError("image", "Invalid file type. Only the following types are allowed: " + string.Join(", ", supportedTypes));
+                return RedirectToAction("SubTheme", new { id }); // Redirect back to the SubTheme page
+            }
+
+            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images", image.FileName);
+            using (var stream = new FileStream(filePath, FileMode.Create))
+            {
+                await image.CopyToAsync(stream);
+            }
+
+            imageUrl = "/images/" + image.FileName;
+        }
+
         ReactionPost reactionPost = new ReactionPost
         {
             SubThemeId = id,
             Content = reaction,
             Date = DateTime.Now,
             IsIdea = isIdea,
-            UserName = User.Identity.IsAuthenticated ? User.Identity.Name : "Anonymous"
+            UserName = User.Identity.IsAuthenticated ? User.Identity.Name : "Anonymous",
+            ImageUrl = imageUrl
         };
 
         _uow.BeginTransaction();

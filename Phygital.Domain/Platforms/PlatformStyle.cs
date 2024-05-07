@@ -1,12 +1,24 @@
-﻿namespace Phygital.Domain.Platforms;
+﻿using Phygital.Domain.Util;
+
+namespace Phygital.Domain.Platforms;
 
 public class PlatformStyle
 {
     public int Id { get; set; }
-    private Media _logo; //TODO: Force MediaType Image
-    private string _backgroundColor;
-    private string _font;
+    public string BackgroundColor { get; set; }
+    public string Font  { get; set; }
     
     public int SubPlatformId { get; set; }
     public SubPlatform SubPlatform { get; set; }
+    
+    public int MediaId { get; set; }
+    public Media Logo { get; set; } //TODO: Force MediaType Image
+    
+    public PlatformStyle(int subPlatformId, string backgroundColor, string font, int mediaId)
+    {
+        SubPlatformId = subPlatformId;
+        BackgroundColor = backgroundColor;
+        Font = font;
+        MediaId = mediaId;
+    }
 }

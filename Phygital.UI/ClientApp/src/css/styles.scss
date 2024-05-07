@@ -1,0 +1,11 @@
+﻿@import "variables";
+
+body {
+  background-color: var(--background-color);
+  font-family: var(--font-family);
+}
+
+.navbar, .footer {
+  background-color: $background-color; // Or any color you want
+  font-family: $font-family; // Or any font you want
+}

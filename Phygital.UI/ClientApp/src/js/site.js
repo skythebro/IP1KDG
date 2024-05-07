@@ -11,6 +11,8 @@ import './GuideJS.js'
 import './CameraAi.ts'
 import './ThemeState.ts'
 import './ChangeErrorPwd.ts'
+import './CustomStyle.ts'
+import './FluidImage.ts'
 
 import './TensorflowTest.js'
 
@@ -27,3 +29,4 @@ import '../css/Subtheme.scss';
 import '../css/GuidePages.scss';
 import '../css/Theme.scss';
 import '../css/Camera.scss';
+import '../css/styles.scss';

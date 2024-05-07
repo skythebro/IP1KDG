@@ -32,4 +32,6 @@ public interface IThemeManager
     public Task AddReaction(ReactionPost reaction);
 
     #endregion
+
+    Task<string> UploadImageToS3Async(IFormFile image);
 }

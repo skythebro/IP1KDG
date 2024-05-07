@@ -26,4 +26,4 @@ import '../css/UserFlow.scss';
 import '../css/Subtheme.scss';
 import '../css/GuidePages.scss';
 import '../css/Theme.scss';
-import '../css/Camera.scss';
+//import '../css/Camera.scss';

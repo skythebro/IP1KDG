@@ -26,7 +26,7 @@ public interface IThemeRepository
 
     #endregion
 
-    #region 
+    #region Reaction
 
     public Task CreateReaction(ReactionPost reaction);
 

@@ -11,7 +11,8 @@ public class UserController : Controller
     private readonly IPlatformsManager _platformsManager;
     private readonly UnitOfWork _uow;
 
-    public UserController(IThemeManager themeManager, UnitOfWork uow, IUsersManager usersManager, IPlatformsManager platformsManager)
+    public UserController(IThemeManager themeManager, UnitOfWork uow, IUsersManager usersManager,
+        IPlatformsManager platformsManager)
     {
         _themeManager = themeManager;
         _uow = uow;
@@ -21,17 +22,26 @@ public class UserController : Controller
 
 
     [HttpGet]
-    public async Task<IActionResult> AllSubThemes(int id)
+    public async Task<IActionResult> AllSubThemes(int id, int subthemeId = 0)
     {
         int platformId;
 
-        if (id == 0)
+        switch (id)
         {
-            platformId = await _usersManager.GetSubplatformByUser(User);
-        }
-        else
-        {
-            platformId = id;
+            case -1 when subthemeId != 0:
+            {
+                var subtheme = _themeManager.GetSubTheme(subthemeId);
+                var theme = _themeManager.GetTheme(subtheme.ThemeId);
+                var subplatform = _platformsManager.GetSubPlatform(theme.SubPlatformId);
+                platformId = subplatform.Id;
+                break;
+            }
+            case 0:
+                platformId = await _usersManager.GetSubplatformByUser(User);
+                break;
+            default:
+                platformId = id;
+                break;
         }
 
         var subthemes = await _themeManager.GetAllSubThemes(platformId);
@@ -61,10 +71,10 @@ public class UserController : Controller
         _uow.BeginTransaction();
         await _themeManager.AddReaction(reactionPost);
         _uow.Commit();
-        
+
         return RedirectToAction("SubTheme", new { id });
     }
-    
+
     public IActionResult AllSubPlatforms()
     {
         var subPlatforms = _platformsManager.GetAllSubPlatforms();

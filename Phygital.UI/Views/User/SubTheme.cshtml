@@ -29,11 +29,13 @@
             {
                 @foreach (var reaction in Model.Reactions)
                 {
-                    <div class="border border-secondary rounded mb-3">
-                        <div class="p-3">
-                            <p>@reaction.Content</p>
-                            <small class="text-muted">Posted by @reaction.UserName on @reaction.Date.ToString("yyyy-MM-dd HH:mm")</small>
-                        </div>
+                    <div class="reaction-container">
+                        <p class="reaction-content">@reaction.Content</p>
+                        @if (!string.IsNullOrEmpty(reaction.ImageUrl))
+                        {
+                            <img src="@reaction.ImageUrl" alt="Reaction image" class="img-fluid reaction-image" />
+                        }
+                        <small class="text-muted">Posted by @reaction.UserName on @reaction.Date.ToString("yyyy-MM-dd HH:mm")</small>
                     </div>
                 }
 
@@ -45,15 +47,19 @@
             }
 
             <h3>Laat een idee achter</h3>
-            <form asp-action="AddReaction" asp-controller="User" method="post">
-                <input type="hidden" name="id" value="@Model.Id"/>
-                <input type="hidden" name="IsIdea" value="true"/>
-                <div class="form-group">
-                    <label for="reaction">Jouw idee:</label>
-                    <textarea class="form-control" id="reaction" name="reaction" rows="3" required></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary mt-3">Post idee</button>
-            </form>
+           <form asp-action="AddReaction" asp-controller="User" method="post" enctype="multipart/form-data">
+               <input type="hidden" name="id" value="@Model.Id"/>
+               <input type="hidden" name="IsIdea" value="true"/>
+               <div class="form-group">
+                   <label for="reaction">Jouw idee:</label>
+                   <textarea class="form-control" id="reaction" name="reaction" rows="3" required></textarea>
+               </div>
+               <div class="form-group">
+                       <label for="image">Voeg een afbeelding toe:</label>
+                       <input type="file" class="form-control-file" id="image" name="image" onchange="validateFile(this);">
+                   </div>
+               <button type="submit" class="btn btn-primary mt-3">Post idee</button>
+           </form>
         </div>
     </div>
 </div>

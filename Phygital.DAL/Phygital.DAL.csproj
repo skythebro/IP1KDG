@@ -24,6 +24,8 @@
     </ItemGroup>
 
     <ItemGroup>
+      <PackageReference Include="Amazon.S3" Version="0.31.2" />
+      <PackageReference Include="AWSSDK.S3" Version="3.7.307.29" />
       <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="8.0.3" />
       <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.3" />
       <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.3">

@@ -79,7 +79,7 @@ using (var scope = app.Services.CreateScope())
     
     uow.BeginTransaction();
     guide.SetSubTheme(thememanager.GetSubTheme(1));
-    guide.SetSubPlatform(platformManager.GetSubPlatform(1));
+    guide.SetSubPlatform(subPlatform);
     flowManager.ChangeGuide(guide);
     uow.Commit();
 }

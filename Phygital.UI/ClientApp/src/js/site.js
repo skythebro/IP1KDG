@@ -3,12 +3,12 @@ import "bootstrap/dist/css/bootstrap.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import '@popperjs/core';
 import * as bootstrap from 'bootstrap'
-import './HubConnectionFlows.js'
+import './HubConnectionFlows.ts'
 import './flow.ts'
 import './MultipleAnswerSelection.ts'
 import './Subtheme.ts'
 import './Guide.ts'
-import './UserFlow.js'
+import './UserFlow.ts'
 import './CameraAi.ts'
 import './ThemeState.ts'
 import './ChangeErrorPwd.ts'

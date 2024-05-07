@@ -1,28 +1,30 @@
 @model Phygital.UI.Models.Interfaces.ViewModels.QuestionViewModel  
 
-@using (Html.BeginForm("FlowNodeView", "UserFlow", FormMethod.Get))
+@if (ViewBag.kioskMode)
 {
-    <body>
-    <div class="centered-content">
-        <h1 class="question-text fw-bold">@Model.Question.GetQuestionText()</h1>
-        <div class="btn-group-md mb-2 row" data-toggle="buttons">
-            @foreach (var choice in Model.Question.GetAnswerNodes())
-            {
-                @*<label class="btn btn-secondary fw-semibold row m-1" type="submit">
+    @using (Html.BeginForm("FlowNodeView", "UserFlow", FormMethod.Get))
+    {
+        <body>
+        <div class="centered-content">
+            <h1 class="question-text fw-bold">@Model.Question.GetQuestionText()</h1>
+            <div class="btn-group-md mb-2 row" data-toggle="buttons">
+                @foreach (var choice in Model.Question.GetAnswerNodes())
+                {
+                    @*<label class="btn btn-secondary fw-semibold row m-1" type="submit">
                 @choice.GetText()
                 @*<input class="" type="button" style="font-size: 150%"> @choice.GetText()
             </label>*@
-                <div class="col-6 d-flex align-items-center justify-content-center">
-                    <label class="btn answerOption-button fw-semibold m-1" style="font-size: 110%">
-                        <input type="hidden" name="participationId" value="@Model.Participation.Id"/>
-                        <input type="hidden" name="answerOptionId" value="@choice.Id"/>
-                        <input type="hidden" name="nodeId" value="@Model.Question.Id"/>
-                        <button style="font-size: 150%; width: 300px" type="submit" class="answerOption-button fw-semibold" name="button" value="@choice.Id">@choice.Text</button>
-                    </label>
-                </div>
-            }
-        </div>
-        @* NON KIOSK MODE ANSWER NODES
+                    <div class="answerOption-div col-6 d-flex align-items-center justify-content-center">
+                        <label class="btn answerOption-button fw-semibold m-1" style="font-size: 110%">
+                            <input type="hidden" name="participationId" value="@Model.Participation.Id"/>
+                            <input type="hidden" name="answerOptionId" value="@choice.Id"/>
+                            <input type="hidden" name="nodeId" value="@Model.Question.Id"/>
+                            <button style="font-size: 150%; width: 300px" type="submit" class="answerOption-button answer-button fw-semibold" name="button" value="@choice.Id">@choice.Text</button>
+                        </label>
+                    </div>
+                }
+            </div>
+            @* NON KIOSK MODE ANSWER NODES
             <div class="row">
                 <!-- Hidden field for Question -->
                 <input type="hidden" name="QuestionText" value="@Model.GetQuestionText()" />
@@ -37,6 +39,30 @@
                 }
             </div>
         *@
+        </div>
+        </body>
+    }
+}
+else
+{
+    @using (Html.BeginForm("FlowNodeView", "UserFlow", FormMethod.Get))
+{
+    <body>
+    <div class="centered-content">
+        <h1 class="question-text fw-bold">@Model.Question.GetQuestionText()</h1>
+        <div class="btn-group-md mb-2 row" data-toggle="buttons">
+            @foreach (var choice in Model.Question.GetAnswerNodes())
+            {
+                <div class="answerOption-div col-6 d-flex align-items-center justify-content-center">
+                    <label class="btn answerOption-button fw-semibold m-1" style="font-size: 110%">
+                        <input type="hidden" name="participationId" value="@Model.Participation.Id"/>
+                        <input type="hidden" name="answerOptionId" value="@choice.Id"/>
+                        <input type="hidden" name="nodeId" value="@Model.Question.Id"/>
+                    </label>
+                </div>
+            }
+        </div>
     </div>
     </body>
+}
 }

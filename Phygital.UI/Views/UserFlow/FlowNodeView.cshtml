@@ -1,30 +1,76 @@
 @model Phygital.UI.Models.Interfaces.IFlowViewModel
-
+@using Phygital.UI.Models.Interfaces.ViewModels
+@using Phygital.Domain.Flows.FlowComponents
 @switch (Model)
 {
-    case Phygital.UI.Models.Interfaces.ViewModels.InformationViewModel informationViewModel:
+    case InformationViewModel informationViewModel:
         @await Html.PartialAsync("Flownodes/_InformationViewPartial", informationViewModel)
         break;
-    case Phygital.UI.Models.Interfaces.ViewModels.QuestionViewModel questionViewModel:
-        switch (questionViewModel.Question.GetQuestionType())
+    case QuestionViewModel questionViewModel:
+        if (!ViewBag.kioskMode)
         {
-            case Phygital.Domain.Flows.FlowComponents.QuestionType.SingleChoice:
-                @await Html.PartialAsync("Flownodes/_SingleChoiceQuestionViewPartial", questionViewModel)
-                break;
-            case Phygital.Domain.Flows.FlowComponents.QuestionType.MultipleChoice:
-                @await Html.PartialAsync("Flownodes/_MultiChoiceQuestionViewPartial", questionViewModel)
-                break;
-            case Phygital.Domain.Flows.FlowComponents.QuestionType.Range:
-                @await Html.PartialAsync("Flownodes/_RangeQuestionViewPartial", questionViewModel)
-                break;
-            case Phygital.Domain.Flows.FlowComponents.QuestionType.Open:
+            <div class="camera-flow">
+                <section id="demos" class="invisible">
+                    <div id="timer">15</div>
+                    <div id="liveView" class="videoView">
+                        <button id="webcamButton">Enable Webcam</button>
+                        <div id="container">
+                            <video id="webcam" autoplay></video>
+                            <div class="split"></div>
+                            <div class="split"></div>
+                            <div class="split"></div>
+                            <div class="split"></div>
+                        </div>
+                    </div>
+                </section>
+                <div id="screenshotContainer">
+                    <p>time stop :)</p>
+                    <img id="screenshot"/>
+                </div>
 
-                @await Html.PartialAsync("Flownodes/_OpenQuestionViewPartial", questionViewModel)
-                break;
-            default:
-                <p>Unsupported question type.</p>
-                break;
+
+                @switch (questionViewModel.Question.GetQuestionType())
+                {
+                    case QuestionType.SingleChoice:
+                        @await Html.PartialAsync("Flownodes/_SingleChoiceQuestionViewPartial", questionViewModel)
+                        break;
+                    case QuestionType.MultipleChoice:
+                        @await Html.PartialAsync("Flownodes/_MultiChoiceQuestionViewPartial", questionViewModel)
+                        break;
+                    case QuestionType.Range:
+                        @await Html.PartialAsync("Flownodes/_RangeQuestionViewPartial", questionViewModel)
+                        break;
+                    case QuestionType.Open:
+                        @await Html.PartialAsync("Flownodes/_OpenQuestionViewPartial", questionViewModel)
+                        break;
+                    default:
+                        <p>Unsupported question type.</p>
+                        break;
+                }
+            </div>
         }
+        else
+        {
+            @switch (questionViewModel.Question.GetQuestionType())
+            {
+                case QuestionType.SingleChoice:
+                    @await Html.PartialAsync("Flownodes/_SingleChoiceQuestionViewPartial", questionViewModel)
+                    break;
+                case QuestionType.MultipleChoice:
+                    @await Html.PartialAsync("Flownodes/_MultiChoiceQuestionViewPartial", questionViewModel)
+                    break;
+                case QuestionType.Range:
+                    @await Html.PartialAsync("Flownodes/_RangeQuestionViewPartial", questionViewModel)
+                    break;
+                case QuestionType.Open:
+                    @await Html.PartialAsync("Flownodes/_OpenQuestionViewPartial", questionViewModel)
+                    break;
+                default:
+                    <p>Unsupported question type.</p>
+                    break;
+            }
+        }
+
         break;
     default:
         break;

@@ -71,7 +71,7 @@ public class FlowRepository : IFlowNodeRepository
 
     public AnswerOption ReadAnswerOption(int id)
     {
-        return _dbContext.AnswerOptionDb.SingleOrDefault(a => a.Id == id);
+        return _dbContext.AnswerOptionDb.Include(e => e.NextNode).SingleOrDefault(a => a.Id == id);
     }
 
     public IEnumerable<AnswerOption> ReadAllAnswerOptions()

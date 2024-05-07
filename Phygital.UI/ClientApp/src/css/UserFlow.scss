@@ -85,7 +85,7 @@ p {
 .answer-button {
   background-color: #4a7642;
   color: white;
-  border: none;
+  border: solid 2px #3e6237;
   border-radius: 5px;
   padding: 15px 32px;
   text-align: center;
@@ -97,6 +97,7 @@ p {
 
   &:hover {
     background-color: #3e6237;
+    border: solid 2px #4a7642;
   }
 }
 

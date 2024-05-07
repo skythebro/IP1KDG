@@ -4,11 +4,10 @@
 
 <div class="centered-content">
     <h1 class="fw-bolder" style="font-size: xx-large">Bedankt voor uw deelname!</h1>
-    <p class="fw-semibold" style="font-size: large">Bedankt om deel te nemen aan deze vragenlijst, uw deelname wordt zeer gewaardeerd! Indien u verdere feedback heeft, of uw mening over andere onderwerpen wilt delen kan u terecht op ons online platform via de qr-code hieronder.</p>
+    <p class="fw-semibold" style="font-size: large">Bedankt voor uw deelname aan deze vragenlijst, uw deelname wordt zeer op prijs gesteld! Als u verder feedback heeft, of uw mening over andere onderwerpen wilt delen, kunt u dit doen op ons online platform via de QR-code hieronder.</p>
     <div>
-        <a class="nav-link" asp-controller="UserFlow" asp-action="UserInfo">
-            <img class="border border-4 rounded-2 border-black img-fluid" style="width: 200px;height: 200px" src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Rickrolling_QR_code.png" alt="Webapp QR-code">
+        <a class="nav-link" asp-controller="UserFlow" asp-action="CollectEmail">
+            <img class="border border-4 rounded-2 border-black img-fluid" style="width: 200px;height: 200px" src="@Model[0]" alt="Webapp QR-code">
         </a>
     </div>
-    
 </div>

@@ -33,6 +33,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
     public DbSet<Manager> Managers { get; set; }
     public DbSet<PlatformManager> PlatformManagers { get; set; }
     public new DbSet<User> Users { get; set; }
+    public DbSet<ParticipantEmail> ParticipantEmails { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -227,6 +228,12 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
 
         builder.Entity<ParticipationQuestionAnswerOption>().ToTable("tblParticipationQuestionAnswerOption");
 
+        #endregion
+        
+        #region ParticipantEmail
+        builder.Entity<ParticipantEmail>().ToTable("tblParticipantEmails");
+        builder.Entity<ParticipantEmail>().Property(p => p.Id);
+        builder.Entity<ParticipantEmail>().Property(p => p.Email).HasMaxLength(100);
         #endregion
     }
 }

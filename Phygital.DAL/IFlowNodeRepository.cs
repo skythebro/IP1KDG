@@ -102,5 +102,5 @@ public interface IFlowNodeRepository
     public IEnumerable<Guide> ReadAllGuides();
     public void UpdateGuide(Guide guide);
     public void UpdateManager(Manager manager);
-    
+    public void CreateParticipantEmail(ParticipantEmail participantEmail);
 }

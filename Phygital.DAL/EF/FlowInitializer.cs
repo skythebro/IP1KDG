@@ -8,7 +8,7 @@ namespace Phygital.DAL.EF;
 
 public static class FlowInitializer
 {
-    private static bool _isDatabaseCreated = true;
+    private static bool _isDatabaseCreated = false;
 
     public static void Initialize(FlowDbContext context, bool recreateDatabase)
     {

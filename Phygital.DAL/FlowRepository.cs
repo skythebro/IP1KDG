@@ -19,7 +19,7 @@ public class FlowRepository : IFlowNodeRepository
 
     public Flow ReadFlow(int id)
     {
-        return _dbContext.FlowDb.Include(f => f.FlowNodes).Include(f => f.Participants).SingleOrDefault(f => f.Id == id);
+        return _dbContext.FlowDb.Include(f => f.FlowNodes).ThenInclude(fn => (fn as Question).AnswerNodes).Include(f => f.Participants).SingleOrDefault(f => f.Id == id);
     }
 
     public IEnumerable<Flow> ReadAllFlows()

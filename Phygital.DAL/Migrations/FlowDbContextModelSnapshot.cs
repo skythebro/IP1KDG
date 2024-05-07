@@ -347,6 +347,21 @@ namespace Phygital.DAL.Migrations
                     b.ToTable("tblNotes", (string)null);
                 });
 
+            modelBuilder.Entity("Phygital.Domain.Flows.ParticipantEmail", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("tblParticipantEmails", (string)null);
+                });
+
             modelBuilder.Entity("Phygital.Domain.Flows.Participation", b =>
                 {
                     b.Property<int>("Id")
@@ -479,9 +494,14 @@ namespace Phygital.DAL.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Content")
+                        .HasMaxLength(500)
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("Date")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ImageUrl")
+                        .HasMaxLength(500)
                         .HasColumnType("TEXT");
 
                     b.Property<bool>("IsIdea")
@@ -491,6 +511,7 @@ namespace Phygital.DAL.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("UserName")
+                        .HasMaxLength(50)
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");

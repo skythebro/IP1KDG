@@ -56,6 +56,7 @@
 
     <ItemGroup>
       <Folder Include="wwwroot\GeneratedQrCode\" />
+      <Folder Include="wwwroot\images\" />
       <PackageReference Include="TensorFlow.NET" Version="0.150.0" />
       <PackageReference Include="QRCoder-ImageSharp" Version="0.10.0" />
     </ItemGroup>

@@ -114,6 +114,9 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         #region Reaction
 
         builder.Entity<ReactionPost>().ToTable("tblReactionPost");
+        builder.Entity<ReactionPost>().Property(r => r.UserName).HasMaxLength(50);
+        builder.Entity<ReactionPost>().Property(r => r.Content).HasMaxLength(500);
+        builder.Entity<ReactionPost>().Property(r => r.ImageUrl).HasMaxLength(500);
 
         #endregion
 

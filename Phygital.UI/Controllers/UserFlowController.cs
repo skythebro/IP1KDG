@@ -125,15 +125,8 @@ public class UserFlowController : Controller
     [HttpGet]
     public IActionResult FlowNodeView(int answerOptionId, int participationId, int nodeId, string selectedAnswers)
     {
-        var kioskmode = false; //toggle kiosk mode
-        if (kioskmode)
-        {
-            ViewBag.kioskMode = true;
-        }
-        else
-        {
-            ViewBag.kioskMode = false;
-        }
+        var kioskmode = true; //toggle kiosk mode
+        ViewBag.kioskMode = kioskmode;
         
         
         if (answerOptionId == 0)

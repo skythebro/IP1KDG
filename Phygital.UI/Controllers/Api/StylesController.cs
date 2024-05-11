@@ -14,7 +14,6 @@ public class StylesController: Controller
         _platformsManager = platformsManager;
     }
     
-    
     [HttpGet("{subplatformId}")]
     public IActionResult GetStyles(int subplatformId)
     {
@@ -27,4 +26,32 @@ public class StylesController: Controller
 
         return Ok(styles);
     }
+    
+    [HttpGet("SubplatformIdByTheme/{themeId}")]
+    public IActionResult GetSubplatformIdByTheme(int themeId)
+    {
+        var subplatformId = _platformsManager.GetSubplatformIdByTheme(themeId);
+
+        if (subplatformId == 0)
+        {
+            return NotFound();
+        }
+
+        return Ok(subplatformId);
+    }
+
+    [HttpGet("SubplatformIdBySubtheme/{subthemeId}")]
+    public IActionResult GetSubplatformIdBySubtheme(int subthemeId)
+    {
+        var subplatformId = _platformsManager.GetSubplatformIdBySubtheme(subthemeId);
+
+        if (subplatformId == 0)
+        {
+            return NotFound();
+        }
+
+        return Ok(subplatformId);
+    }
+    
+    
 }

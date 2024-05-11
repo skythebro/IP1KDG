@@ -1,4 +1,5 @@
-﻿using Phygital.DAL.EF;
+﻿using Microsoft.EntityFrameworkCore;
+using Phygital.DAL.EF;
 using Phygital.Domain.Platforms;
 using Phygital.Domain.Util;
 
@@ -27,7 +28,10 @@ public class PlatformRepository: IPlatformRepository
     
     public IEnumerable<SubPlatform> ReadAllSubPlatforms()
     {
-        return _dbContext.SubPlatformDb.ToList();
+        return _dbContext.SubPlatformDb
+            .Include(sp => sp.PlatformStyle)
+            .ThenInclude(ps => ps.Logo)
+            .ToList();
     }
     
     public void CreateSubPlatform(SubPlatform subPlatform)
@@ -40,6 +44,17 @@ public class PlatformRepository: IPlatformRepository
     {
         _dbContext.SubPlatformDb.Remove(subPlatform);
         _dbContext.SaveChanges();
+    }
+    
+    public int ReadSubplatformIdByTheme(int themeId)
+    {
+        return _dbContext.SubPlatformDb
+            .SingleOrDefault(f => f.Themes.Any(t => t.Id == themeId))?.Id ?? 0;    }
+    
+    public int ReadSubplatformIdBySubTheme(int subthemeId)
+    {
+        return _dbContext.SubPlatformDb
+            .SingleOrDefault(f => f.Themes.Any(t => t.SubThemes.Any(s => s.Id == subthemeId)))?.Id ?? 0;
     }
 
     #endregion

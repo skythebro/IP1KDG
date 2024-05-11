@@ -74,13 +74,15 @@ public class SubPlatformController : Controller
 
         if (platformStyle != null)
         {
-            subPlatformStyle.BackgroundColor = platformStyle.BackgroundColor;
+            subPlatformStyle.PrimaryColor = platformStyle.PrimaryColor;
+            subPlatformStyle.SecondaryColor = platformStyle.SecondaryColor;
             subPlatformStyle.Font = platformStyle.Font;
             subPlatformStyle.ImageBase64 = media.Source;
         }
         else
         {
-            subPlatformStyle.BackgroundColor = "#FFFFFF";
+            subPlatformStyle.PrimaryColor = "#007BFF";
+            subPlatformStyle.SecondaryColor = "#6C757D";
             subPlatformStyle.Font = "Arial";
         }
 
@@ -99,17 +101,21 @@ public class SubPlatformController : Controller
         
         var platformStyle = _platformsManager.GetPlatformStyleBySubPlatform(model.SubPlatformId);
         
-            platformStyle.BackgroundColor = model.BackgroundColor;
+            platformStyle.PrimaryColor = model.PrimaryColor;
+            platformStyle.SecondaryColor = model.SecondaryColor;
             platformStyle.Font = model.Font;
             platformStyle.SubPlatformId = model.SubPlatformId;
         
             var subplarformId = await _usermanager.GetSubplatformByUser(User);
             var media = _platformsManager.GetMediaByPlatformStyle(subplarformId);
             
-            using (var memoryStream = new MemoryStream())
+            if (model.Image != null)
             {
-                await model.Image.CopyToAsync(memoryStream);
-                media.Source = Convert.ToBase64String(memoryStream.ToArray());
+                using (var memoryStream = new MemoryStream())
+                {
+                    await model.Image.CopyToAsync(memoryStream);
+                    media.Source = Convert.ToBase64String(memoryStream.ToArray());
+                }
             }
             
         _uow.BeginTransaction();

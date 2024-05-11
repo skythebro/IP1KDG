@@ -13,6 +13,8 @@ public interface IPlatformRepository
     public IEnumerable<SubPlatform> ReadAllSubPlatforms();
     public void CreateSubPlatform(SubPlatform subPlatform);
     public void DeleteSubPlatform(SubPlatform subPlatform);
+    public int ReadSubplatformIdByTheme(int themeId);
+    public int ReadSubplatformIdBySubTheme(int subthemeId);
 
     #endregion
 

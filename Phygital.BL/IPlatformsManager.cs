@@ -12,6 +12,8 @@ public interface IPlatformsManager
     public IEnumerable<SubPlatform> GetAllSubPlatforms();
     public Task AddSubPlatform(SubPlatform subPlatform);
     public void DeleteSubPlatform(int id);
+    public int GetSubplatformIdByTheme(int themeId);
+    public int GetSubplatformIdBySubtheme(int subthemeId);
 
     #endregion
 

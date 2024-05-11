@@ -49,11 +49,21 @@ public class PlatformsManager: IPlatformsManager
         _platformRepository.DeleteSubPlatform(subPlatform);
     }
     
+    public int GetSubplatformIdByTheme(int themeId)
+    {
+        return _platformRepository.ReadSubplatformIdByTheme(themeId);
+    }
+    
+    public int GetSubplatformIdBySubtheme(int subthemeId)
+    {
+        return _platformRepository.ReadSubplatformIdBySubTheme(subthemeId);
+    }
+    
     public void AddDefaultPlatformStyle(int subPlatformId)
     {
         var media = new Media();
         _platformRepository.CreateMedia(media);
-        PlatformStyle platformStyle = new PlatformStyle(subPlatformId, "#FFFFF", "Arial", media.Id);
+        PlatformStyle platformStyle = new PlatformStyle(subPlatformId, "#007bff", "#6c757d","Roboto", media.Id);
         _platformRepository.CreatePlatformStyle(platformStyle);
     }
     

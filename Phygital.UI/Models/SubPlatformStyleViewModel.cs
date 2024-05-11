@@ -2,7 +2,8 @@
 
 public class SubPlatformStyleViewModel
 {
-    public string BackgroundColor { get; set; }
+    public string PrimaryColor { get; set; }
+    public string SecondaryColor { get; set; }
     public string Font { get; set; }
     public IFormFile Image { get; set; }
     public string ImageBase64 { get; set; }

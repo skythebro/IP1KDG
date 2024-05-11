@@ -5,7 +5,8 @@ namespace Phygital.Domain.Platforms;
 public class PlatformStyle
 {
     public int Id { get; set; }
-    public string BackgroundColor { get; set; }
+    public string PrimaryColor { get; set; }
+    public string SecondaryColor { get; set; }
     public string Font  { get; set; }
     
     public int SubPlatformId { get; set; }
@@ -14,10 +15,11 @@ public class PlatformStyle
     public int MediaId { get; set; }
     public Media Logo { get; set; } //TODO: Force MediaType Image
     
-    public PlatformStyle(int subPlatformId, string backgroundColor, string font, int mediaId)
+    public PlatformStyle(int subPlatformId, string primaryColor, string secondaryColor, string font, int mediaId)
     {
         SubPlatformId = subPlatformId;
-        BackgroundColor = backgroundColor;
+        PrimaryColor = primaryColor;
+        SecondaryColor = secondaryColor;
         Font = font;
         MediaId = mediaId;
     }

@@ -34,11 +34,43 @@ function enableCam(event: Event) {
         container.style.width = (video.videoWidth) + 'px';
         container.style.height = (video.videoHeight) + 'px';
 
-        const splits: NodeListOf<HTMLElement> = document.querySelectorAll('.split');
-        splits.forEach(split => {
-            split.style.width = (video.videoWidth / 2) + 'px'; // Half of the container's width
-            split.style.height = (video.videoHeight / 2) + 'px'; // Half of the container's height
-        });
+        // Remove existing splits
+        const existingSplits = document.querySelectorAll('.split');
+        existingSplits.forEach(split => split.remove());
+
+        const numQuestions: HTMLInputElement = document.getElementById('answerOptionCount') as HTMLInputElement;
+        const questionType: HTMLInputElement = document.getElementById('questionType') as HTMLInputElement;
+        
+        let gridSide: number;
+        if (questionType.value === 'Range') {
+            gridSide = parseInt(numQuestions.value);
+        } else {
+            gridSide = Math.ceil(Math.sqrt(parseInt(numQuestions.value)));
+        }
+
+        // Create splits based on the number of questions
+        for (let i = 0; i < parseInt(numQuestions.value); i++) {
+            const split = document.createElement('div');
+            split.classList.add('split');
+            split.style.width = (video.videoWidth / gridSide) + 'px'; // Divide the container's width by the grid side
+            split.style.height = (video.videoHeight / gridSide) + 'px'; // Divide the container's height by the grid side
+
+            // Calculate the position of the split element
+            const row = Math.floor(i / gridSide);
+            const col = i % gridSide;
+            split.style.top = (row * parseInt(split.style.height)) + 'px';
+            split.style.left = (col * parseInt(split.style.width)) + 'px';
+
+            liveView.appendChild(split);
+        }
+
+        
+
+        // const splits: NodeListOf<HTMLElement> = document.querySelectorAll('.split');
+        // splits.forEach(split => {
+        //     split.style.width = (video.videoWidth / 2) + 'px'; // Half of the container's width
+        //     split.style.height = (video.videoHeight / 2) + 'px'; // Half of the container's height
+        // });
 
 
     });
@@ -47,7 +79,7 @@ function enableCam(event: Event) {
         video.srcObject = stream;
         video.addEventListener('loadeddata', predictWebcam);
         startTimer();
-        setTimeout(captureScreenshot, 15000);
+        setTimeout(captureScreenshot, 5000);
     });
 }
 
@@ -147,18 +179,21 @@ function detectInScreenshot() {
                     const midX = x + width / 2;
                     const midY = y + height / 2;
                     let quadrant: number = 0;
-                    if (midX < screenshotImg.width / 2 && midY < screenshotImg.height / 2) {
-                        quadrant = 1;
-                    } else if (midX >= screenshotImg.width / 2 && midY < screenshotImg.height / 2) {
-                        quadrant = 2;
-                    } else if (midX < screenshotImg.width / 2 && midY >= screenshotImg.height / 2) {
-                        quadrant = 3;
-                    } else if (midX >= screenshotImg.width / 2 && midY >= screenshotImg.height / 2) {
-                        quadrant = 4;
-                    }
+
+                    const numQuestions: HTMLInputElement = document.getElementById('answerOptionCount') as HTMLInputElement;
+                    const gridSide = Math.ceil(Math.sqrt(parseInt(numQuestions.value)));
+                    const questionWidth = screenshotImg.width / gridSide;
+                    const questionHeight = screenshotImg.height / gridSide;
+
+                    // Calculate the row and column based on the mid-point
+                    const row = Math.floor(midY / questionHeight);
+                    const col = Math.floor(midX / questionWidth);
+
+                    // Calculate the quadrant based on the row and column
+                    quadrant = row * gridSide + col + 1;
+
                     console.log("Quadrant in screenshot: ", quadrant);
                     quadrants.push(quadrant); // Add quadrant to the array
-
                 }
             }
 
@@ -179,19 +214,26 @@ function detectInScreenshot() {
 
 function initializeModel() {
     if (window.location.pathname.includes(`/UserFlow/FlowNodeView`)) {
+        const questionType: HTMLInputElement = document.getElementById('questionType') as HTMLInputElement;
+
+        // Disable the camera on open question pages
+        if (questionType.value === 'Open') {
+            return;
+        }
+
         if (demosSection) {
             tf.setBackend('webgl').then(() => {
                 console.log('webgl backend initialized');
             });
             cocoSsd.load().then(function (loadedModel) {
                 model = loadedModel;
-
                 demosSection.classList.remove('invisible');
-
             });
             if (hasGetUserMedia()) {
                 const enableWebcamButton: HTMLElement = document.getElementById('webcamButton') as HTMLElement;
                 enableWebcamButton.addEventListener('click', enableCam);
+
+
             } else {
                 console.warn('getUserMedia() is not supported by your browser');
             }

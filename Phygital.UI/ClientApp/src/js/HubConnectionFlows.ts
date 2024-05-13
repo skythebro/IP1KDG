@@ -58,4 +58,36 @@ connection.on("ReceiveFlowStatus", async (flowId: string, status: string) => {
     }
 });
 
-connection.start();
+connection.on("ReceiveAnswer", function (answer) {
+    if (window.location.pathname === '/UserFlow/FlowNodeView') {
+        console.log(answer);
+        let openQuestionAnswers: HTMLInputElement = document.getElementById("openQuestionAnswers") as HTMLInputElement;
+        openQuestionAnswers.value += answer + ";o7;"; 
+    }
+});
+
+connection.on("EndQuestion", function () {
+    if (window.location.pathname === '/UserFlow/UserOpenQuestion') {
+        let form : HTMLFormElement = document.querySelector("form") as HTMLFormElement;
+        form.style.display = 'none';
+        let submitMessage : HTMLParagraphElement = document.getElementById('submitMessage') as HTMLParagraphElement;
+        submitMessage.style.display = 'block';
+        submitMessage.innerText = 'Er is op dit moment geen open vraag actief gelieve terug naar het scherm te kijken';
+    }
+});
+
+connection.on("StartQuestion", function (question) {
+    if (window.location.pathname === '/UserFlow/UserOpenQuestion') {
+    let textElement : HTMLTextAreaElement = document.getElementById('userAnswer') as HTMLTextAreaElement;
+    textElement.value = "";
+    let form : HTMLFormElement = document.querySelector("form") as HTMLFormElement;
+    form.style.display = 'block';
+    let submitMessage : HTMLParagraphElement = document.getElementById('submitMessage') as HTMLParagraphElement;
+    submitMessage.style.display = 'none';
+    submitMessage.innerText = 'Bedankt voor je antwoord! Wacht nu even tot iedereen heeft geantwoord.';
+    }
+});
+
+connection.start().catch(function (err) {
+    return console.error(err.toString());
+});

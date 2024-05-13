@@ -5,7 +5,10 @@
         <h1>@Model.Title</h1>
         <p>@Model.Information.GetText()</p>
         <form asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
-            <input type="hidden" name="participationId" value="@Model.Participation.Id"/>
+            @foreach (var participation in Model.Participation)
+            {
+                <input type="hidden" name="participationIds" value="@participation.Id"/>
+            }
             <input type="hidden" name="answerOptionId" value="@Model.Information.NextNodeId"/>
             <input type="hidden" name="nodeId" value="@Model.Information.Id"/>
             <div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
@@ -20,8 +23,11 @@ else
 
         <h1>@Model.Title</h1>
         <p id="informationText">@Model.Information.GetText()</p>
-        <form asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
-            <input type="hidden" name="participationId" value="@Model.Participation.Id"/>
+        <form class="GoToNext" asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
+            @foreach (var participation in Model.Participation)
+            {
+                <input type="hidden" name="participationIds" value="@participation.Id"/>
+            }
             <input type="hidden" name="answerOptionId" value="@Model.Information.NextNodeId"/>
             <input type="hidden" name="nodeId" value="@Model.Information.Id"/>
             <p id="information-timer"></p>

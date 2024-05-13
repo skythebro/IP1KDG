@@ -1,0 +1,26 @@
+@model Phygital.Domain.Flows.FlowComponents.Question
+@{
+    ViewData["Title"] = "Answer Open Question";
+}
+<div class="main-container">
+    <form asp-controller="UserFlow" asp-action="SubmitOpenQuestionAnswer" method="post">
+        <h1>@Model.QuestionName</h1>
+        <textarea name="userAnswer" id="userAnswer" rows="5" maxlength="500" required></textarea>
+        <button class="btn answer-button" type="submit">Beantwoord de vraag</button>
+    </form>
+    <p id="submitMessage" style="display: none;">Bedankt voor je antwoord! Wacht nu even tot iedereen heeft geantwoord.</p>
+
+</div>
+
+@section Scripts
+{
+    <script>
+        const form = document.querySelector('form');
+        const submitMessage = document.getElementById('submitMessage');
+
+        form.addEventListener('submit', function (event) {
+            form.style.display = 'none';
+            submitMessage.style.display = 'block';
+        });
+    </script>
+}

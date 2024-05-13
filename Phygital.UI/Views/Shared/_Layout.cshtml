@@ -1,7 +1,7 @@
 ﻿@{
     var controller = (string)ViewContext.RouteData.Values["controller"];
     var action = (string)ViewContext.RouteData.Values["action"];
-    var isNonNavPage = controller == "UserFlow" && action is "Index" or "FlowNodeView" or "EndPage" or "StartFlowGuide" or "GuideSelect" or "GuideControl" or "GuideEditNotes" or "GuideNotes";
+    var isNonNavPage = controller == "UserFlow" && action is "UserOpenQuestion" or "Index" or "FlowNodeView" or "EndPage" or "StartFlowGuide" or "GuideSelect" or "GuideControl" or "GuideEditNotes" or "GuideNotes";
     var isNonFooterPage = controller == "UserFlow" && action is "Index" or "FlowNodeView";
 }
 <!DOCTYPE html>

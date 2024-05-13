@@ -10,9 +10,9 @@ public class QuestionViewModel : IFlowViewModel
     public int MaxValue { get; set; }
     public bool IsFirstValue { get; set; }
     
-    public Participation Participation { get; } //todo: change to list of participants
+    public List<Participation> Participation { get; }
 
-    public QuestionViewModel(Question question, Participation participation)
+    public QuestionViewModel(Question question, List<Participation> participation)
     {
         Question = question;
         Participation = participation;

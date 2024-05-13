@@ -6,9 +6,13 @@
     <form asp-controller="UserFlow" asp-action="SubmitOpenQuestionAnswer" method="post" class="bg-light p-5 rounded">
         <h1 class="mb-4">@Model.QuestionName</h1>
         <textarea name="userAnswer" id="userAnswer" rows="5" maxlength="500" required class="form-control mb-4"></textarea>
-        <button class="btn btn-primary" type="submit">Beantwoord de vraag</button>
+        <div class="text-center">
+            <button class="btn btn-primary" type="submit">Beantwoord de vraag</button>
+        </div>
     </form>
-    <p id="submitMessage" style="display: none;" class="mt-4">Bedankt voor je antwoord! Wacht nu even tot iedereen heeft geantwoord.</p>
+    <div class="container mt-5 text-center">
+        <h1 id="submitMessage" style="display: none;" class="mt-4">Bedankt voor je antwoord! Wacht nu even tot iedereen heeft geantwoord.</h1>
+    </div>
 </div>
 
 @section Scripts

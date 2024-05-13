@@ -13,39 +13,13 @@ div.camera-flow {
     align-items: center;
     justify-content: center;
   }
-  
-  em {
-    font-weight: bold;
-  }
-
-  video {
-    clear: both;
-    display: block;
-  }
-
-  section {
-    opacity: 1;
-    transition: opacity 500ms ease-in-out;
-  }
-
-  .removed {
-    display: none;
-  }
-
-  .invisible {
-    opacity: 0.2;
-  }
-
-  .note {
-    font-style: italic;
-    font-size: 130%;
-  }
 
   .videoView {
-    position: relative;
-    float: none;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
     width: 42%;
-    margin: 2% 1%;
     cursor: pointer;
   }
 
@@ -71,7 +45,7 @@ div.camera-flow {
 
   #webcam {
     transform: scaleX(-1);
-    position: absolute;
+    position: relative;
     width: 100%;
     height: 100%;
   }
@@ -81,10 +55,6 @@ div.camera-flow {
     border: 2px solid red; /* Adjust as needed */
   }
   
-  #container {
-    position: relative;
-    margin: 0 auto;
-  }
 
   #screenshotContainer {
     display: none;
@@ -119,24 +89,6 @@ section {
   font-size: 130%;
 }
 
-.videoView {
-  position: relative;
-  float: left;
-  width: 42%;
-  margin: 2% 1%;
-  cursor: pointer;
-}
-
-.videoView p {
-  position: absolute;
-  padding: 5px;
-  background-color: rgba(255, 111, 0, 0.85);
-  color: #FFF;
-  border: 1px dashed rgba(255, 255, 255, 0.7);
-  z-index: 2;
-  font-size: 12px;
-  margin: 0;
-}
 
 .highlighter {
   background: rgba(0, 255, 0, 0.25);
@@ -145,22 +97,28 @@ section {
   position: absolute;
 }
 
-#webcam {
-  position: absolute;
-  width: 100%;
-  height: 100%;
+.split {
+  margin: 10px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background-color: #f9f9f9;
 }
 
-.split {
-  z-index: 1000;
-  position: absolute;
-  width: 50%;
-  height: 50%;
-  border: 2px solid red; /* Adjust as needed */
-}
 #container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; // Aligns items at the top of the container
+  width: 100%;
+  height: 100vh;
   position: relative;
-  width: 600px;
-  height: 600px;
-  margin: 0 auto;
+}
+
+#liveView {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; // Aligns items at the top of the liveView
+  width: 100%;
+  height: 100vh;
+  position: relative;
 }

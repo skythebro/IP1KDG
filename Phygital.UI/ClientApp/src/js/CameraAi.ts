@@ -12,14 +12,16 @@ function hasGetUserMedia() {
         navigator.mediaDevices.getUserMedia);
 }
 
-function enableCam(event: Event) {
+function enableCam(event?: Event) {
     if (!model) {
         console.log('Wait! Model not loaded yet.')
         return;
     }
 
-
-    (event.target as HTMLElement).classList.add('removed');
+    if (event) {
+        (event.target as HTMLElement).classList.add('removed');
+    }
+    
 
     const constraints = {
         video: true
@@ -126,7 +128,7 @@ function predictWebcam() {
     });
 }
 
-let timer = 15; // Set the initial time here
+let timer = 5; // Set the initial time here
 let timerInterval: number | undefined;
 
 function startTimer() {
@@ -149,9 +151,11 @@ function stopTimer() {
     }
     // Hide liveView and show screenshotContainer when timer reaches 0
     liveView.style.display = 'none';
+    liveView.style.margin = 'auto';
     const screenshotContainer = document.getElementById('screenshotContainer');
     if (screenshotContainer) {
         screenshotContainer.style.display = 'block';
+        screenshotContainer.style.margin = 'auto';
     }
 }
 
@@ -228,15 +232,20 @@ function initializeModel() {
             cocoSsd.load().then(function (loadedModel) {
                 model = loadedModel;
                 demosSection.classList.remove('invisible');
+
+                // Start the webcam after the model is loaded
+                if (hasGetUserMedia()) {
+                    enableCam();
+                } else {
+                    console.warn('getUserMedia() is not supported by your browser');
+                }
             });
-            if (hasGetUserMedia()) {
-                const enableWebcamButton: HTMLElement = document.getElementById('webcamButton') as HTMLElement;
-                enableWebcamButton.addEventListener('click', enableCam);
 
-
-            } else {
-                console.warn('getUserMedia() is not supported by your browser');
-            }
+            const container: HTMLElement = document.getElementById('container') as HTMLElement;
+            container.style.display = 'flex';
+            container.style.flexDirection = 'column';
+            container.style.alignItems = 'center';
+            container.style.justifyContent = 'center';
         }
     }
 }

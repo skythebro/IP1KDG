@@ -12,8 +12,7 @@
             <div class="camera-flow">
                 <section id="demos" class="invisible">
                     <div id="liveView" class="videoView">
-                        <div id="timer">15</div>
-                        <button id="webcamButton">Enable Webcam</button>
+                        <div id="timer" class="text-center mt-5 bg-white p-2 rounded">5</div>
                         <div id="container">
                             <video id="webcam" autoplay></video>
                             <div class="split"></div>
@@ -28,7 +27,7 @@
                     <img id="screenshot"/>
                 </div>
 
-
+                
                 @switch (questionViewModel.Question.GetQuestionType())
                 {
                     case QuestionType.SingleChoice:
@@ -47,6 +46,7 @@
                         <p>Unsupported question type.</p>
                         break;
                 }
+                
             </div>
         }
         else

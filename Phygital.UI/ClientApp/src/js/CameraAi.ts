@@ -255,7 +255,7 @@ function detectInScreenshot() {
             }
             const form: HTMLFormElement = document.querySelector('form') as HTMLFormElement
             console.log(form)
-            //form.submit();
+            form.submit();
         });
     } else {
         setTimeout(detectInScreenshot, 500);

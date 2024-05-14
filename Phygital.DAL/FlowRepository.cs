@@ -19,7 +19,7 @@ public class FlowRepository : IFlowNodeRepository
 
     public Flow ReadFlow(int id)
     {
-        return _dbContext.FlowDb.Include(f => f.FlowNodes).Include(f => f.Participants).SingleOrDefault(f => f.Id == id);
+        return _dbContext.FlowDb.Include(f => f.FlowNodes).ThenInclude(fn => (fn as Question).AnswerNodes).Include(f => f.Participants).SingleOrDefault(f => f.Id == id);
     }
 
     public IEnumerable<Flow> ReadAllFlows()
@@ -71,7 +71,7 @@ public class FlowRepository : IFlowNodeRepository
 
     public AnswerOption ReadAnswerOption(int id)
     {
-        return _dbContext.AnswerOptionDb.SingleOrDefault(a => a.Id == id);
+        return _dbContext.AnswerOptionDb.Include(e => e.NextNode).SingleOrDefault(a => a.Id == id);
     }
 
     public IEnumerable<AnswerOption> ReadAllAnswerOptions()

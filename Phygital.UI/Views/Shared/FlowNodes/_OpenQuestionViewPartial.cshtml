@@ -1,17 +1,38 @@
 @model Phygital.UI.Models.Interfaces.ViewModels.QuestionViewModel
 
+
 <body>
-<div class="centered-content">
-    <p class="display-6"> @Model.Question.GetQuestionText()</p>
+@if (ViewBag.kioskMode)
+{
+    <div class="centered-content">
+        <p class="display-6"> @Model.Question.GetQuestionText()</p>
     
-    <form asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
-        <textarea name="openQuestionAnswer" id="openQuestionAnswer" cols="50" rows="7"></textarea>
-        <input type="hidden" name="participationId" value="@Model.Participation.Id"/>
-        <input type="hidden" name="answerOptionId" value="@Model.Question.AnswerNodes.FirstOrDefault().Id"/>
-        <input type="hidden" name="nodeId" value="@Model.Question.Id"/>
-        <div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
-            <input type="submit" class="btn btn-primary btn-primary-create-flow" value="Beantwoord"/>
-        </div>
-    </form>
-</div>
+        <form asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
+            <textarea name="openQuestionAnswer" id="openQuestionAnswer" cols="50" rows="7"></textarea>
+            <input type="hidden" name="participationId" value="@Model.Participation.Id"/>
+            <input type="hidden" name="answerOptionId" value="@Model.Question.AnswerNodes.FirstOrDefault().Id"/>
+            <input type="hidden" name="nodeId" value="@Model.Question.Id"/>
+            <div class="answerOption-div col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
+                <input type="submit" class="answerOption-button btn btn-primary btn-primary-create-flow" value="Beantwoord"/>
+            </div>
+        </form>
+    </div>
+}
+else
+{
+    <div class="centered-content">
+        <p class="display-6"> @Model.Question.GetQuestionText()</p>
+
+        <form asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
+            <textarea name="openQuestionAnswer" id="openQuestionAnswer" cols="50" rows="7"></textarea>
+            <input type="hidden" name="participationId" value="@Model.Participation.Id"/>
+            <input type="hidden" name="answerOptionId" value="@Model.Question.AnswerNodes.FirstOrDefault().Id"/>
+            <input type="hidden" name="nodeId" value="@Model.Question.Id"/>
+            <div class="answerOption-div col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
+                <input type="submit" class="answerOption-button btn btn-primary btn-primary-create-flow" value="Beantwoord"/>
+            </div>
+        </form>
+    </div>
+    
+}
 </body>

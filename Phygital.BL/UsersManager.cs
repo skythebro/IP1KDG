@@ -68,8 +68,7 @@ namespace Phygital.BL
                     };
                     break;
                 case "Guide":
-                    account = new Guide
-                    {
+                    account = new Guide{
                         Email = email,
                         NormalizedEmail = _normalizer.NormalizeEmail(email),
                         UserName = userName,

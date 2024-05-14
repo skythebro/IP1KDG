@@ -16,8 +16,7 @@ var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ??
                        throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 builder.Services.AddDbContext<FlowDbContext>(options => options.UseSqlite(connectionString));
-builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlite(connectionString));
+builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlite(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddScoped<IFlowManager, FlowManager>();
 builder.Services.AddScoped<IFlowNodeRepository, FlowRepository>();
@@ -79,7 +78,7 @@ using (var scope = app.Services.CreateScope())
     
     uow.BeginTransaction();
     guide.SetSubTheme(thememanager.GetSubTheme(1));
-    guide.SetSubPlatform(platformManager.GetSubPlatform(1));
+    guide.SetSubPlatform(subPlatform);
     flowManager.ChangeGuide(guide);
     uow.Commit();
 }

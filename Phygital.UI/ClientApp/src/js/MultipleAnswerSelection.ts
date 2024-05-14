@@ -21,7 +21,6 @@ window.addEventListener('DOMContentLoaded', (event) => {
 
                 // Submit the form
                 if ("" !== hiddenInput?.value) {
-                    console.log("Submitting form: "+ hiddenInput?.value)
                     form.submit();
                 }
             });

@@ -1,9 +1,11 @@
-const connection = new signalR.HubConnectionBuilder()
+import * as signalR from "@microsoft/signalr";
+
+const connection: signalR.HubConnection = new signalR.HubConnectionBuilder()
     .withUrl("/flowHub")
     .build();
 
 // Create the modal dialog
-let modal = document.createElement('div');
+let modal: HTMLDivElement = document.createElement('div');
 modal.style.display = 'none';
 modal.style.position = 'fixed';
 modal.style.zIndex = '1';
@@ -15,7 +17,7 @@ modal.style.overflow = 'auto';
 modal.style.backgroundColor = 'rgba(0,0,0,0.4)';
 
 // Create the modal content
-let modalContent = document.createElement('div');
+let modalContent: HTMLDivElement = document.createElement('div');
 modalContent.style.backgroundColor = '#fefefe';
 modalContent.style.margin = '15% auto';
 modalContent.style.padding = '20px';
@@ -28,7 +30,7 @@ modal.appendChild(modalContent);
 // Add the modal to the body
 document.body.appendChild(modal);
 
-connection.on("ReceiveFlowStatus", async (flowId, status) => {
+connection.on("ReceiveFlowStatus", async (flowId: string, status: string) => {
     switch (status) {
         case "Active":
             if (window.location.pathname === '/UserFlow/StartFlowGuide' || window.location.pathname === '/') {
@@ -45,7 +47,7 @@ connection.on("ReceiveFlowStatus", async (flowId, status) => {
             break;
         case "Paused":
             if (window.location.pathname === `/UserFlow/FlowNodeView`) {
-                modalContent.textContent = 'The flow is paused';
+                modalContent.textContent = 'The guide has paused the questionnaire. Please wait for the guide to resume the questionnaire.';
                 modal.style.display = 'block';
             }
             break;

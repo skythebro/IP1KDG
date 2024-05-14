@@ -1,4 +1,7 @@
+using Amazon.S3;
+using Amazon.S3.Transfer;
 using FluentValidation;
+using Microsoft.AspNetCore.Http;
 using Phygital.BL.Validation;
 using Phygital.Domain.Themes;
 using Phygital.DAL;
@@ -107,6 +110,38 @@ public class ThemeManager: IThemeManager
     public async Task AddReaction(ReactionPost reaction)
     {
         await _repo.CreateReaction(reaction);
+    }
+
+    /*public async Task<string> UploadImageToS3Async(IFormFile image)
+    {
+        var client = new AmazonS3Client(Amazon.RegionEndpoint.EUCentral1);
+        var fileTransferUtility = new TransferUtility(client);
+
+        // Create a unique name for the image
+        var keyName = Guid.NewGuid().ToString() + Path.GetExtension(image.FileName);
+
+        // Upload the image to S3
+        await fileTransferUtility.UploadAsync(image.OpenReadStream(), "your-bucket-name", keyName);
+
+        // Return the URL of the image
+        return $"https://myapp-user-images.s3.amazonaws.com/{keyName}";
+    }*/
+    public async Task<string> UploadImageToS3Async(IFormFile image)
+    {
+        var uploads = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images");
+        if (!Directory.Exists(uploads))
+        {
+            Directory.CreateDirectory(uploads);
+        }
+
+        var filePath = Path.Combine(uploads, image.FileName);
+        using (var fileStream = new FileStream(filePath, FileMode.Create))
+        {
+            await image.CopyToAsync(fileStream);
+        }
+
+        // Return the relative path of the image
+        return $"/images/{image.FileName}";
     }
 
     #endregion

@@ -1,0 +1,83 @@
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model FlowEditorViewModel
+
+@{
+    ViewData["Title"] = "Flow Editor";
+}
+
+<html>
+<head>
+    <title>title</title>
+</head>
+<body>
+<div class="md:flex flex-col md:flex-row md:min-h-screen w-full max-w-screen-xl mx-auto">
+    <div id="navSide" class="flex flex-col w-full md:w-48 text-gray-700 bg-white flex-shrink-0"></div>
+    
+    <div id="allSampleContent" class="p-4 w-full align-content-center">
+        <script src="~/dist/FlowEditor.entry.js"></script>
+        <div id="sample">
+            <div id="myDiagramDiv" style="width:600px; height:500px; border:1px solid black" class="w-100"></div>
+            <p>
+                Double-click in the diagram background in order to add a new node there.
+                In this sample you can add ports to a selected node by clicking the above buttons or by using the context menu.
+                Draw links between ports by dragging between ports.
+                If you select a link you can relink or reshape it.
+                Right-click or touch-hold on a port to bring up a context menu that allows you to remove it or change its color.
+            </p>
+            <p>
+                The diagram also uses a custom link to allow for special routing to help parallel links avoid each other
+                using overridden <a>Link.computeEndSegmentLength</a>, <a>Link.hasCurviness</a>, and <a>Link.computeCurviness</a>
+                functions.
+            </p>
+            <div class="row">
+                <button id="SaveButton" class="col col-sm-1 m-2">Save</button>
+                <button id="LoadButton" class="col col-sm-1 m-2">Load</button>
+                <form asp-action="SaveFlow" method="post">
+                    <input type="hidden" id="mySavedModel" name="flowJson" value="@Model.GetJsonFlow()" >
+                    <input type="submit" class="col col-sm-1 m-2" value="Save Flow">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+<!--
+<p>
+    { "class": "go.GraphLinksModel",
+      "copiesArrays": true,
+      "copiesArrayObjects": true,
+      "linkFromPortIdProperty": "fromPort",
+      "linkToPortIdProperty": "toPort",
+      "nodeDataArray": [
+    {"key":1, "name":"Title", "loc":"100 100",
+     "leftArray":[  ],
+     "topArray":[  ],
+     "bottomArray":[ {"portColor":"#ebe3fc", "portId":"bottom0"} ],
+     "rightArray":[  ],
+     "category": "Title" },
+    {"key":2, "name":"Information", "loc":"100 200",
+     "leftArray":[  ],
+     "topArray":[  ],
+     "bottomArray":[ {"portColor":"#eaeef8", "portId":"bottom0"} ],
+     "rightArray":[  ],
+     "category": "Information" },
+    {"key":3, "name":"Question 1", "loc":"20 350",
+     "leftArray":[  ],
+     "topArray":[  ],
+     "bottomArray":[ {"portColor":"#6cafdb", "portId":"bottom0"} ],
+     "rightArray":[  ],
+     "category": "Question" },
+    {"key":4, "name":"Question 2", "loc":"180 350",
+     "leftArray":[  ],
+     "topArray":[  ],
+     "bottomArray":[ {"portColor":"#6cafdb", "portId":"bottom0"} ],
+     "rightArray":[  ] }
+     ],
+      "linkDataArray": [
+    {"from":1, "to":2, "fromPort":"bottom0", "toPort":""},
+    {"from":2, "to":3, "fromPort":"bottom0", "toPort":""},
+    {"from":2, "to":4, "fromPort":"bottom0", "toPort":""}]}
+</p>
+-->

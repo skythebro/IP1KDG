@@ -12,4 +12,5 @@ public class ReactionPost
     
     public int SubThemeId { get; set; }
     public SubTheme SubTheme { get; set; }
+    public string ImageUrl { get; set; }
 }

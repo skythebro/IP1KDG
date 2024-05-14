@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Phygital.BL;
+using Phygital.DAL;
 using Phygital.Domain.Posts;
 
 namespace Phygital.UI.Controllers;
@@ -11,7 +12,8 @@ public class UserController : Controller
     private readonly IPlatformsManager _platformsManager;
     private readonly UnitOfWork _uow;
 
-    public UserController(IThemeManager themeManager, UnitOfWork uow, IUsersManager usersManager, IPlatformsManager platformsManager)
+    public UserController(IThemeManager themeManager, UnitOfWork uow, IUsersManager usersManager,
+        IPlatformsManager platformsManager)
     {
         _themeManager = themeManager;
         _uow = uow;
@@ -21,17 +23,26 @@ public class UserController : Controller
 
 
     [HttpGet]
-    public async Task<IActionResult> AllSubThemes(int id)
+    public async Task<IActionResult> AllSubThemes(int id, int subthemeId = 0)
     {
         int platformId;
 
-        if (id == 0)
+        switch (id)
         {
-            platformId = await _usersManager.GetSubplatformByUser(User);
-        }
-        else
-        {
-            platformId = id;
+            case -1 when subthemeId != 0:
+            {
+                var subtheme = _themeManager.GetSubTheme(subthemeId);
+                var theme = _themeManager.GetTheme(subtheme.ThemeId);
+                var subplatform = _platformsManager.GetSubPlatform(theme.SubPlatformId);
+                platformId = subplatform.Id;
+                break;
+            }
+            case 0:
+                platformId = await _usersManager.GetSubplatformByUser(User);
+                break;
+            default:
+                platformId = id;
+                break;
         }
 
         var subthemes = await _themeManager.GetAllSubThemes(platformId);
@@ -47,24 +58,54 @@ public class UserController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> AddReaction(int id, bool isIdea, string reaction)
+    public async Task<IActionResult> AddReaction(int id, bool isIdea, string reaction, IFormFile image)
     {
+        string imageUrl = null;
+
+        if (image != null)
+        {
+            // Validate file size (5MB for example)
+            if (image.Length > 5 * 1024 * 1024)
+            {
+                ModelState.AddModelError("image", "The file size can't exceed 5MB.");
+                return RedirectToAction("SubTheme", new { id }); // Redirect back to the SubTheme page
+            }
+
+            // Validate file type
+            var supportedTypes = new[] { "jpg", "jpeg", "png", "gif" };
+            var fileExt = Path.GetExtension(image.FileName).Substring(1);
+            if (!supportedTypes.Contains(fileExt))
+            {
+                ModelState.AddModelError("image", "Invalid file type. Only the following types are allowed: " + string.Join(", ", supportedTypes));
+                return RedirectToAction("SubTheme", new { id }); // Redirect back to the SubTheme page
+            }
+
+            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images", image.FileName);
+            using (var stream = new FileStream(filePath, FileMode.Create))
+            {
+                await image.CopyToAsync(stream);
+            }
+
+            imageUrl = "/images/" + image.FileName;
+        }
+
         ReactionPost reactionPost = new ReactionPost
         {
             SubThemeId = id,
             Content = reaction,
             Date = DateTime.Now,
             IsIdea = isIdea,
-            UserName = User.Identity.IsAuthenticated ? User.Identity.Name : "Anonymous"
+            UserName = User.Identity.IsAuthenticated ? User.Identity.Name : "Anonymous",
+            ImageUrl = imageUrl
         };
 
         _uow.BeginTransaction();
         await _themeManager.AddReaction(reactionPost);
         _uow.Commit();
-        
+
         return RedirectToAction("SubTheme", new { id });
     }
-    
+
     public IActionResult AllSubPlatforms()
     {
         var subPlatforms = _platformsManager.GetAllSubPlatforms();

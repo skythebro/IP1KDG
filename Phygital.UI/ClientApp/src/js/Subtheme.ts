@@ -77,7 +77,50 @@ async function populateThemesSelect(): Promise<void> {
         console.error('Error fetching themes:', error);
     }
 }
+    function validateFile(input: HTMLInputElement) {
+        if (!input.files || input.files.length === 0) {
+            alert('No file selected. Please select a file.');
+            return;
+        }
 
+        var file = input.files[0];
+        var maxSize = 5 * 1024 * 1024; // 5MB
+        var supportedTypes = ['image/jpeg', 'image/png', 'image/gif'];
+
+        if (file.size > maxSize) {
+            alert('The file size can\'t exceed 5MB.');
+            input.value = ''; // Clear the input
+            return;
+        }
+
+        if (!supportedTypes.includes(file.type)) {
+            alert('Invalid file type. Only jpg, png, and gif are allowed.');
+            input.value = ''; // Clear the input
+            return;
+        }
+    }
+    window.validateFile = function(input: HTMLInputElement) {
+        if (!input.files || input.files.length === 0) {
+            alert('No file selected. Please select a file.');
+            return;
+        }
+
+        var file = input.files[0];
+        var maxSize = 5 * 1024 * 1024; // 5MB
+        var supportedTypes = ['image/jpeg', 'image/png', 'image/gif'];
+
+        if (file.size > maxSize) {
+            alert('The file size can\'t exceed 5MB.');
+            input.value = ''; // Clear the input
+            return;
+        }
+
+        if (!supportedTypes.includes(file.type)) {
+            alert('Invalid file type. Only jpg, png, and gif are allowed.');
+            input.value = ''; // Clear the input
+            return;
+        }
+    }
 window.addEventListener('DOMContentLoaded', () => {
     populateThemesSelect();
 });

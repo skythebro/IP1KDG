@@ -1,0 +1,37 @@
+﻿@model SubPlatformStyleViewModel
+
+<h1>Edit Styles</h1>
+
+<div class="centered-content border-black border-2 p-3 border border rounded my-2">
+    <form asp-action="EditStyle" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="SubPlatformId"/>
+
+        <div class="form-group">
+            <label for="PrimaryColor">Primary Color</label>
+            <input type="color" asp-for="PrimaryColor" class="form-control" id="PrimaryColor" style="width: 100px;"/>
+        </div>
+        
+        <div class="form-group">
+            <label for="SecondaryColor">Secondary Color</label>
+            <input type="color" asp-for="SecondaryColor" class="form-control" id="SecondaryColor" style="width: 100px;"/>
+        </div>
+
+        <div class="form-group">
+            <label for="Font">Font</label>
+            <select asp-for="Font" class="form-control" id="Font">
+                @foreach (var fontFamily in System.Drawing.FontFamily.Families)
+                {
+                    <option value="@fontFamily.Name" style="font-family: @fontFamily.Name">@fontFamily.Name</option>
+                }
+
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Image">Logo</label>
+            <input type="file" class="form-control" id="ImageInput" name="Image" accept="image/*"/>
+            <img class="style-image" id="preview" src="data:image/png;base64,@Model.ImageBase64" alt="Image"/>
+        </div>
+        <button type="submit" class="btn btn-primary">Save</button>
+    </form>
+</div>

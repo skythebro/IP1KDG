@@ -44,6 +44,9 @@
                         @if (User.IsInRole("Manager"))
                         {
                             <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="SubPlatform" asp-action="EditStyle">Jouw platform</a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link text-dark" asp-controller="Account" asp-action="ManagerIndex">Manager/begeleider toevoegen</a>
                             </li>
                             <li class="nav-item">
@@ -62,9 +65,6 @@
                                 <a class="nav-link text-dark" asp-controller="User" asp-action="AllSubThemes">Subthemes</a>
                             </li>
                         }
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Contact">Organization</a>
-                        </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-controller="User" asp-action="AllSubPlatforms">Subplatforms</a>
                         </li>

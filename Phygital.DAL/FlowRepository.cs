@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using Phygital.Domain.Flows;
 using Phygital.Domain.Flows.FlowComponents;
 using Microsoft.EntityFrameworkCore;
@@ -39,6 +40,25 @@ public class FlowRepository : IFlowNodeRepository
         _dbContext.SaveChanges();
     }
 
+    public void SetFlowNodes(int flowId, ICollection<FlowNode> flowNodes)
+    {
+        //throw new NotImplementedException();
+        var existingFlow = ReadFlow(flowId);
+        var changedIds = new int[2];
+        foreach (var node in flowNodes)
+        {
+            if (existingFlow.FlowNodes.Exists(n => n.Id == node.Id))
+            {
+                UpdateFlowNode(node);
+            }
+            else
+            {
+                CreateFlowNode(node);
+                //GET THE ID OF THE NEWLY ADDED NODE AND ADD IT TO THE CHANGED IDS
+            }
+        }
+    }
+    
     #endregion
 
     #region IflownNode

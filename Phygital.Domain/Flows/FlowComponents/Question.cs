@@ -11,12 +11,14 @@ public class Question : FlowNode
     {
         SetQuestionType(type);
         SetQuestionText(question);
+        AnswerNodes = new List<AnswerOption>();
     }
 
     public Question(QuestionType type)
     {
         SetQuestionType(type);
         SetQuestionText("Unknown Question");
+        AnswerNodes = new List<AnswerOption>();
     }
 
     public Question(ICollection<AnswerOption> answerNodes)

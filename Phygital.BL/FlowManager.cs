@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Security.Claims;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -364,7 +365,7 @@ public class FlowManager : IFlowManager
 
     private string QuestionNodeToJson(Question node, int x, int y)
     {
-        string color = "#6cafdb"; // blue
+        string color = "#6cafdb";
         string answerNodes = "";
         bool firstAnswer = true;
         foreach (var answer in node.AnswerNodes)
@@ -409,7 +410,6 @@ public class FlowManager : IFlowManager
         LinkDataArray += $"{{\"from\":{from}, \"to\":{to}, \"fromPort\":\"{fromPort}\", \"toPort\":\"\"}}";
     }
 
-
     public void SaveFlow(int id, string json)
     {
         try
@@ -418,12 +418,11 @@ public class FlowManager : IFlowManager
             JsonDocument jsonDoc = JsonDocument.Parse(json);
             JsonElement[] nodeDataArray = jsonDoc.RootElement.GetProperty("nodeDataArray").EnumerateArray().ToArray();
             JsonElement[] linkDataArray = jsonDoc.RootElement.GetProperty("linkDataArray").EnumerateArray().ToArray();
-
+            
             List<FlowNode> flowNodes = new List<FlowNode>();
-
             foreach (JsonElement node in nodeDataArray)
             {
-                if (flowNodes.Any(n => Equals(n.Id, node.GetProperty("key").GetInt32())))
+                if (!flowNodes.Any(n => Equals(n.Id, node.GetProperty("key").GetInt32())))
                 {
                     SaveFlowNode(node);
                 }
@@ -433,8 +432,10 @@ public class FlowManager : IFlowManager
 
             int[] FindNextNodeIds(int arrayId)
             {
-                JsonElement[] links = linkDataArray.Where(l =>
-                        Equals(l.GetProperty("from").GetInt32(), nodeDataArray[arrayId].GetProperty("to").GetInt32()))
+                JsonElement[] links =
+                    linkDataArray.Where(l =>
+                        Equals(l.GetProperty("from").GetInt32(),
+                            nodeDataArray[arrayId].GetProperty("key").GetInt32()))
                     .ToArray();
                 return links.Select(l => l.GetProperty("to").GetInt32()).ToArray();
             }
@@ -462,28 +463,52 @@ public class FlowManager : IFlowManager
                         QuestionType.TryParse(node.GetProperty("type").GetString(), out qType);
                         Question newQuestion = new Question(qType, node.GetProperty("name").GetString());
                         flowNodes.Add(newQuestion);
-                        int thisNodeIndex = flowNodes.FindIndex(n => Equals(n.Id, node.GetProperty("key").GetInt32()));
 
                         foreach (JsonElement port in node.GetProperty("bottomArray").EnumerateArray())
                         {
-                            int to = port.GetProperty("to").GetInt32();
-                            FlowNode nextNode = flowNodes.Find(n => Equals(n.Id, to));
-
-                            if (Equals(nextNode, flowNodes.DefaultIfEmpty()) || nextNode == null)
+                            int to = 0;
+                            try {
+                                to = linkDataArray.First(
+                                l =>
+                                {
+                                    int fromPort;
+                                    int.TryParse(l.GetProperty("fromPort").GetString(), out fromPort);
+                                    int portId;
+                                    int.TryParse(port.GetProperty("portId").GetString(), out portId);
+                                    return Equals(fromPort, portId);
+                                }).GetProperty("to").GetInt32();
+                            }
+                            catch (Exception e)
                             {
-                                SaveFlowNode(nodeDataArray.First(n => Equals(n.GetProperty("key").GetInt32(), to)));
+                                Console.WriteLine("No Link found for port " + port.GetProperty("portId").GetString() + " in question " + newQuestion.GetQuestionText() + "\n-------------------------------------------------");
                             }
 
-                            newQuestion.AddAnswer(new AnswerOption(port.GetProperty("portText").GetString(), nextNode));
-                        }
+                            if (to != 0)
+                            {
 
+                                FlowNode nextNode = flowNodes.Find(n => Equals(n.Id, to));
+                                if (nextNode != null)
+                                {
+                                    SaveFlowNode(nodeDataArray.First(n => Equals(n.GetProperty("key").GetInt32(), to)));
+                                }
+
+                                AnswerOption newAnswer =
+                                    new AnswerOption(port.GetProperty("portText").GetString(), nextNode);
+                                newQuestion.AddAnswer(newAnswer);
+                            }
+                        }
                         break;
                 }
             }
+            
+            _repo.SetFlowNodes(id, flowNodes);
+            
         }
         catch (InvalidOperationException e)
         {
             Console.WriteLine(e);
         }
+        
+        Console.WriteLine("Finished (Json -> Flow) parsing");
     }
 }

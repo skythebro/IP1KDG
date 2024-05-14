@@ -3,9 +3,7 @@ import {Brush, Margin} from "gojs";
 
 let myDiagram: go.Diagram;
 let defaultNode: go.Node;
-let questionNode: go.Node;
-let titleNode: go.Node;
-let informationNode: go.Node;
+let portColor = "#6cafdb";
 let portMenu: go.Adornment;
 let nodeMenu: go.Adornment;
 const $ = go.GraphObject.make; //for conciseness in defining node templates
@@ -26,6 +24,7 @@ export default function init() {
     myDiagram.toolManager.clickCreatingTool.archetypeNodeData = {
         category: "Question",
         name: "New Node",
+        type: "SingleChoice",
         bottomArray: []
     };
 
@@ -98,7 +97,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
     if (node != null && node.data.category == "Question") {
         
         dropdownTypeSelection.className = "dropdown show align-items-right col col-md-6";
-
+        
         //region
         typeSelectionButton.className = "btn btn-secondary dropdown-toggle mb-2";
         typeSelectionButton.id = "dropdownMenuButton";
@@ -149,6 +148,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
     
 
     const answers = document.createElement('div');
+    answers.id = "answers";
     const answerPorts = node ? node.data.bottomArray : [];
     let i = 1;
     if (node == null) return;
@@ -184,6 +184,16 @@ function showNodeInfo(tempNode: go.GraphObject) {
                 break;
     }
     popup.appendChild(answers);
+    
+    const addAnswerButton = document.createElement('button');
+    addAnswerButton.textContent = 'Add Answer';
+    addAnswerButton.className = 'btn btn-primary justify-content-center col col-md-3 m-4';
+    addAnswerButton.onclick = function () {
+        answers.appendChild(createAnswerLabel("Answer " + i++ + ": "));
+        answers.appendChild(createAnswerField({portText: "New Answer", portId: ""}));
+    }
+    popup.appendChild(addAnswerButton);
+    
     function createAnswerLabel(txt: string){
         const answerLabel = document.createElement('label');
         answerLabel.className = "row form-label mx-4 mt-2";
@@ -224,6 +234,8 @@ function showNodeInfo(tempNode: go.GraphObject) {
                     }
                 }
             }
+            node.updateTargetBindings();
+            myDiagram.links.filter(l => l.fromNode === node).each(l => l.updateTargetBindings());
         }
         myDiagram.isModified = true;
         document.body.removeChild(popup);
@@ -249,7 +261,7 @@ function initializeNodeTemplates() {
             locationSpot: go.Spot.Center,
             toSpot: go.Spot.Top,
             toLinkable: true,
-            selectionObjectName: "BODY",
+            fromLinkable: false,
             contextMenu: nodeMenu,
             doubleClick: function (e, node) {
                 showNodeInfo(node);
@@ -378,12 +390,6 @@ function initializeContextMenu() {
 function initializePortMenu() {
     portMenu =  // context menu for each port
         $("ContextMenu",
-            makeButton("Swap order",
-                (e, obj) => {
-                    if (obj.part) {
-                        swapOrder(obj.part)
-                    }
-                }),
             makeButton("Remove port",
                 // in the click event handler, the obj.part is the Adornment;
                 // its adornedObject is the port
@@ -392,18 +398,6 @@ function initializePortMenu() {
                         removePort(obj.part)
                     }
                 }),
-            makeButton("Change color",
-                (e, obj) => {
-                    if (obj.part) {
-                        changeColor(obj.part)
-                    }
-                }),
-            makeButton("Remove side ports",
-                (e, obj) => {
-                    if (obj.part) {
-                        removeAll(obj.part)
-                    }
-                })
         );
 }
 
@@ -414,13 +408,7 @@ function initializeNodeMenu() {
             makeButton("Delete",
                 (e, obj) => e.diagram.commandHandler.deleteSelection()),
             $(go.Shape, "LineH", {strokeWidth: 2, height: 1, stretch: go.GraphObject.Horizontal}),
-            makeButton("Add top port",
-                (e, obj) => addPort("top")),
-            makeButton("Add left port",
-                (e, obj) => addPort("left")),
-            makeButton("Add right port",
-                (e, obj) => addPort("right")),
-            makeButton("Add bottom port",
+            makeButton("Add answer port",
                 (e, obj) => addPort("bottom"))
         );
 }
@@ -547,34 +535,6 @@ function addPort(side: string) {
     myDiagram.commitTransaction("addPort");
 }
 
-function swapOrder(port: go.Part) {
-    let arr;
-    if (port.panel) {
-        arr = port.panel.itemArray;
-        if (arr != null && arr.length >= 2 && port.part != null) {  // only if there are at least two ports!
-            for (let i = 0; i < arr.length; i++) {
-                if (arr[i].portId === port.portId) {
-                    myDiagram.startTransaction("swap ports");
-                    if (i >= arr.length - 1) i--;  // now can swap I and I+1, even if it's the last port
-                    const newarr = arr.slice(0);  // copy Array
-                    newarr[i] = arr[i + 1];  // swap items
-                    newarr[i + 1] = arr[i];
-                    // remember the new Array in the model
-                    if ('_side' in port) {
-                        myDiagram.model.setDataProperty(port.part.data, port._side + "Array", newarr);
-                    }
-                    if (port.part instanceof go.Node) {
-                        port.part.findLinksConnected(newarr[i].portId).each(l => l.invalidateRoute());
-                        port.part.findLinksConnected(newarr[i + 1].portId).each(l => l.invalidateRoute());
-                    }
-                    myDiagram.commitTransaction("swap ports");
-                    break;
-                }
-            }
-        }
-    }
-}
-
 function removePort(port: go.Part) {
     myDiagram.startTransaction("removePort");
     const pid = port.portId;
@@ -592,31 +552,8 @@ function removePort(port: go.Part) {
     }
 }
 
-function removeAll(port: go.Part) {
-    myDiagram.startTransaction("removePorts");
-    let nodedata
-    let side;
-
-    if (port.part) {
-        nodedata = port.part.data;
-    }
-    if ('_side' in port) {
-        side = port._side;
-    }  // there are four property names, all ending in "Array"
-    myDiagram.model.setDataProperty(nodedata, side + "Array", []);  // an empty Array
-    myDiagram.commitTransaction("removePorts");
-}
-
-function changeColor(port: go.Part) {
-    myDiagram.startTransaction("colorPort");
-    const data = port.data;
-    myDiagram.model.setDataProperty(data, "portColor", getPortColor());
-    myDiagram.commitTransaction("colorPort");
-}
-
 function getPortColor() {
-    const portColors = ["#fae3d7", "#d6effc", "#ebe3fc", "#eaeef8", "#fadfe5", "#6cafdb", "#66d6d1"]
-    return portColors[Math.floor(Math.random() * portColors.length)];
+    return portColor;
 }
 
 function save() {

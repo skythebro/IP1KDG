@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Phygital.BL;
 using Phygital.Domain.Themes;
@@ -18,16 +19,21 @@ namespace Phygital.UI.Controllers
             _usersManager = usersManager;
         }
 
+        [Authorize(Roles = "Manager")]
         public async Task<IActionResult> Index()
         {
             var platformId = await _usersManager.GetSubplatformByUser(User);
             var subThemes = await _themeManager.GetAllSubThemes(platformId);
             return View(subThemes);
         }
+        
+        [Authorize(Roles = "Manager")]
         public IActionResult CreateSubtheme()
         {
             return View();
         }
+        
+        [Authorize(Roles = "Manager")]
         [HttpPost]
         public IActionResult CreateSubtheme(CreateSubthemeViewModel model)
         {
@@ -51,19 +57,17 @@ namespace Phygital.UI.Controllers
             return View(model);
         }
         
+        [Authorize(Roles = "Manager")]
         [HttpGet]
         public IActionResult EditSubtheme(int id)
         {
-            // Fetch the subtheme with the given ID from your database
             SubTheme subtheme = _themeManager.GetSubTheme(id);
 
-            // If the subtheme is not found, return a 404 Not Found error
             if (subtheme == null)
             {
                 return NotFound();
             }
 
-            // Map the SubTheme to the EditSubthemeViewModel
             EditSubthemeViewModel model = new EditSubthemeViewModel
             {
                 Id = subtheme.Id,
@@ -72,17 +76,15 @@ namespace Phygital.UI.Controllers
                 Content = subtheme.Content,
                 ThemeId = subtheme.ThemeId
             };
-
-            // Pass the model to the view
             return View(model);
         }
 
+        [Authorize(Roles = "Manager")]
         [HttpPost]
         public IActionResult EditSubtheme(EditSubthemeViewModel model)
         {
             if (ModelState.IsValid)
             {
-                // Map the EditSubthemeViewModel back to a SubTheme
                 SubTheme subtheme = new SubTheme
                 {
                     Id = model.Id,
@@ -92,29 +94,25 @@ namespace Phygital.UI.Controllers
                     ThemeId = model.ThemeId
                 };
 
-                // Update the subtheme in your database
                 _uow.BeginTransaction();
                 _themeManager.ChangeSubTheme(subtheme);
                 _uow.Commit();
-                // Redirect the user to the Index action in the Subtheme controller
                 return RedirectToAction("Index", "Subtheme");
             }
 
-            // If the model is not valid, return the user to the EditSubtheme view
             return View(model);
         }
+        
+        [Authorize(Roles = "Manager")]
         [HttpDelete]
         public IActionResult DeleteSubtheme(int id)
         {
-            // Fetch the subtheme with the given ID from your database
             SubTheme subtheme = _themeManager.GetSubTheme(id);
 
-            // Delete the subtheme from your database
             _uow.BeginTransaction();
             _themeManager.DeleteSubTheme(subtheme);
             _uow.Commit();
 
-            // Redirect the user to the Index action in the Subtheme controller
             return RedirectToAction("Index", "Subtheme");
         }
     }

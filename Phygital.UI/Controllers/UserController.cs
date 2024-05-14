@@ -21,7 +21,6 @@ public class UserController : Controller
         _platformsManager = platformsManager;
     }
 
-
     [HttpGet]
     public async Task<IActionResult> AllSubThemes(int id, int subthemeId = 0)
     {

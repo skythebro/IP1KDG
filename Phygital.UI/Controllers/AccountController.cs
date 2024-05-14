@@ -225,11 +225,13 @@ public class AccountController : Controller
     }
     
     //platform manager
+    [Authorize(Roles = "PlatformManager")]
     public IActionResult PlatformManagerIndex()
     {
         return View();
     }
 
+    [Authorize(Roles = "PlatformManager, Manager")]
     public IActionResult PlatformManagerAdd()
     {
         var subPlatforms = _platformsManager.GetAllSubPlatforms();
@@ -238,6 +240,7 @@ public class AccountController : Controller
         return View();
     }
     
+    [Authorize(Roles = "PlatformManager, Manager")]
     [HttpPost]
     public async Task<IActionResult> PlatformManagerAdd(NewManagerViewModel model)
     {
@@ -271,12 +274,14 @@ public class AccountController : Controller
     }
     
     //manager
+    [Authorize(Roles = "Manager")]
     public IActionResult ManagerAdd(string name, string email, string role, int subplatformId)
     {
         var model = new ManagerViewModel() { Name = name, Mail = email, Role = role, SubPlatformId = subplatformId};
         return View(model);
     }
 
+    [Authorize(Roles = "Manager")]
     [HttpPost]
     public async Task<IActionResult> ManagerAdd(ManagerViewModel model)
     {
@@ -308,11 +313,14 @@ public class AccountController : Controller
     }
     
     //guides
+    [Authorize(Roles = "Manager")]
     public async Task<IActionResult> ManagerIndex()
     {
         var guides = await _userManager.GetUsersInRoleAsync("Guide");
         return View(guides);
     }
+
+    [Authorize(Roles = "Manager")]
     [HttpDelete]
     public async Task<IActionResult> DeleteGuide(string id)
     {

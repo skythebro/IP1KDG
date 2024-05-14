@@ -104,6 +104,7 @@ namespace Phygital.UI.Controllers
         }
         
         [Authorize(Roles = "Manager")]
+        [HttpDelete]
         public IActionResult DeleteSubtheme(int id)
         {
             SubTheme subtheme = _themeManager.GetSubTheme(id);

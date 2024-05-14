@@ -321,6 +321,7 @@ public class AccountController : Controller
     }
 
     [Authorize(Roles = "Manager")]
+    [HttpDelete]
     public async Task<IActionResult> DeleteGuide(string id)
     {
         var user = await _userManager.FindByIdAsync(id);

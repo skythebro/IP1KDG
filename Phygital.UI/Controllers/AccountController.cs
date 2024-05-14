@@ -91,6 +91,11 @@ public class AccountController : Controller
     [HttpPost]
     public async Task<ActionResult> Login(LoginViewModel model)
     {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+        
         var result = await _customUsersManager.Login(model.Inlog, model.Password);
 
         if (result != "")
@@ -199,6 +204,11 @@ public class AccountController : Controller
     [HttpPost]
     public async Task<IActionResult> ResetPassword(ResetPwdViewModel model)
     {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+        
         var user = await _userManager.FindByEmailAsync(model.Email);
 
         if (user == null)
@@ -244,6 +254,10 @@ public class AccountController : Controller
     [HttpPost]
     public async Task<IActionResult> PlatformManagerAdd(NewManagerViewModel model)
     {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
         var userByEmail = await _userManager.FindByEmailAsync(model.Mail);
         var userByUsername = await _userManager.FindByNameAsync(model.Name);
 
@@ -285,6 +299,10 @@ public class AccountController : Controller
     [HttpPost]
     public async Task<IActionResult> ManagerAdd(ManagerViewModel model)
     {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
         var userByUsername = await _userManager.FindByNameAsync(model.Name);
 
         if (userByUsername != null)

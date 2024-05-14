@@ -52,6 +52,4 @@ public class StylesController: Controller
 
         return Ok(subplatformId);
     }
-    
-    
 }

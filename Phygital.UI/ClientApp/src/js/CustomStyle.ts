@@ -59,8 +59,15 @@ function updateUserStyles(): void {
                 .then((subplatformId: number) => {
                     fetchUserPreferences(subplatformId)
                         .then((userPreferences: UserPreferences) => {
-                            document.documentElement.style.setProperty('--primary-color', userPreferences.primaryColor);
-                            document.documentElement.style.setProperty('--secondary-color', userPreferences.secondaryColor);
+                            let primaryColor = userPreferences.primaryColor;
+                            let secondaryColor = userPreferences.secondaryColor;
+                            let primaryTextColor = getContrastColor(primaryColor);
+                            let secondaryTextColor = getContrastColor(secondaryColor);
+
+                            document.documentElement.style.setProperty('--primary-color', primaryColor);
+                            document.documentElement.style.setProperty('--secondary-color', secondaryColor);
+                            document.documentElement.style.setProperty('--text-color', primaryTextColor);
+                            document.documentElement.style.setProperty('--secondary-text-color', secondaryTextColor);
                             document.documentElement.style.setProperty('--font-family', userPreferences.font);
                         })
                         .catch((error: Error) => {

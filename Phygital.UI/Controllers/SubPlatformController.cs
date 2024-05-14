@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Phygital.BL;
 using Phygital.Domain.Platforms;
 using Phygital.UI.Models;
@@ -24,11 +25,13 @@ public class SubPlatformController : Controller
         return View(subPlatforms);
     }
 
+    [Authorize(Roles = "PlatformManager")]
     public IActionResult Add()
     {
         return View();
     }
     
+    [Authorize(Roles = "PlatformManager")]
     [HttpPost]
     public IActionResult Add(CreateSubPlatformViewModel model)
     {
@@ -53,6 +56,7 @@ public class SubPlatformController : Controller
         return RedirectToAction("index", "SubPlatform");
     }
     
+    [Authorize(Roles = "PlatformManager")]
     public IActionResult Delete(int id)
     {
         _uow.BeginTransaction();
@@ -62,6 +66,7 @@ public class SubPlatformController : Controller
         return RedirectToAction("Index", "SubPlatform");
     }
     
+    [Authorize(Roles = "Manager")]
     public async Task<IActionResult> EditStyle()
     {
         var subplatformId = await _usermanager.GetSubplatformByUser(User);
@@ -91,6 +96,7 @@ public class SubPlatformController : Controller
         return View(subPlatformStyle);
     }
     
+    [Authorize(Roles = "Manager")]
     [HttpPost]
     public async Task<IActionResult> EditStyle(SubPlatformStyleViewModel model)
     {

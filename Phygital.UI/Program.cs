@@ -8,6 +8,9 @@ using Phygital.DAL.EF;
 using Phygital.Domain.Users;
 using Phygital.UI.Data;
 using Phygital.UI.Hubs;
+using Amazon;
+using Amazon.Runtime;
+using Amazon.Rekognition;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -138,3 +141,25 @@ void OnApplicationStopping()
         }
     }
 }
+
+// var host = Host.CreateDefaultBuilder(args)
+//     .ConfigureWebHostDefaults(webBuilder =>
+//     {
+//         webBuilder.UseStartup<Program>();
+//     })
+//     .ConfigureServices((context, services) =>
+//     {
+//         // Configure AWS credentials
+//         var awsCredentials = new BasicAWSCredentials("YOUR_ACCESS_KEY_ID", "YOUR_SECRET_ACCESS_KEY");
+//         var awsRegion = RegionEndpoint.USWest2; // Change this to your desired region
+//         
+//         // Add Amazon Rekognition client to DI container
+//         services.AddAWSService<IAmazonRekognition>(new AWSOptions
+//         {
+//             Credentials = awsCredentials,
+//             Region = awsRegion
+//         });
+//     })
+//     .Build();
+
+await host.RunAsync();

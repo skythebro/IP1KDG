@@ -124,8 +124,9 @@ public class ThemeController : Controller
 
             return View(model);
         }
-        
+
         [Authorize(Roles = "Manager")]
+        [HttpDelete]
         public IActionResult Delete(int id)
         {
             _uow.BeginTransaction();

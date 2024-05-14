@@ -313,7 +313,7 @@ public class AccountController : Controller
         var guides = await _userManager.GetUsersInRoleAsync("Guide");
         return View(guides);
     }
-
+    [HttpDelete]
     public async Task<IActionResult> DeleteGuide(string id)
     {
         var user = await _userManager.FindByIdAsync(id);

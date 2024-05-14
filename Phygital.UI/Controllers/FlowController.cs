@@ -7,12 +7,10 @@ namespace Phygital.UI.Controllers;
 
 public class FlowController : Controller
 {
-    private readonly ILogger<FlowController> _logger;
     private readonly IFlowManager _flowManager;
 
-    public FlowController(ILogger<FlowController> logger, IFlowManager flowManager)
+    public FlowController(IFlowManager flowManager)
     {
-        _logger = logger;
         _flowManager = flowManager;
     }
 

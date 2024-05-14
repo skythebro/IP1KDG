@@ -532,6 +532,10 @@ public class UserFlowController : Controller
     [HttpPost]
     public IActionResult CollectEmail(ParticipantEmailViewModel model)
     {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
         _uow.BeginTransaction();
         _flowManager.AddParticipantEmail(model.ParticipantId, model.Email);
         _uow.Commit();

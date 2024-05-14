@@ -40,6 +40,11 @@ public class ThemeController : Controller
     [HttpPost]
     public async Task<IActionResult> Add(ThemeViewModel model)
     {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+        
         var subPlatFormId = await _userManager.GetSubplatformByUser(User);
         var subPlatform = _platformsManager.GetSubPlatform(subPlatFormId);
         
@@ -92,6 +97,7 @@ public class ThemeController : Controller
             {
                 ModelState.AddModelError("", "A theme with the same name already exists.");
             }
+            
             if (!ModelState.IsValid)
             {
                 // Convert the retrieved theme to EditThemeViewModel

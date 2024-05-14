@@ -11,7 +11,7 @@ namespace Phygital.UI.Controllers
         private readonly UnitOfWork _uow;
         private readonly IThemeManager _themeManager;
         private readonly IUsersManager _usersManager;
-    
+
         public SubthemeController(UnitOfWork uow, IThemeManager themeManager, IUsersManager usersManager)
         {
             _uow = uow;
@@ -26,37 +26,37 @@ namespace Phygital.UI.Controllers
             var subThemes = await _themeManager.GetAllSubThemes(platformId);
             return View(subThemes);
         }
-        
+
         [Authorize(Roles = "Manager")]
         public IActionResult CreateSubtheme()
         {
             return View();
         }
-        
+
         [Authorize(Roles = "Manager")]
         [HttpPost]
         public IActionResult CreateSubtheme(CreateSubthemeViewModel model)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                
-                var theme = _themeManager.GetTheme(model.ThemeId);
-                
-                SubTheme subtheme = new SubTheme
-                {
-                    Name = model.Name,
-                    Description = model.Description,
-                    Content = model.Content,
-                    Theme = theme
-                };
-                _uow.BeginTransaction();
-                _themeManager.AddSubTheme(subtheme);
-                _uow.Commit();
-                return RedirectToAction("Index", "Subtheme");
+                return View(model);
             }
-            return View(model);
+
+            var theme = _themeManager.GetTheme(model.ThemeId);
+
+            SubTheme subtheme = new SubTheme
+            {
+                Name = model.Name,
+                Description = model.Description,
+                Content = model.Content,
+                Theme = theme
+            };
+            _uow.BeginTransaction();
+            _themeManager.AddSubTheme(subtheme);
+            _uow.Commit();
+            return RedirectToAction("Index", "Subtheme");
         }
-        
+
         [Authorize(Roles = "Manager")]
         [HttpGet]
         public IActionResult EditSubtheme(int id)
@@ -83,26 +83,26 @@ namespace Phygital.UI.Controllers
         [HttpPost]
         public IActionResult EditSubtheme(EditSubthemeViewModel model)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                SubTheme subtheme = new SubTheme
-                {
-                    Id = model.Id,
-                    Name = model.Name,
-                    Description = model.Description,
-                    Content = model.Content,
-                    ThemeId = model.ThemeId
-                };
-
-                _uow.BeginTransaction();
-                _themeManager.ChangeSubTheme(subtheme);
-                _uow.Commit();
-                return RedirectToAction("Index", "Subtheme");
+                return View(model);
             }
 
-            return View(model);
+            SubTheme subtheme = new SubTheme
+            {
+                Id = model.Id,
+                Name = model.Name,
+                Description = model.Description,
+                Content = model.Content,
+                ThemeId = model.ThemeId
+            };
+
+            _uow.BeginTransaction();
+            _themeManager.ChangeSubTheme(subtheme);
+            _uow.Commit();
+            return RedirectToAction("Index", "Subtheme");
         }
-        
+
         [Authorize(Roles = "Manager")]
         [HttpDelete]
         public IActionResult DeleteSubtheme(int id)

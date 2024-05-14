@@ -20,76 +20,53 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Phygital.BL\Phygital.BL.csproj" />
-      <ProjectReference Include="..\Phygital.DAL\Phygital.DAL.csproj" />
-      <ProjectReference Include="..\Phygital.Domain\Phygital.Domain.csproj" />
+        <ProjectReference Include="..\Phygital.BL\Phygital.BL.csproj" />
+        <ProjectReference Include="..\Phygital.DAL\Phygital.DAL.csproj" />
+        <ProjectReference Include="..\Phygital.Domain\Phygital.Domain.csproj" />
     </ItemGroup>
 
     <ItemGroup>
-      <Compile Remove="obj\**" />
+        <Compile Remove="obj\**" />
     </ItemGroup>
 
     <ItemGroup>
-      <EmbeddedResource Remove="obj\**" />
+        <EmbeddedResource Remove="obj\**" />
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Phygital.BL\Phygital.BL.csproj" />
-      <ProjectReference Include="..\Phygital.DAL\Phygital.DAL.csproj" />
-      <ProjectReference Include="..\Phygital.Domain\Phygital.Domain.csproj" />
+        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="8.0.3" />
+        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.3" />
+        <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.3" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.3">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.3" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.3" />
+        <PackageReference Include="MySql.Data" Version="8.3.0" />
+        <PackageReference Include="MySql.EntityFrameworkCore" Version="8.0.0" />
+        <PackageReference Include="QRCoder-ImageSharp" Version="0.10.0" />
+        <PackageReference Include="TensorFlow.NET" Version="0.150.0" />
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="8.0.3" />
-      <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.3" />
-      <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.3" />
-      <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.3">
-        <PrivateAssets>all</PrivateAssets>
-        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-      </PackageReference>
-      <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.3" />
-      <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.3" />
-      <PackageReference Include="MySql.Data" Version="8.3.0" />
-      <PackageReference Include="MySql.EntityFrameworkCore" Version="8.0.0" />
-      <PackageReference Include="QRCoder-ImageSharp" Version="0.10.0" />
+        <Folder Include="ClientApp\src\images\" />
+        <Folder Include="wwwroot\GeneratedQrCode\" />
+        <Folder Include="wwwroot\images\" />
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="ClientApp\src\images\" />
-      <Folder Include="wwwroot\GeneratedQrCode\" />
-      <Folder Include="wwwroot\images\" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\39795c0b4513de014cf8.woff" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\b7bcc075b395c14ce8c2.woff2" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\CameraAi.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\CameraAi.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\site.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\site.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\Subtheme.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\Subtheme.entry.js.map" />
     </ItemGroup>
-
-    <ItemGroup>
-      <ProjectReference Include="..\Phygital.BL\Phygital.BL.csproj" />
-      <ProjectReference Include="..\Phygital.DAL\Phygital.DAL.csproj" />
-      <ProjectReference Include="..\Phygital.Domain\Phygital.Domain.csproj" />
-      <ProjectReference Include="..\Phygital.BL\Phygital.BL.csproj" />
-      <ProjectReference Include="..\Phygital.DAL\Phygital.DAL.csproj" />
-      <ProjectReference Include="..\Phygital.Domain\Phygital.Domain.csproj" />
-      <PackageReference Include="TensorFlow.NET" Version="0.150.0" />
-      <PackageReference Include="QRCoder-ImageSharp" Version="0.10.0" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <Folder Include="wwwroot\GeneratedQrCode\" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <_ContentIncludedByDefault Remove="wwwroot\dist\39795c0b4513de014cf8.woff" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\b7bcc075b395c14ce8c2.woff2" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\CameraAi.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\CameraAi.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\site.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\site.css.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\Subtheme.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\Subtheme.entry.js.map" />
-    </ItemGroup>
-
-
-
 
     <Target Name="NpmInstall" BeforeTargets="Build" Condition=" '$(Configuration)' == 'Debug' And !Exists('$(MpaRoot)node_modules') ">
         <!-- Ensure Node.js is installed -->
@@ -124,6 +101,7 @@
     <Target Name="NpmClean" BeforeTargets="Clean">
         <RemoveDir Directories="$(WWWRoot)dist"/>
         <RemoveDir Directories="$(MpaRoot)node_modules"/>
+        <RemoveDir Directories="$(WWWRoot)GeneratedQrCode"/>
     </Target>
 
 </Project>

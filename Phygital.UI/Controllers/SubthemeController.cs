@@ -103,6 +103,7 @@ namespace Phygital.UI.Controllers
             // If the model is not valid, return the user to the EditSubtheme view
             return View(model);
         }
+        [HttpDelete]
         public IActionResult DeleteSubtheme(int id)
         {
             // Fetch the subtheme with the given ID from your database

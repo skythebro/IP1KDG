@@ -52,7 +52,7 @@ public class SubPlatformController : Controller
 
         return RedirectToAction("index", "SubPlatform");
     }
-    
+    [HttpDelete]
     public IActionResult Delete(int id)
     {
         _uow.BeginTransaction();

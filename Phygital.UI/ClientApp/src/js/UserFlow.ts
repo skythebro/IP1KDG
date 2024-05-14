@@ -11,11 +11,11 @@ window.addEventListener('DOMContentLoaded', (event: Event) => {
             const words = text.split(' ').length;
             const readingTime = words * 300; // Average reading speed is 1 word per 300ms
             let timeLeft = Math.ceil(readingTime / 1000); // Convert to seconds and round up
-            if (timeLeft < 20) {
-                timeLeft = 1; // Minimum time is 8 seconds
+            if (timeLeft < 8) {
+                timeLeft = 8; // Minimum time is 8 seconds
             }
             if (timerElement.innerText.length > 1) {
-                timeLeft = 10; // 120 seconds for open questions
+                timeLeft = 120; // 120 seconds for open questions
             }
             // Update the timer text every second
             const timerInterval = setInterval(function () {

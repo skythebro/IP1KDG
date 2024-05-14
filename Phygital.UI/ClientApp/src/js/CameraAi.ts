@@ -124,7 +124,7 @@ function enableCam(event?: Event) {
         video.srcObject = stream;
         //video.addEventListener('loadeddata', predictWebcam);
         startTimer();
-        setTimeout(captureScreenshot, 5000);
+        setTimeout(captureScreenshot, 15000);
     });
 
 }
@@ -172,7 +172,7 @@ function predictWebcam() {
     });
 }
 
-let timer = 5; // Set the initial time here
+let timer = 15; // Set the initial time here
 let timerInterval: number | undefined;
 
 function startTimer() {

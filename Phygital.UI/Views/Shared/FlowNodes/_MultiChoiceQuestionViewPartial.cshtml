@@ -19,9 +19,13 @@
         </div>
         <form id="multiQuestionForm" asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
             <input type="hidden" name="answerOptionId" value="-1"/>
-            <input type="hidden" name="participationId" value="@Model.Participation.Id"/>
+            @foreach (var participation in Model.Participation)
+            {
+                <input type="hidden" name="participationIds" value="@participation.Id"/>
+            }
             <input type="hidden" name="nodeId" value="@Model.Question.Id"/>
             <input type="hidden" name="selectedAnswers" id="selectedAnswers" value=""/>
+            <input type="hidden" name="openQuestionAnswers" id="openQuestionAnswers" value=""/>
             <div class="answerOption-div col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
                 <button type="submit" class="answerOption-button btn btn-primary btn-primary-create-flow btn-primary-create-flow-multi">Volgende vraag</Button>
             </div>
@@ -34,6 +38,8 @@ else
     <div class="centered-content">
         <h1 class="question-text fw-bold">@Model.Question.GetQuestionText()</h1>
         <div class="btn-group-md mb-2 row" data-toggle="buttons">
+            <input type="hidden" id="answerOptionCount" value="@Model.Question.GetAnswerNodes().Count"/>
+            <input type="hidden" id="questionType" value="@Model.Question.Type.ToString()"/>
             @foreach (var choice in Model.Question.GetAnswerNodes()!)
             {
                 <div class="answerOption-div col-6 d-flex align-items-center justify-content-center">
@@ -48,9 +54,13 @@ else
         </div>
         <form id="multiQuestionForm" asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
             <input type="hidden" name="answerOptionId" value="-1"/>
-            <input type="hidden" name="participationId" value="@Model.Participation.Id"/>
+            @foreach (var participation in Model.Participation)
+            {
+                <input type="hidden" name="participationIds" value="@participation.Id"/>
+            }
             <input type="hidden" name="nodeId" value="@Model.Question.Id"/>
             <input type="hidden" name="selectedAnswers" id="selectedAnswers" value=""/>
+            <input type="hidden" name="openQuestionAnswers" id="openQuestionAnswers" value=""/>
         </form>
 
     </div>

@@ -7,9 +7,9 @@ public class InformationViewModel : IFlowViewModel
 {
     public Information Information { get; }
     public string Title { get; }
-    public Participation Participation { get; } //todo: change to list of participants
+    public List<Participation> Participation { get; }
 
-    public InformationViewModel(Information information, string title, Participation participation)
+    public InformationViewModel(Information information, string title, List<Participation> participation)
     {
         Information = information;
         Title = title;

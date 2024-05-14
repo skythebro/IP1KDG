@@ -79,6 +79,11 @@ public class UserController : Controller
                 return RedirectToAction("SubTheme", new { id }); // Redirect back to the SubTheme page
             }
 
+            if (!Directory.Exists(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images")))
+            {
+                Directory.CreateDirectory(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images"));
+            }
+            
             var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images", image.FileName);
             using (var stream = new FileStream(filePath, FileMode.Create))
             {

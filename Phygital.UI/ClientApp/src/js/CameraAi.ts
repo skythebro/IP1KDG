@@ -35,17 +35,21 @@ function enableCam(event?: Event) {
         const overlay: HTMLElement = document.getElementById('overlay') as HTMLElement;
         const timer: HTMLElement = document.getElementById('timer') as HTMLElement;
         // Hide the question text and answer options
-
-
+        overlay.style.width = '100%';
+        overlay.style.height = 'auto';
+        const screenWidth = window.innerWidth;
+        const screenHeight = window.innerHeight;
         // Set the width and height of the container based on the aspect ratio
-        liveView.style.width = '100vw';
-        liveView.style.height = '100vh';
-        container.style.width = '100vw';
-        container.style.height = '100vh';
+        liveView.style.width = screenWidth + 'px';
+        liveView.style.height = screenHeight + 'px';
+        container.style.width = '100%';
+        container.style.height = 'auto';
 
         const numQuestions: HTMLInputElement = document.getElementById('answerOptionCount') as HTMLInputElement;
         const questionType: HTMLInputElement = document.getElementById('questionType') as HTMLInputElement;
-        const webcam: HTMLVideoElement = document.getElementById('webcam') as HTMLVideoElement;
+        video.style.width = screenWidth + 'px';
+        video.style.height = screenHeight + 'px';
+        
 
         let gridSide: number;
         if (questionType.value === 'Range') {
@@ -58,21 +62,19 @@ function enableCam(event?: Event) {
         for (let i = 0; i < parseInt(numQuestions.value); i++) {
             const split = document.createElement('div');
             split.classList.add('split');
-            split.style.width = (video.videoWidth / gridSide) + 'px'; // Divide the container's width by the grid side
-            split.style.height = (video.videoHeight / gridSide) + 'px'; // Divide the container's height by the grid side
+            split.style.width = (screenWidth / gridSide) + 'px'; // Divide the container's width by the grid side
+            split.style.height = (screenHeight / gridSide) + 'px'; // Divide the container's height by the grid side
 
             // Calculate the position of the split element
             const row = Math.floor(i / gridSide);
             const col = i % gridSide;
             split.style.top = (row * parseInt(split.style.height)) + 32 + 'px';
             split.style.left = (col * parseInt(split.style.width)) + 'px';
-
+            
             // Clone the question text and answer options and append them to the split
 
-            console.log(answerOptions.length)
             const answerOption = answerOptions[i];
             if (answerOption) {
-                console.log(answerOption)
 
                 answerOption.style.display = 'block';
                 answerOption.style.position = 'relative';
@@ -82,23 +84,26 @@ function enableCam(event?: Event) {
                 answerOption.classList.remove('d-flex');
                 const p = answerOption.querySelector('p') as HTMLParagraphElement;
                 if (p) {
+                    p.style.backgroundColor = 'rgba(255,255,255,0.5)';
                     p.style.position = 'relative';
-                    if (parseInt(numQuestions.value) / 2 < (i+1)) {
-                        p.style.top = '250px';
+                    p.style.left = '-15px';
+                    if (parseInt(numQuestions.value) / 2 < (i + 1)) {
+                        p.style.top = '150px';
+
                     } else {
-                        p.style.top = '-150px';
+                        p.style.top = '0';
+
                     }
                 }
 
                 split.appendChild(answerOption);
             }
-            
+
             overlay.appendChild(split);
 
         }
 
-        timer.style.left = (video.videoWidth / 2) - 30 + 'px';
-        timer.style.top = (video.videoHeight / 2) + 'px';
+        timer.style.left = (screenWidth / 2) - 30 + 'px';
 
         const clonedQuestionText = questionText as HTMLElement;
         clonedQuestionText.style.display = 'block';
@@ -113,13 +118,15 @@ function enableCam(event?: Event) {
 
 
     });
+    
 
     navigator.mediaDevices.getUserMedia(constraints).then(function (stream) {
         video.srcObject = stream;
         //video.addEventListener('loadeddata', predictWebcam);
         startTimer();
-        setTimeout(captureScreenshot, 50000);
+        setTimeout(captureScreenshot, 5000);
     });
+
 }
 
 function captureScreenshot() {
@@ -128,8 +135,8 @@ function captureScreenshot() {
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
     const ctx = canvas.getContext('2d')!;
+    
     ctx.drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
-
     const screenshotImg = document.getElementById('screenshot') as HTMLImageElement;
     screenshotImg.src = canvas.toDataURL('image/png');
 
@@ -165,7 +172,7 @@ function predictWebcam() {
     });
 }
 
-let timer = 50; // Set the initial time here
+let timer = 5; // Set the initial time here
 let timerInterval: number | undefined;
 
 function startTimer() {
@@ -211,6 +218,7 @@ function detectInScreenshot() {
 
             for (let n = 0; n < predictions.length; n++) {
                 if (predictions[n].score > 0.50 && predictions[n].class === 'person') {
+                    console.log(predictions[n])
                     const [x, y, width, height] = predictions[n].bbox;
 
                     ctx.strokeStyle = 'red';
@@ -245,8 +253,9 @@ function detectInScreenshot() {
             if (selectedAnswersInput) {
                 selectedAnswersInput.value = quadrants.join(',');
             }
-            const form: HTMLFormElement = document.querySelector('form') as HTMLFormElement;
-            form.submit();
+            const form: HTMLFormElement = document.querySelector('form') as HTMLFormElement
+            console.log(form)
+            //form.submit();
         });
     } else {
         setTimeout(detectInScreenshot, 500);

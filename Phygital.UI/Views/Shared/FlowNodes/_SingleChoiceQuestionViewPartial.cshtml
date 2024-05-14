@@ -49,32 +49,37 @@
 }
 else
 {
-    @using (Html.BeginForm("FlowNodeView", "UserFlow", FormMethod.Get))
-    {
-        <body>
-        <div class="centered-content">
-            <h1 class="question-text fw-bold">@Model.Question.GetQuestionText()</h1>
-            <div class="btn-group-md mb-2 row" data-toggle="buttons">
-                <input type="hidden" id="answerOptionCount" value="@Model.Question.GetAnswerNodes().Count"/>
-                <input type="hidden" id="questionType" value="@Model.Question.Type.ToString()"/>
-                @foreach (var choice in Model.Question.GetAnswerNodes())
-                {
-                    <div class="answerOption-div col-6 d-flex align-items-center justify-content-center">
-                        <label class="btn answerOption-button fw-semibold m-1" style="font-size: 110%">
-                            <input type="hidden" name="openQuestionAnswers" id="openQuestionAnswers" value=""/>
-                            @foreach (var participation in Model.Participation)
-                            {
-                                <input type="hidden" name="participationIds" value="@participation.Id"/>
-                            }
-                            <input type="hidden" name="answerOptionId" value="@choice.Id"/>
-                            <input type="hidden" name="nodeId" value="@Model.Question.Id"/>
-                            <button style="font-size: 150%; width: 300px" type="submit" class="answerOption-button answer-button fw-semibold" name="button" value="@choice.Id">@choice.Text</button>
+    <body>
+    <div class="centered-content">
+        <h1 class="question-text fw-bold">@Model.Question.GetQuestionText()</h1>
+        <div class="btn-group-md mb-2 row" data-toggle="buttons">
+            <input type="hidden" id="answerOptionCount" value="@Model.Question.GetAnswerNodes().Count"/>
+            <input type="hidden" id="questionType" value="@Model.Question.Type.ToString()"/>
+            @foreach (var choice in Model.Question.GetAnswerNodes())
+            {
+                <div class="answerOption-div col-6 d-flex align-items-center justify-content-center">
+                    <label class="btn answerOption-button fw-semibold m-1" style="font-size: 110%">
+                        <input type="hidden" name="openQuestionAnswers" id="openQuestionAnswers" value=""/>
+                        @foreach (var participation in Model.Participation)
+                        {
+                            <input type="hidden" name="participationIds" value="@participation.Id"/>
+                        }
+                        <button style="font-size: 150%; width: 300px" type="submit" class="answerOption-button answer-button fw-semibold" name="button" value="@choice.Id">@choice.Text</button>
 
-                        </label>
-                    </div>
-                }
-            </div>
+                    </label>
+                </div>
+            }
         </div>
-        </body>
-    }
+        <form id="multiQuestionForm" asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
+            <input type="hidden" name="answerOptionId" value="-1"/>
+            @foreach (var participation in Model.Participation)
+            {
+                <input type="hidden" name="participationIds" value="@participation.Id"/>
+            }
+            <input type="hidden" name="nodeId" value="@Model.Question.Id"/>
+            <input type="hidden" name="selectedAnswers" id="selectedAnswers" value=""/>
+            <input type="hidden" name="openQuestionAnswers" id="openQuestionAnswers" value=""/>
+        </form>
+    </div>
+    </body>
 }

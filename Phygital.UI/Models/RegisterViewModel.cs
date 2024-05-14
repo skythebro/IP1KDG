@@ -20,8 +20,6 @@ public class RegisterViewModel
     [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
     public string ConfirmPassword { get; set; }
     [Required]
-    public string Role { get; set; }
-    [Required]
     public int SubPlatformId { get; set; }
     public string ErrorMessage { get; set; }
 }   

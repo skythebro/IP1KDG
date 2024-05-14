@@ -118,6 +118,7 @@ public class ThemeController : Controller
 
             return View(model);
         }
+        [HttpDelete]
         public IActionResult Delete(int id)
         {
             _uow.BeginTransaction();

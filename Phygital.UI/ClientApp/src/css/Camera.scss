@@ -23,18 +23,6 @@ div.camera-flow {
     cursor: pointer;
   }
 
-  .videoView p {
-    display: none;
-    //position: absolute;
-    //padding: 5px;
-    //background-color: rgba(255, 111, 0, 0.85);
-    //color: #FFF;
-    //border: 1px dashed rgba(255, 255, 255, 0.7);
-    //z-index: 2;
-    //font-size: 12px;
-    //margin: 0;
-  }
-
   .highlighter {
     display: none;
     //background: rgba(0, 255, 0, 0.25);
@@ -43,18 +31,11 @@ div.camera-flow {
     //position: absolute;
   }
 
-  #webcam {
-    transform: scaleX(-1);
-    position: relative;
-    width: 100%;
-    height: 100%;
-  }
-
   .split {
     position: absolute;
     border: 2px solid red; /* Adjust as needed */
   }
-  
+
 
   #screenshotContainer {
     display: none;
@@ -64,11 +45,6 @@ div.camera-flow {
 
 em {
   font-weight: bold;
-}
-
-video {
-  clear: both;
-  display: block;
 }
 
 section {
@@ -98,33 +74,51 @@ section {
 }
 
 .split {
-  margin: 10px;
-  padding: 10px;
+  position: absolute;
   border: 1px solid #ddd;
-  border-radius: 4px;
-  background-color: #f9f9f9;
+  z-index: 9;
+}
+
+#overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
 }
 
 #container {
-  display: flex;
+  z-index: 1;
+  display: block;
   justify-content: center;
-  align-items: flex-start; // Aligns items at the top of the container
-  width: 100%;
-  height: 100vh;
+  //align-items: flex-start; // Aligns items at the top of the container
   position: relative;
 }
 
 #liveView {
-  display: flex;
+  z-index: 1;
+  display: block;
   justify-content: center;
   align-items: flex-start; // Aligns items at the top of the liveView
   width: 100%;
-  height: 100vh;
-  position: relative;
+  height: auto;
+  // position: relative;
 }
+
 #timer {
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  z-index: 10;
   font-family: 'Arial', sans-serif; // Change the font family
   font-size: 2em; // Increase the font size
   font-weight: bold; // Make the font bold
   color: #333; // Change the font color
+}
+
+#webcam {
+  z-index: 1;
+  transform: scaleX(-1);
+  position: absolute;
+  width: 100%;
+  height: 100%;
 }

@@ -21,7 +21,7 @@ function enableCam(event?: Event) {
     if (event) {
         (event.target as HTMLElement).classList.add('removed');
     }
-    
+
 
     const constraints = {
         video: true
@@ -30,19 +30,23 @@ function enableCam(event?: Event) {
     video.addEventListener('loadedmetadata', function () {
         const container: HTMLElement = document.getElementById('container') as HTMLElement;
         const liveView: HTMLElement = document.getElementById('liveView') as HTMLElement;
-        // Set the width and height of the container based on the aspect ratio
-        liveView.style.width = (video.videoWidth) + 'px';
-        liveView.style.height = (video.videoHeight) + 'px';
-        container.style.width = (video.videoWidth) + 'px';
-        container.style.height = (video.videoHeight) + 'px';
+        const questionText: HTMLElement = document.querySelector('.question-text') as HTMLElement;
+        const answerOptions: HTMLCollectionOf<HTMLElement> = document.getElementsByClassName('answerOption-div') as HTMLCollectionOf<HTMLElement>;
+        const overlay: HTMLElement = document.getElementById('overlay') as HTMLElement;
+        const timer: HTMLElement = document.getElementById('timer') as HTMLElement;
+        // Hide the question text and answer options
 
-        // Remove existing splits
-        const existingSplits = document.querySelectorAll('.split');
-        existingSplits.forEach(split => split.remove());
+
+        // Set the width and height of the container based on the aspect ratio
+        liveView.style.width = '100vw';
+        liveView.style.height = '100vh';
+        container.style.width = '100vw';
+        container.style.height = '100vh';
 
         const numQuestions: HTMLInputElement = document.getElementById('answerOptionCount') as HTMLInputElement;
         const questionType: HTMLInputElement = document.getElementById('questionType') as HTMLInputElement;
-        
+        const webcam: HTMLVideoElement = document.getElementById('webcam') as HTMLVideoElement;
+
         let gridSide: number;
         if (questionType.value === 'Range') {
             gridSide = parseInt(numQuestions.value);
@@ -60,13 +64,46 @@ function enableCam(event?: Event) {
             // Calculate the position of the split element
             const row = Math.floor(i / gridSide);
             const col = i % gridSide;
-            split.style.top = (row * parseInt(split.style.height)) + 'px';
+            split.style.top = (row * parseInt(split.style.height)) + 32 + 'px';
             split.style.left = (col * parseInt(split.style.width)) + 'px';
 
-            liveView.appendChild(split);
+            // Clone the question text and answer options and append them to the split
+
+            console.log(answerOptions.length)
+            const answerOption = answerOptions[i];
+            if (answerOption) {
+                console.log(answerOption)
+
+                answerOption.style.display = 'block';
+                answerOption.style.position = 'relative';
+                answerOption.style.width = '100%';
+                answerOption.style.height = '100%';
+                answerOption.classList.add('test' + i)
+                answerOption.classList.remove('d-flex');
+                const p = answerOption.querySelector('p') as HTMLParagraphElement;
+                if (p) {
+                    p.style.position = 'relative';
+                    if (parseInt(numQuestions.value) / 2 < (i+1)) {
+                        p.style.top = '250px';
+                    } else {
+                        p.style.top = '-150px';
+                    }
+                }
+
+                split.appendChild(answerOption);
+            }
+            
+            overlay.appendChild(split);
+
         }
 
-        
+        timer.style.left = (video.videoWidth / 2) - 30 + 'px';
+        timer.style.top = (video.videoHeight / 2) + 'px';
+
+        const clonedQuestionText = questionText as HTMLElement;
+        clonedQuestionText.style.display = 'block';
+        overlay.appendChild(clonedQuestionText);
+
 
         // const splits: NodeListOf<HTMLElement> = document.querySelectorAll('.split');
         // splits.forEach(split => {
@@ -79,9 +116,9 @@ function enableCam(event?: Event) {
 
     navigator.mediaDevices.getUserMedia(constraints).then(function (stream) {
         video.srcObject = stream;
-        video.addEventListener('loadeddata', predictWebcam);
+        //video.addEventListener('loadeddata', predictWebcam);
         startTimer();
-        setTimeout(captureScreenshot, 5000);
+        setTimeout(captureScreenshot, 50000);
     });
 }
 
@@ -128,7 +165,7 @@ function predictWebcam() {
     });
 }
 
-let timer = 5; // Set the initial time here
+let timer = 50; // Set the initial time here
 let timerInterval: number | undefined;
 
 function startTimer() {
@@ -241,11 +278,6 @@ function initializeModel() {
                 }
             });
 
-            const container: HTMLElement = document.getElementById('container') as HTMLElement;
-            container.style.display = 'flex';
-            container.style.flexDirection = 'column';
-            container.style.alignItems = 'center';
-            container.style.justifyContent = 'center';
         }
     }
 }

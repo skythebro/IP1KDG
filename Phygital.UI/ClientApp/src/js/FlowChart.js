@@ -32,3 +32,15 @@ const chart = new Chart(ctx, {
         }
     }
 });
+document.getElementById('download').addEventListener('click', function() {
+    var csv = 'User ID,Participation Count\n';
+    for (var userId in chartData) {
+        csv += userId + ',' + chartData[userId] + '\n';
+    }
+
+    var hiddenElement = document.createElement('a');
+    hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csv);
+    hiddenElement.target = '_blank';
+    hiddenElement.download = 'chartData.csv';
+    hiddenElement.click();
+});

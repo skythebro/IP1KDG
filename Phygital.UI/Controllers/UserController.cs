@@ -10,15 +10,17 @@ public class UserController : Controller
     private readonly IThemeManager _themeManager;
     private readonly IUsersManager _usersManager;
     private readonly IPlatformsManager _platformsManager;
+    private readonly IFlowManager _flowManager;
     private readonly UnitOfWork _uow;
 
     public UserController(IThemeManager themeManager, UnitOfWork uow, IUsersManager usersManager,
-        IPlatformsManager platformsManager)
+        IPlatformsManager platformsManager, IFlowManager flowManager)
     {
         _themeManager = themeManager;
         _uow = uow;
         _usersManager = usersManager;
         _platformsManager = platformsManager;
+        _flowManager = flowManager;
     }
 
 
@@ -112,17 +114,18 @@ public class UserController : Controller
         return View(subPlatforms);
     }
     [HttpGet]
-    public IActionResult FlowParticipantsChart()
+    public IActionResult FlowChart()
     {
-        // Replace this with your actual logic to get the total participants of a flow
-        var flowParticipants = new Dictionary<string, int>
-        {
-            { "Flow 1", 100 },
-            { "Flow 2", 200 },
-            { "Flow 3", 150 },
-            { "Flow 4", 180 },
-        };
 
-        return View("FlowChart", flowParticipants);
+        // Query the database for all the participations
+        var allParticipations = _flowManager.GetAllParticipations();
+        
+        var totalParticipants = allParticipations
+            .GroupBy(p => p.Id)
+            .ToDictionary(g => g.Key.ToString(), g => g.Count());
+        //ToDo code moet waarschijnlijk verplaatst worden naar de BL
+
+        // Pass the dictionary of participant counts to the view
+        return View(totalParticipants);
     }
 }

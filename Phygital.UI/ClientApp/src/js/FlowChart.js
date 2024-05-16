@@ -17,17 +17,17 @@ var data = {
 };
 
 const chart = new Chart(ctx, {
-    type: 'bar', // Changed from 'line' to 'bar'
+    type: 'bar', 
     data: data,
     options: {
         onClick: (e) => {
             const canvasPosition = getRelativePosition(e, chart);
 
-            // Substitute the appropriate scale IDs
+            
             const dataX = chart.scales.x.getValueForPixel(canvasPosition.x);
             const dataY = chart.scales.y.getValueForPixel(canvasPosition.y);
 
-            // Handle the dataX and dataY values
+            
             console.log(`Clicked at x: ${dataX}, y: ${dataY}`);
         }
     }

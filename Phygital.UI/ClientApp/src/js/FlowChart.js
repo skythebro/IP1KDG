@@ -1,16 +1,9 @@
 import Chart from 'chart.js/auto';
 import { getRelativePosition } from 'chart.js/helpers';
 
-// Dummy data for demonstration
-/*var chartData = {
-    'User1': 10,
-    'User2': 20,
-    'User3': 30
-};*/
+
 
 function prepareChartData(data) {
-    console.log('Keys:', Object.keys(data));
-    console.log('Values:', Object.values(data));
     return {
         labels: Object.keys(data),
         datasets: [{
@@ -39,9 +32,6 @@ var chart = new Chart(ctx, {
         }
     }
 });
-console.log("Preparedchartdata: ", prepareChartData(chartData));
-console.log('Chart Data:', chartData);
-
 document.getElementById('download').addEventListener('click', function() {
     var csv = 'User ID,Participation Count\n';
     for (var userId in chartData) {

@@ -12,6 +12,9 @@ import './UserFlow.ts'
 import './CameraAi.ts'
 import './ThemeState.ts'
 import './ChangeErrorPwd.ts'
+import './CustomStyle.ts'
+import './FluidImage.ts'
+import './SubPlatformManagers.ts'
 import './FlowChart.js'
 
 import './TensorflowTest.js'
@@ -29,4 +32,5 @@ import '../css/Subtheme.scss';
 import '../css/GuidePages.scss';
 import '../css/Theme.scss';
 import '../css/Camera.scss';
+import '../css/styles.scss';
 import '../css/FlowChart.scss';

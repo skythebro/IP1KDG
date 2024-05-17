@@ -252,6 +252,7 @@ public class FlowManager : IFlowManager
 
     private static int Yspacing = 200;
     private static int Xspacing = 50;
+    private static string color = "#6cafdb";
     private List<FlowNode> FlowNodes { get; set; }
 
     private string LinkDataArray { get; set; }
@@ -349,25 +350,23 @@ public class FlowManager : IFlowManager
 
     private string TitleOrInformationNodeToJson(Information node, int x, int y)
     {
-        if (node.NextNodeId != null)
-        {
-            AddLink(node.Id, (int)node.NextNodeId);
-        }
-
         string nodeText = node.GetText() != null
             ? String.Join(" ",
                 node.GetText().Trim().Split(new[] { ' ', '\n', '\r', '\t' }, StringSplitOptions.RemoveEmptyEntries))
             : "";
-
+        
+        if (node.NextNodeId != null)
+        {
+            AddLink(node.Id, (int)node.NextNodeId, "1");
+        }
 
         return $"{{\"key\":{node.Id}, \"name\":\"{nodeText}\", \"loc\":\"{x} {y * Yspacing}\"," +
-               $"\"bottomArray\":[  ]," +
+               $"\"bottomArray\":[ {{\"portColor\":\"{color}\", \"portId\":\"1\", \"portText\":\"{node.GetType().Name} Node\"}} ]," +
                $"\"category\": \"{node.GetType().Name}\" }}";
     }
 
     private string QuestionNodeToJson(Question node, int x, int y)
     {
-        string color = "#6cafdb";
         string answerNodes = "";
         bool firstAnswer = true;
         foreach (var answer in node.AnswerNodes)

@@ -12,16 +12,18 @@ public class UserController : Controller
     private readonly IUsersManager _usersManager;
     private readonly IPlatformsManager _platformsManager;
     private readonly IFlowManager _flowManager;
+    private readonly IParticipationManager _participationManager;
     private readonly UnitOfWork _uow;
 
     public UserController(IThemeManager themeManager, UnitOfWork uow, IUsersManager usersManager,
-        IPlatformsManager platformsManager, IFlowManager flowManager)
+        IPlatformsManager platformsManager, IFlowManager flowManager, IParticipationManager participationManager)
     {
         _themeManager = themeManager;
         _uow = uow;
         _usersManager = usersManager;
         _platformsManager = platformsManager;
         _flowManager = flowManager;
+        _participationManager = participationManager;
     }
 
 
@@ -123,16 +125,9 @@ public class UserController : Controller
         {
             allParticipations = allParticipations.Where(p => p.FlowId == flowId.Value).ToList();
         }
-
-        // All participants
-        var totalParticipants = allParticipations
-            .GroupBy(p => p.Id) 
-            .ToDictionary(g => g.Key.ToString(), g => g.Count());
-
-        // Participants per flow
-        var participantsPerFlow = allParticipations
-            .GroupBy(p => p.FlowId)
-            .ToDictionary(g => g.Key.ToString(), g => g.Count());
+        
+        var totalParticipants = _participationManager.GetTotalParticipants( allParticipations);
+        var participantsPerFlow = _participationManager.GetParticipantsPerFlow(allParticipations); 
 
         var viewModel = new FlowChartViewModel
         {

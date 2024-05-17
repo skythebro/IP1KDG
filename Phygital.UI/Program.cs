@@ -2,6 +2,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Phygital.BL;
+using Phygital.BL.Managers;
 using Phygital.BL.Validation;
 using Phygital.DAL;
 using Phygital.DAL.EF;
@@ -23,6 +24,9 @@ builder.Services.AddScoped<IFlowNodeRepository, FlowRepository>();
 builder.Services.AddScoped<IThemeManager, ThemeManager>();
 builder.Services.AddScoped<IThemeRepository, ThemeRepository>();
 builder.Services.AddScoped<IPlatformsManager, PlatformsManager>();
+builder.Services.AddScoped<IUsersManager, UsersManager>();
+builder.Services.AddScoped<IParticipantRepository, ParticipantRepository>();
+builder.Services.AddScoped<IParticipationManager, ParticipationManager>();
 builder.Services.AddScoped<IPlatformRepository, PlatformRepository>();
 builder.Services.AddScoped<ThemeValidator>();
 builder.Services.AddScoped<SubThemeValidator>();
@@ -33,7 +37,7 @@ builder.Services.AddScoped<SubPlatformValidator>();
 /*builder.Services.AddScoped<IFlowNodeRepository, FlowRepository>();
 builder.Services.AddScoped<IFlowManager,FlowManager>();*/
 
-//Todo de connection string van appsettings.json veranderen en den ^^ uncommenten
+
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 

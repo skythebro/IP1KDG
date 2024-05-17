@@ -84,12 +84,6 @@ public static class FlowInitializer
                 "De lokale verkiezingen komen er aan! \n                 Om je te helpen om een keuze te maken,  \n                 en een algemeen beeld te krijgen over de mening van de gemiddelde Antwerpenaar,  \n                hebben wij deze vragenlijst opgesteld.  \n                 Deze vragenlijst is volledig anoniem en zal ongeveer 5 minuten van je tijd in beslag nemen.  \n                 Alvast bedankt voor je medewerking!",
             Order = 1,
         };
-
-        Information info2 = new Information
-        {
-            Active = false,
-            Text = "Heeft u vragen over de vragenlijst? Neem dan contact op."
-        };
         AnswerOption q1answer1 = new AnswerOption("Er moet meer geïnvesteerd worden in het openbaar vervoer");
         AnswerOption q1answer2 = new AnswerOption("Ik heb het gevoel dat de politiek niet naar mij luistert");
         AnswerOption q1answer3 =
@@ -123,10 +117,9 @@ public static class FlowInitializer
         context.AnswerOptionDb.AddRange(question2.AnswerNodes);
         context.AnswerOptionDb.AddRange(question3.AnswerNodes);
         context.AnswerOptionDb.AddRange(question4.AnswerNodes);
-        context.InformationDb.AddRange(info, info2);
+        context.InformationDb.AddRange(info);
 
         flow.AddFlowNode(info);
-        flow.AddFlowNode(info2);
         flow.AddFlowNode(question1);
         flow.AddFlowNode(question2);
         flow.AddFlowNode(question3);
@@ -155,7 +148,6 @@ public static class FlowInitializer
         Question question3 = questions[2];
         Question question4 = questions[3];
         Information info1 = informationNodes[0];
-        Information info2 = informationNodes[1];
 
 
         foreach (var question1AnswerNode in question1.AnswerNodes)
@@ -175,7 +167,6 @@ public static class FlowInitializer
         }
 
         info1.NextNode = question1;
-        info2.NextNode = question1;
 
         SubPlatform subPlatform = new SubPlatform("Antwerpen", "Deze subplatform bevat alles te maken met Antwerpen");
         context.SubPlatformDb.Add(subPlatform);

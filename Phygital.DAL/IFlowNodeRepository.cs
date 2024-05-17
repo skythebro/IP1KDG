@@ -13,6 +13,8 @@ public interface IFlowNodeRepository
     public void CreateFlow(Flow flow);
     public void UpdateFlow(Flow flow);
     public void SetFlowNodes(int flowId, ICollection<FlowNode> flowNodes);
+    
+    public void UpdateFlowChanges(Flow updatedFlow, int originalFlowId);
 
     #endregion
     

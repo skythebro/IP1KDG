@@ -41,6 +41,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         {
             // optionsBuilder.UseNpgsql("Host=localhost;Database=Flow;Username=postgres;Password=postgres");
             optionsBuilder.UseSqlite("Data Source=../../Flow.db");
+            optionsBuilder.EnableSensitiveDataLogging();
         }
 
         optionsBuilder

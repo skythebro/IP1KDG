@@ -1,4 +1,4 @@
-﻿namespace Phygital.Domain;
+﻿namespace Phygital.Domain.Util;
 
 public enum MediaType
 {

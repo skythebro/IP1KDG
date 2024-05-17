@@ -6,12 +6,16 @@
 {
     <div class="centered-content">
         <p class="display-6"> @Model.Question.GetQuestionText()</p>
-    
+
         <form asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
             <textarea name="openQuestionAnswer" id="openQuestionAnswer" cols="50" rows="7"></textarea>
-            <input type="hidden" name="participationId" value="@Model.Participation.Id"/>
+            @foreach (var participation in Model.Participation)
+            {
+                <input type="hidden" name="participationIds" value="@participation.Id"/>
+            }
             <input type="hidden" name="answerOptionId" value="@Model.Question.AnswerNodes.FirstOrDefault().Id"/>
             <input type="hidden" name="nodeId" value="@Model.Question.Id"/>
+            <input type="hidden" name="openQuestionAnswers" id="openQuestionAnswers" value=""/>
             <div class="answerOption-div col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
                 <input type="submit" class="answerOption-button btn btn-primary btn-primary-create-flow" value="Beantwoord"/>
             </div>
@@ -21,18 +25,28 @@
 else
 {
     <div class="centered-content">
-        <p class="display-6"> @Model.Question.GetQuestionText()</p>
+        <h1> @Model.Question.GetQuestionText()</h1>
+        <p id="informationText">Scan de QR code en beantwoord deze vraag via je gsm</p>
+        <input type="hidden" id="questionType" value="@Model.Question.GetQuestionType().ToString()"/>
+        <input type="hidden" id="answerOptionCount" value="@Model.Question.GetAnswerNodes().Count"/>
+        <form asp-controller="UserFlow" asp-action="UserOpenQuestion" method="get" target="_blank">
+            <input type="hidden" name="questionId" value="@Model.Question.Id"/>
+            <button type="submit" class="animate-on-load">
+                <img class="qr-code" src="@ViewBag.QrCodeUrl" alt="QR Code">
+            </button>
+        </form>
+        <form class="GoToNext" asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
 
-        <form asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
-            <textarea name="openQuestionAnswer" id="openQuestionAnswer" cols="50" rows="7"></textarea>
-            <input type="hidden" name="participationId" value="@Model.Participation.Id"/>
+            @foreach (var participation in Model.Participation)
+            {
+                <input type="hidden" name="participationIds" value="@participation.Id"/>
+            }
             <input type="hidden" name="answerOptionId" value="@Model.Question.AnswerNodes.FirstOrDefault().Id"/>
             <input type="hidden" name="nodeId" value="@Model.Question.Id"/>
-            <div class="answerOption-div col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
-                <input type="submit" class="answerOption-button btn btn-primary btn-primary-create-flow" value="Beantwoord"/>
-            </div>
+            <input type="hidden" name="selectedAnswers" id="selectedAnswers" value="1"/>
+            <input type="hidden" name="openQuestionAnswers" id="openQuestionAnswers" value=""/>
+            <p id="information-timer">120</p>
         </form>
     </div>
-    
 }
 </body>

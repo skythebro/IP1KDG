@@ -1,7 +1,7 @@
 ﻿@{
     var controller = (string)ViewContext.RouteData.Values["controller"];
     var action = (string)ViewContext.RouteData.Values["action"];
-    var isNonNavPage = controller == "UserFlow" && action is "Index" or "FlowNodeView" or "EndPage" or "StartFlowGuide" or "GuideSelect" or "GuideControl" or "GuideEditNotes" or "GuideNotes";
+    var isNonNavPage = controller == "UserFlow" && action is "UserOpenQuestion" or "Index" or "FlowNodeView" or "EndPage" or "StartFlowGuide" or "GuideSelect" or "GuideControl" or "GuideEditNotes" or "GuideNotes";
     var isNonFooterPage = controller == "UserFlow" && action is "Index" or "FlowNodeView";
 }
 <!DOCTYPE html>
@@ -44,6 +44,9 @@
                         @if (User.IsInRole("Manager"))
                         {
                             <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="SubPlatform" asp-action="EditStyle">Jouw platform</a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link text-dark" asp-controller="Account" asp-action="ManagerIndex">Manager/begeleider toevoegen</a>
                             </li>
                             <li class="nav-item">
@@ -62,9 +65,6 @@
                                 <a class="nav-link text-dark" asp-controller="User" asp-action="AllSubThemes">Subthemes</a>
                             </li>
                         }
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Contact">Organization</a>
-                        </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-controller="User" asp-action="AllSubPlatforms">Subplatforms</a>
                         </li>

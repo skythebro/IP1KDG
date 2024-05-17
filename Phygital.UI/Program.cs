@@ -57,6 +57,7 @@ builder.Services.Configure<IdentityOptions>(options =>
 builder.Services.AddSignalR();
 builder.Services.AddScoped<UnitOfWork>();
 builder.Services.AddTransient<IEmailSender, EmailSender>();
+builder.Services.AddSingleton<ITokenService, TokenService>();
 var app = builder.Build();
 
 app.Lifetime.ApplicationStopping.Register(OnApplicationStopping);

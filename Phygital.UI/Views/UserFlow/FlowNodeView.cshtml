@@ -9,22 +9,28 @@
     case QuestionViewModel questionViewModel:
         if (!ViewBag.kioskMode)
         {
+            <div style="position: relative;">
+                <video id="webcam" autoplay="" style="width: 640px; height: 480px;">
+                    <!-- Your video source -->
+                </video>
+
+            </div>
             <div class="camera-flow">
                 <section id="demos" class="invisible">
-                    <div id="timer">15</div>
                     <div id="liveView" class="videoView">
-                        <button id="webcamButton">Enable Webcam</button>
                         <div id="container">
-                            <video id="webcam" autoplay></video>
-                            <div class="split"></div>
-                            <div class="split"></div>
-                            <div class="split"></div>
-                            <div class="split"></div>
+                            <video id="webcam" autoplay>
+
+                            </video>
+                            <div id="overlay">
+                                <div id="timer" class="text-center p-2 rounded"></div>
+
+                            </div>
                         </div>
                     </div>
                 </section>
                 <div id="screenshotContainer">
-                    <p>time stop :)</p>
+                    <p></p>
                     <img id="screenshot"/>
                 </div>
 
@@ -47,6 +53,7 @@
                         <p>Unsupported question type.</p>
                         break;
                 }
+
             </div>
         }
         else

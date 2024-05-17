@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Phygital.BL;
+using Phygital.Domain.Users;
 using Phygital.UI.Models;
 
 namespace Phygital.UI.Controllers;
@@ -238,7 +239,9 @@ public class AccountController : Controller
     [Authorize(Roles = "PlatformManager")]
     public IActionResult PlatformManagerIndex()
     {
-        return View();
+        var managers = _userManager.GetUsersInRoleAsync("Manager").Result;
+        var managerObjects = managers.Cast<Manager>();
+        return View(managerObjects);
     }
 
     [Authorize(Roles = "PlatformManager, Manager")]

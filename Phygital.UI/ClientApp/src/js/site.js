@@ -14,6 +14,7 @@ import './ThemeState.ts'
 import './ChangeErrorPwd.ts'
 import './CustomStyle.ts'
 import './FluidImage.ts'
+import './SubPlatformManagers.ts'
 
 import './TensorflowTest.js'
 

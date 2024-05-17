@@ -58,7 +58,7 @@ public class PlatformsManager: IPlatformsManager
     {
         return _platformRepository.ReadSubplatformIdBySubTheme(subthemeId);
     }
-    
+
     public void AddDefaultPlatformStyle(int subPlatformId)
     {
         var media = new Media();

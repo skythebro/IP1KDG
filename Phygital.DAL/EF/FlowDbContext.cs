@@ -9,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Phygital.Domain.Platforms;
 using Phygital.Domain.Posts;
+using Phygital.Domain.Util;
 
 namespace Phygital.DAL.EF;
 
@@ -17,6 +18,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
     public DbSet<Platform> PlatformDb { get; set; }
     public DbSet<SubPlatform> SubPlatformDb { get; set; }
     public DbSet<PlatformStyle> PlatformStyleDb { get; set; }
+    public DbSet<Media> MediaDb { get; set; }
     public DbSet<Theme> ThemeDb { get; set; }
     public DbSet<SubTheme> SubThemeDb { get; set; }
     public DbSet<ReactionPost> ReactionPostsDb { get; set; }
@@ -50,7 +52,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
 
     public FlowDbContext(DbContextOptions<FlowDbContext> options) : base(options)
     {
-        FlowInitializer.Initialize(this, true);
+        FlowInitializer.Initialize(this, false);
     }
 
     protected override void OnModelCreating(ModelBuilder builder)
@@ -90,6 +92,9 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         builder.Entity<SubPlatform>().ToTable("tblSubPlatforms");
         builder.Entity<SubPlatform>().Property(sp => sp.Name).HasMaxLength(50);
         builder.Entity<SubPlatform>().Property(sp => sp.Description).HasMaxLength(100);
+        
+        builder.Entity<PlatformStyle>().ToTable("tblPlatformStyles");
+        builder.Entity<Media>().ToTable("tblMedia");
 
         #endregion
 

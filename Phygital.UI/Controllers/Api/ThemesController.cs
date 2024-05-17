@@ -6,7 +6,7 @@ namespace Phygital.UI.Controllers.Api;
 
 [ApiController]
 [Route("/Api/[controller]")]
-public class ThemesController : ControllerBase
+public class ThemesController : Controller
 {
     private readonly IThemeManager _themeManager;
     private readonly IUsersManager _userManager;

@@ -5,7 +5,7 @@ namespace Phygital.UI.Models;
 public class NewManagerViewModel
 {
     [Required]
-    [StringLength(30, MinimumLength = 3)]
+    [StringLength(30, MinimumLength = 3, ErrorMessage = "De naam moet langer dan 3 tekens zijn en kleiner dan 30 tekens")]
     public string Name { get; set; }
     [Required]
     [EmailAddress]

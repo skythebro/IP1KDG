@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Phygital.Domain.Themes;
 using Microsoft.AspNetCore.Mvc;
@@ -21,6 +22,7 @@ public class ThemeController : Controller
         _platformsManager = platformsManager;
     }
     
+    [Authorize(Roles = "Manager")]
     public async Task<IActionResult> Index()
     {
         var subPlatFormId = await _userManager.GetSubplatformByUser(User);
@@ -28,14 +30,21 @@ public class ThemeController : Controller
         return View(themes);
     }
 
+    [Authorize(Roles = "Manager")]
     public IActionResult Add()
     {
         return View();
     }
 
+    [Authorize(Roles = "Manager")]
     [HttpPost]
     public async Task<IActionResult> Add(ThemeViewModel model)
     {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+        
         var subPlatFormId = await _userManager.GetSubplatformByUser(User);
         var subPlatform = _platformsManager.GetSubPlatform(subPlatFormId);
         
@@ -55,6 +64,7 @@ public class ThemeController : Controller
         return RedirectToAction("index", "Theme");
     }
 
+    [Authorize(Roles = "Manager")]
     [HttpGet]
     public IActionResult Update(int id)
     {
@@ -77,6 +87,7 @@ public class ThemeController : Controller
         return View(model);
     }
 
+        [Authorize(Roles = "Manager")]
         [HttpPost]
         public async Task<IActionResult> Update(EditThemeViewModel model)
         {
@@ -86,6 +97,7 @@ public class ThemeController : Controller
             {
                 ModelState.AddModelError("", "A theme with the same name already exists.");
             }
+            
             if (!ModelState.IsValid)
             {
                 // Convert the retrieved theme to EditThemeViewModel
@@ -118,6 +130,9 @@ public class ThemeController : Controller
 
             return View(model);
         }
+
+        [Authorize(Roles = "Manager")]
+        [HttpDelete]
         public IActionResult Delete(int id)
         {
             _uow.BeginTransaction();
@@ -127,6 +142,7 @@ public class ThemeController : Controller
             return RedirectToAction("Index", "Theme");
         }
         
+        [Authorize(Roles = "Manager")]
         [HttpPost]
         [Route("Theme/UpdateState")]
         public IActionResult UpdateState([FromBody]ThemeStateUpdateModelView model)

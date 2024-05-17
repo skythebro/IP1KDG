@@ -31,6 +31,11 @@ body.guide-body {
       font-size: 1.5rem !important;
     }
   }
+  
+  .form-label {
+    font-size: 2.5rem;
+    color: #fff;
+  }
 
   .form-select {
     font-size: 2.5rem;
@@ -38,7 +43,7 @@ body.guide-body {
     background-color: #419155;
     color: #fff;
     padding: 10px;
-    margin: 40px 0;
+    margin: 5px 0 40px;
     border: 2px solid #2b5738;
     border-radius: 5px;
 

@@ -73,7 +73,6 @@ h2 {
   font-size: 1.5em;
   margin-bottom: 10px;
 }
-
 p {
   font-size: 1em;
   line-height: 1.5;
@@ -130,6 +129,53 @@ p {
 
 }
 
+.qr-code {
+  width: 400px;
+  height: auto;
+  max-height: 60vh;
+  border: 2px solid transparent;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #007bff;
+    transform: scale(1.05);
+    cursor: pointer;
+  }
+}
+
+
+.main-container {
+
+  #userAnswer {
+    font-size: 2.5rem;
+    width: 80%;
+    padding: 10px;
+    margin: 20px 0;
+    border: 2px solid #2b5738;
+    border-radius: 5px;
+    background-color: #419155;
+    color: #fff;
+
+    &:focus {
+      outline: none;
+      border-color: #2b5738;
+    }
+  }
+  
+  h1 {
+    font-size: 3em !important;
+    margin-bottom: 10px;
+  }
+  p {
+    font-size: 1.8em;
+    line-height: 1.1;
+  }
+}
+#information-timer {
+  padding: 20px 0 40px 0;
+}
+
 //center question title in middle of page
 .centered-content {
   position: absolute;
@@ -138,6 +184,20 @@ p {
   transform: translate(-50%, -50%);
   text-align: center;
 
+  h1 {
+    font-size: 3em !important;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-size: 2.4em;
+    margin-bottom: 10px;
+  }
+  p {
+    font-size: 1.8em;
+    line-height: 1.1;
+  }
+  
   .question-text {
     font-size: 2em;
     margin-bottom: 20px;

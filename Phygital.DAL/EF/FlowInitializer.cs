@@ -3,6 +3,7 @@ using Phygital.Domain.Flows.FlowComponents;
 using Phygital.Domain.Themes;
 using Microsoft.EntityFrameworkCore;
 using Phygital.Domain.Platforms;
+using Phygital.Domain.Util;
 
 namespace Phygital.DAL.EF;
 
@@ -186,7 +187,15 @@ public static class FlowInitializer
         SubTheme subTheme =
             new SubTheme("Verkiezingen", "deze subtheme bevat alles te maken met verkiezingen", "Content", theme);
         
+        Media media = new Media();
         
+        context.MediaDb.Add(media);
+        context.SaveChanges();
+        
+        PlatformStyle platformStyle = new PlatformStyle(subPlatform.Id, "#007bff", "#6c757d", "Roboto", media.Id);
+        
+        context.PlatformStyleDb.Add(platformStyle);
+        context.SaveChanges();
         
         Flow flow = flows[0];
         

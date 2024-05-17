@@ -79,22 +79,7 @@ document.getElementById('filter').addEventListener('click', function() {
         });
     }
 
-    // Further filter the data if start and end dates are selected
-    if (startDate && endDate) {
-        var startDateObj = new Date(startDate);
-        var endDateObj = new Date(endDate);
-
-        // Set the time for the end date to the end of the day
-        endDateObj.setHours(23, 59, 59, 999);
-
-        filteredData = {};
-        for (var userId in chartData) {
-            var userParticipationDate = new Date(userId);
-            if (userParticipationDate >= startDateObj && userParticipationDate <= endDateObj) {
-                filteredData[userId] = chartData[userId];
-            }
-        }
-    }
+  
 
     chart.data = prepareChartData(filteredData);
     chart.update();

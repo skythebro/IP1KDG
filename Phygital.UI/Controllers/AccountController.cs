@@ -295,19 +295,6 @@ public class AccountController : Controller
         return RedirectToAction("PlatformManagerIndex", "Account");
     }
     
-    [Authorize(Roles = "PlatformManager")]
-    [HttpPost]
-    public async Task<IActionResult> DeleteManager(string id)
-    {
-        var user = await _userManager.FindByIdAsync(id);
-            
-        _uow.BeginTransaction();
-        await _userManager.DeleteAsync(user);
-        _uow.Commit();
-
-        return RedirectToAction("PlatformManagerIndex");
-    }
-    
     //manager
     public async Task<IActionResult> ManagerAdd(string name, string email, string role, int subplatformId, string token)
     {

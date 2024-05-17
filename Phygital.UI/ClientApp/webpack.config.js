@@ -7,6 +7,7 @@ module.exports = {
         UserFlow: './src/js/UserFlow.ts',
         Subtheme: './src/js/Subtheme.ts',
         CameraAi: './src/js/CameraAi.ts',
+        FlowChart: './src/js/FlowChart.js',
         FlowEditor: './src/js/FlowEditor.ts',
     },
     output: {

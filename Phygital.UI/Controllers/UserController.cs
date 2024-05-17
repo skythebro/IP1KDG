@@ -2,6 +2,7 @@
 using Phygital.BL;
 using Phygital.DAL;
 using Phygital.Domain.Posts;
+using Phygital.UI.Models;
 
 namespace Phygital.UI.Controllers;
 
@@ -10,15 +11,19 @@ public class UserController : Controller
     private readonly IThemeManager _themeManager;
     private readonly IUsersManager _usersManager;
     private readonly IPlatformsManager _platformsManager;
+    private readonly IFlowManager _flowManager;
+    private readonly IParticipationManager _participationManager;
     private readonly UnitOfWork _uow;
 
     public UserController(IThemeManager themeManager, UnitOfWork uow, IUsersManager usersManager,
-        IPlatformsManager platformsManager)
+        IPlatformsManager platformsManager, IFlowManager flowManager, IParticipationManager participationManager)
     {
         _themeManager = themeManager;
         _uow = uow;
         _usersManager = usersManager;
         _platformsManager = platformsManager;
+        _flowManager = flowManager;
+        _participationManager = participationManager;
     }
 
     [HttpGet]
@@ -114,5 +119,28 @@ public class UserController : Controller
     {
         var subPlatforms = _platformsManager.GetAllSubPlatforms();
         return View(subPlatforms);
+    }
+    [HttpGet]
+    public IActionResult FlowChart(int? flowId)
+    {
+        var allParticipations = _flowManager.GetAllParticipations();
+        
+        if (flowId.HasValue)
+        {
+            allParticipations = allParticipations.Where(p => p.FlowId == flowId.Value).ToList();
+        }
+        
+        var totalParticipants = _participationManager.GetTotalParticipants( allParticipations);
+        var participantsPerFlow = _participationManager.GetParticipantsPerFlow(allParticipations); 
+
+        var viewModel = new FlowChartViewModel
+        {
+            TotalParticipants = totalParticipants,
+            ParticipantsPerFlow = participantsPerFlow
+        };
+        var allFlows = _flowManager.GetAllFlows();
+        ViewBag.Flows = allFlows;
+
+        return View(viewModel);
     }
 }

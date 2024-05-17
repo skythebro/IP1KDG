@@ -1,13 +1,20 @@
+@model int
+
 @{
-    ViewBag.Title = "Collect Email";
+    ViewBag.Title = "Houd mij op de hoogte";
 }
 
-<h2>Enter your email</h2>
+<div class="centered-content border-black border-2 p-3 border border rounded my-2">
+    <form asp-controller="UserFlow" asp-action="CollectEmail" method="post">
+        <h1 class="fw-bolder">Geef je mail</h1>
+        
+        <div asp-validation-summary="All" class="text-danger"></div>
 
-<form asp-action="CollectEmail" asp-controller="UserFlow" method="post">
-    <div class="form-group">
-        <label for="email">Email address:</label>
-        <input type="email" class="form-control" id="email" name="email" required>
-    </div>
-    <button type="submit" class="btn btn-primary">Submit</button>
-</form>
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" class="form-control" name="email" required>
+        </div>
+        <input type="hidden" name="subThemeId" value="@Model" />
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+    </form>
+</div>

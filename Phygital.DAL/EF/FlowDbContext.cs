@@ -113,7 +113,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         builder.Entity<SubTheme>().Property(f => f.Name).HasMaxLength(50);
         builder.Entity<SubTheme>().Property(f => f.Description).HasMaxLength(100);
         builder.Entity<SubTheme>().Property(f => f.Content).HasMaxLength(500);
-
+        
         #endregion
 
         #region Reaction

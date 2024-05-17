@@ -58,7 +58,7 @@ function initializeManagers() {
 }
 
 function showNodeInfo(tempNode: go.GraphObject) {
-    let node;
+    let node : go.Node | null;
     if (tempNode.part != null) {
         node = myDiagram.findNodeForKey(tempNode.part.key);
     } else {
@@ -95,19 +95,6 @@ function showNodeInfo(tempNode: go.GraphObject) {
     const typeSelectionButton = document.createElement('a');
     
     if (node != null && node.data.category == "Question") {
-        
-        /*
-        * <div class="dropdown">
-  <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Dropdown button
-  </button>
-  <ul class="dropdown-menu">
-    <li><a class="dropdown-item" href="#">Action</a></li>
-    <li><a class="dropdown-item" href="#">Another action</a></li>
-    <li><a class="dropdown-item" href="#">Something else here</a></li>
-  </ul>
-</div>*/
-        
         dropdownTypeSelection.className = "dropdown align-items-right col col-md-6";
         
         //region
@@ -118,6 +105,10 @@ function showNodeInfo(tempNode: go.GraphObject) {
         typeSelectionButton.setAttribute("aria-expanded", "false");
         typeSelectionButton.type = "button";
         typeSelectionButton.textContent = "Selecteer Vraagtype";
+        typeSelectionButton.oninput = function () {
+            node.data.type = typeSelectionButton.textContent;
+            node.updateTargetBindings();
+        };
         //endregion
         
         dropdownTypeSelection.appendChild(typeSelectionButton);
@@ -129,8 +120,13 @@ function showNodeInfo(tempNode: go.GraphObject) {
         typeSelection.appendChild(dropdownItem("MultipleChoice", "Multiple Choice"));
         typeSelection.appendChild(dropdownItem("Range", "Range"));
         typeSelection.appendChild(dropdownItem("Open", "Open"));
-        
+        /*typeSelection.addEventListener('change', 
+            function () {node.data.type = typeSelectionButton.type;
+            console.log("NEW TYPE: "+node.data.type);
+            node.updateTargetBindings();});*/
         dropdownTypeSelection.appendChild(typeSelection);
+        
+        typeSelectionButton.textContent = node.data.type;
     }
     function dropdownItem(type: string, shownValue: string) {
         const listItem = document.createElement('li');
@@ -170,16 +166,33 @@ function showNodeInfo(tempNode: go.GraphObject) {
                 case "SingleChoice":
                     case "MultipleChoice":
                     for (const answer of answerPorts) {
-                        answers.appendChild(createAnswerLabel("Answer " + i + ": "));
-                        answers.appendChild(createAnswerField(answer));
+                        const answerdiv = document.createElement('div');
+                        answerdiv.className = "col col-md-12";
+                        answerdiv.id = "answer"+i;
+                        answerdiv.appendChild(createAnswerLabel("Answer " + i + ": "));
+                        answerdiv.appendChild(createAnswerField(answer));
+                        answers.appendChild(answerdiv);
+
+                        const delButton = document.createElement('button');
+                        delButton.className = "btn btn-danger ms-2";
+                        delButton.id = "deleteAnswerButton";
+                        delButton.onclick = function () {answers.removeChild(answerdiv)};
+                        delButton.innerHTML = '<i class="bi bi-trash3"></i>';
+                        answerdiv.appendChild(delButton);
+                        
+                        answerdiv.appendChild(document.createElement('br'));
                         i++;
                     }
                     break;  
                 case "Range":
                     answerPorts.sort((a : any, b : any) => a.portText - b.portText);
                     for (const answer of answerPorts) {
-                        answers.appendChild(createAnswerLabel("Range " + i + ": "));
-                        answers.appendChild(createAnswerField(answer));
+                        const answerdiv = document.createElement('div');
+                        answerdiv.className = "col col-md-12";
+                        answerdiv.id = "answer"+i;
+                        answerdiv.appendChild(createAnswerLabel("Range " + i + ": "));
+                        answerdiv.appendChild(createAnswerField(answer));
+                        answers.appendChild(answerdiv);
                         i++;
                     }
                     break;
@@ -192,8 +205,6 @@ function showNodeInfo(tempNode: go.GraphObject) {
                     break;
             }
             break;
-            default:
-                break;
     }
     popup.appendChild(answers);
     
@@ -219,6 +230,9 @@ function showNodeInfo(tempNode: go.GraphObject) {
         answerElement.value = answer.portText.length > 0 ? answer.portText : "No answer found";
         answerElement.className = "row col col-mb-12 mx-4";
         answerElement.id = answer.id;
+        
+        
+        
         return answerElement;
     }
 
@@ -247,7 +261,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
                 }
             }
             node.updateTargetBindings();
-            myDiagram.links.filter(l => l.fromNode === node).each(l => l.updateTargetBindings());
+            myDiagram.links.filter(l => l.fromNode === node).each(l => l.updateRelationshipsFromData());
         }
         myDiagram.isModified = true;
         document.body.removeChild(popup);

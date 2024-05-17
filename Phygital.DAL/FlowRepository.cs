@@ -55,31 +55,29 @@ public class FlowRepository : IFlowNodeRepository
             else
             {
                 CreateFlowNode(node);
-                _dbContext.
+                //_dbContext.
                 //GET THE ID OF THE NEWLY ADDED NODE AND ADD IT TO THE CHANGED IDS
             }
         }
+
+        void checkNextNodeID(FlowNode node)
+        {
+            if (node.GetType() == typeof(Question))
+            {
+                var answerOptions = (node as Question)?.AnswerNodes;
+                if (answerOptions != null)
+                    foreach (var answer in answerOptions) 
+                    {
+                        if (changedIds.Contains(answer.NextNode.Id))
+                        {
+                            answer.NextNode = flowNodes.SingleOrDefault(n => n.Id == answer.NextNode.Id);
+                        }
+                    }
+            }
+        }
         
-    }
-    
-    #endregion
-
-    #region IflowNode
-
-    public FlowNode ReadFlowNode(int id)
-    {
-        return _dbContext.FlowNodeDb.SingleOrDefault(f => f.Id == id);
-    }
-
-    public IEnumerable<FlowNode> ReadAllFlowNodes()
-    {
-        return _dbContext.FlowNodeDb;
-    }
-
-    public void CreateFlowNode(FlowNode flowNode)
-    {
-        flowNode.Id = 0;
-        _dbContext.FlowNodeDb.Add(flowNode);
+        
+        /*
         int id;
         switch (flowNode.GetType().Name)
         {
@@ -105,6 +103,28 @@ public class FlowRepository : IFlowNodeRepository
         }
         id = _dbContext.; //GET THE ID OF THE NEWLY ADDED NODE BY SEARCHING FOR A NODE THAT MATCHES ALL THE PROPERTIES OF THE NEWLY ADDED NODE
         
+         * 
+         */
+    }
+    
+    #endregion
+
+    #region IflowNode
+
+    public FlowNode ReadFlowNode(int id)
+    {
+        return _dbContext.FlowNodeDb.SingleOrDefault(f => f.Id == id);
+    }
+
+    public IEnumerable<FlowNode> ReadAllFlowNodes()
+    {
+        return _dbContext.FlowNodeDb;
+    }
+
+    public void CreateFlowNode(FlowNode flowNode)
+    {
+        
+        _dbContext.FlowNodeDb.Add(flowNode);
         _dbContext.SaveChanges();
     }
 

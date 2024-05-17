@@ -1,5 +1,4 @@
 ﻿import * as go from 'gojs';
-import {Brush, Margin} from "gojs";
 
 let myDiagram: go.Diagram;
 let defaultNode: go.Node;
@@ -12,7 +11,8 @@ export default function init() {
 
     myDiagram =
         new go.Diagram("myDiagramDiv",  //Diagram refers to its DIV HTML element by id
-            {"undoManager.isEnabled": true});
+            {"undoManager.isEnabled": true,
+            "linkingTool.direction": go.LinkingDirection.ForwardsOnly});
     //Init Listeners
     initializeManagers();
 
@@ -96,24 +96,34 @@ function showNodeInfo(tempNode: go.GraphObject) {
     
     if (node != null && node.data.category == "Question") {
         
-        dropdownTypeSelection.className = "dropdown show align-items-right col col-md-6";
+        /*
+        * <div class="dropdown">
+  <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Dropdown button
+  </button>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="#">Action</a></li>
+    <li><a class="dropdown-item" href="#">Another action</a></li>
+    <li><a class="dropdown-item" href="#">Something else here</a></li>
+  </ul>
+</div>*/
+        
+        dropdownTypeSelection.className = "dropdown align-items-right col col-md-6";
         
         //region
         typeSelectionButton.className = "btn btn-secondary dropdown-toggle mb-2";
         typeSelectionButton.id = "dropdownMenuButton";
-        typeSelectionButton.setAttribute("data-toggle", "dropdown");
+        typeSelectionButton.setAttribute("data-bs-toggle", "dropdown");
         typeSelectionButton.setAttribute("aria-haspopup", "true");
         typeSelectionButton.setAttribute("aria-expanded", "false");
-        typeSelectionButton.setAttribute("role", "button");
-        typeSelectionButton.href = "#";
+        typeSelectionButton.type = "button";
         typeSelectionButton.textContent = "Selecteer Vraagtype";
         //endregion
         
         dropdownTypeSelection.appendChild(typeSelectionButton);
 
-        const typeSelection = document.createElement('div')
+        const typeSelection = document.createElement('ul')
         typeSelection.className = "dropdown-menu";
-        typeSelection.setAttribute("aria-labelledby", "dropdownMenuButton");
 
         typeSelection.appendChild(dropdownItem("SingleChoice", "Single Choice"));
         typeSelection.appendChild(dropdownItem("MultipleChoice", "Multiple Choice"));
@@ -123,6 +133,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
         dropdownTypeSelection.appendChild(typeSelection);
     }
     function dropdownItem(type: string, shownValue: string) {
+        const listItem = document.createElement('li');
         const item = document.createElement('a');
         item.className = "dropdown-item";
         item.textContent = shownValue;
@@ -131,7 +142,8 @@ function showNodeInfo(tempNode: go.GraphObject) {
         item.onclick = function () {
             typeSelectionButton.textContent = shownValue;
         }
-        return item;
+        listItem.appendChild(item);
+        return listItem;
     }
     
     const text = document.createElement('input');
@@ -265,7 +277,6 @@ function initializeNodeTemplates() {
             contextMenu: nodeMenu,
             doubleClick: function (e, node) {
                 showNodeInfo(node);
-                //@ts-ignore   
             }
         },
         new go.Binding("location", "loc", go.Point.parse).makeTwoWay(go.Point.stringify),
@@ -314,6 +325,8 @@ function initializeNodeTemplates() {
                         fromLinkable: true,
                         cursor: "pointer",
                         contextMenu: portMenu,
+                        toLinkable: false,
+                        fromMaxLinks: 1,
                         get toolTip(): go.Adornment | go.HTMLInfo | null {
                             return $("ToolTip", $(go.TextBlock, new go.Binding("text", "portText")));
                         }
@@ -339,7 +352,6 @@ function initializeNodeTemplates() {
                 corner: 4,
                 curve: go.Curve.JumpGap,
                 reshapable: true,
-                resegmentable: true,
                 relinkableTo: true
             },
             new go.Binding("points").makeTwoWay(),
@@ -376,14 +388,7 @@ function initializeContextMenu() {
                         o.diagram.commandHandler.canRedo();
                         return true;
                     } else return false;
-                })/*,
-            makeButton("New Question",
-                (e) => 
-                    myDiagram.toolManager.clickCreatingTool.archetypeNodeData = {
-                        category: "Question",
-                        name: "New Node",
-                        bottomArray: []
-                    })*/
+                })
         );
 }
 

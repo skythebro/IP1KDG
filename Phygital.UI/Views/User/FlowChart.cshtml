@@ -1,52 +1,45 @@
-@model Dictionary<string, int>
+@model FlowChartViewModel
 
 @{
-    ViewBag.Title = "Flow Participants Chart";
+    ViewBag.Title = "Statistieken";
 }
 
-<script>
-    var chartData = @Json.Serialize(Model);
-</script>
-
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-<div class="container">
-    <div class="row">
-        <div class="col-md-12">
+<script>
+    var chartData = @Html.Raw(Json.Serialize(Model.TotalParticipants));
+</script>
+<div class="container d-flex justify-content-center align-items-center ">
+    <div class="row ">
+        <div class="col-md-12 text-center">
             <h1>@ViewBag.Title</h1>
         </div>
-    </div>
-    <div class="row">
-        
         <div class="col-md-2">
-            <label for="startDate">Start Date</label>
-            <input type="date" id="startDate" class="form-control" />
+            <label for="startDate">Start Datum</label>
+            <input type="date" id="startDate" class="form-control"/>
         </div>
         <div class="col-md-2">
-            <label for="endDate">End Date</label>
-            <input type="date" id="endDate" class="form-control" />
+            <label for="endDate">Eind Datum</label>
+            <input type="date" id="endDate" class="form-control"/>
         </div>
         <div class="col-md-2">
-            <label for="flow">Flow</label>
+            <label for="flow">Vragenlijst</label>
             <select id="flow" class="form-control">
                 <option value="0">All</option>
-                <option value="1">Flow 1</option>
-                <option value="2">Flow 2</option>
-                <option value="3">Flow 3</option>
+                @foreach (var flow in ViewBag.Flows)
+                {
+                    <option value="@flow.Id">@flow.Name</option>
+                }
             </select>
         </div>
         <div class="col-md-2">
             <button id="filter" class="btn btn-secondary mt-4">Filter</button>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-md-12">
+
+        <div class="col-md-12 d-flex justify-content-center">
             <canvas id="chart"></canvas>
         </div>
-        
-    </div>
-    <div class="col-md-12 d-flex justify-content-center">
-        <button id="download" class="btn btn-primary d-block mx-auto">Download chart</button>
+        <div class="col-md-12 d-flex justify-content-center">
+            <button id="download" class="btn btn-primary d-block mx-auto">Download chart</button>
+        </div>
     </div>
 </div>
-

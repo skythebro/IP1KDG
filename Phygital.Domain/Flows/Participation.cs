@@ -11,7 +11,7 @@ public class Participation
     public int ParticipationQuestionAnswersId { get; set; }
     [NotMapped]
     public ParticipationQuestionAnswer ParticipationQuestionAnswer { get; set; }
-    
+    public int FlowId { get; set; }
     public Participation()
     {
         ParticipationQuestionAnswers = new List<ParticipationQuestionAnswer>();

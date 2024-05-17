@@ -2,6 +2,7 @@
 using Phygital.BL;
 using Phygital.DAL;
 using Phygital.Domain.Posts;
+using Phygital.UI.Models;
 
 namespace Phygital.UI.Controllers;
 
@@ -114,18 +115,33 @@ public class UserController : Controller
         return View(subPlatforms);
     }
     [HttpGet]
-    public IActionResult FlowChart()
+    public IActionResult FlowChart(int? flowId)
     {
-
-        // Query the database for all the participations
         var allParticipations = _flowManager.GetAllParticipations();
         
-        var totalParticipants = allParticipations
-            .GroupBy(p => p.Id)
-            .ToDictionary(g => g.Key.ToString(), g => g.Count());
-        //ToDo code moet waarschijnlijk verplaatst worden naar de BL
+        if (flowId.HasValue)
+        {
+            allParticipations = allParticipations.Where(p => p.FlowId == flowId.Value).ToList();
+        }
 
-        // Pass the dictionary of participant counts to the view
-        return View(totalParticipants);
+        // All participants
+        var totalParticipants = allParticipations
+            .GroupBy(p => p.Id) 
+            .ToDictionary(g => g.Key.ToString(), g => g.Count());
+
+        // Participants per flow
+        var participantsPerFlow = allParticipations
+            .GroupBy(p => p.FlowId)
+            .ToDictionary(g => g.Key.ToString(), g => g.Count());
+
+        var viewModel = new FlowChartViewModel
+        {
+            TotalParticipants = totalParticipants,
+            ParticipantsPerFlow = participantsPerFlow
+        };
+        var allFlows = _flowManager.GetAllFlows();
+        ViewBag.Flows = allFlows;
+
+        return View(viewModel);
     }
 }

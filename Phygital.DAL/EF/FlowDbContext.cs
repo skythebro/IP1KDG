@@ -34,7 +34,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
     public DbSet<PlatformManager> PlatformManagers { get; set; }
     public new DbSet<User> Users { get; set; }
     public DbSet<ParticipantEmail> ParticipantEmails { get; set; }
-
+    
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         if (!optionsBuilder.IsConfigured)

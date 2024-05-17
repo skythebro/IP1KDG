@@ -42,6 +42,7 @@ public class FlowRepository : IFlowNodeRepository
 
     public void SetFlowNodes(int flowId, ICollection<FlowNode> flowNodes)
     {
+        
         //throw new NotImplementedException();
         var existingFlow = ReadFlow(flowId);
         var changedIds = new int[2];
@@ -54,16 +55,18 @@ public class FlowRepository : IFlowNodeRepository
             else
             {
                 CreateFlowNode(node);
+                _dbContext.
                 //GET THE ID OF THE NEWLY ADDED NODE AND ADD IT TO THE CHANGED IDS
             }
         }
+        
     }
     
     #endregion
 
-    #region IflownNode
+    #region IflowNode
 
-    public FlowNode ReadFlowNode(int? id)
+    public FlowNode ReadFlowNode(int id)
     {
         return _dbContext.FlowNodeDb.SingleOrDefault(f => f.Id == id);
     }
@@ -75,7 +78,33 @@ public class FlowRepository : IFlowNodeRepository
 
     public void CreateFlowNode(FlowNode flowNode)
     {
+        flowNode.Id = 0;
         _dbContext.FlowNodeDb.Add(flowNode);
+        int id;
+        switch (flowNode.GetType().Name)
+        {
+            case nameof(Question):
+                //Voeg toe aan DB
+                _dbContext.QuestionDb.Add(flowNode as Question);
+                //Haal nieuwe ID op
+                _dbContext.QuestionDb.Last()
+                //Plaats aangepast ID in de changedIDs array;
+                
+                //Verander de ga door elke answerOption
+                //indien het ID overeenkomt met een ID uit de changedIDs array
+                //verander het ID naar het nieuwe ID
+                
+                ;
+                break;
+            
+            case nameof(Information):
+                break;
+            
+            case nameof(Title):
+                break;
+        }
+        id = _dbContext.; //GET THE ID OF THE NEWLY ADDED NODE BY SEARCHING FOR A NODE THAT MATCHES ALL THE PROPERTIES OF THE NEWLY ADDED NODE
+        
         _dbContext.SaveChanges();
     }
 

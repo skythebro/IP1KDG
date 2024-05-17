@@ -133,7 +133,7 @@ public class FlowManager : IFlowManager
         _repo.CreateInformation(new Information(text));
     }
 
-    public FlowNode GetFlowNode(int? id)
+    public FlowNode GetFlowNode(int id)
     {
         return _repo.ReadFlowNode(id);
     }

@@ -55,7 +55,7 @@ public interface IFlowManager
 
     #region IFlowNode
 
-    FlowNode GetFlowNode(int? id);
+    FlowNode GetFlowNode(int id);
     IEnumerable<FlowNode> GetAllFlowNodes();
     void AddFlowNode(NodeTypes type);
 

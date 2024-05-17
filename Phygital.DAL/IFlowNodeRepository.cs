@@ -18,7 +18,7 @@ public interface IFlowNodeRepository
     
     #region IFlowNode
     
-    public FlowNode ReadFlowNode(int? id);
+    public FlowNode ReadFlowNode(int id);
     public IEnumerable<FlowNode> ReadAllFlowNodes();
     public void CreateFlowNode(FlowNode flowNode);
     public void UpdateFlowNode(FlowNode flowNode);

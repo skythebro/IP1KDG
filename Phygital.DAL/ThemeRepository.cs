@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Phygital.DAL.EF;
+using Phygital.Domain.Flows.FlowComponents;
 using Phygital.Domain.Posts;
 using Phygital.Domain.Themes;
 
@@ -9,10 +10,12 @@ namespace Phygital.DAL;
 public class ThemeRepository: IThemeRepository
 {
     private readonly FlowDbContext _dbContext;
+    private readonly IFlowNodeRepository _flowNodeRepository;
 
-    public ThemeRepository(FlowDbContext context)
+    public ThemeRepository(FlowDbContext context, IFlowNodeRepository flowNodeRepository)
     {
         _dbContext = context;
+        _flowNodeRepository = flowNodeRepository;
     }
 
     #region Theme
@@ -82,16 +85,61 @@ public class ThemeRepository: IThemeRepository
 
     public void RemoveSubTheme(SubTheme subTheme)
     {
+        var mails = _dbContext.ParticipantEmails.Where(p => p.SubThemeId == subTheme.Id).ToList();
+        var reactionPosts = _dbContext.ReactionPostsDb.Where(rp => rp.SubThemeId == subTheme.Id).ToList();
+
+        _dbContext.ParticipantEmails.RemoveRange(mails);
+        _dbContext.SaveChanges();
+
         foreach (var flow in subTheme.subThemeFlows.ToList())
         {
-            _dbContext.FlowDb.Remove(flow);
+            // Retrieve all FlowNodes that reference the flow
+            var flowNodes = _dbContext.FlowNodeDb.Where(fn => fn.FlowId == flow.Id).ToList();
+
+            // Remove each FlowNode
+            foreach (var flowNode in flowNodes)
+            {
+                // If the FlowNode is a Question, remove its AnswerOptions
+                if (flowNode is Question question)
+                {
+                    var answerOptions = _dbContext.AnswerOptionDb.Where(ao => ao.QuestionId == question.Id).ToList();
+                    _dbContext.AnswerOptionDb.RemoveRange(answerOptions);
+                }
+
+                // If the FlowNode is an Information, remove it
+                if (flowNode is Information information)
+                {
+                    _dbContext.InformationDb.Remove(information);
+                }
+
+                _dbContext.FlowNodeDb.Remove(flowNode);
+            }
             _dbContext.SaveChanges();
+
+            // Now remove the flow
+            _dbContext.FlowDb.Remove(flow);
         }
+        _dbContext.SaveChanges();
+
+        foreach (var reactionPost in reactionPosts)
+        {
+            _dbContext.ReactionPostsDb.Remove(reactionPost);
+        }
+        _dbContext.SaveChanges();
+        
+        // Retrieve all Guides that reference the subTheme
+        var guides = _dbContext.Guides.Where(g => g.SubThemeId == subTheme.Id).ToList();
+
+        // Set SubPlatformId to null for each Guide
+        foreach (var guide in guides)
+        {
+            guide.SubThemeId = null;
+        }
+        _dbContext.SaveChanges();
+
         _dbContext.SubThemeDb.Remove(subTheme);
         _dbContext.SaveChanges();
     }
-    
-
     #endregion
     
     #region Reaction

@@ -597,4 +597,11 @@ function load() {
     // linkFromPortIdProperty and linkToPortIdProperty.
 }
 
+document.querySelector('form')?.addEventListener('submit', function(event: Event) {
+    event.preventDefault(); // Prevent the form from submitting normally
+    const form : HTMLFormElement = document.querySelector('form') as HTMLFormElement;
+    save();
+    form.submit()
+});
+
 window.addEventListener('DOMContentLoaded', init);

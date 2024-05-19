@@ -35,13 +35,13 @@ public class FlowController : Controller
     [HttpGet]
     public IActionResult FlowEditor()
     {
-        return View(new FlowEditorViewModel(_flowManager.GetFlowAsJson(1)));
+        return View(new FlowEditorViewModel(_flowManager.GetFlowAsJson(_flowManager.GetAllFlows().First().Id),_flowManager.GetAllFlows().First().Id));
     }
     
     [HttpPost]
-    public IActionResult SaveFlow(string flowJson)
+    public IActionResult SaveFlow(int flowId ,string flowJson)
     {
-        _flowManager.SaveFlow(1, flowJson);
+        _flowManager.SaveFlow(flowId, flowJson);
         return View();
     }
     

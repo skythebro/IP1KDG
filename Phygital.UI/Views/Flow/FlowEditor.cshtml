@@ -33,7 +33,8 @@
                 <button id="SaveButton" class="col col-sm-1 m-2">Save</button>
                 <button id="LoadButton" class="col col-sm-1 m-2">Load</button>
                 <form asp-action="SaveFlow" method="post" class="col col-sm-1 m-2">
-                    <input type="hidden" id="mySavedModel" name="flowJson" value="@Model.GetJsonFlow()" >
+                    <input type="hidden" id="flowId" name="flowId" value="@Model.GetFlowId()"> 
+                    <input type="hidden" id="mySavedModel" name="flowJson" value="@Model.GetJsonFlow()">
                     <input type="submit" value="Save Flow">
                 </form>
             </div>

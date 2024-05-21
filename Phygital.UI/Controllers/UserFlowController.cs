@@ -689,18 +689,16 @@ public class UserFlowController : Controller
 
     [HttpGet]
     [Authorize(Roles = "Guide")]
-    public async Task<IActionResult> GuideEditNotes(int? flowId)
+    public async Task<IActionResult> GuideEditNotes(int flowId)
     {
-        var notesData = await _flowManager.GetNotesForGuideAsync(User, flowId.Value);
+        var notesData = await _flowManager.GetNotesForGuideAsync(User, flowId);
 
         var notes = notesData.Select(n => new NoteViewModel
         {
             Note = n.Note,
-            FlowNodeName = n.FlowNode is Question q ? q.QuestionName :
-                n.FlowNode is Information i ? i.Text :
-                "Unknown"
+            FlowNodeName = n.FlowNodeName
         }).ToList();
-// todo needs fixes errors when launching
+
         return View(notes);
     }
 
@@ -718,7 +716,7 @@ public class UserFlowController : Controller
     public IActionResult StartFlowGuide()
     {
         List<string> url = new List<string>();
-        if (User.Identity.IsAuthenticated && User.IsInRole("Guide"))
+        if (User.Identity!.IsAuthenticated && User.IsInRole("Guide"))
         {
             url.Add(GenerateQrCode(Url.Action("GuideSelect", "UserFlow", null, Request.Scheme, Request.Host.Value)));
         }
@@ -733,7 +731,7 @@ public class UserFlowController : Controller
     
     public async Task<IActionResult> CollectEmail(int subThemeId)
     {
-        if (User.Identity.IsAuthenticated)
+        if (User.Identity!.IsAuthenticated)
         {
             var user = await _userManager.GetUserAsync(User);
             var email = await _userManager.GetEmailAsync(user);

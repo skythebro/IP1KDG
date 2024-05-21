@@ -23,7 +23,7 @@ public interface IFlowManager
     #region Note
     
     
-    public Task<List<dynamic>> GetNotesForGuideAsync(ClaimsPrincipal userPrincipal, int flowId);
+    public Task<List<NoteDto>> GetNotesForGuideAsync(ClaimsPrincipal userPrincipal, int flowId);
 
     Note GetNote(int id);
     IEnumerable<Note> GetAllNotes();

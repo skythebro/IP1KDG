@@ -33,6 +33,7 @@ document.body.appendChild(modal);
 connection.on("ReceiveFlowStatus", async (flowId: string, status: string) => {
     switch (status) {
         case "Active":
+            // todo: remove window.location.pathname === '/' as this will prob not be the main page
             if (window.location.pathname === '/UserFlow/StartFlowGuide' || window.location.pathname === '/') {
                 await new Promise(resolve => setTimeout(resolve, 1000)); // Wait for 1 second
                 window.location.href = `/UserFlow/Index?flowId=${flowId}`;
@@ -40,7 +41,7 @@ connection.on("ReceiveFlowStatus", async (flowId: string, status: string) => {
             modal.style.display = 'none';
             break;
         case "Inactive":
-            if (window.location.pathname.includes(`/UserFlow/FlowNodeView`)) {
+            if (window.location.pathname.includes(`/UserFlow/FlowNodeView`) || window.location.pathname.includes(`/UserFlow/Index`) || window.location.pathname.includes(`/UserFlow/EndPage`)) {
                 await new Promise(resolve => setTimeout(resolve, 1000)); // Wait for 1 second
                 window.location.href = `/UserFlow/StartFlowGuide`;
             }

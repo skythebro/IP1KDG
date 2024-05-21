@@ -43,7 +43,7 @@ public interface IFlowNodeRepository
    
     #region Note
     
-    public Task<List<dynamic>> ReadNotesForGuideAsync(ClaimsPrincipal userPrincipalguide, int flowId);
+    public Task<List<NoteDto>> ReadNotesForGuideAsync(ClaimsPrincipal userPrincipalguide, int flowId);
 
     public Note ReadNote(int id);
     public IEnumerable<Note> ReadAllNotes();

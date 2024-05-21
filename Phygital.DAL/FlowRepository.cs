@@ -279,8 +279,8 @@ public class FlowRepository : IFlowNodeRepository
 
     #region Note
     
-    public async Task<List<dynamic>> ReadNotesForGuideAsync(ClaimsPrincipal userPrincipal, int flowId)
-    {
+    public async Task<List<NoteDto>> ReadNotesForGuideAsync(ClaimsPrincipal userPrincipal, int flowId)
+    { 
         var currentUser = await _userManager.GetUserAsync(userPrincipal);
         var notesData = await _dbContext.NoteDb
             .Join(_dbContext.FlowNodeDb,
@@ -292,15 +292,18 @@ public class FlowRepository : IFlowNodeRepository
                 flow => flow.Id,
                 (noteFlowNode, flow) => new { NoteFlowNode = noteFlowNode, Flow = flow })
             .Where(n => n.NoteFlowNode.Note.Guide == (Guide)currentUser
-                        && n.Flow.Id == flowId).Select(n => (dynamic)new
-            {
-                Note = n.NoteFlowNode.Note,
-                FlowNode = n.NoteFlowNode.FlowNode,
-                Flow = n.Flow
-            })
+                        && n.Flow.Id == flowId)
             .ToListAsync();
 
-        return notesData;
+        var noteDtos = notesData.Select(n => new NoteDto()
+        {
+            Note = n.NoteFlowNode.Note,
+            FlowNodeName = n.NoteFlowNode.FlowNode is Question q ? q.QuestionName :
+                n.NoteFlowNode.FlowNode is Information i ? i.Text :
+                "Geen tekst beschikbaar"
+        }).ToList();
+
+        return noteDtos;
     }
     
     public Note ReadNote(int id)

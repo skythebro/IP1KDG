@@ -65,7 +65,7 @@ public class FlowManager : IFlowManager
     }
 
 
-    public async Task<List<dynamic>> GetNotesForGuideAsync(ClaimsPrincipal userPrincipal, int flowId)
+    public async Task<List<NoteDto>> GetNotesForGuideAsync(ClaimsPrincipal userPrincipal, int flowId)
     {
         return await _repo.ReadNotesForGuideAsync(userPrincipal, flowId);
     }

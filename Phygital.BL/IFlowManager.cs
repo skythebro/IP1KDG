@@ -1,6 +1,7 @@
 using Phygital.Domain.Flows;
 using Phygital.Domain.Flows.FlowComponents;
 using Microsoft.AspNetCore.Identity;
+using Phygital.Domain.Themes;
 using Phygital.Domain.Users;
 
 namespace Phygital.BL;
@@ -11,8 +12,10 @@ public interface IFlowManager
     
     public Flow GetFlow(int id);
     public IEnumerable<Flow> GetAllFlows();
+    public Flow AddAndReturnFlow(int subThemeId ,string flowName, string flowDescription, string createdBy, bool linearFlow);
     public void AddFlow(Flow flow);
     public void ChangeFlow(Flow flow);
+    public void DeleteFlow(int id);
 
     #endregion
     
@@ -55,7 +58,7 @@ public interface IFlowManager
 
     #region IFlowNode
 
-    FlowNode GetFlowNode(int? id);
+    FlowNode GetFlowNode(int id);
     IEnumerable<FlowNode> GetAllFlowNodes();
     void AddFlowNode(NodeTypes type);
 
@@ -101,11 +104,16 @@ public interface IFlowManager
     void SaveFlow(int id, string json);
     #endregion
 
+    #region Guide
+    
     public Guide GetGuide(string id);
 
     public IEnumerable<Guide> GetAllGuides(string id);
 
     public void ChangeGuide(Guide guide);
+    
+    #endregion
+    
     public void ChangeManager(Manager manager);
     public void AddParticipantEmail(string email, int subThemeId);
     bool CheckParticipantEmail(string mail, int subThemeId);

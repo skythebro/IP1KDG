@@ -15,7 +15,6 @@ public abstract class Flow
     public List<Participation> Participants = new();
 
     public List<FlowNode> FlowNodes = new();
-
     protected Flow(string name, string description, string createdBy)
     {
         Name = name;
@@ -39,7 +38,6 @@ public abstract class Flow
         FlowNodes.Remove(flowNode);
 
     }
-
     public string GetName() => Name;
 
     public string GetDescription() => Description;

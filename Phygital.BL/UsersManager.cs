@@ -181,6 +181,10 @@ namespace Phygital.BL
         
         public async Task<int> GetSubplatformByUser(ClaimsPrincipal user)
         {
+            foreach (var claim in user.Claims)
+            {
+                Console.WriteLine($"Claim Type: {claim.Type}, Claim Value: {claim.Value}");
+            }
             var currentUser = await _userManager.GetUserAsync(user);
             if (currentUser != null)
             {

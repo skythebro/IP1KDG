@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using Phygital.Domain.Flows;
 using Phygital.Domain.Flows.FlowComponents;
 using Microsoft.EntityFrameworkCore;
@@ -19,7 +20,8 @@ public class FlowRepository : IFlowNodeRepository
 
     public Flow ReadFlow(int id)
     {
-        return _dbContext.FlowDb.Include(f => f.FlowNodes).ThenInclude(fn => (fn as Question).AnswerNodes).Include(f => f.Participants).SingleOrDefault(f => f.Id == id);
+        return _dbContext.FlowDb.Include(f => f.FlowNodes).ThenInclude(fn => (fn as Question).AnswerNodes)
+            .Include(f => f.Participants).SingleOrDefault(f => f.Id == id);
     }
 
     public IEnumerable<Flow> ReadAllFlows()
@@ -39,11 +41,149 @@ public class FlowRepository : IFlowNodeRepository
         _dbContext.SaveChanges();
     }
 
+    public void RemoveFlow(int id)
+    {
+        var flow = _dbContext.FlowDb.SingleOrDefault(f => f.Id == id);
+        if (flow == null) return;
+        _dbContext.FlowDb.Remove(flow);
+        _dbContext.SaveChanges();
+    }
+
+    public void SetFlowNodes(int flowId, ICollection<FlowNode> flowNodes)
+    {
+        var currentFlow = _dbContext.FlowDb.AsNoTracking()
+            .Include(f => f.FlowNodes)
+            .ThenInclude(fn => (fn as Question).AnswerNodes)
+            .Include(f => f.FlowNodes)
+            .ThenInclude(fn => (fn as Information).NextNode)
+            .SingleOrDefault(f => f.Id == flowId);
+
+        Flow updatedFlow = currentFlow;
+        updatedFlow.FlowNodes = flowNodes.ToList();
+        UpdateFlowChanges(updatedFlow, flowId);
+    }
+
+    public void UpdateFlowChanges(Flow updatedFlow, int originalFlowId)
+    {
+        // Dictionaries to store old to new ID mappings
+        Dictionary<int, int> idMapQuestion = new Dictionary<int, int>();
+        Dictionary<int, int> idMapInfo = new Dictionary<int, int>();
+        Dictionary<int, int> idAnswerOption = new Dictionary<int, int>();
+
+        var theme = _dbContext.SubThemeDb.AsNoTracking()
+            .SingleOrDefault(t => t.subThemeFlows.Any(f => f.Id == originalFlowId));
+
+        var themeId = theme != null ? theme.Id : 0;        
+        
+        // Step 1: Store old IDs and reset IDs for the new flow nodes
+        foreach (var node in updatedFlow.FlowNodes)
+        {
+            switch (node)
+            {
+                case Question questionNode:
+                    var oldQuestionId = questionNode.Id;
+                    idMapQuestion[oldQuestionId] = 0; // Temporarily store old ID with placeholder for new ID
+                    foreach (var answerOption in questionNode.AnswerNodes)
+                    {
+                        idAnswerOption[answerOption.Id] = 0; // Placeholder for new ID
+                    }
+
+                    break;
+                case Information informationNode:
+                    var oldInfoId = informationNode.Id;
+                    idMapInfo[oldInfoId] = 0; // Placeholder for new ID
+                    break;
+            }
+
+            node.Id = 0; // Reset the ID to force generating a new ID
+        }
+
+        // Load the existing Flow from the database using the originalFlowId
+        var existingFlow = _dbContext.FlowDb
+            .Include(f => f.FlowNodes)
+            .ThenInclude(fn => (fn as Question).AnswerNodes)
+            .Include(f => f.FlowNodes)
+            .ThenInclude(fn => (fn as Information).NextNode)
+            .SingleOrDefault(f => f.Id == originalFlowId);
+
+        // Check if the existing Flow is null
+        if (existingFlow == null)
+        {
+            return;
+        }
+
+        // Remove the existing Flow from the DbContext
+        _dbContext.FlowDb.Remove(existingFlow);
+        _dbContext.SaveChanges();
+
+        // Step 2: Add the updated Flow to the database to generate new IDs
+        _dbContext.FlowDb.Add(updatedFlow);
+        _dbContext.SaveChanges();
+
+        // Step 3: Map old IDs to new IDs
+        foreach (var node in updatedFlow.FlowNodes)
+        {
+            switch (node)
+            {
+                case Question questionNode:
+                    var oldQuestionId = idMapQuestion.FirstOrDefault(x => x.Value == 0).Key;
+                    idMapQuestion[oldQuestionId] = questionNode.Id; // Update mapping with new ID
+                    foreach (var answerOption in questionNode.AnswerNodes)
+                    {
+                        var oldAnswerOptionId = idAnswerOption.FirstOrDefault(x => x.Value == 0).Key;
+                        idAnswerOption[oldAnswerOptionId] = answerOption.Id; // Update mapping with new ID
+                    }
+
+                    break;
+                case Information informationNode:
+                    var oldInfoId = idMapInfo.FirstOrDefault(x => x.Value == 0).Key;
+                    idMapInfo[oldInfoId] = informationNode.Id; // Update mapping with new ID
+                    break;
+            }
+        }
+
+        // Step 4: Update references in the flow nodes to use the new IDs
+        foreach (var node in updatedFlow.FlowNodes)
+        {
+            switch (node)
+            {
+                case Question questionNode:
+                    foreach (var answerOption in questionNode.AnswerNodes)
+                    {
+                        if (answerOption.NextNodeId != null &&
+                            idAnswerOption.ContainsKey(answerOption.NextNodeId.Value))
+                        {
+                            answerOption.NextNodeId =
+                                idAnswerOption[answerOption.NextNodeId.Value]; // Update reference with new ID
+                        }
+                    }
+
+                    break;
+                case Information informationNode:
+                    if (informationNode.NextNodeId != null && idMapInfo.TryGetValue(informationNode.NextNodeId.Value, value: out var value))
+                    {
+                        informationNode.NextNodeId =
+                            value; // Update reference with new ID
+                    }
+
+                    break;
+            }
+        }
+
+        // Save the changes to the DbContext
+        _dbContext.SaveChanges();
+
+        var subTheme = _dbContext.SubThemeDb.SingleOrDefault(st => st.Id == themeId);
+        if (subTheme != null) subTheme.AddFlow(updatedFlow);
+
+        _dbContext.SaveChanges();
+    }
+
     #endregion
 
-    #region IflownNode
+    #region IflowNode
 
-    public FlowNode ReadFlowNode(int? id)
+    public FlowNode ReadFlowNode(int id)
     {
         return _dbContext.FlowNodeDb.SingleOrDefault(f => f.Id == id);
     }
@@ -55,9 +195,48 @@ public class FlowRepository : IFlowNodeRepository
 
     public void CreateFlowNode(FlowNode flowNode)
     {
-        _dbContext.FlowNodeDb.Add(flowNode);
+        throw new NotImplementedException();
+    }
+
+    public void CreateFlowNode(Flow existingFlow, FlowNode flowNode)
+    {
+        int oldId = flowNode.Id;
+        flowNode.Id = 0;
+
+        int id;
+        switch (flowNode.GetType().Name)
+        {
+            case nameof(Question):
+                Question questionNode = (Question)flowNode;
+                //Voeg toe aan DB
+                existingFlow.FlowNodes.Add(flowNode);
+                _dbContext.FlowNodeDb.Add(questionNode);
+                _dbContext.FlowDb.Update(existingFlow);
+                _dbContext.SaveChanges();
+
+
+                //Plaats aangepast ID in de changedIDs array;
+
+                //Verander de ga door elke answerOption
+                //indien het ID overeenkomt met een ID uit de changedIDs array
+                //verander het ID naar het nieuwe ID
+
+                ;
+                break;
+
+            case nameof(Information):
+                break;
+
+            case nameof(Title):
+                break;
+        }
+        //id = _dbContext.; //GET THE ID OF THE NEWLY ADDED NODE BY SEARCHING FOR A NODE THAT MATCHES ALL THE PROPERTIES OF THE NEWLY ADDED NODE
+
+        _dbContext.FlowDb.Update(existingFlow);
+
         _dbContext.SaveChanges();
     }
+
 
     public void UpdateFlowNode(FlowNode flowNode)
     {
@@ -118,7 +297,7 @@ public class FlowRepository : IFlowNodeRepository
     }
 
     #endregion
-    
+
     #region Question
 
     public Question ReadQuestion(int id)
@@ -269,7 +448,7 @@ public class FlowRepository : IFlowNodeRepository
         _dbContext.Guides.Update(guide);
         _dbContext.SaveChanges();
     }
-    
+
     public void UpdateManager(Manager manager)
     {
         _dbContext.Managers.Update(manager);

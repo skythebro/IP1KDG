@@ -9,14 +9,14 @@
 <head>
     <title>title</title>
 </head>
-<body>
+<body style="background-color: #ccffff ">
 <div class="md:flex flex-col md:flex-row md:min-h-screen w-full max-w-screen-xl mx-auto">
     <div id="navSide" class="flex flex-col w-full md:w-48 text-gray-700 bg-white flex-shrink-0"></div>
     
     <div id="allSampleContent" class="p-4 w-full align-content-center">
         <script src="~/dist/FlowEditor.entry.js"></script>
         <div id="sample">
-            <div id="myDiagramDiv" style="width:600px; height:500px; border:1px solid black" class="w-100"></div>
+            <div id="myDiagramDiv" style="width:600px; height:500px; background-color: #e6ffff" class="w-100 border border-2 rounded-2 border-black"></div>
             <p>
                 Double-click in the diagram background in order to add a new node there.
                 In this sample you can add ports to a selected node by clicking the above buttons or by using the context menu.
@@ -29,12 +29,13 @@
                 using overridden <a>Link.computeEndSegmentLength</a>, <a>Link.hasCurviness</a>, and <a>Link.computeCurviness</a>
                 functions.
             </p>
-            <div class="row">
+            <div class="row m-3 mb-5">
                 <button id="SaveButton" class="col col-sm-1 m-2">Save</button>
                 <button id="LoadButton" class="col col-sm-1 m-2">Load</button>
-                <form asp-action="SaveFlow" method="post">
-                    <input type="hidden" id="mySavedModel" name="flowJson" value="@Model.GetJsonFlow()" >
-                    <input type="submit" class="col col-sm-1 m-2" value="Save Flow">
+                <form asp-action="SaveFlow" method="post" class="col col-sm-1 m-2">
+                    <input type="hidden" id="flowId" name="flowId" value="@Model.GetFlowId()"> 
+                    <input type="hidden" id="mySavedModel" name="flowJson" value="@Model.GetJsonFlow()">
+                    <input type="submit" value="Save Flow">
                 </form>
             </div>
         </div>

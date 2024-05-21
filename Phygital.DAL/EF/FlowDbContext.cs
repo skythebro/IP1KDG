@@ -36,7 +36,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
     public DbSet<PlatformManager> PlatformManagers { get; set; }
     public new DbSet<User> Users { get; set; }
     public DbSet<ParticipantEmail> ParticipantEmails { get; set; }
-
+    
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         if (!optionsBuilder.IsConfigured)
@@ -44,7 +44,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
             // optionsBuilder.UseNpgsql("Host=localhost;Database=Flow;Username=postgres;Password=postgres");
             optionsBuilder.UseSqlite("Data Source=../../Flow.db");
         }
-
+        optionsBuilder.EnableSensitiveDataLogging();
         optionsBuilder
             .UseLazyLoadingProxies(false)
             .LogTo(message => Debug.WriteLine(message), LogLevel.Information);

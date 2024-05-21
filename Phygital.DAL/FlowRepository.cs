@@ -1,4 +1,6 @@
 using System.Linq.Expressions;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Identity;
 using Phygital.Domain.Flows;
 using Phygital.Domain.Flows.FlowComponents;
 using Microsoft.EntityFrameworkCore;
@@ -10,10 +12,13 @@ namespace Phygital.DAL;
 public class FlowRepository : IFlowNodeRepository
 {
     private readonly FlowDbContext _dbContext;
+    private readonly UserManager<IdentityUser> _userManager;
 
-    public FlowRepository(FlowDbContext context)
+
+    public FlowRepository(FlowDbContext context, UserManager<IdentityUser> userManager)
     {
         _dbContext = context;
+        _userManager = userManager;
     }
 
     #region Flow
@@ -273,7 +278,34 @@ public class FlowRepository : IFlowNodeRepository
     #endregion
 
     #region Note
+    
+    public async Task<List<NoteDto>> ReadNotesForGuideAsync(ClaimsPrincipal userPrincipal, int flowId)
+    { 
+        var currentUser = await _userManager.GetUserAsync(userPrincipal);
+        var notesData = await _dbContext.NoteDb
+            .Join(_dbContext.FlowNodeDb,
+                note => note.FlowNodeId,
+                flowNode => flowNode.Id,
+                (note, flowNode) => new { Note = note, FlowNode = flowNode })
+            .Join(_dbContext.FlowDb,
+                noteFlowNode => noteFlowNode.FlowNode.FlowId,
+                flow => flow.Id,
+                (noteFlowNode, flow) => new { NoteFlowNode = noteFlowNode, Flow = flow })
+            .Where(n => n.NoteFlowNode.Note.Guide == (Guide)currentUser
+                        && n.Flow.Id == flowId)
+            .ToListAsync();
 
+        var noteDtos = notesData.Select(n => new NoteDto()
+        {
+            Note = n.NoteFlowNode.Note,
+            FlowNodeName = n.NoteFlowNode.FlowNode is Question q ? q.QuestionName :
+                n.NoteFlowNode.FlowNode is Information i ? i.Text :
+                "Geen tekst beschikbaar"
+        }).ToList();
+
+        return noteDtos;
+    }
+    
     public Note ReadNote(int id)
     {
         return _dbContext.NoteDb.Include(n => n.FlowNode).SingleOrDefault(q => q.Id == id);
@@ -437,7 +469,7 @@ public class FlowRepository : IFlowNodeRepository
     {
         return _dbContext.Guides.Include(g => g.SubTheme).SingleOrDefault(g => g.Id == id);
     }
-
+    
     public IEnumerable<Guide> ReadAllGuides()
     {
         return _dbContext.Guides;

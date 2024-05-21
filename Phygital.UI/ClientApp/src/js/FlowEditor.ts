@@ -18,7 +18,6 @@ export default function init() {
 
     initializeContextMenu();
     initializeNodeMenu();
-    initializePortMenu();
     initializeNodeTemplates();
 
     myDiagram.toolManager.clickCreatingTool.archetypeNodeData = {
@@ -406,29 +405,13 @@ function initializeContextMenu() {
         );
 }
 
-function initializePortMenu() {
-    portMenu =  // context menu for each port
-        $("ContextMenu",
-            makeButton("Remove port",
-                // in the click event handler, the obj.part is the Adornment;
-                // its adornedObject is the port
-                (e, obj) => {
-                    if (obj.part) {
-                        removePort(obj.part)
-                    }
-                }),
-        );
-}
-
 function initializeNodeMenu() {
     nodeMenu =  // context menu for each Node
         $("ContextMenu",
             makeButton("Copy", (e, obj) => e.diagram.commandHandler.copySelection()),
             makeButton("Delete",
                 (e, obj) => e.diagram.commandHandler.deleteSelection()),
-            $(go.Shape, "LineH", {strokeWidth: 2, height: 1, stretch: go.GraphObject.Horizontal}),
-            makeButton("Add answer port",
-                (e, obj) => addPort("bottom"))
+            $(go.Shape, "LineH", {strokeWidth: 2, height: 1, stretch: go.GraphObject.Horizontal})
         );
 }
 

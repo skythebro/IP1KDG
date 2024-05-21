@@ -691,22 +691,17 @@ public class UserFlowController : Controller
     [Authorize(Roles = "Guide")]
     public async Task<IActionResult> GuideEditNotes(int? flowId)
     {
-        if (flowId != null)
+        var notesData = await _flowManager.GetNotesForGuideAsync(User, flowId.Value);
+
+        var notes = notesData.Select(n => new NoteViewModel
         {
-            var notesData = await _flowManager.GetNotesForGuideAsync(User, flowId.Value);
-
-            var notes = notesData.Select(n => new NoteViewModel
-            {
-                Note = n.NoteFlowNode.Note,
-                FlowNodeName = n.NoteFlowNode.FlowNode is Question q ? q.QuestionName :
-                    n.NoteFlowNode.FlowNode is Information i ? i.Text :
-                    "Unknown"
-            }).ToList();
-
-            return View(notes);
-        }
-
-        return RedirectToAction("GuideSelect");
+            Note = n.Note,
+            FlowNodeName = n.FlowNode is Question q ? q.QuestionName :
+                n.FlowNode is Information i ? i.Text :
+                "Unknown"
+        }).ToList();
+// todo needs fixes errors when launching
+        return View(notes);
     }
 
     [HttpPost]

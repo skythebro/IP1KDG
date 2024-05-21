@@ -126,14 +126,14 @@ public class UserController : Controller
     public IActionResult FlowChart(int? flowId)
     {
         var allParticipations = _flowManager.GetAllParticipations();
-        
         if (flowId.HasValue)
         {
             allParticipations = allParticipations.Where(p => p.FlowId == flowId.Value).ToList();
         }
+
+        var totalParticipants = _participationManager.GetTotalParticipants(allParticipations);
+        var participantsPerFlow = _participationManager.GetParticipantsPerFlow(allParticipations);
         
-        var totalParticipants = _participationManager.GetTotalParticipants( allParticipations);
-        var participantsPerFlow = _participationManager.GetParticipantsPerFlow(allParticipations); 
 
         var viewModel = new FlowChartViewModel
         {

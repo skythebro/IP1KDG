@@ -1,12 +1,13 @@
 ﻿using System.ComponentModel.DataAnnotations;
+
 namespace Phygital.UI.Models;
 
-public class ContactViewModel
+public class MailSubViewModel
 {
     [Required]
-    [StringLength(30, MinimumLength = 3)]
     public string Subject { get; set; }
-
-    [Required(ErrorMessage = "Please enter a message.")]
+    [Required]
     public string Message { get; set; }
+    [Required]
+    public int SubThemeId { get; set; }
 }

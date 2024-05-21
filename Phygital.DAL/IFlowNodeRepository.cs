@@ -108,4 +108,6 @@ public interface IFlowNodeRepository
     public void UpdateGuide(Guide guide);
     public void UpdateManager(Manager manager);
     public void CreateParticipantEmail(ParticipantEmail participantEmail);
+    public bool ReadParticipantEmail(string email, int subThemeId);
+    public IEnumerable<string> ReadAllParticipantEmails(int subThemeId);
 }

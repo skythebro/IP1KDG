@@ -14,5 +14,10 @@ public class EmailSender: IEmailSender
         var msg = MailHelper.CreateSingleEmail(from, to, subject, "", message);
         await client.SendEmailAsync(msg);
     }
-
+    
+    public async Task SendEmailToSubscribersAsync(IEnumerable<string> mails, string subject, string message)
+    {
+        var tasks = mails.Select(mail => SendEmailAsync(mail, subject, message));
+        await Task.WhenAll(tasks);
+    }
 }

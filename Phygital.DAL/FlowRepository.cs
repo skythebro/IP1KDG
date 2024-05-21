@@ -365,6 +365,7 @@ public class FlowRepository : IFlowNodeRepository
 
     public void CreateParticipation(Participation participation)
     {
+        
         _dbContext.ParticipationDb.Add(participation);
         _dbContext.SaveChanges();
     }
@@ -458,5 +459,15 @@ public class FlowRepository : IFlowNodeRepository
     {
         _dbContext.ParticipantEmails.Add(participantEmail);
         _dbContext.SaveChanges();
+    }
+    
+    public bool ReadParticipantEmail(string mail, int subThemeId)
+    {
+        return _dbContext.ParticipantEmails.Any(pe => pe.Email == mail && pe.SubThemeId == subThemeId);
+    }
+    
+    public IEnumerable<string> ReadAllParticipantEmails(int subThemeId)
+    {
+        return _dbContext.ParticipantEmails.Where(pe => pe.SubThemeId == subThemeId).Select(pe => pe.Email);
     }
 }

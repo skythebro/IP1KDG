@@ -7,6 +7,7 @@
                 <caption class="caption-top text-center">Alle sub platformen</caption>
                 <thead>
                 <tr>
+                    <th></th>
                     <th>Subplatform</th>
                     <th>Beschrijving</th>
                     <th></th>
@@ -16,6 +17,15 @@
                 @foreach (var subplatform in Model)
                 {
                     <tr>
+                        <td>
+                            @if (subplatform.PlatformStyle.Any())
+                            {
+                                <img class="style-image" src="data:image/png;base64,@subplatform.PlatformStyle.First().Logo.Source" alt="Logo"/>                            }
+                            else
+                            {
+                                <span>No logo available</span>
+                            }
+                        </td>
                         <td>@subplatform.Name</td>
                         <td>@subplatform.Description</td>
                         <td>

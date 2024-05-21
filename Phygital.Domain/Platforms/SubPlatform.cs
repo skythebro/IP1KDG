@@ -1,4 +1,5 @@
-﻿using Phygital.Domain.Users;
+﻿using Phygital.Domain.Themes;
+using Phygital.Domain.Users;
 
 namespace Phygital.Domain.Platforms;
 
@@ -9,6 +10,8 @@ public class SubPlatform
     public string Description { get; set; }
     
     public ICollection<User> Users { get; set; }
+    public ICollection<Theme> Themes { get; set; }
+    public ICollection<PlatformStyle> PlatformStyle { get; set; }
     
     public SubPlatform(string name, string description)
     {

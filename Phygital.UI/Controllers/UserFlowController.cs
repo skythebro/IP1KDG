@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
+using Microsoft.IdentityModel.Tokens;
 using Phygital.BL;
 using Phygital.Domain.Themes;
 using Phygital.UI.Models;
@@ -26,11 +27,12 @@ public class UserFlowController : Controller
     private readonly IWebHostEnvironment _environment;
     private readonly IHubContext<FlowHub> _hubContext;
     private readonly IHttpContextAccessor _httpContextAccessor;
+    private readonly IEmailSender _emailSender;
 
 
-    public UserFlowController(ILogger<UserFlowController> logger, IFlowManager flowManager, UnitOfWork uow,
+    public UserFlowController(IFlowManager flowManager, UnitOfWork uow,
         UserManager<IdentityUser> userManager, IThemeManager themeManager, IWebHostEnvironment environment,
-        IHubContext<FlowHub> hubContext, IHttpContextAccessor httpContextAccessor)
+        IHubContext<FlowHub> hubContext, IHttpContextAccessor httpContextAccessor, IEmailSender emailSender)
     {
         _flowManager = flowManager;
         _uow = uow;
@@ -39,9 +41,10 @@ public class UserFlowController : Controller
         _environment = environment;
         _hubContext = hubContext;
         _httpContextAccessor = httpContextAccessor;
+        _emailSender = emailSender;
     }
 
-    private IFlowViewModel CreateViewModel(int? id, Participation participation)
+    private IFlowViewModel CreateViewModel(int? id, List<Participation> participations)
     {
         if (id == null)
         {
@@ -53,7 +56,7 @@ public class UserFlowController : Controller
         switch (node)
         {
             case Information informationNode:
-                return new InformationViewModel(informationNode, "Verkiezingen", participation);
+                return new InformationViewModel(informationNode, "Verkiezingen", participations);
             case Question questionNode:
                 // Load associated answer nodes for question node
                 questionNode = _flowManager.GetQuestion(questionNode.Id);
@@ -89,14 +92,14 @@ public class UserFlowController : Controller
                         }
                     }
 
-                    return new QuestionViewModel(questionNode, participation)
+                    return new QuestionViewModel(questionNode, participations)
                     {
                         MinValue = minValue,
                         MaxValue = maxValue
                     };
                 }
 
-                return new QuestionViewModel(questionNode, participation);
+                return new QuestionViewModel(questionNode, participations);
             default:
                 return null;
         }
@@ -105,12 +108,16 @@ public class UserFlowController : Controller
     [HttpGet]
     public IActionResult Index(int flowId)
     {
-        Participation participation = new Participation();
+        Participation participation = new Participation
+        {
+            FlowId = flowId
+        };
         _uow.BeginTransaction();
         _flowManager.AddParticipation(participation);
         _uow.Commit();
-        var viewModel =
-            CreateViewModel(flowId, participation);
+        List<Participation> participations = new List<Participation> { participation };
+
+        var viewModel = CreateViewModel(flowId, participations);
 
         if (viewModel == null)
         {
@@ -123,38 +130,98 @@ public class UserFlowController : Controller
     }
 
     [HttpGet]
-    public IActionResult FlowNodeView(int answerOptionId, int participationId, int nodeId, string selectedAnswers)
+    public IActionResult FlowNodeView(int answerOptionId, List<int> participationIds, int nodeId,
+        string selectedAnswers, string openQuestionAnswers)
     {
-        var kioskmode = true; //toggle kiosk mode
+        
+        _hubContext.Clients.All.SendAsync("EndQuestion");
+        var kioskmode = false; //toggle kiosk mode
         ViewBag.kioskMode = kioskmode;
         
         
+        //Console.WriteLine("answerOptionId: " + answerOptionId + " nodeId: " + nodeId + " selectedAnswers: " +
+        //                 selectedAnswers + " openQuestionAnswers: " + openQuestionAnswers);
         if (answerOptionId == 0)
         {
             // If the answerOptionId is 0, there was no previous answer so this is the start
-            return HandleZeroAnswerOptionId(nodeId, participationId);
+            return HandleZeroAnswerOptionId(nodeId, participationIds);
         }
 
 
         if (_flowManager.GetFlowNode(nodeId) is Question)
         {
-            if (answerOptionId == -1)
+            var answeroption = _flowManager.GetAnswerOption(answerOptionId);
+
+            if (answeroption != null)
             {
-                // If the answerOptionId is -1, the user has selected multiple answers
-                return HandleMinusOneAnswerOptionId(participationId, nodeId, selectedAnswers);
+                if (answeroption.NextNodeId != null)
+                {
+                    FlowNode node = _flowManager.GetFlowNode(answeroption.NextNodeId);
+
+                    switch (node)
+                    {
+                        case Information informationNode:
+                            break;
+                        case Question questionNode:
+                            if (questionNode.Type == QuestionType.Open)
+                            {
+                                _hubContext.Clients.All.SendAsync("StartQuestion", questionNode);
+                                // Generate the QR code URL
+                                Console.WriteLine("QuestionId: " + questionNode.Id);
+                                ViewBag.QrCodeUrl = GenerateQrCode(Url.Action("UserOpenQuestion", "UserFlow",
+                                    new { questionId = questionNode.Id },
+                                    Request.Scheme,
+                                    Request.Host.Value));
+                            }
+
+                            break;
+                    }
+                }
             }
 
+            if (!openQuestionAnswers.IsNullOrEmpty())
+            {
+                // If OpenQuestionAnswers is not null or Empty, the users have answered an open question
+
+                if (openQuestionAnswers.EndsWith(";o7;"))
+                {
+                    openQuestionAnswers.Remove(openQuestionAnswers.Length - 4);
+                }
+                return HandleMinusOneAnswerOptionId(participationIds, nodeId, selectedAnswers,
+                    openQuestionAnswers.Split(";o7;").ToList());
+            }
+            
+            if (!selectedAnswers.IsNullOrEmpty())
+            {
+                if (answerOptionId == -1)
+                {
+                    // If the answerOptionId is -1, the user has selected multiple answers on a multiple question node
+                    return HandleMinusOneAnswerOptionId(participationIds, nodeId, selectedAnswers);
+                }
+
+                if (answeroption != null)
+                {
+                    if (answeroption.NextNodeId != null)
+                    {
+                        // otherwise, the multiple users have selected an answer on a single question node
+                        return HandleMinusOneAnswerOptionId(participationIds, nodeId, selectedAnswers);
+                    }
+                }
+            }
+
+            Console.WriteLine("OR EVEN HERE");
             // Get the next node based on the answerOptionId
             var nextNode = _flowManager.GetAnswerOption(answerOptionId).NextNodeId;
 
             // If there is no next node, redirect to the end page
             if (nextNode == null)
             {
-                return RedirectToAction("EndPage", new { participationId });
+                return RedirectToAction("EndPage", new { participationIds });
             }
 
             // If the answerOptionId is positive, the user has selected a single answer
-            return HandlePositiveAnswerOptionId(participationId, nodeId, answerOptionId, selectedAnswers);
+            // If this statement is reached in non kiosk mode something went wrong. THis is only for kios mode when a single user selects a single answer
+            return HandlePositiveAnswerOptionId(participationIds, nodeId, answerOptionId, selectedAnswers);
         }
 
         if (_flowManager.GetFlowNode(nodeId) is not Information)
@@ -165,40 +232,161 @@ public class UserFlowController : Controller
         else
         {
             // If the node is an information node, the answerOptionId is the next node
-            return HandleInformationNode(participationId, answerOptionId);
+            return HandleInformationNode(participationIds, answerOptionId);
         }
     }
 
     #region HandleMethods
 
-    private ViewResult HandleZeroAnswerOptionId(int nodeId, int participationId)
+    private ViewResult HandleZeroAnswerOptionId(int nodeId, List<int> participationIds)
     {
-        var viewModel = CreateViewModel(nodeId, _flowManager.GetParticipation(participationId));
+        var viewModel = CreateViewModel(nodeId,
+            _flowManager.GetAllParticipations().Where(p => participationIds.Contains(p.Id)).ToList());
+
+
         return View(viewModel);
     }
 
-    private IActionResult HandleMinusOneAnswerOptionId(int participationId, int nodeId, string selectedAnswers)
+    private IActionResult HandleMinusOneAnswerOptionId(List<int> participationIds, int nodeId, string selectedAnswers,
+        List<string> openQuestionAnswers = null)
     {
-        if (string.IsNullOrEmpty(selectedAnswers))
+        if (string.IsNullOrEmpty(selectedAnswers) && openQuestionAnswers == null)
         {
             // Get the current viewModel
-            var viewModelsame = CreateViewModel(nodeId, _flowManager.GetParticipation(participationId));
-            // Return the View with the current viewModel
+            var viewModelsame = CreateViewModel(nodeId,
+                _flowManager.GetAllParticipations().Where(p => participationIds.Contains(p.Id))
+                    .ToList()); // Return the View with the current viewModel
             return View(viewModelsame);
         }
 
-        var participationQuestionAnswer = CreateParticipationQuestionAnswer(participationId, nodeId);
-        SaveParticipationQuestionAnswer(participationQuestionAnswer);
-
         var answerOptionIds = ParseSelectedAnswers(selectedAnswers);
-        SaveParticipationQuestionAnswerOptions(participationQuestionAnswer, answerOptionIds);
 
-        var majorityOption = GetMajorityAnswerOptions(answerOptionIds);
-        var viewModel = CreateViewModel(majorityOption.NextNodeId, _flowManager.GetParticipation(participationId));
-        return View(viewModel);
+        // Get all the participations
+        var allParticipations = _flowManager.GetAllParticipations().ToList();
+        _uow.BeginTransaction();
+        // Stop the participation for the participants that have left
+        foreach (var participation in allParticipations)
+        {
+            if (!participationIds.Contains(participation.Id))
+            {
+                participation.StopParticipation();
+                _flowManager.ChangeParticipation(participation);
+            }
+        }
+
+        // Commit the changes to the database
+        _uow.Commit();
+
+
+        // Check if the number of answers is less than the number of participants
+        if (answerOptionIds.Count < participationIds.Count)
+        {
+            // Some participants have left, update the participationIds list
+            participationIds = participationIds.Take(answerOptionIds.Count).ToList();
+        }
+        // Check if the number of answers is more than the number of participants
+        else if (answerOptionIds.Count > participationIds.Count)
+        {
+            // New participants have joined, add them to the participationIds list
+            for (int i = participationIds.Count; i < answerOptionIds.Count; i++)
+            {
+                // Add new participant ID, you need to implement GetNewParticipantId method
+                participationIds.Add(GetNewParticipantId());
+            }
+        }
+
+        // Check if the question is an open question
+        if (openQuestionAnswers == null)
+        {
+            Console.WriteLine("NO OPEN QUESTIONS HERE");
+            // if there are more participants then add all of their answers individually to the database
+            for (int i = 0; i < answerOptionIds.Count; i++)
+            {
+                if (participationIds.Count == 1)
+                {
+                    var participationQuestionAnswer = CreateParticipationQuestionAnswer(participationIds[0], nodeId);
+                    SaveParticipationQuestionAnswer(participationQuestionAnswer);
+
+                    SaveParticipationQuestionAnswerOptions(participationQuestionAnswer, answerOptionIds);
+                }
+                else
+                {
+                    var participationQuestionAnswer = CreateParticipationQuestionAnswer(participationIds[i], nodeId);
+                    SaveParticipationQuestionAnswer(participationQuestionAnswer);
+                    var participantsAnswerOptionIds = new List<int> { answerOptionIds[i] };
+                    SaveParticipationQuestionAnswerOptions(participationQuestionAnswer, participantsAnswerOptionIds);
+                }
+            }
+
+            var majorityOption = GetMajorityAnswerOptions(answerOptionIds);
+
+            var viewModel = CreateViewModel(majorityOption.NextNodeId,
+                _flowManager.GetAllParticipations().Where(p => participationIds.Contains(p.Id)).ToList());
+            return View(viewModel);
+        }
+        else
+        {
+            Console.WriteLine("OpenQuestionAnswers: " + openQuestionAnswers);
+            // if there are more participants then add all of their answers individually to the database
+            for (int i = 0; i < answerOptionIds.Count; i++)
+            {
+                if (participationIds.Count == 1)
+                {
+                    var participationQuestionAnswer =
+                        CreateParticipationQuestionAnswer(participationIds[0], nodeId, openQuestionAnswers.FirstOrDefault());
+                    SaveParticipationQuestionAnswer(participationQuestionAnswer);
+
+                    SaveParticipationQuestionAnswerOptions(participationQuestionAnswer, answerOptionIds);
+                }
+                else
+                {
+                    if (i < openQuestionAnswers.Count)
+                    {
+                        var participationQuestionAnswer =
+                            CreateParticipationQuestionAnswer(participationIds[i], nodeId, openQuestionAnswers[i]);
+                        SaveParticipationQuestionAnswer(participationQuestionAnswer);
+                        var participantsAnswerOptionIds = new List<int> { answerOptionIds[i] };
+                        SaveParticipationQuestionAnswerOptions(participationQuestionAnswer,
+                            participantsAnswerOptionIds);
+                    }
+                    else
+                    {
+                        var participationQuestionAnswer = CreateParticipationQuestionAnswer(participationIds[i], nodeId,
+                            "Participant did not answer the question");
+                        SaveParticipationQuestionAnswer(participationQuestionAnswer);
+                        var participantsAnswerOptionIds = new List<int> { answerOptionIds[i] };
+                        SaveParticipationQuestionAnswerOptions(participationQuestionAnswer,
+                            participantsAnswerOptionIds);
+                    }
+                }
+            }
+
+            var majorityOption = GetMajorityAnswerOptions(answerOptionIds);
+
+            var viewModel = CreateViewModel(majorityOption.NextNodeId,
+                _flowManager.GetAllParticipations().Where(p => participationIds.Contains(p.Id)).ToList());
+            return View(viewModel);
+        }
     }
 
-    private ViewResult HandlePositiveAnswerOptionId(int participationId, int nodeId, int answerOptionId,
+    private int GetNewParticipantId()
+    {
+        // Create a new Participation object
+        Participation newParticipation = new Participation();
+        // Begin a new transaction
+        _uow.BeginTransaction();
+
+        // Add the new Participation to the database
+        _flowManager.AddParticipation(newParticipation);
+
+        // Commit the transaction
+        _uow.Commit();
+
+        // Return the ID of the new Participation
+        return newParticipation.Id;
+    }
+
+    private ViewResult HandlePositiveAnswerOptionId(List<int> participationIds, int nodeId, int answerOptionId,
         string openQuestionAnswer)
     {
         var currentQuestion = _flowManager.GetQuestion(nodeId);
@@ -207,7 +395,7 @@ public class UserFlowController : Controller
         {
             // Create a new ParticipationQuestionAnswer for the open question
             var participationQuestionAnswer =
-                CreateParticipationQuestionAnswer(participationId, nodeId, openQuestionAnswer);
+                CreateParticipationQuestionAnswer(participationIds.First(), nodeId, openQuestionAnswer);
 
             // Save the ParticipationQuestionAnswer
             SaveParticipationQuestionAnswer(participationQuestionAnswer);
@@ -218,7 +406,7 @@ public class UserFlowController : Controller
         else
         {
             // Create a new ParticipationQuestionAnswer for the the other question types
-            var participationQuestionAnswer = CreateParticipationQuestionAnswer(participationId, nodeId);
+            var participationQuestionAnswer = CreateParticipationQuestionAnswer(participationIds.First(), nodeId);
 
             // Save the ParticipationQuestionAnswer
             SaveParticipationQuestionAnswer(participationQuestionAnswer);
@@ -229,17 +417,19 @@ public class UserFlowController : Controller
 
         // create the view model for the next node
         var nextNode = _flowManager.GetAnswerOption(answerOptionId).NextNodeId;
-        var participation = _flowManager.GetParticipation(participationId);
+        var participation = _flowManager.GetParticipation(participationIds.First());
 
-        var viewModel = CreateViewModel(nextNode, participation);
+        var viewModel = CreateViewModel(nextNode, new List<Participation>() { participation });
         return View(viewModel);
     }
 
-    private ViewResult HandleInformationNode(int participationId, int answerOptionId)
+    private ViewResult HandleInformationNode(List<int> participationIds, int answerOptionId)
     {
         int nextNodeId = answerOptionId;
         var nextNode = _flowManager.GetFlowNode(nextNodeId);
-        var viewModel = CreateViewModel(nextNode.Id, _flowManager.GetParticipation(participationId));
+        var viewModel = CreateViewModel(nextNode.Id, _flowManager.GetAllParticipations()
+            .Where(p => participationIds.Contains(p.Id))
+            .ToList());
         return View(viewModel);
     }
 
@@ -347,12 +537,16 @@ public class UserFlowController : Controller
     #endregion
 
     [HttpGet]
-    public IActionResult EndPage(int participationId)
+    public IActionResult EndPage(List<int> participationIds)
     {
         _uow.BeginTransaction();
-        Participation participation = _flowManager.GetParticipation(participationId);
-        participation.StopParticipation();
-        _flowManager.ChangeParticipation(participation);
+        foreach (var participationId in participationIds)
+        {
+            Participation participation = _flowManager.GetParticipation(participationId);
+            participation.StopParticipation();
+            _flowManager.ChangeParticipation(participation);
+        }
+
         _uow.Commit();
 
         List<string> url = new List<string>();
@@ -446,6 +640,28 @@ public class UserFlowController : Controller
     }
 
 
+    [HttpGet]
+    public IActionResult UserOpenQuestion(int questionId)
+    {
+        if (questionId == -1)
+        {
+            return View(new Question());
+        }
+
+        Console.WriteLine("QuestionId: " + questionId);
+        Question question = _flowManager.GetQuestion(questionId);
+        return View(question);
+    }
+
+    [HttpPost]
+    public async Task SubmitOpenQuestionAnswer(string userAnswer)
+    {
+        Console.WriteLine("Answer: " + userAnswer);
+        // Send the answer to the hub
+        await _hubContext.Clients.All.SendAsync("ReceiveAnswer", userAnswer);
+    }
+
+
     [HttpPost]
     [Authorize(Roles = "Guide")]
     public async Task<IActionResult> GuidePostNote(int flowId, int nodeId, string note, string flowaction)
@@ -524,18 +740,66 @@ public class UserFlowController : Controller
 
         return View(url);
     }
-    [HttpGet]
-    public IActionResult CollectEmail()
+    
+    public async Task<IActionResult> CollectEmail(int subThemeId)
     {
-        return View();
+        if (User.Identity.IsAuthenticated)
+        {
+            var user = await _userManager.GetUserAsync(User);
+            var email = await _userManager.GetEmailAsync(user);
+
+            bool subscriptionExists = _flowManager.CheckParticipantEmail(email, subThemeId);
+            if (!subscriptionExists)
+            {
+                _uow.BeginTransaction();
+                _flowManager.AddParticipantEmail(email, subThemeId);
+                _uow.Commit();
+        
+                return RedirectToAction("SubTheme","User",  new { id = subThemeId });
+            }
+            return RedirectToAction("SubTheme","User",  new { id = subThemeId });
+        }
+
+        return View(subThemeId);
     }
+
     [HttpPost]
-    public IActionResult CollectEmail(ParticipantEmailViewModel model)
+    public IActionResult CollectEmail(string email, int subThemeId)
     {
-        _uow.BeginTransaction();
-        _flowManager.AddParticipantEmail(model.ParticipantId, model.Email);
-        _uow.Commit();
-        return RedirectToAction("GuideSelect");
+        bool subscriptionExists = _flowManager.CheckParticipantEmail(email, subThemeId);
+        if (!subscriptionExists)
+        {
+            _uow.BeginTransaction();
+            _flowManager.AddParticipantEmail(email, subThemeId);
+            _uow.Commit();
+        
+            return RedirectToAction("SubTheme", "User",new { id = subThemeId });
+        }
+
+        ModelState.AddModelError("", "Subscription already exists for this email and subtheme.");
+        return View(subThemeId);
+    }
+
+    [Authorize(Roles = "Manager")]
+    public IActionResult SendEmail(int id)
+    {
+        SubTheme subtheme = _themeManager.GetSubTheme(id);
+        return View(subtheme);
+    }
+    
+    [Authorize(Roles = "Manager")]
+    [HttpPost]
+    public IActionResult SendEmail(MailSubViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View();
+        }
+
+        var emails = _flowManager.GetParticipantEmailsFromSubTheme(model.SubThemeId);
+        
+        _emailSender.SendEmailToSubscribersAsync(emails, model.Subject, model.Message);
+        return RedirectToAction("Index", "Home");
     }
     
     public IActionResult Error()

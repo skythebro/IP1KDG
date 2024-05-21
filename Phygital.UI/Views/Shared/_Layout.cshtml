@@ -1,7 +1,7 @@
 ﻿@{
     var controller = (string)ViewContext.RouteData.Values["controller"];
     var action = (string)ViewContext.RouteData.Values["action"];
-    var isNonNavPage = controller == "UserFlow" && action is "Index" or "FlowNodeView" or "EndPage" or "StartFlowGuide" or "GuideSelect" or "GuideControl" or "GuideEditNotes" or "GuideNotes";
+    var isNonNavPage = controller == "UserFlow" && action is "UserOpenQuestion" or "Index" or "FlowNodeView" or "EndPage" or "StartFlowGuide" or "GuideSelect" or "GuideControl" or "GuideEditNotes" or "GuideNotes";
     var isNonFooterPage = controller == "UserFlow" && action is "Index" or "FlowNodeView";
 }
 <!DOCTYPE html>
@@ -44,6 +44,9 @@
                         @if (User.IsInRole("Manager"))
                         {
                             <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="SubPlatform" asp-action="EditStyle">Jouw platform</a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link text-dark" asp-controller="Account" asp-action="ManagerIndex">Manager/begeleider toevoegen</a>
                             </li>
                             <li class="nav-item">
@@ -63,11 +66,14 @@
                             </li>
                         }
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Contact">Organization</a>
-                        </li>
-                        <li class="nav-item">
                             <a class="nav-link text-dark" asp-controller="User" asp-action="AllSubPlatforms">Subplatforms</a>
                         </li>
+                        @if (User.IsInRole("Manager"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="User" asp-action="FlowChart">Statistieken</a>
+                            </li>
+                        }
                         @if (!User.Identity.IsAuthenticated)
                         {
                             <li class="nav-item">
@@ -84,6 +90,7 @@
                                 <a class="nav-link text-dark" asp-controller="Account" asp-action="Logout">Logout</a>
                             </li>
                         }
+
                     </ul>
                 </div>
             </div>
@@ -92,26 +99,26 @@
     </header>
 }
 @RenderBody()
-@if (!isNonFooterPage) {
-
-<footer class="border-top border-dark footer text-muted fw-semibold">
-    <div class="container">
-        @{
-            if (ViewContext.RouteData.Values["action"]?.ToString()?.ToLower() == "privacy")
-            {
-                <div class="container">
-                    &copy; @DateTime.Now.Year - Expected On Line 5
-                </div>
+@if (!isNonFooterPage)
+{
+    <footer class="border-top border-dark footer text-muted fw-semibold">
+        <div class="container">
+            @{
+                if (ViewContext.RouteData.Values["action"]?.ToString()?.ToLower() == "privacy")
+                {
+                    <div class="container">
+                        &copy; @DateTime.Now.Year - Expected On Line 5
+                    </div>
+                }
+                else
+                {
+                    <div>
+                        &copy; @DateTime.Now.Year - Expected On Line 5 - <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+                    </div>
+                }
             }
-            else
-            {
-                <div>
-                    &copy; @DateTime.Now.Year - Expected On Line 5 - <a asp-controller="Home" asp-action="Privacy">Privacy</a>
-                </div>
-            }
-        }
-    </div>
-</footer>
+        </div>
+    </footer>
 }
 </body>
 </html>

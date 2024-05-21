@@ -5,7 +5,6 @@ using Phygital.Domain.Flows.FlowComponents;
 using Phygital.Domain.Users;
 using Microsoft.AspNetCore.Identity;
 
-
 namespace Phygital.BL;
 
 public class FlowManager : IFlowManager
@@ -266,11 +265,21 @@ public class FlowManager : IFlowManager
         _repo.UpdateManager(manager);
     }
 
-    public void AddParticipantEmail(int participantId, string email)
+    public void AddParticipantEmail(string email, int subThemeId)
     {
-        _repo.CreateParticipantEmail(new ParticipantEmail { Id = participantId, Email = email });
+        _repo.CreateParticipantEmail(new ParticipantEmail { SubThemeId = subThemeId, Email = email });
     }
 
+    public bool CheckParticipantEmail(string mail, int subThemeId)
+    {
+        return _repo.ReadParticipantEmail(mail, subThemeId);
+    }
+    
+    public IEnumerable<string> GetParticipantEmailsFromSubTheme(int subThemeId)
+    {
+        return _repo.ReadAllParticipantEmails(subThemeId);
+    }
+    
     private static int Yspacing = 200;
     private static int Xspacing = 50;
     private static string color = "#6cafdb";

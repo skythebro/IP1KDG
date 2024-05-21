@@ -56,11 +56,18 @@ namespace Phygital.DAL.Migrations
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
-                    Email = table.Column<string>(type: "TEXT", maxLength: 100, nullable: true)
+                    Email = table.Column<string>(type: "TEXT", maxLength: 100, nullable: true),
+                    SubThemeId = table.Column<int>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_tblParticipantEmails", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_tblParticipantEmails_tblSubThemes_SubThemeId",
+                        column: x => x.SubThemeId,
+                        principalTable: "tblSubThemes",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -804,6 +811,11 @@ namespace Phygital.DAL.Migrations
                 table: "tblPlatforms",
                 column: "PlatformStyleId");
 
+            migrationBuilder.CreateIndex(
+                name: "IX_tblParticipantEmails_SubThemeId",
+                table: "tblParticipantEmails",
+                column: "SubThemeId");
+            
             migrationBuilder.CreateIndex(
                 name: "IX_tblReactionPost_SubThemeId",
                 table: "tblReactionPost",

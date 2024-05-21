@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Phygital.BL;
+using Phygital.Domain.Users;
 using Phygital.UI.Models;
 
 namespace Phygital.UI.Controllers;
@@ -15,15 +16,17 @@ public class AccountController : Controller
     private readonly IEmailSender _emailSender;
     private readonly UserManager<IdentityUser> _userManager;
     private readonly IPlatformsManager _platformsManager;
-    
+    private readonly ITokenService _tokenService;
+
     public AccountController(IUsersManager customUsersManager, UnitOfWork uow, IEmailSender emailSender,
-        UserManager<IdentityUser> userManager, IPlatformsManager platformsManager)
+        UserManager<IdentityUser> userManager, IPlatformsManager platformsManager, ITokenService tokenService)
     {
         _customUsersManager = customUsersManager;
         _uow = uow;
         _emailSender = emailSender;
         _userManager = userManager;
         _platformsManager = platformsManager;
+        _tokenService = tokenService;
     }
 
     public IActionResult Register()
@@ -55,9 +58,9 @@ public class AccountController : Controller
             TempData[ErrorMessageKey] = "Email already exists";
             return View("Register", new RegisterViewModel());
         }
-        
+
         var platform = _platformsManager.GetSubPlatform(model.SubPlatformId);
-        
+
         _uow.BeginTransaction();
         await _customUsersManager.RegisterUser(model.UserName, model.Password,
             model.Email, "User", platform);
@@ -91,6 +94,11 @@ public class AccountController : Controller
     [HttpPost]
     public async Task<ActionResult> Login(LoginViewModel model)
     {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
         var result = await _customUsersManager.Login(model.Inlog, model.Password);
 
         if (result != "")
@@ -199,6 +207,11 @@ public class AccountController : Controller
     [HttpPost]
     public async Task<IActionResult> ResetPassword(ResetPwdViewModel model)
     {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
         var user = await _userManager.FindByEmailAsync(model.Email);
 
         if (user == null)
@@ -223,13 +236,17 @@ public class AccountController : Controller
     {
         return View();
     }
-    
+
     //platform manager
+    [Authorize(Roles = "PlatformManager")]
     public IActionResult PlatformManagerIndex()
     {
-        return View();
+        var managers = _userManager.GetUsersInRoleAsync("Manager").Result;
+        var managerObjects = managers.Cast<Manager>();
+        return View(managerObjects);
     }
 
+    [Authorize(Roles = "PlatformManager, Manager")]
     public IActionResult PlatformManagerAdd()
     {
         var subPlatforms = _platformsManager.GetAllSubPlatforms();
@@ -237,10 +254,16 @@ public class AccountController : Controller
 
         return View();
     }
-    
+
+    [Authorize(Roles = "PlatformManager, Manager")]
     [HttpPost]
     public async Task<IActionResult> PlatformManagerAdd(NewManagerViewModel model)
     {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
         var userByEmail = await _userManager.FindByEmailAsync(model.Mail);
         var userByUsername = await _userManager.FindByNameAsync(model.Name);
 
@@ -255,9 +278,17 @@ public class AccountController : Controller
             TempData[ErrorMessageKey] = "Email already exists";
             return View("PlatformManagerAdd", new NewManagerViewModel());
         }
-        
-        
-        var link = Url.Action("ManagerAdd", "Account", new { email = model.Mail, name = model.Name, role = model.Role, subplatformid = model.SubPlatformId}, Request.Scheme);
+
+        var token = Guid.NewGuid().ToString();
+
+        _tokenService.SaveToken(model.Mail, token);
+
+        var link = Url.Action("ManagerAdd", "Account",
+            new
+            {
+                email = model.Mail, name = model.Name, role = model.Role, subplatformid = model.SubPlatformId,
+                token = token
+            }, Request.Scheme);
 
         await _emailSender.SendEmailAsync(model.Mail!, "Maak je account aan",
             $"Beste {model.Name} <br> Je account is aangemaakt maar er moetten nog een paar stappen gebeuren <br> Klik op de <a href='{link}'>link</a> om je account in orde te brengen");
@@ -266,20 +297,36 @@ public class AccountController : Controller
         {
             return RedirectToAction("ManagerIndex", "Account");
         }
-        
+
         return RedirectToAction("PlatformManagerIndex", "Account");
     }
-    
+
     //manager
-    public IActionResult ManagerAdd(string name, string email, string role, int subplatformId)
+    public async Task<IActionResult> ManagerAdd(string name, string email, string role, int subplatformId, string token)
     {
-        var model = new ManagerViewModel() { Name = name, Mail = email, Role = role, SubPlatformId = subplatformId};
+        if (string.IsNullOrEmpty(token))
+        {
+            return BadRequest("Invalid token.");
+        }
+
+        var isValidToken = await _tokenService.ValidateTokenAsync(email, token);
+        if (!isValidToken)
+        {
+            return Unauthorized("Invalid or expired token.");
+        }
+
+        var model = new ManagerViewModel() { Name = name, Mail = email, Role = role, SubPlatformId = subplatformId };
         return View(model);
     }
 
     [HttpPost]
     public async Task<IActionResult> ManagerAdd(ManagerViewModel model)
     {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
         var userByUsername = await _userManager.FindByNameAsync(model.Name);
 
         if (userByUsername != null)
@@ -287,40 +334,56 @@ public class AccountController : Controller
             TempData[ErrorMessageKey] = "Username already exists";
             return View("ManagerAdd", model);
         }
-        
+
         var platform = _platformsManager.GetSubPlatform(model.SubPlatformId);
-        
+
         _uow.BeginTransaction();
         await _customUsersManager.RegisterUser(model.Name, model.Password,
             model.Mail, model.Role, platform);
         _uow.Commit();
-
-        var account = await _userManager.FindByEmailAsync(model.Mail);
-
-        var token = await _userManager.GenerateEmailConfirmationTokenAsync(account);
-        var verificationLink = Url.Action("Confirmation", "Account",
-            new { email = account.Email, token }, protocol: HttpContext.Request.Scheme);
-
-        await _emailSender.SendEmailAsync(model.Mail, "Verify email",
-            $"Please verify your email <a href='{verificationLink}'>link</a>");
-
         return RedirectToAction("Index", "Home");
     }
-    
+
     //guides
+    [Authorize(Roles = "Manager")]
     public async Task<IActionResult> ManagerIndex()
     {
         var guides = await _userManager.GetUsersInRoleAsync("Guide");
         return View(guides);
     }
 
-    public async Task<IActionResult> DeleteGuide(string id)
+    [Authorize(Roles = "PlatformManager, Manager")]
+    [HttpPost]
+    public async Task<IActionResult> DeleteManagerOrGuide(string id)
     {
-        var user = await _userManager.FindByIdAsync(id);
-        
+        var currentUser = await _userManager.GetUserAsync(User);
+        var userToDelete = await _userManager.FindByIdAsync(id);
+
+        if (User.IsInRole("Manager"))
+        {
+            var currentManager = currentUser as Manager;
+            int? accountToDeleteSubPlatformId = null;
+
+            if (userToDelete is Guide)
+            {
+                var accountToDelete = userToDelete as Guide;
+                accountToDeleteSubPlatformId = accountToDelete.SubPlatformId;
+            }
+
+            if (currentManager != null && currentManager.SubPlatformId != accountToDeleteSubPlatformId)
+            {
+                return Unauthorized();
+            }
+        }
+
         _uow.BeginTransaction();
-        await _userManager.DeleteAsync(user);
+        if (userToDelete != null) await _userManager.DeleteAsync(userToDelete);
         _uow.Commit();
+
+        if (User.IsInRole("PlatformManager"))
+        {
+            return RedirectToAction("PlatformManagerIndex");
+        }
 
         return RedirectToAction("ManagerIndex");
     }

@@ -9,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Phygital.Domain.Platforms;
 using Phygital.Domain.Posts;
+using Phygital.Domain.Util;
 
 namespace Phygital.DAL.EF;
 
@@ -17,6 +18,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
     public DbSet<Platform> PlatformDb { get; set; }
     public DbSet<SubPlatform> SubPlatformDb { get; set; }
     public DbSet<PlatformStyle> PlatformStyleDb { get; set; }
+    public DbSet<Media> MediaDb { get; set; }
     public DbSet<Theme> ThemeDb { get; set; }
     public DbSet<SubTheme> SubThemeDb { get; set; }
     public DbSet<ReactionPost> ReactionPostsDb { get; set; }
@@ -90,6 +92,9 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         builder.Entity<SubPlatform>().ToTable("tblSubPlatforms");
         builder.Entity<SubPlatform>().Property(sp => sp.Name).HasMaxLength(50);
         builder.Entity<SubPlatform>().Property(sp => sp.Description).HasMaxLength(100);
+        
+        builder.Entity<PlatformStyle>().ToTable("tblPlatformStyles");
+        builder.Entity<Media>().ToTable("tblMedia");
 
         #endregion
 
@@ -108,7 +113,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         builder.Entity<SubTheme>().Property(f => f.Name).HasMaxLength(50);
         builder.Entity<SubTheme>().Property(f => f.Description).HasMaxLength(100);
         builder.Entity<SubTheme>().Property(f => f.Content).HasMaxLength(500);
-
+        
         #endregion
 
         #region Reaction
@@ -234,9 +239,15 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         #endregion
         
         #region ParticipantEmail
+        
         builder.Entity<ParticipantEmail>().ToTable("tblParticipantEmails");
         builder.Entity<ParticipantEmail>().Property(p => p.Id);
-        builder.Entity<ParticipantEmail>().Property(p => p.Email).HasMaxLength(100);
+        builder.Entity<ParticipantEmail>().Property(p => p.Email).HasMaxLength(100);builder.Entity<ParticipantEmail>()
+            .HasOne(pe => pe.SubTheme)
+            .WithMany(st => st.ParticipantEmails)
+            .HasForeignKey(pe => pe.SubThemeId)
+            .OnDelete(DeleteBehavior.Cascade);
+        
         #endregion
     }
 }

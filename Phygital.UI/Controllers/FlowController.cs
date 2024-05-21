@@ -11,7 +11,6 @@ namespace Phygital.UI.Controllers;
 
 public class FlowController : Controller
 {
-    private readonly ILogger<FlowController> _logger;
     private readonly IFlowManager _flowManager;
     private readonly IUsersManager _usersManager;
     private readonly IThemeManager _themeManager;
@@ -20,7 +19,6 @@ public class FlowController : Controller
     public FlowController(ILogger<FlowController> logger, IFlowManager flowManager,
         IUsersManager usersManager, IThemeManager themeManager, UnitOfWork uow)
     {
-        _logger = logger;
         _flowManager = flowManager;
         _usersManager = usersManager;
         _themeManager = themeManager;

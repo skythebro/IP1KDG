@@ -11,7 +11,7 @@ using Phygital.DAL.EF;
 namespace Phygital.DAL.Migrations
 {
     [DbContext(typeof(FlowDbContext))]
-    [Migration("20240507104556_Initial")]
+    [Migration("20240519130809_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -360,7 +360,12 @@ namespace Phygital.DAL.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("SubThemeId")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("SubThemeId");
 
                     b.ToTable("tblParticipantEmails", (string)null);
                 });
@@ -461,14 +466,28 @@ namespace Phygital.DAL.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Font")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("MediaId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("PrimaryColor")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SecondaryColor")
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("SubPlatformId")
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
+                    b.HasIndex("MediaId");
+
                     b.HasIndex("SubPlatformId");
 
-                    b.ToTable("PlatformStyleDb");
+                    b.ToTable("tblPlatformStyles", (string)null);
                 });
 
             modelBuilder.Entity("Phygital.Domain.Platforms.SubPlatform", b =>
@@ -577,6 +596,23 @@ namespace Phygital.DAL.Migrations
                     b.HasIndex("SubPlatformId");
 
                     b.ToTable("tblThemes", (string)null);
+                });
+
+            modelBuilder.Entity("Phygital.Domain.Util.Media", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Source")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("tblMedia", (string)null);
                 });
 
             modelBuilder.Entity("Phygital.Domain.Users.Guide", b =>
@@ -801,6 +837,17 @@ namespace Phygital.DAL.Migrations
                     b.Navigation("Guide");
                 });
 
+            modelBuilder.Entity("Phygital.Domain.Flows.ParticipantEmail", b =>
+                {
+                    b.HasOne("Phygital.Domain.Themes.SubTheme", "SubTheme")
+                        .WithMany("ParticipantEmails")
+                        .HasForeignKey("SubThemeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SubTheme");
+                });
+
             modelBuilder.Entity("Phygital.Domain.Flows.ParticipationQuestionAnswer", b =>
                 {
                     b.HasOne("Phygital.Domain.Flows.Participation", "Participation")
@@ -852,11 +899,19 @@ namespace Phygital.DAL.Migrations
 
             modelBuilder.Entity("Phygital.Domain.Platforms.PlatformStyle", b =>
                 {
-                    b.HasOne("Phygital.Domain.Platforms.SubPlatform", "SubPlatform")
+                    b.HasOne("Phygital.Domain.Util.Media", "Logo")
                         .WithMany()
+                        .HasForeignKey("MediaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Phygital.Domain.Platforms.SubPlatform", "SubPlatform")
+                        .WithMany("PlatformStyle")
                         .HasForeignKey("SubPlatformId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Logo");
 
                     b.Navigation("SubPlatform");
                 });
@@ -886,7 +941,7 @@ namespace Phygital.DAL.Migrations
             modelBuilder.Entity("Phygital.Domain.Themes.Theme", b =>
                 {
                     b.HasOne("Phygital.Domain.Platforms.SubPlatform", "SubPlatform")
-                        .WithMany()
+                        .WithMany("Themes")
                         .HasForeignKey("SubPlatformId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1019,11 +1074,17 @@ namespace Phygital.DAL.Migrations
 
             modelBuilder.Entity("Phygital.Domain.Platforms.SubPlatform", b =>
                 {
+                    b.Navigation("PlatformStyle");
+
+                    b.Navigation("Themes");
+
                     b.Navigation("Users");
                 });
 
             modelBuilder.Entity("Phygital.Domain.Themes.SubTheme", b =>
                 {
+                    b.Navigation("ParticipantEmails");
+
                     b.Navigation("Reactions");
 
                     b.Navigation("subThemeFlows");

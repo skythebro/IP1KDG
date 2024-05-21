@@ -18,7 +18,6 @@ import './SubPlatformManagers.ts'
 import './ChangeEmailBtn.ts'
 import './FlowChart.js'
 
-import './TensorflowTest.js'
 
 import 'jquery'
 import 'jquery-validation'

@@ -3,7 +3,7 @@ const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 
 module.exports = {
     entry: {
-        site: './src/js/site.js',
+        site: './src/js/site.ts',
         UserFlow: './src/js/UserFlow.ts',
         Subtheme: './src/js/Subtheme.ts',
         CameraAi: './src/js/CameraAi.ts',

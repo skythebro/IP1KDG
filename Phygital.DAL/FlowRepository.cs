@@ -13,14 +13,12 @@ public class FlowRepository : IFlowNodeRepository
 {
     private readonly FlowDbContext _dbContext;
     private readonly UserManager<IdentityUser> _userManager;
-    private readonly IFlowNodeRepository _flowRepo;
 
 
-    public FlowRepository(FlowDbContext context, UserManager<IdentityUser> userManager, IFlowNodeRepository flowRepo)
+    public FlowRepository(FlowDbContext context, UserManager<IdentityUser> userManager)
     {
         _dbContext = context;
         _userManager = userManager;
-        _flowRepo = flowRepo;
     }
 
     #region Flow

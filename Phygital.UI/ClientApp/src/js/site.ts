@@ -17,8 +17,6 @@ import './FluidImage.ts'
 import './SubPlatformManagers.ts'
 import './FlowChart.js'
 
-import './TensorflowTest.js'
-
 import 'jquery'
 import 'jquery-validation'
 import 'jquery-validation-unobtrusive'

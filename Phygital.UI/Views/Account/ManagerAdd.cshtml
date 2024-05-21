@@ -8,18 +8,18 @@
         <input type="hidden" name="Role" value="@Model.Role"/>
         <input type="hidden" name="SubPlatformId" value="@Model.SubPlatformId"/>
         <div>
-            <label for="Name" asp-for="Name">Verander je Naam(optioneel):</label>
+            <label for="Name" asp-for="Name">Verander je Naam: (optioneel)</label>
             <input type="text" class="form-control" id="Name" asp-for="Name">
             <span asp-validation-for="Name" class="text-danger"></span>
         </div>
         <div>
             <label for="Password" asp-for="Password">Wachtwoord:</label>
             <input type="password" class="form-control" id="Password" asp-for="Password">
-            <small id="passwordHelp" class="form-text text-muted">Het wachtwoord moet minimaal 6 tekens lang zijn en ten minste 1 hoofdletter, 1 kleine letter, 1 cijfer en 1 speciaal teken bevatten.</small>
+            <small id="passwordHelp" class="form-text text-muted">Het wachtwoord moet minimaal 6 tekens lang zijn en ten minste 1 hoofdletter, 1 kleine letter, 1 cijfer en 1 speciaal teken bevatten!</small>
             <span asp-validation-for="Password" class="text-danger"></span>
         </div>
         <div>
-            <label for="ConfirmPassword" asp-for="ConfirmPassword">Confirmeer wachtwoord:</label>
+            <label for="ConfirmPassword" asp-for="ConfirmPassword">Bevestig wachtwoord:</label>
             <input type="password" class="form-control" id="ConfirmPassword" asp-for="ConfirmPassword">
             <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
         </div>

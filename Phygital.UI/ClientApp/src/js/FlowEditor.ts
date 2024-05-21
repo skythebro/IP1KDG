@@ -11,14 +11,15 @@ export default function init() {
 
     myDiagram =
         new go.Diagram("myDiagramDiv",  //Diagram refers to its DIV HTML element by id
-            {"undoManager.isEnabled": true,
-            "linkingTool.direction": go.LinkingDirection.ForwardsOnly});
+            {
+                "undoManager.isEnabled": true,
+                "linkingTool.direction": go.LinkingDirection.ForwardsOnly
+            });
     //Init Listeners
     initializeManagers();
 
     initializeContextMenu();
     initializeNodeMenu();
-    initializePortMenu();
     initializeNodeTemplates();
 
     myDiagram.toolManager.clickCreatingTool.archetypeNodeData = {
@@ -58,14 +59,14 @@ function initializeManagers() {
 }
 
 function showNodeInfo(tempNode: go.GraphObject) {
-    let node : go.Node | null;
+    let node: go.Node | null;
     if (tempNode.part != null) {
         node = myDiagram.findNodeForKey(tempNode.part.key);
     } else {
         return;
     }
     const popup = document.createElement('div');
-    
+
     //region
     popup.style.position = 'fixed';
     popup.style.top = '50%';
@@ -83,20 +84,20 @@ function showNodeInfo(tempNode: go.GraphObject) {
     popup.style.padding = '10px';
     popup.style.zIndex = '1000';
     //endregion
-    
+
     const headerDiv = document.createElement('div');
     headerDiv.className = "col-md-12";
-    
+
     const cat = document.createElement('h2');
     cat.textContent = node != null ? node.data.category + " :" : "No category found :";
     cat.className = "col col-md-6";
-    
+
     const dropdownTypeSelection = document.createElement('div');
     const typeSelectionButton = document.createElement('a');
-    
+
     if (node != null && node.data.category == "Question") {
         dropdownTypeSelection.className = "dropdown align-items-right col col-md-6";
-        
+
         //region
         typeSelectionButton.className = "btn btn-secondary dropdown-toggle mb-2";
         typeSelectionButton.id = "dropdownMenuButton";
@@ -110,7 +111,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
             node.updateTargetBindings();
         };
         //endregion
-        
+
         dropdownTypeSelection.appendChild(typeSelectionButton);
 
         const typeSelection = document.createElement('ul')
@@ -125,9 +126,10 @@ function showNodeInfo(tempNode: go.GraphObject) {
             console.log("NEW TYPE: "+node.data.type);
             node.updateTargetBindings();});*/
         dropdownTypeSelection.appendChild(typeSelection);
-        
+
         typeSelectionButton.textContent = node.data.type;
     }
+
     function dropdownItem(type: string, shownValue: string) {
         const listItem = document.createElement('li');
         const item = document.createElement('a');
@@ -141,7 +143,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
         listItem.appendChild(item);
         return listItem;
     }
-    
+
     const text = document.createElement('input');
     text.type = 'text';
     text.value = node != null ? node.data.name : "No node found";
@@ -150,89 +152,92 @@ function showNodeInfo(tempNode: go.GraphObject) {
     headerDiv.appendChild(cat);
     headerDiv.appendChild(dropdownTypeSelection);
     headerDiv.appendChild(text);
-    
+
     popup.appendChild(headerDiv);
-    
-    
 
     const answers = document.createElement('div');
-    answers.id = "answers";
-    const answerPorts = node ? node.data.bottomArray : [];
-    let i = 1;
-    if (node == null) return;
-    switch (node.data.category) {
-        case "Question":
-            switch (node.data.type){
-                case "SingleChoice":
+    
+    if (node?.data.category === "Question") {
+        answers.id = "answers";
+        const answerPorts = node ? node.data.bottomArray : [];
+        let i = 1;
+        if (node == null) return;
+        switch (node.data.category) {
+            case "Question":
+                switch (node.data.type) {
+                    case "SingleChoice":
                     case "MultipleChoice":
-                    for (const answer of answerPorts) {
-                        const answerdiv = document.createElement('div');
-                        answerdiv.className = "col col-md-12";
-                        answerdiv.id = "answer"+i;
-                        answerdiv.appendChild(createAnswerLabel("Answer " + i + ": "));
-                        answerdiv.appendChild(createAnswerField(answer));
-                        answers.appendChild(answerdiv);
+                        for (const answer of answerPorts) {
+                            const answerdiv = document.createElement('div');
+                            answerdiv.className = "col col-md-12";
+                            answerdiv.id = "answer" + i;
+                            answerdiv.appendChild(createAnswerLabel("Answer " + i + ": "));
+                            answerdiv.appendChild(createAnswerField(answer));
+                            answers.appendChild(answerdiv);
 
-                        const delButton = document.createElement('button');
-                        delButton.className = "btn btn-danger ms-2";
-                        delButton.id = "deleteAnswerButton";
-                        delButton.onclick = function () {answers.removeChild(answerdiv)};
-                        delButton.innerHTML = '<i class="bi bi-trash3"></i>';
-                        answerdiv.appendChild(delButton);
-                        
-                        answerdiv.appendChild(document.createElement('br'));
-                        i++;
-                    }
-                    break;  
-                case "Range":
-                    answerPorts.sort((a : any, b : any) => a.portText - b.portText);
-                    for (const answer of answerPorts) {
-                        const answerdiv = document.createElement('div');
-                        answerdiv.className = "col col-md-12";
-                        answerdiv.id = "answer"+i;
-                        answerdiv.appendChild(createAnswerLabel("Range " + i + ": "));
-                        answerdiv.appendChild(createAnswerField(answer));
-                        answers.appendChild(answerdiv);
-                        i++;
-                    }
-                    break;
-                default:
-                    //Open Question
-                    answers.appendChild(createAnswerLabel("Open Answer:"));
-                    const af= createAnswerField({portText: "Open Question", portId: answerPorts[0]});
-                    af.disabled = true;
-                    answers.appendChild(af);
-                    break;
-            }
-            break;
+                            const delButton = document.createElement('button');
+                            delButton.className = "btn btn-danger ms-2";
+                            delButton.id = "deleteAnswerButton";
+                            delButton.onclick = function () {
+                                answers.removeChild(answerdiv)
+                            };
+                            delButton.innerHTML = '<i class="bi bi-trash3"></i>';
+                            answerdiv.appendChild(delButton);
+
+                            answerdiv.appendChild(document.createElement('br'));
+                            i++;
+                        }
+                        break;
+                    case "Range":
+                        answerPorts.sort((a: any, b: any) => a.portText - b.portText);
+                        for (const answer of answerPorts) {
+                            const answerdiv = document.createElement('div');
+                            answerdiv.className = "col col-md-12";
+                            answerdiv.id = "answer" + i;
+                            answerdiv.appendChild(createAnswerLabel("Range " + i + ": "));
+                            answerdiv.appendChild(createAnswerField(answer));
+                            answers.appendChild(answerdiv);
+                            i++;
+                        }
+                        break;
+                    default:
+                        //Open Question
+                        answers.appendChild(createAnswerLabel("Open Answer:"));
+                        const af = createAnswerField({portText: "Open Question", portId: answerPorts[0]});
+                        af.disabled = true;
+                        answers.appendChild(af);
+                        break;
+                }
+                break;
+        }
+        popup.appendChild(answers);
+
+        const addAnswerButton = document.createElement('button');
+        addAnswerButton.textContent = 'Add Answer';
+        addAnswerButton.className = 'btn btn-primary justify-content-center col col-md-3 m-4';
+        addAnswerButton.onclick = function () {
+            answers.appendChild(createAnswerLabel("Answer " + i++ + ": "));
+            answers.appendChild(createAnswerField({portText: "New Answer", portId: ""}));
+        }
+        popup.appendChild(addAnswerButton);
     }
-    popup.appendChild(answers);
-    
-    const addAnswerButton = document.createElement('button');
-    addAnswerButton.textContent = 'Add Answer';
-    addAnswerButton.className = 'btn btn-primary justify-content-center col col-md-3 m-4';
-    addAnswerButton.onclick = function () {
-        answers.appendChild(createAnswerLabel("Answer " + i++ + ": "));
-        answers.appendChild(createAnswerField({portText: "New Answer", portId: ""}));
-    }
-    popup.appendChild(addAnswerButton);
-    
-    function createAnswerLabel(txt: string){
+
+    function createAnswerLabel(txt: string) {
         const answerLabel = document.createElement('label');
         answerLabel.className = "row form-label mx-4 mt-2";
         answerLabel.textContent = txt;
         return answerLabel;
     }
-    function createAnswerField(answer : any){
-        
+
+    function createAnswerField(answer: any) {
+
         const answerElement = document.createElement('input');
         answerElement.type = 'text';
         answerElement.value = answer.portText.length > 0 ? answer.portText : "No answer found";
         answerElement.className = "row col col-mb-12 mx-4";
         answerElement.id = answer.id;
-        
-        
-        
+
+
         return answerElement;
     }
 
@@ -251,7 +256,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
                 });
                 let standardPortColor = node.data.bottomArray[0].portColor;
                 for (let j = 0; j < answerTexts.length; j++) {
-                        node.data.bottomArray[j] = {
+                    node.data.bottomArray[j] = {
                         portColor: standardPortColor,
                         //@ts-ignore
                         portId: answerTexts[j].id,
@@ -327,7 +332,7 @@ function initializeNodeTemplates() {
                     stroke: "#484848",
                     editable: false
                 }, new go.Binding("text", "name").makeTwoWay()))), // end Auto Panel body
-        
+
         // Bottom ports
         $(go.Panel, "Horizontal",
             new go.Binding("itemArray", "bottomArray"), {
@@ -338,7 +343,6 @@ function initializeNodeTemplates() {
                         fromSpot: go.Spot.Bottom,
                         fromLinkable: true,
                         cursor: "pointer",
-                        contextMenu: portMenu,
                         toLinkable: false,
                         fromMaxLinks: 1,
                         get toolTip(): go.Adornment | go.HTMLInfo | null {
@@ -406,29 +410,13 @@ function initializeContextMenu() {
         );
 }
 
-function initializePortMenu() {
-    portMenu =  // context menu for each port
-        $("ContextMenu",
-            makeButton("Remove port",
-                // in the click event handler, the obj.part is the Adornment;
-                // its adornedObject is the port
-                (e, obj) => {
-                    if (obj.part) {
-                        removePort(obj.part)
-                    }
-                }),
-        );
-}
-
 function initializeNodeMenu() {
     nodeMenu =  // context menu for each Node
         $("ContextMenu",
             makeButton("Copy", (e, obj) => e.diagram.commandHandler.copySelection()),
             makeButton("Delete",
                 (e, obj) => e.diagram.commandHandler.deleteSelection()),
-            $(go.Shape, "LineH", {strokeWidth: 2, height: 1, stretch: go.GraphObject.Horizontal}),
-            makeButton("Add answer port",
-                (e, obj) => addPort("bottom"))
+            $(go.Shape, "LineH", {strokeWidth: 2, height: 1, stretch: go.GraphObject.Horizontal})
         );
 }
 
@@ -597,9 +585,9 @@ function load() {
     // linkFromPortIdProperty and linkToPortIdProperty.
 }
 
-document.querySelector('form')?.addEventListener('submit', function(event: Event) {
+document.querySelector('form')?.addEventListener('submit', function (event: Event) {
     event.preventDefault(); // Prevent the form from submitting normally
-    const form : HTMLFormElement = document.querySelector('form') as HTMLFormElement;
+    const form: HTMLFormElement = document.querySelector('form') as HTMLFormElement;
     save();
     form.submit()
 });

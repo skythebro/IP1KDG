@@ -37,14 +37,21 @@
             }
         });
     }
-
-// Add event listener to the search input for real-time filtering
-const searchInput = document.getElementById('searchInput');
-if (searchInput) {
-    searchInput.addEventListener('input', searchFlows);
-} else {
-    console.error('searchInput not found');
-}
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        const currentUrl = window.location.href;
+        if (currentUrl.includes('/Subtheme')) {
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', searchFlows);
+            } else {
+                console.error('searchInput not found');
+            }
+        }
+        if (currentUrl.includes('/Themes')) {
+            populateThemesSelect();
+        }
+    });
 function confirmDelete() {
     return confirm("Are you sure you want to delete this subtheme?");
 }
@@ -121,6 +128,4 @@ async function populateThemesSelect(): Promise<void> {
             return;
         }
     }
-window.addEventListener('DOMContentLoaded', () => {
-    populateThemesSelect();
-});
+

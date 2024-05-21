@@ -57,7 +57,16 @@ function initializeManagers() {
         }
     });
 }
-
+function fetchQuestionTypes(): Promise<Array<{ id: string, name: string }>> {
+    // This is just a mock function, replace it with your actual data fetching logic
+    return Promise.resolve([
+        { id: "SingleChoice", name: "Single Choice" },
+        { id: "MultipleChoice", name: "Multiple Choice" },
+        { id: "Range", name: "Range" },
+        { id: "Open", name: "Open" },
+        // Add more question types here
+    ]);
+}
 function showNodeInfo(tempNode: go.GraphObject) {
     let node: go.Node | null;
     if (tempNode.part != null) {
@@ -117,15 +126,11 @@ function showNodeInfo(tempNode: go.GraphObject) {
 
         const typeSelection = document.createElement('ul')
         typeSelection.className = "dropdown-menu";
-        //ToDo change this to the corresponding types from questiontype and their linked ID
-        typeSelection.appendChild(dropdownItem("SingleChoice", "Single Choice"));
-        typeSelection.appendChild(dropdownItem("MultipleChoice", "Multiple Choice"));
-        typeSelection.appendChild(dropdownItem("Range", "Range"));
-        typeSelection.appendChild(dropdownItem("Open", "Open"));
-        /*typeSelection.addEventListener('change', 
-            function () {node.data.type = typeSelectionButton.type;
-            console.log("NEW TYPE: "+node.data.type);
-            node.updateTargetBindings();});*/
+        fetchQuestionTypes().then(questionTypes => {
+            questionTypes.forEach(questionType => {
+                typeSelection.appendChild(dropdownItem(questionType.id, questionType.name));
+            });
+        });
         dropdownTypeSelection.appendChild(typeSelection);
 
         typeSelectionButton.textContent = node.data.type;

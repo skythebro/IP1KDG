@@ -10,7 +10,7 @@
     <p>@Model.Content</p>
 
 <div>
-    <a class="btn btn-primary" asp-action="CollectEmail" asp-controller="UserFlow" asp-route-subThemeId="@Model.Id">Hou me op de hoogte!</a>
+        <a class="btn btn-primary" id="emailButton" data-subThemeId="@Model.Id" asp-action="CollectEmail" asp-controller="UserFlow" asp-route-subThemeId="@Model.Id">Hou me op de hoogte!</a>
 </div>
     <div class="card my-4">
         <div class="card-header">

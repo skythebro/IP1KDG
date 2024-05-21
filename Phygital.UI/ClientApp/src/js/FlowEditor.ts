@@ -117,7 +117,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
 
         const typeSelection = document.createElement('ul')
         typeSelection.className = "dropdown-menu";
-
+        //ToDo change this to the corresponding types from questiontype and their linked ID
         typeSelection.appendChild(dropdownItem("SingleChoice", "Single Choice"));
         typeSelection.appendChild(dropdownItem("MultipleChoice", "Multiple Choice"));
         typeSelection.appendChild(dropdownItem("Range", "Range"));
@@ -140,6 +140,9 @@ function showNodeInfo(tempNode: go.GraphObject) {
         item.href = "#";
         item.onclick = function () {
             typeSelectionButton.textContent = shownValue;
+            if (node != null) {
+                node.data.type = type; 
+            }
         }
         listItem.appendChild(item);
         return listItem;

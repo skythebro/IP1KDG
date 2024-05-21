@@ -41,11 +41,16 @@ public class FlowRepository : IFlowNodeRepository
         _dbContext.SaveChanges();
     }
 
+    public void RemoveFlow(int id)
+    {
+        var flow = _dbContext.FlowDb.SingleOrDefault(f => f.Id == id);
+        if (flow == null) return;
+        _dbContext.FlowDb.Remove(flow);
+        _dbContext.SaveChanges();
+    }
+
     public void SetFlowNodes(int flowId, ICollection<FlowNode> flowNodes)
     {
-        // var subTheme = _dbContext.SubThemeDb
-        //     .FirstOrDefault(st => st.subThemeFlows.Any(f => f.Id == flowId));
-        //
         var currentFlow = _dbContext.FlowDb.AsNoTracking()
             .Include(f => f.FlowNodes)
             .ThenInclude(fn => (fn as Question).AnswerNodes)
@@ -55,85 +60,6 @@ public class FlowRepository : IFlowNodeRepository
 
         Flow updatedFlow = currentFlow;
         updatedFlow.FlowNodes = flowNodes.ToList();
-
-        // Flow updatedFlow;
-        // if (currentFlow is LinearFlow)
-        // {
-        //     updatedFlow = new LinearFlow(currentFlow.Name, currentFlow.Description, currentFlow.CreatedBy);
-        // }
-        // else
-        // {
-        //     updatedFlow = new CircularFlow(currentFlow.Name, currentFlow.Description, currentFlow.CreatedBy);
-        // }
-        //
-        // foreach (var nodes in flowNodes.ToList())
-        // {
-        //     switch (nodes)
-        //     {
-        //         case Title titleNode:
-        //             Title title = new Title
-        //             {
-        //                 Text = titleNode.Text,
-        //                 Id = titleNode.Id,
-        //                 NextNodeId = titleNode.NextNodeId
-        //             };
-        //             flowNodes.Remove(titleNode);
-        //             flowNodes.Add(title);
-        //             break;
-        //         case Information informationNode:
-        //             Information information = new Information
-        //             {
-        //                 Text = informationNode.Text,
-        //                 NextNodeId = informationNode.NextNodeId,
-        //                 Id = informationNode.Id
-        //             };
-        //             flowNodes.Remove(informationNode);
-        //             flowNodes.Add(information);
-        //             break;
-        //         case Question questionNode:
-        //             List<AnswerOption> newAnswerOptions = new List<AnswerOption>();
-        //             if (questionNode.AnswerNodes.Count != 0)
-        //             {
-        //                 foreach (var answerOption in questionNode.AnswerNodes)
-        //                 {
-        //                     AnswerOption option = new AnswerOption
-        //                     {
-        //                         Text = answerOption.Text,
-        //                         NextNodeId = answerOption.NextNodeId,
-        //                         QuestionId = answerOption.QuestionId,
-        //                         Id = answerOption.Id
-        //                     };
-        //                     newAnswerOptions.Add(option);
-        //                 }
-        //             }
-        //
-        //             Question question = new Question
-        //             {
-        //                 QuestionName = questionNode.QuestionName,
-        //                 Id = questionNode.Id,
-        //                 Type = questionNode.Type,
-        //             };
-        //             question.AnswerNodes = newAnswerOptions;
-        //             flowNodes.Remove(questionNode);
-        //             flowNodes.Add(question);
-        //             break;
-        //     }
-        // }
-        //
-        // updatedFlow.Id = 0;
-        // updatedFlow.FlowNodes = flowNodes.ToList();
-        // // add the new flow to the subtheme of the original flow
-        //
-        // subTheme.AddFlow(updatedFlow);
-        // _dbContext.SaveChanges();
-        // PrintTrackedEntities();
-        // _dbContext.ChangeTracker.Clear();
-        // updatedFlow = _dbContext.FlowDb
-        //     .Include(f => f.FlowNodes)
-        //     .ThenInclude(fn => (fn as Question).AnswerNodes)
-        //     .Include(f => f.FlowNodes)
-        //     .ThenInclude(fn => (fn as Information).NextNode)
-        //     .SingleOrDefault(f => f.Id == updatedFlow.Id);
         UpdateFlowChanges(updatedFlow, flowId);
     }
 
@@ -144,6 +70,11 @@ public class FlowRepository : IFlowNodeRepository
         Dictionary<int, int> idMapInfo = new Dictionary<int, int>();
         Dictionary<int, int> idAnswerOption = new Dictionary<int, int>();
 
+        var theme = _dbContext.SubThemeDb.AsNoTracking()
+            .SingleOrDefault(t => t.subThemeFlows.Any(f => f.Id == originalFlowId));
+
+        var themeId = theme != null ? theme.Id : 0;        
+        
         // Step 1: Store old IDs and reset IDs for the new flow nodes
         foreach (var node in updatedFlow.FlowNodes)
         {
@@ -178,7 +109,6 @@ public class FlowRepository : IFlowNodeRepository
         // Check if the existing Flow is null
         if (existingFlow == null)
         {
-            Console.WriteLine("Existing flow is null");
             return;
         }
 
@@ -243,201 +173,13 @@ public class FlowRepository : IFlowNodeRepository
         // Save the changes to the DbContext
         _dbContext.SaveChanges();
 
+        var subTheme = _dbContext.SubThemeDb.SingleOrDefault(st => st.Id == themeId);
+        if (subTheme != null) subTheme.AddFlow(updatedFlow);
 
-//         // Load the existing Flow from the database using the originalFlowId
-//         // Create a dictionary to map old IDs to new IDs for FlowNodes
-//         Dictionary<int, int> idMap = new Dictionary<int, int>();
-//
-//         // Create a list to store AnswerOptions and their associated Question node's old ID and NextNodeId
-//         List<(int questionOldId, AnswerOption answerOption)> answerOptionsList = new List<(int, AnswerOption)>();
-//
-//         List<(int questionOldId, Information info)> InformationList = new List<(int, Information)>();
-//
-//
-//         // Set the IDs of the FlowNodes inside updatedFlow to 0 and keep track of old IDs
-//         foreach (var node in updatedFlow.GetFlowNodes())
-//         {
-//             // Save the old ID
-//             var oldId = node.Id; // Get the old ID
-//             node.Id = 0; // Reset the ID
-//             // If the node is a Question, reset its AnswerOptions' IDs
-//
-//             // If the node is a Question, remove its AnswerOptions and add them to the list
-//             if (node is Question questionNode)
-//             {
-//                 foreach (var answerOption in questionNode.AnswerNodes)
-//                 {
-//                     var newansweroption = new AnswerOption
-//                     {
-//                         Text = answerOption.Text,
-//                         NextNodeId = answerOption.NextNodeId,
-//                         NextNode = answerOption.NextNode,
-//                         Id = 0,
-//                         Question = answerOption.Question,
-//                         QuestionId = answerOption.QuestionId
-//                     };
-//
-//                     answerOptionsList.Add((oldId, newansweroption));
-//                 }
-//
-//                 questionNode.AnswerNodes.Clear();
-//             }
-//
-//             if (node is Information informationNode)
-//             {
-//                 informationNode.Id = 0; // Reset the ID
-//                 InformationList.Add((oldId, informationNode));
-//             }
-//             _dbContext.SaveChanges();
-//             idMap[oldId] = node.Id; // Map the old ID to the new ID
-//         }
-//
-//
-//         var existingFlow = _dbContext.FlowDb
-//             .Include(f => f.FlowNodes)
-//             .ThenInclude(fn => (fn as Question).AnswerNodes)
-//             .Include(f => f.FlowNodes)
-//             .ThenInclude(fn => (fn as Information).NextNode)
-//             .SingleOrDefault(f => f.Id == originalFlowId);
-//
-//
-// // Remove the existing Flow from the DbContext
-//
-//
-//         _dbContext.FlowDb.Remove(existingFlow);
-//         
-//         // Add the updated Flow to the database to generate the IDs
-//         _dbContext.FlowDb.Add(updatedFlow);
-//         _dbContext.SaveChanges();
-//
-//         // Retrieve the updated Flow from the database without tracking
-//         updatedFlow = _dbContext.FlowDb
-//             .Include(f => f.FlowNodes)
-//             .ThenInclude(fn => (fn as Question).AnswerNodes).ThenInclude(answerOption => answerOption.NextNode)
-//             .Include(f => f.FlowNodes)
-//             .ThenInclude(fn => (fn as Information).NextNode)
-//             .SingleOrDefault(f => f.Id == updatedFlow.Id);
-//         if (updatedFlow == null)
-//         {
-//             Console.WriteLine("Updatedflow is null");
-//             return;
-//         }
-//
-// // Re-add the AnswerOptions to their respective Question nodes and update their NextNodeId
-//         foreach (var (questionOldId, answerOption) in answerOptionsList)
-//         {
-//             if (idMap.ContainsKey(questionOldId))
-//             {
-//                 var questionNewId = idMap[questionOldId];
-//                 var questionNode = updatedFlow.FlowNodes.OfType<Question>().SingleOrDefault(q => q.Id == questionNewId);
-//                 if (questionNode != null)
-//                 {
-//                     if (answerOption.NextNodeId != null &&
-//                         idMap.TryGetValue(answerOption.NextNodeId.Value, out var value))
-//                     {
-//                         answerOption.NextNodeId = value;
-//                     }
-//
-//                     // Find the same Question node in updatedFlow.FlowNodes and add the AnswerOption to it
-//                     var updatedQuestionNode =
-//                         updatedFlow.FlowNodes.OfType<Question>().SingleOrDefault(q => q.Id == questionNode.Id);
-//                     if (updatedQuestionNode != null)
-//                     {
-//                         updatedQuestionNode.AnswerNodes.Add(answerOption);
-//                     }
-//                 }
-//             }
-//         }
-//
-//         // Update the NextNodeId of AnswerNodes
-//         foreach (var node in updatedFlow.FlowNodes)
-//         {
-//             if (node is Question questionNode)
-//             {
-//                 foreach (var answer in questionNode.AnswerNodes)
-//                 {
-//                     // If the AnswerNode does not have a NextNode, set NextNodeId to null
-//                     if (answer.NextNode == null)
-//                     {
-//                         answer.NextNodeId = null;
-//                     }
-//                     // Otherwise, update the NextNodeId using the idMap
-//                     else if (answer.NextNodeId != null && idMap.TryGetValue(answer.NextNodeId.Value, out var value))
-//                     {
-//                         answer.NextNodeId = value;
-//                     }
-//                 }
-//             }
-//             // else if (node is Information informationNode)
-//             // {
-//             //     // Update the NextNodeId of Information node using the idMap
-//             //     if (informationNode.NextNodeId != null && idMap.TryGetValue(informationNode.NextNodeId.Value, out var value))
-//             //     {
-//             //         informationNode.NextNodeId = value;
-//             //     }
-//             // }
-//         }
-//
-//
-//         foreach (var (questionOldId, oldInformationNode) in InformationList)
-//         {
-//             var informationNewId = idMap[questionOldId];
-//             var InformatioNode = updatedFlow.FlowNodes.OfType<Information>()
-//                 .SingleOrDefault(q => q.Id == informationNewId);
-//             if (InformatioNode != null)
-//             {
-//                 if (InformatioNode.NextNodeId != null)
-//                 {
-//                     InformatioNode.NextNodeId = oldInformationNode.NextNodeId;
-//                 }
-//                 else
-//                 {
-//                     InformatioNode.NextNodeId = null;
-//                 }
-//             }
-//         }
-//         
-// // Save the changes to the DbContext
-//         _dbContext.SaveChanges();
-//
-// // Update the updated Flow in the DbContext
-//         _dbContext.FlowDb.Update(updatedFlow);
-//
-// // Save the changes to the DbContext
-//         _dbContext.SaveChanges();
+        _dbContext.SaveChanges();
     }
 
     #endregion
-
-
-    //Console.WriteLine("------------------------------------------------");
-    // for testing if questions are being saved correctly
-    // foreach (var node in flowNodes.ToList())
-    // {
-    //     switch (node)
-    //     {
-    //         case Question questionNode:
-    //             Console.WriteLine("QuestionNodeId"+ questionNode.Id);
-    //             Console.WriteLine("QuestionNodeName"+ questionNode.QuestionName);
-    //             Console.WriteLine("QuestionNodeAnswernodesCount"+ questionNode.AnswerNodes.Count);
-    //             foreach (var answer in questionNode.AnswerNodes)
-    //             {
-    //                 Console.WriteLine("AnswerNodeId"+ answer.Id);
-    //                 Console.WriteLine("AnswerNodeText"+ answer.Text);
-    //                 Console.WriteLine("AnswerNodeNextNodeId"+ answer.NextNodeId);
-    //             }
-    //             
-    //             break;
-    //         case Information informationNode:
-    //             Console.WriteLine("informationNodeId"+ informationNode.Id);
-    //             Console.WriteLine("informationNodeText"+ informationNode.Text);
-    //             Console.WriteLine("informationNodeNextNodeId"+ informationNode.NextNodeId);
-    //             break;
-    //             
-    //     }
-    // }
-    //Console.WriteLine("------------------------------------------------");
-
 
     #region IflowNode
 

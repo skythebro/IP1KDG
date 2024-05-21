@@ -1,27 +1,22 @@
-using System.Globalization;
-using System.Security.Claims;
 using System.Text.Json;
-using System.Text.Json.Nodes;
 using Phygital.DAL;
-using Phygital.Domain.Themes;
 using Phygital.Domain.Flows;
 using Phygital.Domain.Flows.FlowComponents;
 using Phygital.Domain.Users;
 using Microsoft.AspNetCore.Identity;
-using NUnit.Framework;
-using System.Linq;
-using System.Text.Json;
+
 
 namespace Phygital.BL;
 
 public class FlowManager : IFlowManager
 {
     private readonly IFlowNodeRepository _repo;
-    private readonly UserManager<IdentityUser> _userManager;
+    private readonly IThemeManager _themeManager;
 
-    public FlowManager(IFlowNodeRepository repo)
+    public FlowManager(IFlowNodeRepository repo, IThemeManager themeManager)
     {
         _repo = repo;
+        _themeManager = themeManager;
     }
 
     public Flow GetFlow(int id)
@@ -39,9 +34,34 @@ public class FlowManager : IFlowManager
         _repo.CreateFlow(flow);
     }
 
+    public Flow AddAndReturnFlow(int subThemeId, string flowName, string flowDescription, string createdBy, bool linearFlow = true)
+    {
+        Flow flow;
+        if (linearFlow)
+        {
+            flow  = new LinearFlow(flowName, flowDescription, createdBy);
+        }else
+        {
+            flow = new CircularFlow(flowName, flowDescription, createdBy);
+        }
+        flow.AddFlowNode(new Information("Dit is de start van de flow pas deze tekst aan zodat het past bij de flow die je wilt maken."));
+
+        var subTheme = _themeManager.GetSubTheme(subThemeId);
+        subTheme.AddFlow(flow);
+
+        _themeManager.ChangeSubTheme(subTheme);
+
+        return flow;
+    }
+
     public void ChangeFlow(Flow flow)
     {
         _repo.UpdateFlow(flow);
+    }
+
+    public void DeleteFlow(int id)
+    {
+        _repo.RemoveFlow(id);
     }
 
     public Note GetNote(int id)

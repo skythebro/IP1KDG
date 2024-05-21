@@ -1,6 +1,10 @@
 using System.Diagnostics;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Phygital.BL;
 using Microsoft.AspNetCore.Mvc;
+using Phygital.Domain.Flows;
+using Phygital.Domain.Themes;
 using Phygital.UI.Models;
 
 namespace Phygital.UI.Controllers;
@@ -9,16 +13,27 @@ public class FlowController : Controller
 {
     private readonly ILogger<FlowController> _logger;
     private readonly IFlowManager _flowManager;
+    private readonly IUsersManager _usersManager;
+    private readonly IThemeManager _themeManager;
+    private readonly UnitOfWork _uow;
 
-    public FlowController(ILogger<FlowController> logger, IFlowManager flowManager)
+    public FlowController(ILogger<FlowController> logger, IFlowManager flowManager,
+        IUsersManager usersManager, IThemeManager themeManager, UnitOfWork uow)
     {
         _logger = logger;
         _flowManager = flowManager;
+        _usersManager = usersManager;
+        _themeManager = themeManager;
+        _uow = uow;
     }
 
-    public IActionResult Index()
+    [Authorize(Roles = "Manager")]
+    public async Task<IActionResult> Index()
     {
-        return View();
+        int platformId = await _usersManager.GetSubplatformByUser(User);
+        var subthemes = await _themeManager.GetAllSubThemes(platformId);
+        return View(subthemes);
+        
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
@@ -26,27 +41,50 @@ public class FlowController : Controller
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
-    
-    public IActionResult Add()
-    {
-        return View();
-    }
-    
+
+    [Authorize(Roles = "Manager")]
     [HttpGet]
-    public IActionResult FlowEditor()
+    public async Task<IActionResult> AddFlow()
     {
-        return View(new FlowEditorViewModel(_flowManager.GetFlowAsJson(_flowManager.GetAllFlows().First().Id),_flowManager.GetAllFlows().First().Id));
+        int platformId = await _usersManager.GetSubplatformByUser(User);
+        var subthemes = await _themeManager.GetAllSubThemes(platformId);
+        return View(subthemes);
     }
-    
+
+    [Authorize(Roles = "Manager")]
     [HttpPost]
-    public IActionResult SaveFlow(int flowId ,string flowJson)
+    public IActionResult AddAndEditFlow(int subThemeId ,string flowName, string flowDescription, bool linearFlow = false)
+    {
+        var flow = _flowManager.AddAndReturnFlow(subThemeId, flowName, flowDescription, User.Identity.Name, linearFlow);
+        return RedirectToAction("FlowEditor", new { flowId = flow.Id });
+    }
+
+    [HttpGet]
+    [Authorize(Roles = "Manager")]
+    public IActionResult FlowEditor(int flowId)
+    {
+        return View(new FlowEditorViewModel(_flowManager.GetFlowAsJson(flowId), flowId));
+    }
+
+    [HttpPost]
+    [Authorize(Roles = "Manager")]
+    public IActionResult SaveFlow(int flowId, string flowJson)
     {
         _flowManager.SaveFlow(flowId, flowJson);
-        return View();
+        return RedirectToAction("Index");
     }
-    
+
+    [Authorize(Roles = "Manager")]
     public IActionResult Start()
     {
         return View();
+    }
+    
+    public IActionResult DeleteFlow(int id)
+    {
+        _uow.BeginTransaction();
+        _flowManager.DeleteFlow(id);
+        _uow.Commit();
+        return RedirectToAction("Index", "Flow");
     }
 }

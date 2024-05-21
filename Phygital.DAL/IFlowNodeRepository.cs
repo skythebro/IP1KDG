@@ -12,8 +12,8 @@ public interface IFlowNodeRepository
     public IEnumerable<Flow> ReadAllFlows();
     public void CreateFlow(Flow flow);
     public void UpdateFlow(Flow flow);
-    public void SetFlowNodes(int flowId, ICollection<FlowNode> flowNodes);
     
+    public void RemoveFlow(int id);
     public void UpdateFlowChanges(Flow updatedFlow, int originalFlowId);
 
     #endregion
@@ -25,6 +25,8 @@ public interface IFlowNodeRepository
     public void CreateFlowNode(FlowNode flowNode);
     public void UpdateFlowNode(FlowNode flowNode);
 
+    public void SetFlowNodes(int flowId, ICollection<FlowNode> flowNodes);
+    
     #endregion
     
     #region answerOption

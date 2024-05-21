@@ -1,0 +1,42 @@
+@model IEnumerable<Phygital.Domain.Themes.SubTheme>
+
+@{
+    ViewData["Title"] = "New Flow";
+}
+
+<body class="create-flow-body">
+<div class="container-fluid container-create-flow-page">
+    <form asp-controller="Flow" asp-action="AddAndEditFlow" method="post">
+        <div class="row">
+            <div class="col-md-12 d-flex justify-content-center py-2">
+                <h1>Create a New Flow</h1>
+            </div>
+            <div class="col-md-12 d-flex justify-content-center py-2">
+                <input id="flowName" name="flowName" type="text" class="input-title" placeholder="Flow Title">
+            </div>
+            <div class="col-md-12 d-flex justify-content-center py-2">
+                <input id="flowDescription" name="flowDescription" type="text" class="input-description" placeholder="Flow Description">
+            </div>
+            <div class="col-md-12 d-flex justify-content-center px-4 py-2">
+                <div class="form-check form-check-flow-create form-switch">
+                    <label class="form-check-label label-left" for="flowTypeToggle">Circular</label>
+                    <input class="form-check-input" type="checkbox" id="flowTypeToggle" name="linearFlow" value="true" checked>
+                    <label class="form-check-label label-right" for="flowTypeToggle">Linear</label>
+                </div>
+            </div>
+            <div class="col-md-12 d-flex justify-content-center px-4 py-2">
+                <select class="form-select theme-select" id="subThemeId" name="subThemeId" aria-label="Default select example">
+                  <option disabled selected hidden>Sub-themas</option>
+                  @foreach (var subTheme in Model)
+                  {
+                      <option value="@subTheme.Id">@subTheme.Name</option>
+                  }
+                </select>
+            </div>
+            <div class="col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
+                <input type="submit" class="btn btn-primary btn-primary-create-flow" id="startFlowButton" value="Maak de flow aan"/>
+            </div>
+        </div>
+    </form>
+</div>
+</body>

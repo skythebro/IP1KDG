@@ -1,6 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Phygital.BL;
-using Phygital.DAL;
 using Phygital.Domain.Posts;
 using Phygital.UI.Models;
 
@@ -11,19 +11,21 @@ public class UserController : Controller
     private readonly IThemeManager _themeManager;
     private readonly IUsersManager _usersManager;
     private readonly IPlatformsManager _platformsManager;
+    private readonly UserManager<IdentityUser> _userManager;
     private readonly IFlowManager _flowManager;
     private readonly IParticipationManager _participationManager;
     private readonly UnitOfWork _uow;
 
     public UserController(IThemeManager themeManager, UnitOfWork uow, IUsersManager usersManager,
-        IPlatformsManager platformsManager, IFlowManager flowManager, IParticipationManager participationManager)
+        IPlatformsManager platformsManager, IFlowManager flowManager, UserManager<IdentityUser> userManager, IParticipationManager participationManager)
     {
         _themeManager = themeManager;
         _uow = uow;
         _usersManager = usersManager;
         _platformsManager = platformsManager;
-        _flowManager = flowManager;
+        _userManager = userManager;
         _participationManager = participationManager;
+        _flowManager = flowManager;
     }
 
     [HttpGet]

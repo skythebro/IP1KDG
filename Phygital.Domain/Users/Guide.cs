@@ -6,6 +6,7 @@ namespace Phygital.Domain.Users;
 
 public class Guide : IdentityUser
 {
+    public int? SubThemeId { get; set; }
     public SubTheme SubTheme { get; set; }
     public int SubPlatformId { get; set; }
     public SubPlatform SubPlatform { get; set; }

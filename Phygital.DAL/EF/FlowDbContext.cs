@@ -52,7 +52,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
 
     public FlowDbContext(DbContextOptions<FlowDbContext> options) : base(options)
     {
-        FlowInitializer.Initialize(this, false);
+        FlowInitializer.Initialize(this, true);
     }
 
     protected override void OnModelCreating(ModelBuilder builder)
@@ -113,7 +113,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         builder.Entity<SubTheme>().Property(f => f.Name).HasMaxLength(50);
         builder.Entity<SubTheme>().Property(f => f.Description).HasMaxLength(100);
         builder.Entity<SubTheme>().Property(f => f.Content).HasMaxLength(500);
-
+        
         #endregion
 
         #region Reaction
@@ -239,9 +239,15 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         #endregion
         
         #region ParticipantEmail
+        
         builder.Entity<ParticipantEmail>().ToTable("tblParticipantEmails");
         builder.Entity<ParticipantEmail>().Property(p => p.Id);
-        builder.Entity<ParticipantEmail>().Property(p => p.Email).HasMaxLength(100);
+        builder.Entity<ParticipantEmail>().Property(p => p.Email).HasMaxLength(100);builder.Entity<ParticipantEmail>()
+            .HasOne(pe => pe.SubTheme)
+            .WithMany(st => st.ParticipantEmails)
+            .HasForeignKey(pe => pe.SubThemeId)
+            .OnDelete(DeleteBehavior.Cascade);
+        
         #endregion
     }
 }

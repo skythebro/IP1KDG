@@ -10,7 +10,6 @@ namespace Phygital.BL;
 public class FlowManager : IFlowManager
 {
     private readonly IFlowNodeRepository _repo;
-    private readonly UserManager<IdentityUser> _userManager;
 
     public FlowManager(IFlowNodeRepository repo)
     {
@@ -238,11 +237,21 @@ public class FlowManager : IFlowManager
         _repo.UpdateManager(manager);
     }
 
-    public void AddParticipantEmail(int participantId, string email)
+    public void AddParticipantEmail(string email, int subThemeId)
     {
-        _repo.CreateParticipantEmail(new ParticipantEmail { Id = participantId, Email = email });
+        _repo.CreateParticipantEmail(new ParticipantEmail { SubThemeId = subThemeId, Email = email });
     }
 
+    public bool CheckParticipantEmail(string mail, int subThemeId)
+    {
+        return _repo.ReadParticipantEmail(mail, subThemeId);
+    }
+    
+    public IEnumerable<string> GetParticipantEmailsFromSubTheme(int subThemeId)
+    {
+        return _repo.ReadAllParticipantEmails(subThemeId);
+    }
+    
     private static int Yspacing = 200;
     private static int Xspacing = 50;
     private List<FlowNode> FlowNodes { get; set; }

@@ -27,11 +27,12 @@ public class UserFlowController : Controller
     private readonly IWebHostEnvironment _environment;
     private readonly IHubContext<FlowHub> _hubContext;
     private readonly IHttpContextAccessor _httpContextAccessor;
+    private readonly IEmailSender _emailSender;
 
 
-    public UserFlowController(ILogger<UserFlowController> logger, IFlowManager flowManager, UnitOfWork uow,
+    public UserFlowController(IFlowManager flowManager, UnitOfWork uow,
         UserManager<IdentityUser> userManager, IThemeManager themeManager, IWebHostEnvironment environment,
-        IHubContext<FlowHub> hubContext, IHttpContextAccessor httpContextAccessor)
+        IHubContext<FlowHub> hubContext, IHttpContextAccessor httpContextAccessor, IEmailSender emailSender)
     {
         _flowManager = flowManager;
         _uow = uow;
@@ -40,6 +41,7 @@ public class UserFlowController : Controller
         _environment = environment;
         _hubContext = hubContext;
         _httpContextAccessor = httpContextAccessor;
+        _emailSender = emailSender;
     }
 
     private IFlowViewModel CreateViewModel(int? id, List<Participation> participations)
@@ -738,26 +740,68 @@ public class UserFlowController : Controller
 
         return View(url);
     }
-
-    [HttpGet]
-    public IActionResult CollectEmail()
+    
+    public async Task<IActionResult> CollectEmail(int subThemeId)
     {
-        return View();
+        if (User.Identity.IsAuthenticated)
+        {
+            var user = await _userManager.GetUserAsync(User);
+            var email = await _userManager.GetEmailAsync(user);
+
+            bool subscriptionExists = _flowManager.CheckParticipantEmail(email, subThemeId);
+            if (!subscriptionExists)
+            {
+                _uow.BeginTransaction();
+                _flowManager.AddParticipantEmail(email, subThemeId);
+                _uow.Commit();
+        
+                return RedirectToAction("SubTheme","User",  new { id = subThemeId });
+            }
+            return RedirectToAction("SubTheme","User",  new { id = subThemeId });
+        }
+
+        return View(subThemeId);
     }
 
     [HttpPost]
-    public IActionResult CollectEmail(ParticipantEmailViewModel model)
+    public IActionResult CollectEmail(string email, int subThemeId)
+    {
+        bool subscriptionExists = _flowManager.CheckParticipantEmail(email, subThemeId);
+        if (!subscriptionExists)
+        {
+            _uow.BeginTransaction();
+            _flowManager.AddParticipantEmail(email, subThemeId);
+            _uow.Commit();
+        
+            return RedirectToAction("SubTheme", "User",new { id = subThemeId });
+        }
+
+        ModelState.AddModelError("", "Subscription already exists for this email and subtheme.");
+        return View(subThemeId);
+    }
+
+    [Authorize(Roles = "Manager")]
+    public IActionResult SendEmail(int id)
+    {
+        SubTheme subtheme = _themeManager.GetSubTheme(id);
+        return View(subtheme);
+    }
+    
+    [Authorize(Roles = "Manager")]
+    [HttpPost]
+    public IActionResult SendEmail(MailSubViewModel model)
     {
         if (!ModelState.IsValid)
         {
-            return View(model);
+            return View();
         }
-        _uow.BeginTransaction();
-        _flowManager.AddParticipantEmail(model.ParticipantId, model.Email);
-        _uow.Commit();
-        return RedirectToAction("GuideSelect");
-    }
 
+        var emails = _flowManager.GetParticipantEmailsFromSubTheme(model.SubThemeId);
+        
+        _emailSender.SendEmailToSubscribersAsync(emails, model.Subject, model.Message);
+        return RedirectToAction("Index", "Home");
+    }
+    
     public IActionResult Error()
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });

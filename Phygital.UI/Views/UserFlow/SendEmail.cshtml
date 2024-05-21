@@ -1,0 +1,21 @@
+﻿@model Phygital.Domain.Themes.SubTheme
+
+@{
+    ViewBag.Title = "Verstuur mail";
+}
+<div class="centered-content border-black border-2 p-3 border border rounded my-2">
+    <h1>SubThema: @Model.Name</h1>
+    <p class="text-center mt-1">Hier kan je een mail sturen naar iedereen die geabonneerd is op dit subthema.</p>
+    <form asp-controller="UserFlow" asp-action="SendEmail" method="post">
+        <input type="hidden" name="SubThemeId" value="@Model.Id"/>
+        <div class="form-group">
+            <label for="Subject">Onderwerp</label>
+            <input type="text" class="form-control" id="Subject" name="Subject" rows="2" required>
+        </div>
+        <div class="form-group">
+            <label for="Message">Bericht</label>
+            <textarea class="form-control" id="Message" name="Message" rows="2" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary mt-2">Verstuur email</button>
+    </form>
+</div>

@@ -132,7 +132,6 @@ public class ThemeController : Controller
         }
 
         [Authorize(Roles = "Manager")]
-        [HttpDelete]
         public IActionResult Delete(int id)
         {
             _uow.BeginTransaction();

@@ -107,5 +107,7 @@ public interface IFlowManager
 
     public void ChangeGuide(Guide guide);
     public void ChangeManager(Manager manager);
-    public void AddParticipantEmail(int participantId, string email);
+    public void AddParticipantEmail(string email, int subThemeId);
+    bool CheckParticipantEmail(string mail, int subThemeId);
+    public IEnumerable<string> GetParticipantEmailsFromSubTheme(int subThemeId);
 }

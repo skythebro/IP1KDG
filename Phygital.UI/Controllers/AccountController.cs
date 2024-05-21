@@ -17,7 +17,7 @@ public class AccountController : Controller
     private readonly UserManager<IdentityUser> _userManager;
     private readonly IPlatformsManager _platformsManager;
     private readonly ITokenService _tokenService;
-    
+
     public AccountController(IUsersManager customUsersManager, UnitOfWork uow, IEmailSender emailSender,
         UserManager<IdentityUser> userManager, IPlatformsManager platformsManager, ITokenService tokenService)
     {
@@ -58,9 +58,9 @@ public class AccountController : Controller
             TempData[ErrorMessageKey] = "Email already exists";
             return View("Register", new RegisterViewModel());
         }
-        
+
         var platform = _platformsManager.GetSubPlatform(model.SubPlatformId);
-        
+
         _uow.BeginTransaction();
         await _customUsersManager.RegisterUser(model.UserName, model.Password,
             model.Email, "User", platform);
@@ -98,7 +98,7 @@ public class AccountController : Controller
         {
             return View(model);
         }
-        
+
         var result = await _customUsersManager.Login(model.Inlog, model.Password);
 
         if (result != "")
@@ -211,7 +211,7 @@ public class AccountController : Controller
         {
             return View(model);
         }
-        
+
         var user = await _userManager.FindByEmailAsync(model.Email);
 
         if (user == null)
@@ -236,7 +236,7 @@ public class AccountController : Controller
     {
         return View();
     }
-    
+
     //platform manager
     [Authorize(Roles = "PlatformManager")]
     public IActionResult PlatformManagerIndex()
@@ -254,7 +254,7 @@ public class AccountController : Controller
 
         return View();
     }
-    
+
     [Authorize(Roles = "PlatformManager, Manager")]
     [HttpPost]
     public async Task<IActionResult> PlatformManagerAdd(NewManagerViewModel model)
@@ -263,6 +263,7 @@ public class AccountController : Controller
         {
             return View(model);
         }
+
         var userByEmail = await _userManager.FindByEmailAsync(model.Mail);
         var userByUsername = await _userManager.FindByNameAsync(model.Name);
 
@@ -277,12 +278,17 @@ public class AccountController : Controller
             TempData[ErrorMessageKey] = "Email already exists";
             return View("PlatformManagerAdd", new NewManagerViewModel());
         }
-        
+
         var token = Guid.NewGuid().ToString();
-        
+
         _tokenService.SaveToken(model.Mail, token);
-        
-        var link = Url.Action("ManagerAdd", "Account", new { email = model.Mail, name = model.Name, role = model.Role, subplatformid = model.SubPlatformId, token = token}, Request.Scheme);
+
+        var link = Url.Action("ManagerAdd", "Account",
+            new
+            {
+                email = model.Mail, name = model.Name, role = model.Role, subplatformid = model.SubPlatformId,
+                token = token
+            }, Request.Scheme);
 
         await _emailSender.SendEmailAsync(model.Mail!, "Maak je account aan",
             $"Beste {model.Name} <br> Je account is aangemaakt maar er moetten nog een paar stappen gebeuren <br> Klik op de <a href='{link}'>link</a> om je account in orde te brengen");
@@ -291,10 +297,10 @@ public class AccountController : Controller
         {
             return RedirectToAction("ManagerIndex", "Account");
         }
-        
+
         return RedirectToAction("PlatformManagerIndex", "Account");
     }
-    
+
     //manager
     public async Task<IActionResult> ManagerAdd(string name, string email, string role, int subplatformId, string token)
     {
@@ -308,8 +314,8 @@ public class AccountController : Controller
         {
             return Unauthorized("Invalid or expired token.");
         }
-        
-        var model = new ManagerViewModel() { Name = name, Mail = email, Role = role, SubPlatformId = subplatformId};
+
+        var model = new ManagerViewModel() { Name = name, Mail = email, Role = role, SubPlatformId = subplatformId };
         return View(model);
     }
 
@@ -320,6 +326,7 @@ public class AccountController : Controller
         {
             return View(model);
         }
+
         var userByUsername = await _userManager.FindByNameAsync(model.Name);
 
         if (userByUsername != null)
@@ -327,16 +334,16 @@ public class AccountController : Controller
             TempData[ErrorMessageKey] = "Username already exists";
             return View("ManagerAdd", model);
         }
-        
+
         var platform = _platformsManager.GetSubPlatform(model.SubPlatformId);
-        
+
         _uow.BeginTransaction();
         await _customUsersManager.RegisterUser(model.Name, model.Password,
             model.Mail, model.Role, platform);
         _uow.Commit();
         return RedirectToAction("Index", "Home");
     }
-    
+
     //guides
     [Authorize(Roles = "Manager")]
     public async Task<IActionResult> ManagerIndex()
@@ -356,7 +363,7 @@ public class AccountController : Controller
         {
             var currentManager = currentUser as Manager;
             int? accountToDeleteSubPlatformId = null;
-            
+
             if (userToDelete is Guide)
             {
                 var accountToDelete = userToDelete as Guide;
@@ -377,7 +384,7 @@ public class AccountController : Controller
         {
             return RedirectToAction("PlatformManagerIndex");
         }
-            
+
         return RedirectToAction("ManagerIndex");
     }
 }

@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Phygital.DAL.EF;
+using Phygital.Domain.Flows.FlowComponents;
 using Phygital.Domain.Posts;
 using Phygital.Domain.Themes;
 
@@ -9,10 +10,12 @@ namespace Phygital.DAL;
 public class ThemeRepository: IThemeRepository
 {
     private readonly FlowDbContext _dbContext;
+    private readonly IFlowNodeRepository _flowNodeRepository;
 
-    public ThemeRepository(FlowDbContext context)
+    public ThemeRepository(FlowDbContext context, IFlowNodeRepository flowNodeRepository)
     {
         _dbContext = context;
+        _flowNodeRepository = flowNodeRepository;
     }
 
     #region Theme
@@ -82,16 +85,32 @@ public class ThemeRepository: IThemeRepository
 
     public void RemoveSubTheme(SubTheme subTheme)
     {
+        var mails = _dbContext.ParticipantEmails.Where(p => p.SubThemeId == subTheme.Id).ToList();
+        
+        _dbContext.ParticipantEmails.RemoveRange(mails);
+        _dbContext.SaveChanges();
+
         foreach (var flow in subTheme.subThemeFlows.ToList())
         {
+            // Now remove the flow
             _dbContext.FlowDb.Remove(flow);
-            _dbContext.SaveChanges();
         }
+        _dbContext.SaveChanges();
+
+        
+        // Retrieve all Guides that reference the subTheme
+        var guides = _dbContext.Guides.Where(g => g.SubThemeId == subTheme.Id).ToList();
+
+        // Set SubPlatformId to null for each Guide
+        foreach (var guide in guides)
+        {
+            guide.SubThemeId = null;
+        }
+        _dbContext.SaveChanges();
+
         _dbContext.SubThemeDb.Remove(subTheme);
         _dbContext.SaveChanges();
     }
-    
-
     #endregion
     
     #region Reaction

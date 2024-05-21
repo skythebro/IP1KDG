@@ -15,7 +15,9 @@ import './ChangeErrorPwd.ts'
 import './CustomStyle.ts'
 import './FluidImage.ts'
 import './SubPlatformManagers.ts'
+import './ChangeEmailBtn.ts'
 import './FlowChart.js'
+
 
 import 'jquery'
 import 'jquery-validation'

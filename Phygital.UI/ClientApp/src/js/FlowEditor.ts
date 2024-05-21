@@ -68,6 +68,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
     const popup = document.createElement('div');
 
     //region
+    popup.id = 'popup';
     popup.style.position = 'fixed';
     popup.style.top = '50%';
     popup.style.left = '50%';
@@ -148,6 +149,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
     text.type = 'text';
     text.value = node != null ? node.data.name : "No node found";
     text.className = "col col-md-12";
+    text.style.marginBottom = "10px";
 
     headerDiv.appendChild(cat);
     headerDiv.appendChild(dropdownTypeSelection);
@@ -171,10 +173,14 @@ function showNodeInfo(tempNode: go.GraphObject) {
                             const answerdiv = document.createElement('div');
                             answerdiv.className = "col col-md-12";
                             answerdiv.id = "answer" + i;
-                            answerdiv.appendChild(createAnswerLabel("Answer " + i + ": "));
-                            answerdiv.appendChild(createAnswerField(answer));
-                            answers.appendChild(answerdiv);
-
+                            
+                            const wrapperDiv = document.createElement('div');
+                            wrapperDiv.style.display = 'flex';
+                            wrapperDiv.style.justifyContent = 'space-between';
+                            
+                            wrapperDiv.appendChild(createAnswerLabel("Answer " + i + ": "));
+                            wrapperDiv.appendChild(createAnswerField(answer));
+                            
                             const delButton = document.createElement('button');
                             delButton.className = "btn btn-danger ms-2";
                             delButton.id = "deleteAnswerButton";
@@ -182,9 +188,13 @@ function showNodeInfo(tempNode: go.GraphObject) {
                                 answers.removeChild(answerdiv)
                             };
                             delButton.innerHTML = '<i class="bi bi-trash3"></i>';
-                            answerdiv.appendChild(delButton);
+                            
+                            wrapperDiv.appendChild(delButton);
+                            
+                            answerdiv.appendChild(wrapperDiv);
 
                             answerdiv.appendChild(document.createElement('br'));
+                            answers.appendChild(answerdiv);
                             i++;
                         }
                         break;
@@ -295,7 +305,9 @@ function initializeNodeTemplates() {
             fromLinkable: false,
             contextMenu: nodeMenu,
             doubleClick: function (e, node) {
-                showNodeInfo(node);
+                if (document.getElementById("popup") == null) {
+                    showNodeInfo(node);
+                }
             }
         },
         new go.Binding("location", "loc", go.Point.parse).makeTwoWay(go.Point.stringify),
@@ -573,16 +585,6 @@ function save() {
 function load() {
     let savedModel = document.getElementById("mySavedModel") as HTMLInputElement;
     myDiagram.model = go.Model.fromJson(savedModel.value);
-
-    // When copying a node, we need to copy the data that the node is bound to.
-    // This JavaScript object includes properties for the node as a whole, and
-    // four properties that are Arrays holding data for each port.
-    // Those arrays and port data objects need to be copied too.
-    // Thus Model.copiesArrays and Model.copiesArrayObjects both need to be true.
-
-    // Link data includes the names of the to- and from- ports;
-    // so the GraphLinksModel needs to set these property names:
-    // linkFromPortIdProperty and linkToPortIdProperty.
 }
 
 document.querySelector('form')?.addEventListener('submit', function (event: Event) {

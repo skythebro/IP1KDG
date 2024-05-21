@@ -12,7 +12,7 @@
 <body style="background-color: #ccffff ">
 <div class="md:flex flex-col md:flex-row md:min-h-screen w-full max-w-screen-xl mx-auto">
     <div id="navSide" class="flex flex-col w-full md:w-48 text-gray-700 bg-white flex-shrink-0"></div>
-    
+
     <div id="allSampleContent" class="p-4 w-full align-content-center">
         <script src="~/dist/FlowEditor.entry.js"></script>
         <div id="sample">
@@ -33,7 +33,7 @@
                 <button id="SaveButton" class="col col-sm-1 m-2">Save</button>
                 <button id="LoadButton" class="col col-sm-1 m-2">Load</button>
                 <form asp-action="SaveFlow" method="post" class="col col-sm-1 m-2">
-                    <input type="hidden" id="flowId" name="flowId" value="@Model.GetFlowId()"> 
+                    <input type="hidden" id="flowId" name="flowId" value="@Model.GetFlowId()">
                     <input type="hidden" id="mySavedModel" name="flowJson" value="@Model.GetJsonFlow()">
                     <input type="submit" value="Save Flow">
                 </form>
@@ -41,44 +41,5 @@
         </div>
     </div>
 </div>
-
 </body>
 </html>
-<!--
-<p>
-    { "class": "go.GraphLinksModel",
-      "copiesArrays": true,
-      "copiesArrayObjects": true,
-      "linkFromPortIdProperty": "fromPort",
-      "linkToPortIdProperty": "toPort",
-      "nodeDataArray": [
-    {"key":1, "name":"Title", "loc":"100 100",
-     "leftArray":[  ],
-     "topArray":[  ],
-     "bottomArray":[ {"portColor":"#ebe3fc", "portId":"bottom0"} ],
-     "rightArray":[  ],
-     "category": "Title" },
-    {"key":2, "name":"Information", "loc":"100 200",
-     "leftArray":[  ],
-     "topArray":[  ],
-     "bottomArray":[ {"portColor":"#eaeef8", "portId":"bottom0"} ],
-     "rightArray":[  ],
-     "category": "Information" },
-    {"key":3, "name":"Question 1", "loc":"20 350",
-     "leftArray":[  ],
-     "topArray":[  ],
-     "bottomArray":[ {"portColor":"#6cafdb", "portId":"bottom0"} ],
-     "rightArray":[  ],
-     "category": "Question" },
-    {"key":4, "name":"Question 2", "loc":"180 350",
-     "leftArray":[  ],
-     "topArray":[  ],
-     "bottomArray":[ {"portColor":"#6cafdb", "portId":"bottom0"} ],
-     "rightArray":[  ] }
-     ],
-      "linkDataArray": [
-    {"from":1, "to":2, "fromPort":"bottom0", "toPort":""},
-    {"from":2, "to":3, "fromPort":"bottom0", "toPort":""},
-    {"from":2, "to":4, "fromPort":"bottom0", "toPort":""}]}
-</p>
--->

@@ -156,7 +156,7 @@ public class UserFlowController : Controller
             {
                 if (answeroption.NextNodeId != null)
                 {
-                    FlowNode node = _flowManager.GetFlowNode(answeroption.NextNodeId);
+                    FlowNode node = _flowManager.GetFlowNode(answeroption.NextNodeId.Value);
 
                     switch (node)
                     {

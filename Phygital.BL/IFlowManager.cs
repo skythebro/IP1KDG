@@ -111,6 +111,9 @@ public interface IFlowManager
     public IEnumerable<Guide> GetAllGuides(string id);
 
     public void ChangeGuide(Guide guide);
+    
+    #endregion
+    
     public void ChangeManager(Manager manager);
     public void AddParticipantEmail(string email, int subThemeId);
     bool CheckParticipantEmail(string mail, int subThemeId);

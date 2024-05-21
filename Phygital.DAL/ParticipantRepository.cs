@@ -13,8 +13,10 @@ public class ParticipantRepository : IParticipantRepository
 
     public Dictionary<string, int> GetParticipantsPerFlow(IEnumerable<Participation> allParticipations)
     {
-        return allParticipations
+        var count = 
+         allParticipations
             .GroupBy(p => p.FlowId)
             .ToDictionary(g => g.Key.ToString(), g => g.Count());
+        return count;
     }
 }

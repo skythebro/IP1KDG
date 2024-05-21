@@ -1,6 +1,4 @@
 import Chart from 'chart.js/auto';
-import {getRelativePosition} from 'chart.js/helpers';
-
 
 document.addEventListener('DOMContentLoaded', () => {
     const currentUrl = window.location.href;
@@ -20,12 +18,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
         var ctx = document.getElementById('chart').getContext('2d');
 
+        function aggregateData(data) {
+            const aggregatedData = {};
+
+            for (const key in data) {
+                if (aggregatedData[key]) {
+                    aggregatedData[key] += data[key];
+                } else {
+                    aggregatedData[key] = data[key];
+                }
+            }
+
+            return aggregatedData;
+        }
         var chart = new Chart(ctx, {
             type: 'bar',
-            data: prepareChartData(chartData),
+            data: prepareChartData(aggregateData(chartData)),
             options: {
                 scales: {
                     x: {
+                        title: {
+                            display: true,
+                            text: 'Flow'
+                        }
+                    },
+                    y: {
                         title: {
                             display: true,
                             text: 'Deelnemers'
@@ -50,25 +67,14 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('filter').addEventListener('click', function () {
             var selectedFlow = document.getElementById('flow').value;
 
-            var filteredData = chartData;
+            var filteredData = {};
 
             // Filter the data if a specific flow is selected
             if (selectedFlow != '0') {
-                var chartDataArray = Object.keys(chartData).map(function (key) {
-                    return {
-                        FlowId: key,
-                        TotalParticipants: chartData[key]
-                    };
-                });
-
-                filteredData = {};
-                chartDataArray.filter(function (data) {
-                    return data.FlowId == selectedFlow;
-                }).forEach(function (data) {
-                    filteredData[data.FlowId] = data.TotalParticipants;
-                });
+                filteredData[selectedFlow] = chartData[selectedFlow];
+            } else {
+                filteredData = chartData;
             }
-
 
             chart.data = prepareChartData(filteredData);
             chart.update();

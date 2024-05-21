@@ -108,9 +108,16 @@ public class UserFlowController : Controller
     [HttpGet]
     public IActionResult Index(int flowId)
     {
-        List<Participation> participations = new List<Participation>();
-        var viewModel =
-            CreateViewModel(flowId, participations);
+        Participation participation = new Participation
+        {
+            FlowId = flowId
+        };
+        _uow.BeginTransaction();
+        _flowManager.AddParticipation(participation);
+        _uow.Commit();
+        List<Participation> participations = new List<Participation> { participation };
+
+        var viewModel = CreateViewModel(flowId, participations);
 
         if (viewModel == null)
         {

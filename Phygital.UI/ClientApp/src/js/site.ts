@@ -34,3 +34,4 @@ import '../css/GuidePages.scss';
 import '../css/Theme.scss';
 import '../css/Camera.scss';
 import '../css/styles.scss';
+import '../css/FlowChart.scss';

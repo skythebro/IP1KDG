@@ -10,14 +10,14 @@ public class ParticipationQuestionAnswer
     public Question Question { get; set; }
     public int ParticipationId { get; set; }
     public Participation Participation { get; set; }
-    [NotMapped]
+    
     public IEnumerable<ParticipationQuestionAnswerOption> ParticipationQuestionAnswerOptions { get; set; }
     
     public String OpenQuestionAnswer { get; set; }
     
     public ParticipationQuestionAnswer()
     {
-        ParticipationQuestionAnswerOptions = new List<ParticipationQuestionAnswerOption>();
+       
     }
     
     public Participation GetParticipation => Participation;
@@ -34,19 +34,9 @@ public class ParticipationQuestionAnswer
         Question = question;
     }
     
-    public IEnumerable<ParticipationQuestionAnswerOption> GetAnswerOptions => ParticipationQuestionAnswerOptions;
     
-    public void SetAnswerOptions(List<ParticipationQuestionAnswerOption> answerOptions)
-    {
-        ParticipationQuestionAnswerOptions = answerOptions;
-    }
     
-    public void AddAnswerOption(ParticipationQuestionAnswerOption answerOption)
-    {
-        List<ParticipationQuestionAnswerOption> answerOptionsList = ParticipationQuestionAnswerOptions.ToList();
-        answerOptionsList.Add(answerOption);
-        ParticipationQuestionAnswerOptions = answerOptionsList;
-    }
+    
     
     public String GetOpenQuestionAnswer => OpenQuestionAnswer;
     

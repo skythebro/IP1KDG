@@ -11,16 +11,20 @@ public class UserController : Controller
     private readonly IUsersManager _usersManager;
     private readonly IPlatformsManager _platformsManager;
     private readonly UserManager<IdentityUser> _userManager;
+    private readonly IFlowManager _flowManager;
+    private readonly IParticipationManager _participationManager;
     private readonly UnitOfWork _uow;
 
     public UserController(IThemeManager themeManager, UnitOfWork uow, IUsersManager usersManager,
-        IPlatformsManager platformsManager, UserManager<IdentityUser> userManager)
+        IPlatformsManager platformsManager, IFlowManager flowManager, IParticipationManager participationManager, UserManager<IdentityUser> userManager)
     {
         _themeManager = themeManager;
         _uow = uow;
         _usersManager = usersManager;
         _platformsManager = platformsManager;
         _userManager = userManager;
+        _flowManager = flowManager;
+        _participationManager = participationManager;
     }
 
     [HttpGet]

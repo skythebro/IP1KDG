@@ -78,6 +78,7 @@ public class FlowController : Controller
         return View();
     }
     
+    [Authorize(Roles = "Manager")]
     public IActionResult DeleteFlow(int id)
     {
         _uow.BeginTransaction();

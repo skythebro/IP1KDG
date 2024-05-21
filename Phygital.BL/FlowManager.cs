@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using System.Text.Json;
 using Phygital.DAL;
 using Phygital.Domain.Flows;
@@ -63,6 +64,12 @@ public class FlowManager : IFlowManager
         _repo.RemoveFlow(id);
     }
 
+
+    public async Task<List<dynamic>> GetNotesForGuideAsync(ClaimsPrincipal userPrincipal, int flowId)
+    {
+        return await _repo.ReadNotesForGuideAsync(userPrincipal, flowId);
+    }
+    
     public Note GetNote(int id)
     {
         return _repo.ReadNote(id);

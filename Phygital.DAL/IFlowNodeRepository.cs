@@ -1,3 +1,5 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Identity;
 using Phygital.Domain.Flows;
 using Phygital.Domain.Flows.FlowComponents;
 using Phygital.Domain.Users;
@@ -41,6 +43,8 @@ public interface IFlowNodeRepository
    
     #region Note
     
+    public Task<List<dynamic>> ReadNotesForGuideAsync(ClaimsPrincipal userPrincipalguide, int flowId);
+
     public Note ReadNote(int id);
     public IEnumerable<Note> ReadAllNotes();
     public void CreateNote(Note note);

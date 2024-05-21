@@ -691,27 +691,22 @@ public class UserFlowController : Controller
     [Authorize(Roles = "Guide")]
     public async Task<IActionResult> GuideEditNotes(int? flowId)
     {
-        var currentUser = await _userManager.GetUserAsync(User);
-        List<NoteViewModel> notes = _flowManager.GetAllNotes()
-            .Join(_flowManager.GetAllFlowNodes(),
-                note => note.FlowNodeId,
-                flowNode => flowNode.Id,
-                (note, flowNode) => new { Note = note, FlowNode = flowNode })
-            .Join(_flowManager.GetAllFlows(),
-                noteFlowNode => noteFlowNode.FlowNode.FlowId,
-                flow => flow.Id,
-                (noteFlowNode, flow) => new { NoteFlowNode = noteFlowNode, Flow = flow })
-            .Where(n => n.NoteFlowNode.Note.Guide == (Guide)currentUser
-                        && n.Flow.Id == flowId)
-            .Select(n => new NoteViewModel
+        if (flowId != null)
+        {
+            var notesData = await _flowManager.GetNotesForGuideAsync(User, flowId.Value);
+
+            var notes = notesData.Select(n => new NoteViewModel
             {
                 Note = n.NoteFlowNode.Note,
                 FlowNodeName = n.NoteFlowNode.FlowNode is Question q ? q.QuestionName :
                     n.NoteFlowNode.FlowNode is Information i ? i.Text :
                     "Unknown"
-            })
-            .ToList();
-        return View(notes);
+            }).ToList();
+
+            return View(notes);
+        }
+
+        return RedirectToAction("GuideSelect");
     }
 
     [HttpPost]

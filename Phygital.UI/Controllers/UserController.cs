@@ -126,7 +126,6 @@ public class UserController : Controller
     public IActionResult FlowChart(int? flowId)
     {
         var allParticipations = _flowManager.GetAllParticipations();
-        Console.WriteLine("FlowId: " + flowId);
         if (flowId.HasValue)
         {
             allParticipations = allParticipations.Where(p => p.FlowId == flowId.Value).ToList();

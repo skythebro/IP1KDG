@@ -235,9 +235,18 @@ function showNodeInfo(tempNode: go.GraphObject) {
         addAnswerButton.className = 'btn btn-primary justify-content-center col col-md-3 m-4';
         addAnswerButton.onclick = function () {
             answers.appendChild(createAnswerLabel("Answer " + i++ + ": "));
-            answers.appendChild(createAnswerField({portText: "New Answer", portId: ""}));
+            const newAnswerField = createAnswerField({portText: "New Answer", portId: ""});
+            answers.appendChild(newAnswerField);
+            if (node != null) {
+                node.data.bottomArray.push({
+                    portColor: getPortColor(),
+                    portId: newAnswerField.id,
+                    portText: newAnswerField.value
+                });
+            }
         }
         popup.appendChild(addAnswerButton);
+        myDiagram.isModified = true;
     }
 
     function createAnswerLabel(txt: string) {

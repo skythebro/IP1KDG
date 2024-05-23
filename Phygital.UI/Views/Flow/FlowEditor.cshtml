@@ -7,7 +7,7 @@
 
 <html>
 <head>
-    <title>title</title>
+    <title>Flow editeren</title>
 </head>
 <body style="background-color: #ccffff ">
 <div class="md:flex flex-col md:flex-row md:min-h-screen w-full max-w-screen-xl mx-auto">
@@ -18,24 +18,24 @@
         <div id="sample">
             <div id="myDiagramDiv" style="width:600px; height:500px; background-color: #e6ffff" class="w-100 border border-2 rounded-2 border-black"></div>
             <p>
-                Double-click in the diagram background in order to add a new node there.
-                In this sample you can add ports to a selected node by clicking the above buttons or by using the context menu.
-                Draw links between ports by dragging between ports.
-                If you select a link you can relink or reshape it.
-                Right-click or touch-hold on a port to bring up a context menu that allows you to remove it or change its color.
+                Dubbelklik op de achtergrond van het diagram om daar een nieuw knooppunt toe te voegen.
+                In dit voorbeeld kun je poorten toevoegen aan een geselecteerd knooppunt door op de bovenstaande knoppen te klikken of door het contextmenu te gebruiken.
+                Teken verbindingen tussen poorten door te slepen tussen poorten.
+                Als je een verbinding selecteert, kun je deze opnieuw koppelen of van vorm veranderen.
+                Rechtsklik of houd ingedrukt op een poort om een contextmenu te openen waarmee je deze kunt verwijderen of van kleur kunt veranderen.
             </p>
             <p>
-                The diagram also uses a custom link to allow for special routing to help parallel links avoid each other
-                using overridden <a>Link.computeEndSegmentLength</a>, <a>Link.hasCurviness</a>, and <a>Link.computeCurviness</a>
-                functions.
+                Het diagram gebruikt ook een aangepaste link om speciale routering mogelijk te maken, zodat parallelle links elkaar kunnen ontwijken door gebruik 
+                te maken van aangepaste functies zoals 
+                <a>Link.computeEndSegmentLength</a>, <a>Link.hasCurviness</a>, en <a>Link.computeCurviness</a>.
             </p>
             <div class="row m-3 mb-5">
-                <button id="SaveButton" class="col col-sm-1 m-2">Save</button>
+                <button id="SaveButton" class="col col-sm-1 m-2">Schema opslagen</button>
                 <button id="LoadButton" class="col col-sm-1 m-2">Load</button>
                 <form asp-action="SaveFlow" method="post" class="col col-sm-1 m-2">
                     <input type="hidden" id="flowId" name="flowId" value="@Model.GetFlowId()">
                     <input type="hidden" id="mySavedModel" name="flowJson" value="@Model.GetJsonFlow()">
-                    <input type="submit" value="Save Flow">
+                    <input type="submit" value="Opslaan Flow">
                 </form>
             </div>
         </div>

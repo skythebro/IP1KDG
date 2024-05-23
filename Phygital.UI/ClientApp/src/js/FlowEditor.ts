@@ -278,16 +278,14 @@ function showNodeInfo(tempNode: go.GraphObject) {
             if (node.data.bottomArray.length > 0) {
                 answers.childNodes.forEach((element) => {
                     if (element instanceof HTMLInputElement) {
-                        answerTexts[answerTexts.length] = element;
+                        answerTexts.push(element);
                     }
                 });
                 let standardPortColor = node.data.bottomArray[0].portColor;
                 for (let j = 0; j < answerTexts.length; j++) {
                     node.data.bottomArray[j] = {
                         portColor: standardPortColor,
-                        //@ts-ignore
                         portId: answerTexts[j].id,
-                        //@ts-ignore
                         portText: answerTexts[j].value
                     }
                 }
@@ -596,6 +594,7 @@ function save() {
     let savedModel = document.getElementById("mySavedModel") as HTMLInputElement;
     savedModel.value = myDiagram.model.toJson();
     myDiagram.isModified = false;
+    console.log('Saved model:', myDiagram.model.toJson()); // This line will print the saved model to the console
     return myDiagram.model.toJson();
 }
 

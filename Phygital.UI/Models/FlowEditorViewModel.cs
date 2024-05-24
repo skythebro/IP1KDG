@@ -11,7 +11,7 @@ public class FlowEditorViewModel
     
     public FlowEditorViewModel(JsonNode jsonFlow, int flowId, string flowTitle)
     {
-        JsonFlow = jsonFlow;
+        JsonFlow = jsonFlow.ToString();
         FlowId = flowId;
         FlowTitle = flowTitle;
     }

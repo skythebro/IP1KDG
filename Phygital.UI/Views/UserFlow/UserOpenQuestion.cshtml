@@ -1,11 +1,13 @@
 @model Phygital.Domain.Flows.FlowComponents.Question
 @{
     ViewData["Title"] = "Answer Open Question";
+    var groupName = ViewBag.GroupName; // Get groupName from ViewBag
 }
 <div class="container mt-5">
     <input type="hidden" name="sessionId" value="@ViewBag.UniqueIdentifier" />
     <form asp-controller="UserFlow" asp-action="SubmitOpenQuestionAnswer" method="post" class="bg-light p-5 rounded">
         <h1 class="mb-4">@Model.QuestionName</h1>
+            <input type="hidden" id="groupName" value="@groupName" />
         <textarea name="userAnswer" id="userAnswer" rows="5" maxlength="500" required class="form-control mb-4"></textarea>
         <div class="text-center">
             <button class="btn btn-primary" type="submit">Beantwoord de vraag</button>

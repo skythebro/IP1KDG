@@ -3,12 +3,13 @@
 <!DOCTYPE html>
 @{
     ViewData["Title"] = "Guide Select Flow";
+    string guideName = ViewBag.GuideName;
 }
 
 <body class="guide-body">
 <h2>Flow kiezen</h2>
 <label class="form-label" for="flowDropdown">Selecteer een vragenlijst:</label>
-<select name="flowId" class="form-select" id="flowDropdown" onchange="setFlowId(this.value)">
+<select name="flowId" class="form-select" id="flowDropdown">
     @if (!Model.GetSubThemeFlows().Any())
     {
         <option>Geen vragenlijsten beschikbaar</option>
@@ -20,8 +21,9 @@
             <option value="@flow.Id">@flow.Name</option>
         }
     }
-
 </select>
+
+<input type="hidden" id="guideName" value="@guideName"/>
 
 <form id="startFlowForm" asp-action="GuideControl" asp-controller="UserFlow" method="get">
     <input type="hidden" name="flowId" id="startFlowFormFlowId"/>
@@ -34,17 +36,3 @@
     <button type="submit" class="btn btn-primary" id="editNoteforFlowBtn">Pas je notities aan. Voor de geselecteerde vragenlijst.</button>
 </form>
 </body>
-
-<script>
-    function setFlowId(value) {
-        document.getElementById('startFlowFormFlowId').value = value;
-        document.getElementById('editNoteFormFlowId').value = value;
-    }
-
-    document.addEventListener('DOMContentLoaded', (event) => {
-        var flowDropdown = document.getElementById('flowDropdown');
-        if (flowDropdown.options.length > 0) {
-            setFlowId(flowDropdown.options[flowDropdown.selectedIndex].value);
-        }
-    });
-</script>

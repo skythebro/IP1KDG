@@ -116,8 +116,4 @@ public interface IFlowNodeRepository
     public void CreateParticipantEmail(ParticipantEmail participantEmail);
     public bool ReadParticipantEmail(string email, int subThemeId);
     public IEnumerable<string> ReadAllParticipantEmails(int subThemeId);
-    public string ReadUniqueIdentifier(string identifier);
-    public void CreateUniqueIdentifier(UniqueIdentifier uniqueIdentifier);
-
-    public void RemoveUniqueIdentifier(string identifier);
 }

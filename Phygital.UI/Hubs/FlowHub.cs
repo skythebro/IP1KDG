@@ -1,86 +1,72 @@
-using System.Collections.Concurrent;
 using Microsoft.AspNetCore.SignalR;
-using Phygital.BL;
-using Phygital.Domain.Flows;
+
 
 namespace Phygital.UI.Hubs;
 
 public class FlowHub : Hub
 {
-    private readonly IFlowManager _flowManager;
-
-    private static readonly ConcurrentDictionary<string, List<string>> _connections =
-        new ConcurrentDictionary<string, List<string>>();
-
-
-    public FlowHub(IFlowManager flowManager)
+    private static readonly Dictionary<string, string> GroupConnections = new Dictionary<string, string>();
+    public async Task JoinGroup(string groupName)
     {
-        _flowManager = flowManager;
+        // Save the connection ID and group name
+        GroupConnections[Context.ConnectionId] = groupName;
+
+        await Groups.AddToGroupAsync(Context.ConnectionId, groupName);
+    }
+    
+    public async Task SendFlowSelection(string groupName)
+    {
+        // Handle flow selection message
+        // You can broadcast this message to all connected clients or handle it as needed
+        // For example, you can update the StartFlowGuide page with the received flowId and guideName
+        await Clients.All.SendAsync("ReceiveGuideFlowSelection", groupName);
     }
 
-    // public override async Task OnConnectedAsync()
-    // {
-    //     Console.WriteLine("Connected");
-    //     var uniqueIdentifier = Context.GetHttpContext()!.Request.Cookies["UniqueIdentifier"];
-    //
-    //     if (string.IsNullOrEmpty(uniqueIdentifier))
-    //     {
-    //         Console.WriteLine("No unique identifier found");
-    //         // The client didn't provide a unique identifier, so generate a new one
-    //         uniqueIdentifier = Guid.NewGuid().ToString();
-    //
-    //         var newIdentifier = new UniqueIdentifier
-    //         {
-    //             Identifier = uniqueIdentifier
-    //         };
-    //
-    //         _flowManager.AddUniqueIdentifier(newIdentifier);
-    //
-    //         // Send the new unique identifier to the client
-    //     }
-    //
-    //     await Clients.Client(Context.ConnectionId).SendAsync("ReceiveUniqueIdentifier", uniqueIdentifier);
-    //
-    //     Console.WriteLine("Unique identifier: " + uniqueIdentifier);
-    //
-    //     await base.OnConnectedAsync();
-    // }
-    //
-    // public override async Task OnDisconnectedAsync(Exception exception)
-    // {
-    //     var uniqueIdentifier = Context.GetHttpContext().Request.Query["id"];
-    //     if (!string.IsNullOrEmpty(uniqueIdentifier) && _connections.TryGetValue(uniqueIdentifier, out var connections))
-    //     {
-    //         connections.Remove(Context.ConnectionId);
-    //         if (connections.Count == 0)
-    //         {
-    //             _connections.TryRemove(uniqueIdentifier, out _);
-    //         }
-    //     }
-    //
-    //     await base.OnDisconnectedAsync(exception);
-    // }
+    public override async Task OnDisconnectedAsync(Exception exception)
+    {
+        // Remove the connection from the group on disconnection
+        if (GroupConnections.TryGetValue(Context.ConnectionId, out string groupName))
+        {
+            await Groups.RemoveFromGroupAsync(Context.ConnectionId, groupName);
+            GroupConnections.Remove(Context.ConnectionId);
+        }
+
+        await base.OnDisconnectedAsync(exception);
+    }
 
     public async Task SendFlowStatus(int flowId, string status)
     {
-        await Clients.All.SendAsync("ReceiveFlowStatus", flowId, status);
+        // Send the flow status to all connected clients
+        if (GroupConnections.TryGetValue(Context.ConnectionId, out string groupName))
+        {
+            await Clients.Group(groupName).SendAsync("ReceiveFlowStatus", flowId, status);
+        }
     }
 
     public async Task ReceiveAnswer(string answer)
     {
         // Send the answer to all connected clients
-        await Clients.All.SendAsync("ReceiveAnswer", answer);
+        if (GroupConnections.TryGetValue(Context.ConnectionId, out string groupName))
+        {
+            await Clients.Group(groupName).SendAsync("ReceiveAnswer", answer);
+        }
     }
 
     public async Task EndQuestion()
     {
         // Send a message to all connected clients
-        await Clients.All.SendAsync("EndQuestion");
+        if (GroupConnections.TryGetValue(Context.ConnectionId, out string groupName))
+        {
+            await Clients.Group(groupName).SendAsync("EndQuestion");
+        }
     }
 
     public async Task StartQuestion(string question)
     {
         // Send the question to all connected clients
-        await Clients.All.SendAsync("StartQuestion", question);
+        if (GroupConnections.TryGetValue(Context.ConnectionId, out string groupName))
+        {
+            await Clients.Group(groupName).SendAsync("StartQuestion", question);
+        }
     }
 }

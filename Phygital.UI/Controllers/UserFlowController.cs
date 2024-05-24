@@ -131,7 +131,6 @@ public class UserFlowController : Controller
     public IActionResult FlowNodeView(int answerOptionId, List<int> participationIds, int nodeId,
         string selectedAnswers, string openQuestionAnswers)
     {
-        
         _hubContext.Clients.All.SendAsync("EndQuestion");
         var kioskmode = false; //toggle kiosk mode
         ViewBag.kioskMode = kioskmode;
@@ -148,18 +147,18 @@ public class UserFlowController : Controller
         if (_flowManager.GetFlowNode(nodeId) is Question)
         {
             var answeroption = _flowManager.GetAnswerOption(answerOptionId);
-            
+
             var questionNode = _flowManager.GetQuestion(nodeId);
             foreach (var answerOption in questionNode.AnswerNodes)
             {
                 if (answerOption.NextNodeId != null)
                 {
                     FlowNode possibleNextNode = _flowManager.GetFlowNode(answerOption.NextNodeId.Value);
+                    var groupName = questionNode.FlowId + "_" + User.Identity.Name;
                     if (possibleNextNode is Question nextQuestionNode && nextQuestionNode.Type == QuestionType.Open)
                     {
-                        var uniqueIdentifier = HttpContext.Items["UniqueIdentifier"] as string;
                         ViewBag.QrCodeUrl = GenerateQrCode(Url.Action("UserOpenQuestion", "UserFlow",
-                            new { questionId = nextQuestionNode.Id,  sessionId = uniqueIdentifier},
+                            new { questionId = nextQuestionNode.Id, groupName },
                             Request.Scheme,
                             Request.Host.Value));
                         break;
@@ -175,10 +174,11 @@ public class UserFlowController : Controller
                 {
                     openQuestionAnswers.Remove(openQuestionAnswers.Length - 4);
                 }
+
                 return HandleMinusOneAnswerOptionId(participationIds, nodeId, selectedAnswers,
                     openQuestionAnswers.Split(";o7;").ToList());
             }
-            
+
             if (!selectedAnswers.IsNullOrEmpty())
             {
                 if (answerOptionId == -1)
@@ -321,7 +321,8 @@ public class UserFlowController : Controller
                 if (participationIds.Count == 1)
                 {
                     var participationQuestionAnswer =
-                        CreateParticipationQuestionAnswer(participationIds[0], nodeId, openQuestionAnswers.FirstOrDefault());
+                        CreateParticipationQuestionAnswer(participationIds[0], nodeId,
+                            openQuestionAnswers.FirstOrDefault());
                     SaveParticipationQuestionAnswer(participationQuestionAnswer);
 
                     SaveParticipationQuestionAnswerOptions(participationQuestionAnswer, answerOptionIds);
@@ -553,26 +554,25 @@ public class UserFlowController : Controller
     [Authorize(Roles = "Guide")]
     public IActionResult GuideSelect()
     {
-        if (User.Identity.IsAuthenticated)
+        Guide guide = _flowManager.GetGuide(_userManager.GetUserId(User));
+        if (guide == null)
         {
-            Guide guide = _flowManager.GetGuide(_userManager.GetUserId(User));
-            if (guide == null)
-            {
-                return RedirectToAction("Login", "Account");
-            }
-
-            SubTheme subtheme = _themeManager.GetSubTheme(guide.SubTheme.Id);
-            if (subtheme == null)
-            {
-                subtheme = new SubTheme("Name",
-                    "Description",
-                    "Content");
-            }
-
-            return View(subtheme);
+            Console.WriteLine("Guide not found, this shouldn't happen because you can only access this page while logged in as a guide.");
+            return RedirectToAction("Login", "Account");
         }
 
-        return RedirectToAction("Login", "Account");
+
+        SubTheme subtheme = _themeManager.GetSubTheme(guide.SubTheme.Id);
+        if (subtheme == null)
+        {
+            subtheme = new SubTheme("Name",
+                "Description",
+                "Content");
+        }
+        //todo: remove failsafe
+
+        ViewBag.GuideName = guide.UserName;
+        return View(subtheme);
     }
 
     [HttpGet]
@@ -629,18 +629,23 @@ public class UserFlowController : Controller
 
 
     [HttpGet]
-    public IActionResult UserOpenQuestion(int questionId, int sessionId)
+    public IActionResult UserOpenQuestion(int questionId, int groupName)
     {
+        ViewBag.groupName = groupName;
+        Question question;
         if (questionId == -1)
         {
-            Question emptyQuestion = new Question();
-            emptyQuestion.Id = -1;
-            return View(emptyQuestion);
+            question = new Question
+            {
+                Id = -1
+            };
+            //return View(emptyQuestion);
         }
-        ViewBag.UniqueIdentifier = sessionId;
-        //todo: remove logging
-        Console.WriteLine("QuestionId: " + questionId);
-        Question question = _flowManager.GetQuestion(questionId);
+        else
+        {
+            question = _flowManager.GetQuestion(questionId);
+        }
+
         return View(question);
     }
 
@@ -673,7 +678,6 @@ public class UserFlowController : Controller
 
         string userId = user.Id;
 
-        Console.WriteLine("USERID: " + userId);
         _flowManager.AddNote(note, nodeId, userId, user);
         _uow.Commit();
         return RedirectToAction("GuideControl", new { flowId, flowaction });
@@ -703,7 +707,7 @@ public class UserFlowController : Controller
         _uow.Commit();
         return RedirectToAction("GuideSelect");
     }
-    
+
     [HttpGet]
     public IActionResult StartFlowGuide()
     {
@@ -717,10 +721,10 @@ public class UserFlowController : Controller
             url.Add(GenerateQrCode(Url.Action("Login", "Account", new { ReturnUrl = "/UserFlow/GuideSelect/" },
                 Request.Scheme, Request.Host.Value)));
         }
-
+        
         return View(url);
     }
-    
+
     public async Task<IActionResult> CollectEmail(int subThemeId)
     {
         if (User.Identity!.IsAuthenticated)
@@ -734,10 +738,11 @@ public class UserFlowController : Controller
                 _uow.BeginTransaction();
                 _flowManager.AddParticipantEmail(email, subThemeId);
                 _uow.Commit();
-        
-                return RedirectToAction("SubTheme","User",  new { id = subThemeId });
+
+                return RedirectToAction("SubTheme", "User", new { id = subThemeId });
             }
-            return RedirectToAction("SubTheme","User",  new { id = subThemeId });
+
+            return RedirectToAction("SubTheme", "User", new { id = subThemeId });
         }
 
         return View(subThemeId);
@@ -752,8 +757,8 @@ public class UserFlowController : Controller
             _uow.BeginTransaction();
             _flowManager.AddParticipantEmail(email, subThemeId);
             _uow.Commit();
-        
-            return RedirectToAction("SubTheme", "User",new { id = subThemeId });
+
+            return RedirectToAction("SubTheme", "User", new { id = subThemeId });
         }
 
         ModelState.AddModelError("", "Subscription already exists for this email and subtheme.");
@@ -766,7 +771,7 @@ public class UserFlowController : Controller
         SubTheme subtheme = _themeManager.GetSubTheme(id);
         return View(subtheme);
     }
-    
+
     [Authorize(Roles = "Manager")]
     [HttpPost]
     public IActionResult SendEmail(MailSubViewModel model)
@@ -777,11 +782,11 @@ public class UserFlowController : Controller
         }
 
         var emails = _flowManager.GetParticipantEmailsFromSubTheme(model.SubThemeId);
-        
+
         _emailSender.SendEmailToSubscribersAsync(emails, model.Subject, model.Message);
         return RedirectToAction("Index", "Home");
     }
-    
+
     public IActionResult Error()
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });

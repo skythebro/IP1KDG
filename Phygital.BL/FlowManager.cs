@@ -286,21 +286,7 @@ public class FlowManager : IFlowManager
     {
         return _repo.ReadAllParticipantEmails(subThemeId);
     }
-
-    public string GetUniqueIdentifier(string identifier)
-    {
-        return _repo.ReadUniqueIdentifier(identifier);
-    }
-
-    public void AddUniqueIdentifier(UniqueIdentifier uniqueIdentifier)
-    {
-        _repo.CreateUniqueIdentifier(uniqueIdentifier);
-    }
-
-    public void DeleteUniqueIdentifier(string identifier)
-    {
-        _repo.RemoveUniqueIdentifier(identifier);
-    }
+    
 
     private static int Yspacing = 200;
     private static int Xspacing = 50;

@@ -1,5 +1,9 @@
 import * as signalR from "@microsoft/signalr";
 
+const connection: signalR.HubConnection = new signalR.HubConnectionBuilder()
+    .withUrl("/flowHub")
+    .build();
+
 // Create the modal dialog
 let modal: HTMLDivElement = document.createElement('div');
 modal.style.display = 'none';
@@ -29,24 +33,12 @@ modal.appendChild(modalContent);
 // Add the modal to the body
 document.body.appendChild(modal);
 
-
-let uniqueIdentifier = document.cookie.replace(/(?:(?:^|.*;\s*)UniqueIdentifier\s*\=\s*([^;]*).*$)|^.*$/, "$1");
-
-const connection: signalR.HubConnection = new signalR.HubConnectionBuilder()
-    .withUrl("/flowHub")
-    .build();
-
-connection.on("ReceiveUniqueIdentifier", function (uniqueIdentifier) {
-    document.cookie = `UniqueIdentifier=${uniqueIdentifier}; expires=Fri, 31 Dec 9999 23:59:59 GMT`;
-});
-
 connection.on("ReceiveFlowStatus", async (flowId: string, status: string) => {
     switch (status) {
         case "Active":
-            console.log("Flow is active")
             // todo: remove window.location.pathname === '/' as this will prob not be the main page
             if (window.location.pathname === '/UserFlow/StartFlowGuide' || window.location.pathname === '/') {
-                await new Promise(resolve => setTimeout(resolve, 1000)); // Wait for 1 second
+                await new Promise(resolve => setTimeout(resolve, 500));
                 window.location.href = `/UserFlow/Index?flowId=${flowId}`;
             }
             modalContent.classList.remove('pause-modal-content');
@@ -54,12 +46,12 @@ connection.on("ReceiveFlowStatus", async (flowId: string, status: string) => {
             break;
         case "Inactive":
             if (window.location.pathname.includes(`/UserFlow/FlowNodeView`) || window.location.pathname.includes(`/UserFlow/Index`) || window.location.pathname.includes(`/UserFlow/EndPage`)) {
-                await new Promise(resolve => setTimeout(resolve, 1000)); // Wait for 1 second
+                await new Promise(resolve => setTimeout(resolve, 500));
                 window.location.href = `/UserFlow/StartFlowGuide`;
             }
             break;
         case "Paused":
-            if (window.location.pathname === `/UserFlow/FlowNodeView`) {
+            if (window.location.pathname.includes(`/UserFlow/FlowNodeView`)) {
                 modalContent.classList.add('pause-modal-content');
                 modal.style.display = 'block';
             }
@@ -92,7 +84,7 @@ connection.on("EndQuestion", function () {
     }
 });
 
-connection.on("StartQuestion", function (flowId: string, question: string) {
+connection.on("StartQuestion", function (question: string) {
     if (window.location.pathname === '/UserFlow/UserOpenQuestion') {
         let textElement: HTMLTextAreaElement = document.getElementById('userAnswer') as HTMLTextAreaElement;
         textElement.value = "";
@@ -104,4 +96,43 @@ connection.on("StartQuestion", function (flowId: string, question: string) {
         submitMessage.innerText = 'Bedankt voor je antwoord! Wacht nu even tot iedereen heeft geantwoord.';
     }
 });
-    
+
+let groupNameGlobal: string = '';
+
+connection.on("ReceiveFlowSelection", (groupName: string) => {
+    if (window.location.pathname === '/UserFlow/StartFlowGuide' || window.location.pathname === '/') {
+        groupNameGlobal = groupName;
+    }
+});
+
+if (window.location.pathname.includes('/UserFlow/UserOpenQuestion') || window.location.pathname.includes('StartFlowGuide')) {
+    connection.start().then(function () {
+        const groupName: HTMLInputElement = document.getElementById('groupName') as HTMLInputElement
+        connection.invoke("JoinGroup", groupName.value).catch(function (err) {
+            return console.error(err.toString());
+        });
+    }).catch(function (err) {
+        return console.error(err.toString());
+    });
+} else if (groupNameGlobal !== '' && (window.location.pathname.includes('/UserFlow/StartFlowGuide') || window.location.pathname === '/')) {
+    connection.start().then(function () {
+        connection.invoke("JoinGroup", groupNameGlobal).catch(function (err) {
+            return console.error(err.toString());
+        });
+    }).catch(function (err) {
+        return console.error(err.toString());
+    });
+} else if (window.location.pathname.includes('GuideSelect')) {
+    connection.start().catch(function (err) {
+        return console.error(err.toString());
+    });
+} else {
+    connection.start().catch(function (err) {
+        return console.error(err.toString());
+    });
+    if (window.location.pathname.includes('/UserFlow/StartFlowGuide') || window.location.pathname === '/') {
+        setTimeout(() => {
+            window.location.reload();
+        }, 5000);
+    }
+}

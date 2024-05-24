@@ -32,8 +32,6 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
     public DbSet<ParticipationQuestionAnswerOption> ParticipationQuestionAnswerOptionDb { get; set; }
     public DbSet<Information> InformationDb { get; set; }
     public DbSet<Guide> Guides { get; set; }
-    public DbSet<UniqueIdentifier> UniqueIdentifiers { get; set; }
-
     public DbSet<Manager> Managers { get; set; }
     public DbSet<PlatformManager> PlatformManagers { get; set; }
     public new DbSet<User> Users { get; set; }
@@ -54,7 +52,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
 
     public FlowDbContext(DbContextOptions<FlowDbContext> options) : base(options)
     {
-        FlowInitializer.Initialize(this, false);
+        FlowInitializer.Initialize(this, true);
     }
 
     protected override void OnModelCreating(ModelBuilder builder)

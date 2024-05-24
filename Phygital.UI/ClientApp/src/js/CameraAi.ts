@@ -34,6 +34,9 @@ function enableCam(event?: Event) {
         const answerOptions: HTMLCollectionOf<HTMLElement> = document.getElementsByClassName('answerOption-div') as HTMLCollectionOf<HTMLElement>;
         const overlay: HTMLElement = document.getElementById('overlay') as HTMLElement;
         const timer: HTMLElement = document.getElementById('timer') as HTMLElement;
+        const body: HTMLElement = document.querySelector('body') as HTMLElement;
+        body.classList.add('overflow-hidden');
+
         // Hide the question text and answer options
         overlay.style.width = '100%';
         overlay.style.height = 'auto';
@@ -49,7 +52,7 @@ function enableCam(event?: Event) {
         const questionType: HTMLInputElement = document.getElementById('questionType') as HTMLInputElement;
         video.style.width = screenWidth + 'px';
         video.style.height = screenHeight + 'px';
-        
+
 
         let gridSide: number;
         if (questionType.value === 'Range') {
@@ -70,7 +73,7 @@ function enableCam(event?: Event) {
             const col = i % gridSide;
             split.style.top = (row * parseInt(split.style.height)) + 32 + 'px';
             split.style.left = (col * parseInt(split.style.width)) + 'px';
-            
+
             // Clone the question text and answer options and append them to the split
 
             const answerOption = answerOptions[i];
@@ -118,13 +121,12 @@ function enableCam(event?: Event) {
 
 
     });
-    
+
 
     navigator.mediaDevices.getUserMedia(constraints).then(function (stream) {
         video.srcObject = stream;
         //video.addEventListener('loadeddata', predictWebcam);
-        startTimer();
-        setTimeout(captureScreenshot, 15000);
+        startTimer('timer', 20);
     });
 
 }
@@ -135,21 +137,35 @@ function captureScreenshot() {
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
     const ctx = canvas.getContext('2d')!;
-    
+
     ctx.drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
     const screenshotImg = document.getElementById('screenshot') as HTMLImageElement;
     screenshotImg.src = canvas.toDataURL('image/png');
+    const screenWidth = window.innerWidth;
+    const screenHeight = window.innerHeight;
+    screenshotImg.style.width = screenWidth + 'px';
+    screenshotImg.style.height = screenHeight + 'px';
 
+    // Create a new overlay
+    const newOverlay = document.createElement('div');
+    newOverlay.id = 'newOverlay';
+    newOverlay.style.position = 'absolute';
+    newOverlay.style.zIndex = '2'; // Set the z-index to be higher than the camera but lower than the split overlay
+    newOverlay.style.width = screenWidth + 'px';
+    newOverlay.style.height = screenHeight + 'px';
+    newOverlay.style.top = '0';
+    newOverlay.style.left = '0';
+    newOverlay.style.objectFit = 'cover';
+    newOverlay.style.backgroundImage = `url(${screenshotImg.src})`; // Set the background image to the screenshot
+
+    // Append the new overlay to the body or a specific parent element
+    document.body.appendChild(newOverlay);
+    
     detectInScreenshot();
 }
 
 function predictWebcam() {
     model!.detect(video).then(function (predictions) {
-        for (let i = 0; i < children.length; i++) {
-            liveView.removeChild(children[i]);
-        }
-        children.splice(0);
-
         for (let n = 0; n < predictions.length; n++) {
             if (predictions[n].score > 0.50 && predictions[n].class === 'person') {
                 const p = document.createElement('p');
@@ -172,19 +188,36 @@ function predictWebcam() {
     });
 }
 
-let timer = 15; // Set the initial time here
 let timerInterval: number | undefined;
 
-function startTimer() {
+function startTimer(elementId: string, time: number = 15, hasElement: boolean = true) {
     timerInterval = window.setInterval(() => {
-        timer--;
-        const timerElement = document.getElementById('timer');
-        if (timerElement) {
-            timerElement.innerText = timer.toString().padStart(2, '0');
+        const modalContent: HTMLDivElement = document.getElementById('modalContent') as HTMLDivElement;
+        if (modalContent && modalContent.classList.contains('pause-modal-content')) {
+            
+        } else {
+            // Otherwise, decrement the timer as usual
+            time--;
+            if (hasElement) {
+                const timerElement = document.getElementById(elementId);
+                if (timerElement) {
+                    timerElement.innerText = time.toString().padStart(2, '0');
+                }
+            }
+            if (time <= 0) {
+                stopTimer();
+                if (elementId == 'timer') {
+                    captureScreenshot();
+                }
+                if (elementId == 'timerSubmitForm') {
+                    submitForm();
+                }
+                if (elementId == 'timerBeforeCamera') {
+                    enableCam();
+                }
+            }
         }
-        if (timer <= 0) {
-            stopTimer();
-        }
+        
     }, 1000);
 }
 
@@ -230,17 +263,25 @@ function detectInScreenshot() {
                     let quadrant: number = 0;
 
                     const numQuestions: HTMLInputElement = document.getElementById('answerOptionCount') as HTMLInputElement;
-                    const gridSide = Math.ceil(Math.sqrt(parseInt(numQuestions.value)));
-                    const questionWidth = screenshotImg.width / gridSide;
-                    const questionHeight = screenshotImg.height / gridSide;
+                    console.log("Number of questions: ", numQuestions.value);
 
+                    const numRows = Math.floor(Math.sqrt(parseInt(numQuestions.value)));
+                    const numCols = Math.ceil(parseInt(numQuestions.value) / numRows);
+
+                    const cellWidth = screenshotImg.width / numCols;
+                    const cellHeight = screenshotImg.height / numRows;
+                    
                     // Calculate the row and column based on the mid-point
-                    const row = Math.floor(midY / questionHeight);
-                    const col = Math.floor(midX / questionWidth);
+                    const row = Math.floor(midY / cellHeight);
+                    const col = Math.floor((screenshotImg.width - midX) / cellWidth);
+
 
                     // Calculate the quadrant based on the row and column
-                    quadrant = row * gridSide + col + 1;
 
+                    console.log("Row: ", row, "Col: ", col, "numCols: ", numCols);  
+                    // todo: remove logging
+
+                    quadrant = row * numCols + col + 1;
                     console.log("Quadrant in screenshot: ", quadrant);
                     quadrants.push(quadrant); // Add quadrant to the array
                 }
@@ -255,17 +296,24 @@ function detectInScreenshot() {
             }
             const form: HTMLFormElement = document.querySelector('form') as HTMLFormElement
             console.log(form)
-            form.submit();
+            // todo: remove console logging
+            startTimer('timerSubmitForm', 5, false)
         });
     } else {
         setTimeout(detectInScreenshot, 500);
     }
 }
 
+function submitForm() {
+    const form: HTMLFormElement = document.querySelector('form') as HTMLFormElement;
+    form.submit();
+}
+
 function initializeModel() {
     if (window.location.pathname.includes(`/UserFlow/FlowNodeView`)) {
         const questionType: HTMLInputElement = document.getElementById('questionType') as HTMLInputElement;
 
+        if (!questionType) return;
         // Disable the camera on open question pages
         if (questionType.value === 'Open') {
             return;
@@ -281,7 +329,26 @@ function initializeModel() {
 
                 // Start the webcam after the model is loaded
                 if (hasGetUserMedia()) {
-                    enableCam();
+                    const questionText: HTMLElement = document.querySelector('.question-text') as HTMLElement;
+
+                    // Create a timer element and timer time
+                    const timerValue: number = 20;
+                    const timerElement = document.createElement('p');
+                    timerElement.classList.add('timer');
+                    timerElement.id = 'timerBeforeCamera';
+                    timerElement.classList.add('centered-timer');
+                    timerElement.innerText = timerValue.toString(); // Initial timer value
+                    // Create a message element
+                    const messageElement = document.createElement('p');
+                    messageElement.innerText = 'Jullie kunnen de vraag beantwoorden binnen:';
+
+                    // Insert the message element before the timer element
+                    questionText.insertAdjacentElement('beforebegin', messageElement);
+
+                    // Insert the timer element after the message
+                    messageElement.insertAdjacentElement('afterend', timerElement);
+
+                    startTimer('timerBeforeCamera', timerValue)
                 } else {
                     console.warn('getUserMedia() is not supported by your browser');
                 }

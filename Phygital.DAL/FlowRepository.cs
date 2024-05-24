@@ -502,4 +502,25 @@ public class FlowRepository : IFlowNodeRepository
     {
         return _dbContext.ParticipantEmails.Where(pe => pe.SubThemeId == subThemeId).Select(pe => pe.Email);
     }
+
+    public string ReadUniqueIdentifier(string identifier)
+    {
+        return _dbContext.UniqueIdentifiers.SingleOrDefault(ui => ui.Identifier == identifier)?.Identifier;
+    }
+
+    public void CreateUniqueIdentifier(UniqueIdentifier uniqueIdentifier)
+    {
+        _dbContext.UniqueIdentifiers.Add(uniqueIdentifier);
+        _dbContext.SaveChanges();
+    }
+    
+    public void RemoveUniqueIdentifier(string identifier)
+    {
+        var uniqueIdentifier = _dbContext.UniqueIdentifiers.SingleOrDefault(ui => ui.Identifier == identifier);
+        if (uniqueIdentifier != null)
+        {
+            _dbContext.UniqueIdentifiers.Remove(uniqueIdentifier);
+            _dbContext.SaveChanges();
+        }
+    }
 }

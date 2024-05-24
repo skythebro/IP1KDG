@@ -122,4 +122,8 @@ public interface IFlowManager
     public void AddParticipantEmail(string email, int subThemeId);
     bool CheckParticipantEmail(string mail, int subThemeId);
     public IEnumerable<string> GetParticipantEmailsFromSubTheme(int subThemeId);
+    public string GetUniqueIdentifier(string identifier);
+    public void AddUniqueIdentifier(UniqueIdentifier uniqueIdentifier);
+    
+    public void DeleteUniqueIdentifier(string identifier);
 }

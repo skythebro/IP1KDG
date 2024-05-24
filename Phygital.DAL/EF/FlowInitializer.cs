@@ -97,6 +97,7 @@ public static class FlowInitializer
         AnswerOption a5 = new AnswerOption("NVA");
         AnswerOption a6 = new AnswerOption("Vlaams Belang");
         AnswerOption minValue = new AnswerOption(1.ToString());
+        AnswerOption midValue = new AnswerOption(3.ToString());
         AnswerOption maxValue = new AnswerOption(5.ToString());
         AnswerOption empty = new AnswerOption("");
         question1.AddAnswer(q1answer1);
@@ -111,6 +112,7 @@ public static class FlowInitializer
         question2.AddAnswer(a6);
         question3.AddAnswer(empty);
         question4.AddAnswer(maxValue);
+        question4.AddAnswer(midValue);
         question4.AddAnswer(minValue);
 
         context.QuestionDb.AddRange(question1, question2, question3, question4);

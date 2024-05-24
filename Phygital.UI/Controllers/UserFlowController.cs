@@ -26,13 +26,12 @@ public class UserFlowController : Controller
     private readonly IThemeManager _themeManager;
     private readonly IWebHostEnvironment _environment;
     private readonly IHubContext<FlowHub> _hubContext;
-    private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IEmailSender _emailSender;
 
 
     public UserFlowController(IFlowManager flowManager, UnitOfWork uow,
         UserManager<IdentityUser> userManager, IThemeManager themeManager, IWebHostEnvironment environment,
-        IHubContext<FlowHub> hubContext, IHttpContextAccessor httpContextAccessor, IEmailSender emailSender)
+        IHubContext<FlowHub> hubContext, IEmailSender emailSender)
     {
         _flowManager = flowManager;
         _uow = uow;
@@ -40,7 +39,6 @@ public class UserFlowController : Controller
         _themeManager = themeManager;
         _environment = environment;
         _hubContext = hubContext;
-        _httpContextAccessor = httpContextAccessor;
         _emailSender = emailSender;
     }
 
@@ -137,8 +135,7 @@ public class UserFlowController : Controller
         _hubContext.Clients.All.SendAsync("EndQuestion");
         var kioskmode = false; //toggle kiosk mode
         ViewBag.kioskMode = kioskmode;
-        
-        
+
         //Console.WriteLine("answerOptionId: " + answerOptionId + " nodeId: " + nodeId + " selectedAnswers: " +
         //                 selectedAnswers + " openQuestionAnswers: " + openQuestionAnswers);
         if (answerOptionId == 0)
@@ -151,30 +148,21 @@ public class UserFlowController : Controller
         if (_flowManager.GetFlowNode(nodeId) is Question)
         {
             var answeroption = _flowManager.GetAnswerOption(answerOptionId);
-
-            if (answeroption != null)
+            
+            var questionNode = _flowManager.GetQuestion(nodeId);
+            foreach (var answerOption in questionNode.AnswerNodes)
             {
-                if (answeroption.NextNodeId != null)
+                if (answerOption.NextNodeId != null)
                 {
-                    FlowNode node = _flowManager.GetFlowNode(answeroption.NextNodeId.Value);
-
-                    switch (node)
+                    FlowNode possibleNextNode = _flowManager.GetFlowNode(answerOption.NextNodeId.Value);
+                    if (possibleNextNode is Question nextQuestionNode && nextQuestionNode.Type == QuestionType.Open)
                     {
-                        case Information informationNode:
-                            break;
-                        case Question questionNode:
-                            if (questionNode.Type == QuestionType.Open)
-                            {
-                                _hubContext.Clients.All.SendAsync("StartQuestion", questionNode);
-                                // Generate the QR code URL
-                                Console.WriteLine("QuestionId: " + questionNode.Id);
-                                ViewBag.QrCodeUrl = GenerateQrCode(Url.Action("UserOpenQuestion", "UserFlow",
-                                    new { questionId = questionNode.Id },
-                                    Request.Scheme,
-                                    Request.Host.Value));
-                            }
-
-                            break;
+                        var uniqueIdentifier = HttpContext.Items["UniqueIdentifier"] as string;
+                        ViewBag.QrCodeUrl = GenerateQrCode(Url.Action("UserOpenQuestion", "UserFlow",
+                            new { questionId = nextQuestionNode.Id,  sessionId = uniqueIdentifier},
+                            Request.Scheme,
+                            Request.Host.Value));
+                        break;
                     }
                 }
             }
@@ -209,7 +197,6 @@ public class UserFlowController : Controller
                 }
             }
 
-            Console.WriteLine("OR EVEN HERE");
             // Get the next node based on the answerOptionId
             var nextNode = _flowManager.GetAnswerOption(answerOptionId).NextNodeId;
 
@@ -290,7 +277,7 @@ public class UserFlowController : Controller
             // New participants have joined, add them to the participationIds list
             for (int i = participationIds.Count; i < answerOptionIds.Count; i++)
             {
-                // Add new participant ID, you need to implement GetNewParticipantId method
+                // Add new participant ID
                 participationIds.Add(GetNewParticipantId());
             }
         }
@@ -326,6 +313,7 @@ public class UserFlowController : Controller
         }
         else
         {
+            // todo: remove logging
             Console.WriteLine("OpenQuestionAnswers: " + openQuestionAnswers);
             // if there are more participants then add all of their answers individually to the database
             for (int i = 0; i < answerOptionIds.Count; i++)
@@ -641,13 +629,16 @@ public class UserFlowController : Controller
 
 
     [HttpGet]
-    public IActionResult UserOpenQuestion(int questionId)
+    public IActionResult UserOpenQuestion(int questionId, int sessionId)
     {
         if (questionId == -1)
         {
-            return View(new Question());
+            Question emptyQuestion = new Question();
+            emptyQuestion.Id = -1;
+            return View(emptyQuestion);
         }
-
+        ViewBag.UniqueIdentifier = sessionId;
+        //todo: remove logging
         Console.WriteLine("QuestionId: " + questionId);
         Question question = _flowManager.GetQuestion(questionId);
         return View(question);
@@ -656,9 +647,10 @@ public class UserFlowController : Controller
     [HttpPost]
     public async Task SubmitOpenQuestionAnswer(string userAnswer)
     {
+        //todo: remove logging
         Console.WriteLine("Answer: " + userAnswer);
-        // Send the answer to the hub
         await _hubContext.Clients.All.SendAsync("ReceiveAnswer", userAnswer);
+        RedirectToAction("UserOpenQuestion", new { questionId = -1 });
     }
 
 
@@ -711,7 +703,7 @@ public class UserFlowController : Controller
         _uow.Commit();
         return RedirectToAction("GuideSelect");
     }
-
+    
     [HttpGet]
     public IActionResult StartFlowGuide()
     {
@@ -722,7 +714,7 @@ public class UserFlowController : Controller
         }
         else
         {
-            url.Add(GenerateQrCode(Url.Action("Login", "Account", new { ReturnUrl = "/UserFlow/GuideSelect" },
+            url.Add(GenerateQrCode(Url.Action("Login", "Account", new { ReturnUrl = "/UserFlow/GuideSelect/" },
                 Request.Scheme, Request.Host.Value)));
         }
 

@@ -1,9 +1,5 @@
 import * as signalR from "@microsoft/signalr";
 
-const connection: signalR.HubConnection = new signalR.HubConnectionBuilder()
-    .withUrl("/flowHub")
-    .build();
-
 // Create the modal dialog
 let modal: HTMLDivElement = document.createElement('div');
 modal.style.display = 'none';
@@ -23,6 +19,9 @@ modalContent.style.margin = '15% auto';
 modalContent.style.padding = '20px';
 modalContent.style.border = '1px solid #888';
 modalContent.style.width = '80%';
+modalContent.id = 'modalContent';
+modalContent.textContent = 'De begeleider heeft de vragenlijst gepauzeerd. Wacht even tot de begeleider de vragenlijst weer hervat.';
+
 
 // Add the modal content to the modal
 modal.appendChild(modalContent);
@@ -30,14 +29,27 @@ modal.appendChild(modalContent);
 // Add the modal to the body
 document.body.appendChild(modal);
 
+
+let uniqueIdentifier = document.cookie.replace(/(?:(?:^|.*;\s*)UniqueIdentifier\s*\=\s*([^;]*).*$)|^.*$/, "$1");
+
+const connection: signalR.HubConnection = new signalR.HubConnectionBuilder()
+    .withUrl("/flowHub")
+    .build();
+
+connection.on("ReceiveUniqueIdentifier", function (uniqueIdentifier) {
+    document.cookie = `UniqueIdentifier=${uniqueIdentifier}; expires=Fri, 31 Dec 9999 23:59:59 GMT`;
+});
+
 connection.on("ReceiveFlowStatus", async (flowId: string, status: string) => {
     switch (status) {
         case "Active":
+            console.log("Flow is active")
             // todo: remove window.location.pathname === '/' as this will prob not be the main page
             if (window.location.pathname === '/UserFlow/StartFlowGuide' || window.location.pathname === '/') {
                 await new Promise(resolve => setTimeout(resolve, 1000)); // Wait for 1 second
                 window.location.href = `/UserFlow/Index?flowId=${flowId}`;
             }
+            modalContent.classList.remove('pause-modal-content');
             modal.style.display = 'none';
             break;
         case "Inactive":
@@ -48,47 +60,48 @@ connection.on("ReceiveFlowStatus", async (flowId: string, status: string) => {
             break;
         case "Paused":
             if (window.location.pathname === `/UserFlow/FlowNodeView`) {
-                modalContent.textContent = 'The guide has paused the questionnaire. Please wait for the guide to resume the questionnaire.';
+                modalContent.classList.add('pause-modal-content');
                 modal.style.display = 'block';
             }
             break;
         default:
             // Hide the modal for any other status
+            modalContent.classList.remove('pause-modal-content');
             modal.style.display = 'none';
             break;
     }
 });
 
-connection.on("ReceiveAnswer", function (answer) {
+
+connection.on("ReceiveAnswer", function (answer: string) {
     if (window.location.pathname === '/UserFlow/FlowNodeView') {
         console.log(answer);
         let openQuestionAnswers: HTMLInputElement = document.getElementById("openQuestionAnswers") as HTMLInputElement;
-        openQuestionAnswers.value += answer + ";o7;"; 
+        openQuestionAnswers.value += answer + ";o7;";
     }
 });
 
 connection.on("EndQuestion", function () {
-    if (window.location.pathname === '/UserFlow/UserOpenQuestion') {
-        let form : HTMLFormElement = document.querySelector("form") as HTMLFormElement;
+    if (window.location.pathname.includes('/UserFlow/UserOpenQuestion')) {
+        let form: HTMLFormElement = document.querySelector("form") as HTMLFormElement;
         form.style.display = 'none';
-        let submitMessage : HTMLParagraphElement = document.getElementById('submitMessage') as HTMLParagraphElement;
+        let submitMessage: HTMLParagraphElement = document.getElementById('submitMessage') as HTMLParagraphElement;
         submitMessage.style.display = 'block';
         submitMessage.innerText = 'Er is op dit moment geen open vraag actief gelieve terug naar het scherm te kijken';
+        sessionStorage.removeItem('formSubmitted');
     }
 });
 
-connection.on("StartQuestion", function (question) {
+connection.on("StartQuestion", function (flowId: string, question: string) {
     if (window.location.pathname === '/UserFlow/UserOpenQuestion') {
-    let textElement : HTMLTextAreaElement = document.getElementById('userAnswer') as HTMLTextAreaElement;
-    textElement.value = "";
-    let form : HTMLFormElement = document.querySelector("form") as HTMLFormElement;
-    form.style.display = 'block';
-    let submitMessage : HTMLParagraphElement = document.getElementById('submitMessage') as HTMLParagraphElement;
-    submitMessage.style.display = 'none';
-    submitMessage.innerText = 'Bedankt voor je antwoord! Wacht nu even tot iedereen heeft geantwoord.';
+        let textElement: HTMLTextAreaElement = document.getElementById('userAnswer') as HTMLTextAreaElement;
+        textElement.value = "";
+        textElement.disabled = false;
+        let form: HTMLFormElement = document.querySelector("form") as HTMLFormElement;
+        form.style.display = 'block';
+        let submitMessage: HTMLParagraphElement = document.getElementById('submitMessage') as HTMLParagraphElement;
+        submitMessage.style.display = 'none';
+        submitMessage.innerText = 'Bedankt voor je antwoord! Wacht nu even tot iedereen heeft geantwoord.';
     }
 });
-
-connection.start().catch(function (err) {
-    return console.error(err.toString());
-});
+    

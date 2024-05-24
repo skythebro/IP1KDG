@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using Phygital.Domain.Flows;
 using Phygital.Domain.Flows.FlowComponents;
 using Microsoft.AspNetCore.Identity;
@@ -101,7 +102,7 @@ public interface IFlowManager
     
     #region JsonFlow
 
-    string GetFlowAsJson(int id);
+    JsonNode GetFlowAsJson(int id);
     void SaveFlow(int id, string json,string title);
     #endregion
 

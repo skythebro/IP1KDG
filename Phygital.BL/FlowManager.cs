@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Phygital.DAL;
 using Phygital.Domain.Flows;
 using Phygital.Domain.Flows.FlowComponents;
@@ -295,7 +296,7 @@ public class FlowManager : IFlowManager
     private bool _firstNode = true;
     private string _nodeDataArray = "";
 
-    public string GetFlowAsJson(int id)
+    public JsonNode GetFlowAsJson(int id)
     {
         FlowNodes = GetFlow(id).FlowNodes;
 

@@ -67,7 +67,6 @@ connection.on("ReceiveFlowStatus", async (flowId: string, status: string) => {
 
 connection.on("ReceiveAnswer", function (answer: string) {
     if (window.location.pathname === '/UserFlow/FlowNodeView') {
-        console.log(answer);
         let openQuestionAnswers: HTMLInputElement = document.getElementById("openQuestionAnswers") as HTMLInputElement;
         openQuestionAnswers.value += answer + ";o7;";
     }

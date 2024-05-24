@@ -135,8 +135,6 @@ public class UserFlowController : Controller
         var kioskmode = false; //toggle kiosk mode
         ViewBag.kioskMode = kioskmode;
 
-        //Console.WriteLine("answerOptionId: " + answerOptionId + " nodeId: " + nodeId + " selectedAnswers: " +
-        //                 selectedAnswers + " openQuestionAnswers: " + openQuestionAnswers);
         if (answerOptionId == 0)
         {
             // If the answerOptionId is 0, there was no previous answer so this is the start
@@ -285,7 +283,6 @@ public class UserFlowController : Controller
         // Check if the question is an open question
         if (openQuestionAnswers == null)
         {
-            Console.WriteLine("NO OPEN QUESTIONS HERE");
             // if there are more participants then add all of their answers individually to the database
             for (int i = 0; i < answerOptionIds.Count; i++)
             {
@@ -313,8 +310,6 @@ public class UserFlowController : Controller
         }
         else
         {
-            // todo: remove logging
-            Console.WriteLine("OpenQuestionAnswers: " + openQuestionAnswers);
             // if there are more participants then add all of their answers individually to the database
             for (int i = 0; i < answerOptionIds.Count; i++)
             {
@@ -557,7 +552,6 @@ public class UserFlowController : Controller
         Guide guide = _flowManager.GetGuide(_userManager.GetUserId(User));
         if (guide == null)
         {
-            Console.WriteLine("Guide not found, this shouldn't happen because you can only access this page while logged in as a guide.");
             return RedirectToAction("Login", "Account");
         }
 
@@ -652,8 +646,6 @@ public class UserFlowController : Controller
     [HttpPost]
     public async Task SubmitOpenQuestionAnswer(string userAnswer)
     {
-        //todo: remove logging
-        Console.WriteLine("Answer: " + userAnswer);
         await _hubContext.Clients.All.SendAsync("ReceiveAnswer", userAnswer);
         RedirectToAction("UserOpenQuestion", new { questionId = -1 });
     }

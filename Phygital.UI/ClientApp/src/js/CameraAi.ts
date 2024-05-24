@@ -14,7 +14,6 @@ function hasGetUserMedia() {
 
 function enableCam(event?: Event) {
     if (!model) {
-        console.log('Wait! Model not loaded yet.')
         return;
     }
 
@@ -251,7 +250,6 @@ function detectInScreenshot() {
 
             for (let n = 0; n < predictions.length; n++) {
                 if (predictions[n].score > 0.50 && predictions[n].class === 'person') {
-                    console.log(predictions[n])
                     const [x, y, width, height] = predictions[n].bbox;
 
                     ctx.strokeStyle = 'red';
@@ -263,7 +261,6 @@ function detectInScreenshot() {
                     let quadrant: number = 0;
 
                     const numQuestions: HTMLInputElement = document.getElementById('answerOptionCount') as HTMLInputElement;
-                    console.log("Number of questions: ", numQuestions.value);
 
                     const numRows = Math.floor(Math.sqrt(parseInt(numQuestions.value)));
                     const numCols = Math.ceil(parseInt(numQuestions.value) / numRows);
@@ -277,12 +274,9 @@ function detectInScreenshot() {
 
 
                     // Calculate the quadrant based on the row and column
-
-                    console.log("Row: ", row, "Col: ", col, "numCols: ", numCols);  
-                    // todo: remove logging
+                    
 
                     quadrant = row * numCols + col + 1;
-                    console.log("Quadrant in screenshot: ", quadrant);
                     quadrants.push(quadrant); // Add quadrant to the array
                 }
             }
@@ -295,8 +289,6 @@ function detectInScreenshot() {
                 selectedAnswersInput.value = quadrants.join(',');
             }
             const form: HTMLFormElement = document.querySelector('form') as HTMLFormElement
-            console.log(form)
-            // todo: remove console logging
             startTimer('timerSubmitForm', 5, false)
         });
     } else {

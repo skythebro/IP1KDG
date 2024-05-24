@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Phygital.DAL;
 using Phygital.Domain.Flows;
 using Phygital.Domain.Flows.FlowComponents;
@@ -297,20 +298,20 @@ public class FlowManager : IFlowManager
     private bool _firstNode = true;
     private string _nodeDataArray = "";
 
-    public string GetFlowAsJson(int id)
+    public JsonNode GetFlowAsJson(int id)
     {
         FlowNodes = GetFlow(id).FlowNodes;
 
         int x = 0;
         int y = 1;
         NodeToJson(FlowNodes[0], x, y);
-        string json = "{ \"class\": \"go.GraphLinksModel\"," +
-                      $"\"id\": {id}," +
-                      "\"copiesArrays\": true,\"copiesArrayObjects\": true," +
-                      "\"linkFromPortIdProperty\": \"fromPort\"," +
-                      "\"linkToPortIdProperty\": \"toPort\"," +
-                      $"\"nodeDataArray\": [{_nodeDataArray}]," +
-                      $"\"linkDataArray\": [{LinkDataArray}]}}";
+        JsonNode json = JsonNode.Parse("{ \"class\": \"go.GraphLinksModel\"," +
+                                       $"\"id\": {id}," +
+                                       "\"copiesArrays\": true,\"copiesArrayObjects\": true," +
+                                       "\"linkFromPortIdProperty\": \"fromPort\"," +
+                                       "\"linkToPortIdProperty\": \"toPort\"," +
+                                       $"\"nodeDataArray\": [{_nodeDataArray}]," +
+                                       $"\"linkDataArray\": [{LinkDataArray}]}}");
         return json;
     }
 
@@ -330,7 +331,7 @@ public class FlowManager : IFlowManager
                 _firstNode = false;
             }
         }
-
+        
         switch (node)
         {
             case Information value:

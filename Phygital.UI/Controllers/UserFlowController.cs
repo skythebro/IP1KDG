@@ -689,28 +689,16 @@ public class UserFlowController : Controller
 
     [HttpGet]
     [Authorize(Roles = "Guide")]
-    public async Task<IActionResult> GuideEditNotes(int? flowId)
+    public async Task<IActionResult> GuideEditNotes(int flowId)
     {
-        var currentUser = await _userManager.GetUserAsync(User);
-        List<NoteViewModel> notes = _flowManager.GetAllNotes()
-            .Join(_flowManager.GetAllFlowNodes(),
-                note => note.FlowNodeId,
-                flowNode => flowNode.Id,
-                (note, flowNode) => new { Note = note, FlowNode = flowNode })
-            .Join(_flowManager.GetAllFlows(),
-                noteFlowNode => noteFlowNode.FlowNode.FlowId,
-                flow => flow.Id,
-                (noteFlowNode, flow) => new { NoteFlowNode = noteFlowNode, Flow = flow })
-            .Where(n => n.NoteFlowNode.Note.Guide == (Guide)currentUser
-                        && n.Flow.Id == flowId)
-            .Select(n => new NoteViewModel
-            {
-                Note = n.NoteFlowNode.Note,
-                FlowNodeName = n.NoteFlowNode.FlowNode is Question q ? q.QuestionName :
-                    n.NoteFlowNode.FlowNode is Information i ? i.Text :
-                    "Unknown"
-            })
-            .ToList();
+        var notesData = await _flowManager.GetNotesForGuideAsync(User, flowId);
+
+        var notes = notesData.Select(n => new NoteViewModel
+        {
+            Note = n.Note,
+            FlowNodeName = n.FlowNodeName
+        }).ToList();
+
         return View(notes);
     }
 
@@ -728,7 +716,7 @@ public class UserFlowController : Controller
     public IActionResult StartFlowGuide()
     {
         List<string> url = new List<string>();
-        if (User.Identity.IsAuthenticated && User.IsInRole("Guide"))
+        if (User.Identity!.IsAuthenticated && User.IsInRole("Guide"))
         {
             url.Add(GenerateQrCode(Url.Action("GuideSelect", "UserFlow", null, Request.Scheme, Request.Host.Value)));
         }
@@ -743,7 +731,7 @@ public class UserFlowController : Controller
     
     public async Task<IActionResult> CollectEmail(int subThemeId)
     {
-        if (User.Identity.IsAuthenticated)
+        if (User.Identity!.IsAuthenticated)
         {
             var user = await _userManager.GetUserAsync(User);
             var email = await _userManager.GetEmailAsync(user);

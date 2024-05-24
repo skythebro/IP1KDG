@@ -1,3 +1,5 @@
+using System.Text.Json.Nodes;
+
 namespace Phygital.UI.Models;
 
 public class FlowEditorViewModel
@@ -9,7 +11,7 @@ public class FlowEditorViewModel
     
     public FlowEditorViewModel(string jsonFlow, int flowId, string flowTitle)
     {
-        JsonFlow = jsonFlow;
+        JsonFlow = jsonFlow.ToString();
         FlowId = flowId;
         FlowTitle = flowTitle;
     }

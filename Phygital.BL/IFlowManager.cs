@@ -1,3 +1,5 @@
+using System.Security.Claims;
+using System.Text.Json.Nodes;
 using Phygital.Domain.Flows;
 using Phygital.Domain.Flows.FlowComponents;
 using Microsoft.AspNetCore.Identity;
@@ -20,7 +22,10 @@ public interface IFlowManager
 
     #endregion
     
-    #region Question
+    #region Note
+    
+    
+    public Task<List<NoteDto>> GetNotesForGuideAsync(ClaimsPrincipal userPrincipal, int flowId);
 
     Note GetNote(int id);
     IEnumerable<Note> GetAllNotes();

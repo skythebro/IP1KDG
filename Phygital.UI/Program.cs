@@ -54,7 +54,15 @@ builder.Services.AddSession(options =>
 });
 builder.Services.Configure<IdentityOptions>(options => 
     options.ClaimsIdentity.UserIdClaimType = ClaimTypes.NameIdentifier);
+
 builder.Services.AddSignalR();
+
+// options =>
+// {
+//     options.ClientTimeoutInterval = TimeSpan.FromMinutes(5);
+//     options.HandshakeTimeout = TimeSpan.FromMinutes(1);
+// }
+
 builder.Services.AddScoped<UnitOfWork>();
 builder.Services.AddTransient<IEmailSender, EmailSender>();
 builder.Services.AddSingleton<ITokenService, TokenService>();

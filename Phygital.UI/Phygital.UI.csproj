@@ -104,5 +104,10 @@
         <RemoveDir Directories="$(MpaRoot)node_modules"/>
         <RemoveDir Directories="$(WWWRoot)GeneratedQrCode"/>
     </Target>
+    <ItemGroup>
+        <Content Update="google_app_credentials.json">
+            <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+        </Content>
+    </ItemGroup>
 
 </Project>

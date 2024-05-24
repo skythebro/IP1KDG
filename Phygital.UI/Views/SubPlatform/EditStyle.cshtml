@@ -1,6 +1,6 @@
 ﻿@model SubPlatformStyleViewModel
 
-<h1>Edit Styles</h1>
+@*<h1>Edit Styles</h1>
 
 <div class="centered-content border-black border-2 p-3 border border rounded my-2">
     <form asp-action="EditStyle" id="upload-form" method="post" enctype="multipart/form-data">
@@ -32,11 +32,43 @@
             <img class="style-image" id="preview" src="" alt="uploaded image here"/>
         </div>
         <button type="submit" class="btn btn-primary" id="upload-button">Save</button>
+        <div id="file-error" class="text-danger" style="display:none;">Please select a file to upload.</div>
         <div class="mt-4">
             <output name="result"></output>
         </div>
     </form>
 </div>
+@section Scripts
+{
+    <script src="~/dist/upload.entry.js" defer></script>
+}*@
+@{
+    ViewBag.Title = "Upload Zone";
+    Layout = "_Layout";
+}
+
+<h2 class="mb-3">Upload a file please ...</h2>
+
+<form id="upload-form" enctype="multipart/form-data" method="post">
+    <dl>
+        <dt>
+            <label for="upload-input" class="form-label">File</label>
+        </dt>
+        <dd>
+            <input id="upload-input" type="file" name="file" class="form-control" />
+            <div id="file-error" class="text-danger" style="display:none;">Please select a file to upload.</div>
+        </dd>
+    </dl>
+
+    <button id="upload-button" class="btn btn-primary" type="submit">Upload</button>
+
+    <div class="mt-4">
+        <output name="result"></output>
+    </div>
+</form>
+
+<img id="uploaded-image" class="mt-4" src="" alt="The uploaded image will be shown here">
+
 @section Scripts
 {
     <script src="~/dist/upload.entry.js" defer></script>

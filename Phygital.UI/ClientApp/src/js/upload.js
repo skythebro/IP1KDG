@@ -1,31 +1,48 @@
-const formElement = document.getElementById("upload-form")
-const uploadButton = document.getElementById("upload-button")
-const imageElement = document.getElementById("preview")
-console.log("script is aanwezig")
-async function uploadFile() {
-    const resultElement = formElement.elements.namedItem("result")
-    const formData = new FormData(formElement)
+document.addEventListener("DOMContentLoaded", function () {
+    /*const form = document.getElementById("upload-form");
+    const fileInput = document.getElementById("ImageInput");
+    const fileError = document.getElementById("file-error");
+    const imageElement = document.getElementById("preview");
+    const resultElement = document.querySelector("output[name='result']");*/
+    const form = document.getElementById("upload-form");
+    const fileInput = document.getElementById("upload-input");
+    const fileError = document.getElementById("file-error");
+    const imageElement = document.getElementById("uploaded-image");
+    const resultElement = document.querySelector("output[name='result']");
 
-    try {
-        const response = await fetch("/api/files", {
-            method: "POST",
-            body: formData
-        })
+    form.addEventListener("submit", function (event) {
+        event.preventDefault(); // Always prevent default form submission
 
-        if (response.ok) {
-            alert("Upload succeeded!")
+        if (!fileInput.files.length) {
+            fileError.style.display = "block"; // Show error message
+        } else {
+            fileError.style.display = "none"; // Hide error message
+            uploadFile();
         }
+    });
 
-        resultElement.value = `Result: ${response.status} ${response.statusText}.`
+    async function uploadFile() {
+        const formData = new FormData(form);
 
-        if (response.status === 200) {
-            const responseObject = await response.json()
-            imageElement.src = responseObject.url
-            console.log(`Here is the image in the cloud: ${responseObject.url}`)
+        try {
+            const response = await fetch("/api/Files", {
+                method: "POST",
+                body: formData
+            });
+
+            resultElement.value = `Result: ${response.status} ${response.statusText}.`;
+
+            if (response.ok) {
+                const responseObject = await response.json();
+                imageElement.src = responseObject.url;
+                console.log(`Here is the image in the cloud: ${responseObject.url}`);
+                alert("Upload succeeded!");
+            } else {
+                alert("Upload failed!");
+            }
+        } catch (error) {
+            console.error("Error:", error);
+            alert("An error occurred while uploading the file.");
         }
-    } catch (error) {
-        console.error("Error:", error)
     }
-}
-
-uploadButton.addEventListener("click", uploadFile)
+});

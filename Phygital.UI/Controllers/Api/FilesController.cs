@@ -17,7 +17,7 @@ public class FilesController : ControllerBase
     }
 
     [HttpPost]
-    public ActionResult UploadFile(SubPlatformStyleViewModel file)
+    public ActionResult UploadFile(IFormFile file) //SubPlatformStyleViewModel
     {
         if (file == null)
         {
@@ -25,9 +25,10 @@ public class FilesController : ControllerBase
         }
         
         using var memoryStream = new MemoryStream();
-        var image = file.Image;
-        image.CopyTo(memoryStream);
-        var url = _cloudStorageManager.UploadFileToBucket(memoryStream, image.FileName, image.ContentType);
+        //var image = file.Image;
+        //image.CopyTo(memoryStream);
+        file.CopyTo(memoryStream);
+        var url = _cloudStorageManager.UploadFileToBucket(memoryStream, file.FileName, file.ContentType);
         _cloudStorageManager.StoreMediaLink(url);
         return Ok(new { url });
     }

@@ -9,6 +9,7 @@ using Phygital.DAL.EF;
 using Phygital.Domain.Users;
 using Phygital.UI.Data;
 using Phygital.UI.Hubs;
+using StackExchange.Redis;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -45,6 +46,14 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<FlowDbContext>()
     .AddDefaultTokenProviders();
 builder.Services.AddScoped<IUsersManager, UsersManager>();
+
+builder.Services.Configure<IdentityOptions>(options => 
+    options.ClaimsIdentity.UserIdClaimType = ClaimTypes.NameIdentifier);
+builder.Services.AddStackExchangeRedisCache(options =>
+{
+    options.Configuration = builder.Configuration.GetConnectionString("Redis");
+});
+
 builder.Services.AddSession(options =>
 {
     options.Cookie.Name = "Expected";
@@ -52,8 +61,11 @@ builder.Services.AddSession(options =>
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
 });
-builder.Services.Configure<IdentityOptions>(options => 
-    options.ClaimsIdentity.UserIdClaimType = ClaimTypes.NameIdentifier);
+
+var redisConnectionString = builder.Configuration.GetConnectionString("Redis");
+builder.Services.AddSingleton<IConnectionMultiplexer>(ConnectionMultiplexer.Connect(redisConnectionString));
+
+
 builder.Services.AddSignalR();
 builder.Services.AddScoped<UnitOfWork>();
 builder.Services.AddTransient<IEmailSender, EmailSender>();
@@ -104,8 +116,11 @@ else
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
+app.UseSession();
+
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllerRoute(
     name: "default",

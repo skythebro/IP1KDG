@@ -16,8 +16,8 @@
     @switch (Model)
     {
         case InformationViewModel informationViewModel:
-            <h1>Lokale verkiezingen</h1>
-            <p id="informationText">Deze serie van vragen gaat over de lokale verkiezingen van antwerpen</p>
+            <h1>Er is een nieuwe vragenlijst gestart!</h1>
+            <p id="informationText">De vragenlijst start zo...</p>
             <form class="GoToNext" asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
                 <input type="hidden" name="answerOptionId" value="0"/>
                 <input type="hidden" name="nodeId" value="@informationViewModel.Information.Id"/>
@@ -33,7 +33,7 @@
             break;
         case QuestionViewModel questionViewModel:
             <h1>Lokale verkiezingen</h1>
-            <p id="informationText">Deze serie van vragen gaat over de lokale verkiezingen van antwerpen</p>
+            <p id="informationText">De vragenlijst start zo...</p>
             <form class="GoToNext" asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
                 <input type="hidden" name="answerOptionId" value="0"/>
                 <input type="hidden" name="nodeId" value="@questionViewModel.Question.Id"/>

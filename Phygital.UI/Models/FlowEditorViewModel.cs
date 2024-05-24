@@ -4,17 +4,19 @@ namespace Phygital.UI.Models;
 
 public class FlowEditorViewModel
 {
-    private string JsonFlow { get; set; }
+    private JsonNode JsonFlow { get; set; }
     
     private int FlowId { get; set; }
+    public string FlowTitle { get; set; }
     
-    public FlowEditorViewModel(JsonNode jsonFlow, int flowId)
+    public FlowEditorViewModel(JsonNode jsonFlow, int flowId, string flowTitle)
     {
         JsonFlow = jsonFlow.ToString();
         FlowId = flowId;
+        FlowTitle = flowTitle;
     }
     
-    public string GetJsonFlow()
+    public JsonNode GetJsonFlow()
     {
         Console.WriteLine(JsonFlow);
         return JsonFlow;

@@ -57,7 +57,16 @@ function initializeManagers() {
         }
     });
 }
-
+function fetchQuestionTypes(): Promise<Array<{ id: string, name: string }>> {
+    // This is just a mock function, replace it with your actual data fetching logic
+    return Promise.resolve([
+        { id: "SingleChoice", name: "Single Choice" },
+        { id: "MultipleChoice", name: "Multiple Choice" },
+        { id: "Range", name: "Range" },
+        { id: "Open", name: "Open" },
+        // Add more question types here
+    ]);
+}
 function showNodeInfo(tempNode: go.GraphObject) {
     let node: go.Node | null;
     if (tempNode.part != null) {
@@ -68,6 +77,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
     const popup = document.createElement('div');
 
     //region
+    popup.id = 'popup';
     popup.style.position = 'fixed';
     popup.style.top = '50%';
     popup.style.left = '50%';
@@ -116,15 +126,11 @@ function showNodeInfo(tempNode: go.GraphObject) {
 
         const typeSelection = document.createElement('ul')
         typeSelection.className = "dropdown-menu";
-
-        typeSelection.appendChild(dropdownItem("SingleChoice", "Single Choice"));
-        typeSelection.appendChild(dropdownItem("MultipleChoice", "Multiple Choice"));
-        typeSelection.appendChild(dropdownItem("Range", "Range"));
-        typeSelection.appendChild(dropdownItem("Open", "Open"));
-        /*typeSelection.addEventListener('change', 
-            function () {node.data.type = typeSelectionButton.type;
-            console.log("NEW TYPE: "+node.data.type);
-            node.updateTargetBindings();});*/
+        fetchQuestionTypes().then(questionTypes => {
+            questionTypes.forEach(questionType => {
+                typeSelection.appendChild(dropdownItem(questionType.id, questionType.name));
+            });
+        });
         dropdownTypeSelection.appendChild(typeSelection);
 
         typeSelectionButton.textContent = node.data.type;
@@ -139,6 +145,9 @@ function showNodeInfo(tempNode: go.GraphObject) {
         item.href = "#";
         item.onclick = function () {
             typeSelectionButton.textContent = shownValue;
+            if (node != null) {
+                node.data.type = type; 
+            }
         }
         listItem.appendChild(item);
         return listItem;
@@ -148,6 +157,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
     text.type = 'text';
     text.value = node != null ? node.data.name : "No node found";
     text.className = "col col-md-12";
+    text.style.marginBottom = "10px";
 
     headerDiv.appendChild(cat);
     headerDiv.appendChild(dropdownTypeSelection);
@@ -171,10 +181,14 @@ function showNodeInfo(tempNode: go.GraphObject) {
                             const answerdiv = document.createElement('div');
                             answerdiv.className = "col col-md-12";
                             answerdiv.id = "answer" + i;
-                            answerdiv.appendChild(createAnswerLabel("Answer " + i + ": "));
-                            answerdiv.appendChild(createAnswerField(answer));
-                            answers.appendChild(answerdiv);
-
+                            
+                            const wrapperDiv = document.createElement('div');
+                            wrapperDiv.style.display = 'flex';
+                            wrapperDiv.style.justifyContent = 'space-between';
+                            
+                            wrapperDiv.appendChild(createAnswerLabel("Answer " + i + ": "));
+                            wrapperDiv.appendChild(createAnswerField(answer));
+                            
                             const delButton = document.createElement('button');
                             delButton.className = "btn btn-danger ms-2";
                             delButton.id = "deleteAnswerButton";
@@ -182,9 +196,13 @@ function showNodeInfo(tempNode: go.GraphObject) {
                                 answers.removeChild(answerdiv)
                             };
                             delButton.innerHTML = '<i class="bi bi-trash3"></i>';
-                            answerdiv.appendChild(delButton);
+                            
+                            wrapperDiv.appendChild(delButton);
+                            
+                            answerdiv.appendChild(wrapperDiv);
 
                             answerdiv.appendChild(document.createElement('br'));
+                            answers.appendChild(answerdiv);
                             i++;
                         }
                         break;
@@ -217,9 +235,18 @@ function showNodeInfo(tempNode: go.GraphObject) {
         addAnswerButton.className = 'btn btn-primary justify-content-center col col-md-3 m-4';
         addAnswerButton.onclick = function () {
             answers.appendChild(createAnswerLabel("Answer " + i++ + ": "));
-            answers.appendChild(createAnswerField({portText: "New Answer", portId: ""}));
+            const newAnswerField = createAnswerField({portText: "New Answer", portId: ""});
+            answers.appendChild(newAnswerField);
+            if (node != null) {
+                node.data.bottomArray.push({
+                    portColor: getPortColor(),
+                    portId: newAnswerField.id,
+                    portText: newAnswerField.value
+                });
+            }
         }
         popup.appendChild(addAnswerButton);
+        myDiagram.isModified = true;
     }
 
     function createAnswerLabel(txt: string) {
@@ -251,16 +278,14 @@ function showNodeInfo(tempNode: go.GraphObject) {
             if (node.data.bottomArray.length > 0) {
                 answers.childNodes.forEach((element) => {
                     if (element instanceof HTMLInputElement) {
-                        answerTexts[answerTexts.length] = element;
+                        answerTexts.push(element);
                     }
                 });
                 let standardPortColor = node.data.bottomArray[0].portColor;
                 for (let j = 0; j < answerTexts.length; j++) {
                     node.data.bottomArray[j] = {
                         portColor: standardPortColor,
-                        //@ts-ignore
                         portId: answerTexts[j].id,
-                        //@ts-ignore
                         portText: answerTexts[j].value
                     }
                 }
@@ -270,6 +295,10 @@ function showNodeInfo(tempNode: go.GraphObject) {
         }
         myDiagram.isModified = true;
         document.body.removeChild(popup);
+        const saveButton = document.getElementById("SaveButton") as HTMLButtonElement;
+        if (saveButton) {
+            saveButton.disabled = !myDiagram.isModified;
+        }
     }
     popup.appendChild(saveButton);
 
@@ -295,7 +324,9 @@ function initializeNodeTemplates() {
             fromLinkable: false,
             contextMenu: nodeMenu,
             doubleClick: function (e, node) {
-                showNodeInfo(node);
+                if (document.getElementById("popup") == null) {
+                    showNodeInfo(node);
+                }
             }
         },
         new go.Binding("location", "loc", go.Point.parse).makeTwoWay(go.Point.stringify),
@@ -567,22 +598,13 @@ function save() {
     let savedModel = document.getElementById("mySavedModel") as HTMLInputElement;
     savedModel.value = myDiagram.model.toJson();
     myDiagram.isModified = false;
+    console.log('Saved model:', myDiagram.model.toJson()); // This line will print the saved model to the console
     return myDiagram.model.toJson();
 }
 
 function load() {
     let savedModel = document.getElementById("mySavedModel") as HTMLInputElement;
     myDiagram.model = go.Model.fromJson(savedModel.value);
-
-    // When copying a node, we need to copy the data that the node is bound to.
-    // This JavaScript object includes properties for the node as a whole, and
-    // four properties that are Arrays holding data for each port.
-    // Those arrays and port data objects need to be copied too.
-    // Thus Model.copiesArrays and Model.copiesArrayObjects both need to be true.
-
-    // Link data includes the names of the to- and from- ports;
-    // so the GraphLinksModel needs to set these property names:
-    // linkFromPortIdProperty and linkToPortIdProperty.
 }
 
 document.querySelector('form')?.addEventListener('submit', function (event: Event) {

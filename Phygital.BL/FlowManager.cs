@@ -66,11 +66,19 @@ public class FlowManager : IFlowManager
     }
 
 
+    public string GetFlowTitle(int flowId)
+    {
+        return _repo.ReadFlow(flowId).Name;
+    }
+
+
+
     public async Task<List<NoteDto>> GetNotesForGuideAsync(ClaimsPrincipal userPrincipal, int flowId)
     {
         return await _repo.ReadNotesForGuideAsync(userPrincipal, flowId);
     }
     
+
     public Note GetNote(int id)
     {
         return _repo.ReadNote(id);
@@ -451,8 +459,11 @@ public class FlowManager : IFlowManager
 
     HashSet<int> visitedNodes = new HashSet<int>();
 
-    public void SaveFlow(int id, string json)
+    public void SaveFlow(int id, string json,string flowTitle)
     {
+        Flow flow = GetFlow(id);
+        flow.Name = flowTitle;
+        ChangeFlow(flow);
         try
         {
             JsonDocument jsonDoc = JsonDocument.Parse(json);

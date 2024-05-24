@@ -5,11 +5,13 @@ public class FlowEditorViewModel
     private string JsonFlow { get; set; }
     
     private int FlowId { get; set; }
+    public string FlowTitle { get; set; }
     
-    public FlowEditorViewModel(string jsonFlow, int flowId)
+    public FlowEditorViewModel(string jsonFlow, int flowId, string flowTitle)
     {
         JsonFlow = jsonFlow;
         FlowId = flowId;
+        FlowTitle = flowTitle;
     }
     
     public string GetJsonFlow()

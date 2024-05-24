@@ -16,6 +16,7 @@ public interface IFlowManager
     public void AddFlow(Flow flow);
     public void ChangeFlow(Flow flow);
     public void DeleteFlow(int id);
+    public string GetFlowTitle(int flowId);
 
     #endregion
     
@@ -101,7 +102,7 @@ public interface IFlowManager
     #region JsonFlow
 
     string GetFlowAsJson(int id);
-    void SaveFlow(int id, string json);
+    void SaveFlow(int id, string json,string title);
     #endregion
 
     #region Guide
@@ -118,4 +119,5 @@ public interface IFlowManager
     public void AddParticipantEmail(string email, int subThemeId);
     bool CheckParticipantEmail(string mail, int subThemeId);
     public IEnumerable<string> GetParticipantEmailsFromSubTheme(int subThemeId);
+   
 }

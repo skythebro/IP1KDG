@@ -295,6 +295,10 @@ function showNodeInfo(tempNode: go.GraphObject) {
         }
         myDiagram.isModified = true;
         document.body.removeChild(popup);
+        const saveButton = document.getElementById("SaveButton") as HTMLButtonElement;
+        if (saveButton) {
+            saveButton.disabled = !myDiagram.isModified;
+        }
     }
     popup.appendChild(saveButton);
 

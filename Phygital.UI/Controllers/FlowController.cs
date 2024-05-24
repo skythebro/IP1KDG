@@ -61,14 +61,16 @@ public class FlowController : Controller
     [Authorize(Roles = "Manager")]
     public IActionResult FlowEditor(int flowId)
     {
-        return View(new FlowEditorViewModel(_flowManager.GetFlowAsJson(flowId), flowId));
+        return View(new FlowEditorViewModel(_flowManager.GetFlowAsJson(flowId), flowId, _flowManager.GetFlowTitle(flowId)));
     }
 
     [HttpPost]
     [Authorize(Roles = "Manager")]
-    public IActionResult SaveFlow(int flowId, string flowJson)
+    public IActionResult SaveFlow(int flowId, string flowTitle, string flowJson)
     {
-        _flowManager.SaveFlow(flowId, flowJson);
+        var flow = _flowManager.GetFlow(flowId);
+        flow.Name = flowTitle;
+        _flowManager.SaveFlow(flowId, flowJson,flow.Name);
         return RedirectToAction("Index");
     }
 

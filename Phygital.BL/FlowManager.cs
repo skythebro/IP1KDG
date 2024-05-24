@@ -63,6 +63,11 @@ public class FlowManager : IFlowManager
         _repo.RemoveFlow(id);
     }
 
+    public string GetFlowTitle(int flowId)
+    {
+        return _repo.ReadFlow(flowId).Name;
+    }
+
     public Note GetNote(int id)
     {
         return _repo.ReadNote(id);
@@ -443,8 +448,11 @@ public class FlowManager : IFlowManager
 
     HashSet<int> visitedNodes = new HashSet<int>();
 
-    public void SaveFlow(int id, string json)
+    public void SaveFlow(int id, string json,string flowTitle)
     {
+        Flow flow = GetFlow(id);
+        flow.Name = flowTitle;
+        ChangeFlow(flow);
         try
         {
             JsonDocument jsonDoc = JsonDocument.Parse(json);

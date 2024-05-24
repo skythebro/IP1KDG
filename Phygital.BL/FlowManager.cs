@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Phygital.DAL;
@@ -64,10 +65,19 @@ public class FlowManager : IFlowManager
         _repo.RemoveFlow(id);
     }
 
+
     public string GetFlowTitle(int flowId)
     {
         return _repo.ReadFlow(flowId).Name;
     }
+
+
+
+    public async Task<List<NoteDto>> GetNotesForGuideAsync(ClaimsPrincipal userPrincipal, int flowId)
+    {
+        return await _repo.ReadNotesForGuideAsync(userPrincipal, flowId);
+    }
+    
 
     public Note GetNote(int id)
     {
@@ -303,13 +313,13 @@ public class FlowManager : IFlowManager
         int x = 0;
         int y = 1;
         NodeToJson(FlowNodes[0], x, y);
-        string json = "{ \"class\": \"go.GraphLinksModel\"," +
-                      $"\"id\": {id}," +
-                      "\"copiesArrays\": true,\"copiesArrayObjects\": true," +
-                      "\"linkFromPortIdProperty\": \"fromPort\"," +
-                      "\"linkToPortIdProperty\": \"toPort\"," +
-                      $"\"nodeDataArray\": [{_nodeDataArray}]," +
-                      $"\"linkDataArray\": [{LinkDataArray}]}}";
+        JsonNode json = JsonNode.Parse("{ \"class\": \"go.GraphLinksModel\"," +
+                                       $"\"id\": {id}," +
+                                       "\"copiesArrays\": true,\"copiesArrayObjects\": true," +
+                                       "\"linkFromPortIdProperty\": \"fromPort\"," +
+                                       "\"linkToPortIdProperty\": \"toPort\"," +
+                                       $"\"nodeDataArray\": [{_nodeDataArray}]," +
+                                       $"\"linkDataArray\": [{LinkDataArray}]}}");
         return json;
     }
 
@@ -329,7 +339,7 @@ public class FlowManager : IFlowManager
                 _firstNode = false;
             }
         }
-
+        
         switch (node)
         {
             case Information value:

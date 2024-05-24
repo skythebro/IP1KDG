@@ -107,16 +107,12 @@ app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthorization();
-
-app.UseEndpoints(endpoints =>
-{
-    endpoints.MapHub<FlowHub>("/flowHub");
-});
-
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=UserFlow}/{action=StartFlowGuide}");
 app.MapRazorPages();
+
+app.MapHub<FlowHub>("/flowHub");
 
 app.Run();
 

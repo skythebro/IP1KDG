@@ -4,18 +4,18 @@
     ViewBag.Title = "Alle managers";
 }
 
-<h1>Alle manager accounts</h1>
+<h1>Alle Manager accounts</h1>
 <div class="text-center">
-    <a asp-controller="Account" asp-action="PlatformManagerAdd" class="btn btn-primary">Voeg manager toe</a>
+    <a asp-controller="Account" asp-action="PlatformManagerAdd" class="btn btn-primary">Voeg Manager toe</a>
 </div>
 <div class="container container-outline">
     <div class="row">
         <div class="col-md-12">
             <table class="table">
-                <caption class="caption-top text-center">Alle managers en begeleiders</caption>
+                <caption class="caption-top text-center">Alle Managers en Begeleiders</caption>
                 <thead>
                 <tr>
-                    <th>Username</th>
+                    <th>Gebruikersnaam</th>
                     <th>Email</th>
                     <th>Subplatform</th>
                     <th></th>
@@ -29,7 +29,7 @@
                         <td>@manager.Email</td>
                         <td id="subplatform-cell-@manager.Id"></td>
                         <td>
-                        <form asp-controller="Account" asp-action="DeleteManagerOrGuide" asp-route-id="@manager.Id" method="post" onsubmit="return confirm('Are you sure you want to delete this Manager?')">
+                        <form asp-controller="Account" asp-action="DeleteManagerOrGuide" asp-route-id="@manager.Id" method="post" onsubmit="return confirm('Bent u zeker dat u deze Manager wilt verwijderen?')">
                             <button type="submit" class="btn btn-danger ms-2" id="deleteManagerButton">
                                 <i class="bi bi-trash3"></i>
                             </button>

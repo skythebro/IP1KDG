@@ -1,10 +1,10 @@
 ﻿@model IEnumerable<IGrouping<string, Phygital.Domain.Themes.SubTheme>>
 
 @{
-    ViewData["Title"] = "Alle subthemas";
+    ViewData["Title"] = "Alle Subthema's";
 }
-<div class="container pb-5 pt-1">
-    <h1>Alle subthemas</h1>
+<h1>@ViewData["Title"]</h1>
+<div class="container border border-dark border-opacity-25 rounded-3 p-3">
     @foreach (var group in Model)
     {
         <h3>@group.Key</h3>
@@ -17,7 +17,7 @@
                             <!-- TODO: Image aan de card toevoegen als dit is uitgewerkt -->
                             <h5 class="card-title">@subtheme.Name</h5>
                             <p class="card-text">@subtheme.Description</p>
-                            <a href="@Url.Action("SubTheme", "User", new { id = subtheme.Id })" class="btn btn-primary">Learn More</a>
+                            <a href="@Url.Action("SubTheme", "User", new { id = subtheme.Id })" class="btn btn-primary">Ontdekken</a>
                         </div>
                     </div>
                 </div>

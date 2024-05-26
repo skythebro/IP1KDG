@@ -1,11 +1,11 @@
 ﻿@model EditThemeViewModel
 
 @{
-    ViewData["Title"] = "Nieuw thema";
+    ViewData["Title"] = "Thema aanpassen";
 }
 
 <h1>Voeg thema toe</h1>
-<div class="centered-content border-black border-2 p-3 border border rounded my-2">
+<div class="centered-content border border-dark border-opacity-25 rounded-3 p-3">
     <form asp-action="Update" asp-controller="Theme" method="post">
         <input type="hidden" name="Id" value="@Model.Id">
         <!-- Display model-level errors here -->
@@ -19,17 +19,17 @@
             </div>
         }
 
-        <div class="form-group">
-            <label for="Name">Naam:</label>
+        <div class="form-group mb-2">
+            <label for="Name">Naam</label>
             <input asp-for="Name" type="text" class="form-control" id="Name" name="Name">
             <span asp-validation-for="Name" class="text-danger"></span>
         </div>
-        <div class="form-group">
-            <label for="Description">Beschrijving:</label>
+        <div class="form-group mb-2">
+            <label for="Description">Beschrijving</label>
             <input asp-for="Description" type="text" class="form-control" id="Description" name="Description">
             <span asp-validation-for="Description" class="text-danger"></span>
         </div>
 
-        <button type="submit" class="btn btn-primary" id="submitButton">Edit thema</button>
+        <button type="submit" class="btn btn-primary" id="submitButton">Opslagen</button>
     </form>
 </div>

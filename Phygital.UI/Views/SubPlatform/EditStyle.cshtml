@@ -7,12 +7,12 @@
         <input type="hidden" asp-for="SubPlatformId"/>
 
         <div class="form-group">
-            <label for="PrimaryColor">Primary Color</label>
+            <label for="PrimaryColor">Primaire Kleur</label>
             <input type="color" asp-for="PrimaryColor" class="form-control" id="PrimaryColor" style="width: 100px;"/>
         </div>
         
         <div class="form-group">
-            <label for="SecondaryColor">Secondary Color</label>
+            <label for="SecondaryColor">Secundaire Kleur</label>
             <input type="color" asp-for="SecondaryColor" class="form-control" id="SecondaryColor" style="width: 100px;"/>
         </div>
 
@@ -30,7 +30,7 @@
         <div class="form-group">
             <label asp-for="Image">Logo</label>
             <input type="file" class="form-control" id="ImageInput" name="Image" accept="image/*"/>
-            <img class="style-image" id="preview" src="data:image/png;base64,@Model.ImageBase64" alt="Image"/>
+            <img class="style-image" id="preview" src="data:image/png;base64,@Model.ImageBase64" alt="Afbeelding"/>
         </div>
         <button type="submit" class="btn btn-primary">Save</button>
     </form>

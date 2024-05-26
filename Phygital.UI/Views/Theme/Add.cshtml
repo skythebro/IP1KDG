@@ -1,11 +1,11 @@
 @model ThemeViewModel
 
 @{
-    ViewData["Title"] = "Nieuw thema";
+    ViewData["Title"] = "Nieuw Thema";
 }
 
-<h1>Voeg thema toe</h1>
-<div class="centered-content border-black border-2 p-3 border border rounded my-2">
+<h1 class="m-2">Voeg een Thema toe</h1>
+<div class="centered-content border border-dark border-opacity-25 rounded-3 p-3">
     <form asp-action="Add" asp-controller="Theme" method="post">
         @if (!ViewData.ModelState.IsValid)
         {
@@ -17,17 +17,17 @@
             </div>
         }
         
-        <div class="form-group">
-            <label for="Name">Naam:</label>
+        <div class="form-group mb-2">
+            <label for="Name">Naam</label>
             <input asp-for="Name" type="text" class="form-control" id="Name" name="Name">
             <span asp-validation-for="Name" class="text-danger"></span>
         </div>
-        <div class="form-group">
-            <label for="Description">Beschrijving:</label>
+        <div class="form-group mb-2">
+            <label for="Description">Beschrijving</label>
             <input asp-for="Description" type="text" class="form-control" id="Description" name="Description">
             <span asp-validation-for="Description" class="text-danger"></span>
         </div>
         
-        <button type="submit" class="btn btn-primary">Voeg thema toe</button>
+        <button type="submit" class="btn btn-primary">Voeg Thema toe</button>
     </form>
 </div>

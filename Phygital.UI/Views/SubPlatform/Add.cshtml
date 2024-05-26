@@ -1,10 +1,10 @@
 ﻿@model CreateSubPlatformViewModel
 
 @{
-    ViewData["Title"] = "Nieuw sub platform";
+    ViewData["Title"] = "Nieuw Subplatform";
 }
 
-<h1>Voeg Sub platform toe</h1>
+<h1>Voeg een Subplatform toe</h1>
 <div class="centered-content border-black border-2 p-3 border border rounded my-2">
     <form asp-action="Add" asp-controller="SubPlatform" method="post">
         @if (!ViewData.ModelState.IsValid)
@@ -17,17 +17,17 @@
             </div>
         }
         
-        <div class="form-group">
+        <div class="form-group mb-2">
             <label for="Name">Naam:</label>
             <input asp-for="Name" type="text" class="form-control" id="Name" name="Name">
             <span asp-validation-for="Name" class="text-danger"></span>
         </div>
-        <div class="form-group">
+        <div class="form-group mb-4">
             <label for="Description">Beschrijving:</label>
             <input asp-for="Description" type="text" class="form-control" id="Description" name="Description">
             <span asp-validation-for="Description" class="text-danger"></span>
         </div>
         
-        <button type="submit" class="btn btn-primary">Voeg SubPlatform toe</button>
+        <button type="submit" class="btn btn-primary">Voeg een Subplatform toe</button>
     </form>
 </div>

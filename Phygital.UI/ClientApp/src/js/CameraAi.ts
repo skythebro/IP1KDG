@@ -34,6 +34,7 @@ function enableCam(event?: Event) {
         const overlay: HTMLElement = document.getElementById('overlay') as HTMLElement;
         const timer: HTMLElement = document.getElementById('timer') as HTMLElement;
         const body: HTMLElement = document.querySelector('body') as HTMLElement;
+        
         body.classList.add('overflow-hidden');
 
         // Hide the question text and answer options
@@ -145,6 +146,8 @@ function captureScreenshot() {
     screenshotImg.style.width = screenWidth + 'px';
     screenshotImg.style.height = screenHeight + 'px';
 
+ 
+
     // Create a new overlay
     const newOverlay = document.createElement('div');
     newOverlay.id = 'newOverlay';
@@ -154,8 +157,11 @@ function captureScreenshot() {
     newOverlay.style.height = screenHeight + 'px';
     newOverlay.style.top = '0';
     newOverlay.style.left = '0';
-    newOverlay.style.objectFit = 'fill';
+    newOverlay.style.objectFit = 'cover';
     newOverlay.style.backgroundImage = `url(${screenshotImg.src})`; // Set the background image to the screenshot
+    newOverlay.style.backgroundRepeat = 'no-repeat';
+    newOverlay.style.backgroundSize = 'cover';
+    newOverlay.style.transform = 'scaleX(-1)'; 
 
     // Append the new overlay to the body or a specific parent element
     document.body.appendChild(newOverlay);
@@ -226,13 +232,9 @@ function stopTimer() {
         timerInterval = undefined;
     }
     // Hide liveView and show screenshotContainer when timer reaches 0
-    liveView.style.display = 'none';
+    liveView.style.display = 'visible';
     liveView.style.margin = 'auto';
-    const screenshotContainer = document.getElementById('screenshotContainer');
-    if (screenshotContainer) {
-        screenshotContainer.style.display = 'block';
-        screenshotContainer.style.margin = 'auto';
-    }
+    
 }
 
 function detectInScreenshot() {

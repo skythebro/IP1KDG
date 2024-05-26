@@ -39,8 +39,6 @@ function enableCam(event?: Event) {
         // Hide the question text and answer options
         overlay.style.width = '100%';
         overlay.style.height = 'auto';
-        overlay.style.zIndex = '1';
-        overlay.style.position = 'relative';
         const screenWidth = window.innerWidth;
         const screenHeight = window.innerHeight;
         // Set the width and height of the container based on the aspect ratio
@@ -53,7 +51,6 @@ function enableCam(event?: Event) {
         const questionType: HTMLInputElement = document.getElementById('questionType') as HTMLInputElement;
         video.style.width = screenWidth + 'px';
         video.style.height = screenHeight + 'px';
-        video.style.position = 'relative';
 
 
         let gridSide: number;

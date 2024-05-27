@@ -1,3 +1,5 @@
+using System.Security.Claims;
+using System.Text.Json.Nodes;
 using Phygital.Domain.Flows;
 using Phygital.Domain.Flows.FlowComponents;
 using Microsoft.AspNetCore.Identity;
@@ -16,10 +18,14 @@ public interface IFlowManager
     public void AddFlow(Flow flow);
     public void ChangeFlow(Flow flow);
     public void DeleteFlow(int id);
+    public string GetFlowTitle(int flowId);
 
     #endregion
     
-    #region Question
+    #region Note
+    
+    
+    public Task<List<NoteDto>> GetNotesForGuideAsync(ClaimsPrincipal userPrincipal, int flowId);
 
     Note GetNote(int id);
     IEnumerable<Note> GetAllNotes();
@@ -100,8 +106,8 @@ public interface IFlowManager
     
     #region JsonFlow
 
-    string GetFlowAsJson(int id);
-    void SaveFlow(int id, string json);
+    JsonNode GetFlowAsJson(int id);
+    void SaveFlow(int id, string json,string title);
     #endregion
 
     #region Guide
@@ -118,4 +124,5 @@ public interface IFlowManager
     public void AddParticipantEmail(string email, int subThemeId);
     bool CheckParticipantEmail(string mail, int subThemeId);
     public IEnumerable<string> GetParticipantEmailsFromSubTheme(int subThemeId);
+   
 }

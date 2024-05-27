@@ -48,10 +48,11 @@
                 console.error('searchInput not found');
             }
         }
-        if (currentUrl.includes('/Themes')) {
+        if (currentUrl.includes('/Themes') || currentUrl.includes('/Subtheme/CreateSubtheme')) {
             populateThemesSelect();
         }
     });
+
 function confirmDelete() {
     return confirm("Are you sure you want to delete this subtheme?");
 }

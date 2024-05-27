@@ -7,75 +7,46 @@
 
 <html>
 <head>
-    <title>title</title>
+    <title>Flow editeren</title>
 </head>
 <body style="background-color: #ccffff ">
 <div class="md:flex flex-col md:flex-row md:min-h-screen w-full max-w-screen-xl mx-auto">
     <div id="navSide" class="flex flex-col w-full md:w-48 text-gray-700 bg-white flex-shrink-0"></div>
-    
+
     <div id="allSampleContent" class="p-4 w-full align-content-center">
         <script src="~/dist/FlowEditor.entry.js"></script>
         <div id="sample">
-            <div id="myDiagramDiv" style="width:600px; height:500px; background-color: #e6ffff" class="w-100 border border-2 rounded-2 border-black"></div>
+            <form asp-action="SaveFlow" method="post" class="form-group">
+                <div class="d-flex justify-content-center m-2">
+                    <h1>
+                        <label for="flowTitle">Pas hier de titel aan: </label> 
+                        <input type="text" id="flowTitle" name="flowTitle" value="@Model.FlowTitle" class="mx-2">
+                    </h1>
+
+                </div>
+                <div id="myDiagramDiv" style="width:600px; height:500px; background-color: #e6ffff" class="w-100 border border-2 rounded-2 border-black"></div>
                 <p>
-                    Om een nieuwe Flow aan te maken kunt u in dit diagram verschillende vraag-, titel- en informatieblokken maken.<br>
-                    U kan het verloop van de vragenlijst zelf bepalen door de blokken met elkaar te verbinden.<br>
-                    Een verbinding kan enkel lopen van de onderkant van een blok, naar de bovenkant van een ander blok.<br>
-                    Door te dubbel klikken maakt u een nieuwe vraag aan, deze kan u vullen met de nodige informatie en aanpassen naar eht gewenste aantal antwoorden.<br>
-                    Indien u een conditionele verloop van de flow wilt, bijvoorbeeld, de meeste mensen antwoorden antwoord A, en u wilt dat zij andere vragen zullen beantwoorden dan de mensen die een andere keer antwoord B zouden kiezen kan dit.<br>
-                    Dan moet u er enkel op letten dat u de juiste antwoorden (zichtbaar door de blokjes onderaan een vraag) naar andere vragen verbindt.<br>
-                    U kan de flow opslaan en later terug laden of doorlopen.
+                    Dubbelklik op de achtergrond van het diagram om daar een nieuw knooppunt toe te voegen.
+                    In dit voorbeeld kun je poorten toevoegen aan een geselecteerd knooppunt door op de bovenstaande knoppen te klikken of door het contextmenu te gebruiken.
+                    Teken verbindingen tussen poorten door te slepen tussen poorten.
+                    Als je een verbinding selecteert, kun je deze opnieuw koppelen of van vorm veranderen.
+                    Rechtsklik of houd ingedrukt op een poort om een contextmenu te openen waarmee je deze kunt verwijderen of van kleur kunt veranderen.
                 </p>
-            <div class="row m-3 mb-5">
-                <button id="SaveButton" class="col col-sm-1 m-2">Save</button>
-                <button id="LoadButton" class="col col-sm-1 m-2">Load</button>
-                <form asp-action="SaveFlow" method="post" class="col col-sm-1 m-2">
-                    <input type="hidden" id="flowId" name="flowId" value="@Model.GetFlowId()"> 
+                <p>
+                    Het diagram gebruikt ook een aangepaste link om speciale routering mogelijk te maken, zodat parallelle links elkaar kunnen ontwijken door gebruik
+                    te maken van aangepaste functies zoals
+                    <a>Link.computeEndSegmentLength</a>, <a>Link.hasCurviness</a>, en <a>Link.computeCurviness</a>.
+                </p>
+                <div class="row m-3 mb-5 d-flex justify-content-center">
+                    <button id="SaveButton" class="col col-sm-1 m-2 flex-grow-1">Schema opslaan</button>
+                    <button id="LoadButton" class="col col-sm-1 m-2 flex-grow-1">Load</button>
+                    <input type="hidden" id="flowId" name="flowId" value="@Model.GetFlowId()">
                     <input type="hidden" id="mySavedModel" name="flowJson" value="@Model.GetJsonFlow()">
-                    <input type="submit" value="Save Flow">
-                </form>
-            </div>
+                    <input type="submit" value="Opslaan Flow" class="flex-grow-1">
+                </div>
+            </form>
         </div>
     </div>
 </div>
-
 </body>
 </html>
-<!--
-<p>
-    { "class": "go.GraphLinksModel",
-      "copiesArrays": true,
-      "copiesArrayObjects": true,
-      "linkFromPortIdProperty": "fromPort",
-      "linkToPortIdProperty": "toPort",
-      "nodeDataArray": [
-    {"key":1, "name":"Title", "loc":"100 100",
-     "leftArray":[  ],
-     "topArray":[  ],
-     "bottomArray":[ {"portColor":"#ebe3fc", "portId":"bottom0"} ],
-     "rightArray":[  ],
-     "category": "Title" },
-    {"key":2, "name":"Information", "loc":"100 200",
-     "leftArray":[  ],
-     "topArray":[  ],
-     "bottomArray":[ {"portColor":"#eaeef8", "portId":"bottom0"} ],
-     "rightArray":[  ],
-     "category": "Information" },
-    {"key":3, "name":"Question 1", "loc":"20 350",
-     "leftArray":[  ],
-     "topArray":[  ],
-     "bottomArray":[ {"portColor":"#6cafdb", "portId":"bottom0"} ],
-     "rightArray":[  ],
-     "category": "Question" },
-    {"key":4, "name":"Question 2", "loc":"180 350",
-     "leftArray":[  ],
-     "topArray":[  ],
-     "bottomArray":[ {"portColor":"#6cafdb", "portId":"bottom0"} ],
-     "rightArray":[  ] }
-     ],
-      "linkDataArray": [
-    {"from":1, "to":2, "fromPort":"bottom0", "toPort":""},
-    {"from":2, "to":3, "fromPort":"bottom0", "toPort":""},
-    {"from":2, "to":4, "fromPort":"bottom0", "toPort":""}]}
-</p>
--->

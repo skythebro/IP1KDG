@@ -93,7 +93,8 @@ public class UserFlowController : Controller
                     return new QuestionViewModel(questionNode, participations)
                     {
                         MinValue = minValue,
-                        MaxValue = maxValue
+                        MaxValue = maxValue,
+                        SplitLabels = new List<string> { "oneens", "neutraal", "eens" }
                     };
                 }
 

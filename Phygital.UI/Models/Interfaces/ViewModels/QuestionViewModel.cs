@@ -9,6 +9,7 @@ public class QuestionViewModel : IFlowViewModel
     public int MinValue { get; set; }
     public int MaxValue { get; set; }
     public bool IsFirstValue { get; set; }
+    public List<string> SplitLabels { get; set; }
     
     public List<Participation> Participation { get; }
 

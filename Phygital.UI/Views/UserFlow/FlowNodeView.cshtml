@@ -9,11 +9,6 @@
     case QuestionViewModel questionViewModel:
         if (!ViewBag.kioskMode)
         {
-            @*<div style="position: relative;">
-                <video id="webcam" autoplay>
-                </video>
-
-            </div>*@
             <div>
             <div class="camera-flow">
                 <section id="demos" class="invisible">
@@ -22,7 +17,9 @@
                             <video id="webcam" autoplay>
                             </video>
                             <div id="overlay">
-                                <div id="timer" class="text-center p-2 rounded"></div>
+                                <div id="timerAndQuestion" >
+                                    <div id="timer" class="centered-content p-2 rounded "></div>
+                                </div>
                             </div>
                         </div>
                     </div>

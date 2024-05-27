@@ -6,19 +6,19 @@ namespace Phygital.Domain.Users;
 
 public class Guide : IdentityUser
 {
-    public int? SubThemeId { get; set; }
-    public SubTheme SubTheme { get; set; }
+    public ICollection<GuideSubTheme> GuideSubthemes { get; set; }
     public int SubPlatformId { get; set; }
     public SubPlatform SubPlatform { get; set; }
     public Guide(){}
     
-    public SubTheme GetSubTheme()
+    public IEnumerable<SubTheme> GetSubThemes()
     {
-        return SubTheme;
+        return GuideSubthemes.Select(gst => gst.SubTheme);
     }
-    public void SetSubTheme(SubTheme subTheme)
+
+    public void AddSubTheme(SubTheme subTheme)
     {
-        SubTheme = subTheme;
+        GuideSubthemes.Add(new GuideSubTheme { SubTheme = subTheme, Guide = this });
     }
     
     public SubPlatform GetSubPlatform()

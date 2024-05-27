@@ -467,7 +467,7 @@ public class FlowRepository : IFlowNodeRepository
 
     public Guide ReadGuide(string id)
     {
-        return _dbContext.Guides.Include(g => g.SubTheme).SingleOrDefault(g => g.Id == id);
+        return _dbContext.Guides.Include(g => g.GuideSubthemes).SingleOrDefault(g => g.Id == id);
     }
     
     public IEnumerable<Guide> ReadAllGuides()

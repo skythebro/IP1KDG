@@ -58,11 +58,20 @@ public class ThemeRepository : IThemeRepository
             .SingleOrDefault(f => f.Id == id);
     }
 
+    public IEnumerable<SubTheme> ReadSubthemesLinkedToGuide(string id)
+    {
+        return _dbContext.GuideSubThemes
+            .Include(gst => gst.SubTheme)
+            .ThenInclude(st => st.subThemeFlows)
+            .Where(gst => gst.GuideId == id)
+            .Select(gst => gst.SubTheme)
+            .ToList();
+    }
+
     public async Task<IEnumerable<SubTheme>> ReadAllSubThemes(int userPlatformId)
     {
-        Console.WriteLine("PLATFORMID"+userPlatformId);
-        return await _dbContext.SubThemeDb.Include(s => s.Theme)
-            .Where(s => s.Theme.SubPlatformId == userPlatformId)
+            return await _dbContext.SubThemeDb.Include(s => s.Theme)
+            .Where(s => s.Theme.SubPlatformId == userPlatformId && s.Theme.State)
             .Include(s => s.subThemeFlows)
             .ToListAsync();
     }
@@ -97,16 +106,13 @@ public class ThemeRepository : IThemeRepository
             _dbContext.FlowDb.Remove(flow);
         }
         _dbContext.SaveChanges();
-
         
-        // Retrieve all Guides that reference the subTheme
-        var guides = _dbContext.Guides.Where(g => g.SubThemeId == subTheme.Id).ToList();
-
         // Set SubPlatformId to null for each Guide
-        foreach (var guide in guides)
-        {
-            guide.SubThemeId = null;
-        }
+        var guideSubThemes = _dbContext.GuideSubThemes
+            .Where(gst => gst.SubThemeId == subTheme.Id)
+            .ToList();
+
+        _dbContext.GuideSubThemes.RemoveRange(guideSubThemes);
         _dbContext.SaveChanges();
 
         _dbContext.SubThemeDb.Remove(subTheme);

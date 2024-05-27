@@ -140,7 +140,9 @@ function captureScreenshot() {
  
 
     // Create a new overlay
+    const overlay: HTMLElement = document.getElementById('overlay') as HTMLElement;
     const newOverlay = document.createElement('div');
+    const timer = document.getElementById('timer') as HTMLElement;
     newOverlay.id = 'newOverlay';
     newOverlay.style.position = 'absolute';
     newOverlay.style.zIndex = '2'; // Set the z-index to be higher than the camera but lower than the split overlay
@@ -155,8 +157,10 @@ function captureScreenshot() {
     newOverlay.style.transform = 'scaleX(-1)'; 
 
     // Append the new overlay to the body or a specific parent element
+   
     document.body.appendChild(newOverlay);
-    
+    newOverlay.insertAdjacentElement('afterend', overlay);
+    timer.style.display = 'none';
     detectInScreenshot();
 }
 
@@ -237,7 +241,7 @@ function detectInScreenshot() {
             const ctx = canvas.getContext('2d')!;
             ctx.drawImage(screenshotImg, 0, 0, screenshotImg.width, screenshotImg.height);
 
-            let quadrants: number[] = []; // Array to store quadrants where people are detected
+            let quadrants: number[] = []; 
 
             for (let n = 0; n < predictions.length; n++) {
                 if (predictions[n].score > 0.50 && predictions[n].class === 'person') {
@@ -285,7 +289,7 @@ function detectInScreenshot() {
             startTimer('timerSubmitForm', 5, false)
         });
     } else {
-        setTimeout(detectInScreenshot, 5000);
+        setTimeout(detectInScreenshot, 500);
     }
 }
 

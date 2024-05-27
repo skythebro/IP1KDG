@@ -5,7 +5,7 @@
 }
 <div class="centered-content border-black border-2 p-3 border border rounded my-2">
     <h1>SubThema: @Model.Name</h1>
-    <p class="text-center mt-1">Hier kan je een mail sturen naar iedereen die geabonneerd is op dit subthema.</p>
+    <p class="text-center mt-1">Hier kan je een mail sturen naar iedereen die geabonneerd is op dit Subthema.</p>
     <form asp-controller="UserFlow" asp-action="SendEmail" method="post">
         <input type="hidden" name="SubThemeId" value="@Model.Id"/>
         <div class="form-group">

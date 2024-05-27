@@ -3,6 +3,7 @@ html {
   font-size: 14px;
   position: relative;
   min-height: 100%;
+  font-family: 'Cascadia Code';
 }
 
 @media (min-width: 768px) {
@@ -23,6 +24,20 @@ a.navbar-brand {
   white-space: normal;
   text-align: center;
   word-break: break-all;
+}
+
+.nav-item{
+  border: 2px #0f5132 solid;
+  border-radius: 0.5em;
+  stroke-opacity: 0.25;
+  margin: 0.1%;
+  font-weight: bolder;
+  :hover {
+    border: 2px #4a7642 solid;
+    background-color: #0f5132;
+    color: white;
+    box-shadow:  0 0 0 0.25rem #0f5132;
+  }
 }
 
 a {

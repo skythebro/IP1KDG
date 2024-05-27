@@ -22,9 +22,10 @@ modalContent.style.backgroundColor = '#fefefe';
 modalContent.style.margin = '15% auto';
 modalContent.style.padding = '20px';
 modalContent.style.border = '1px solid #888';
-modalContent.style.width = '80%';
+modalContent.style.width = '50%';
+modalContent.className = 'border border-4 border-dark rounded-pill text-center fs-2 fw-bolder';
 modalContent.id = 'modalContent';
-modalContent.textContent = 'De begeleider heeft de vragenlijst gepauzeerd. Wacht even tot de begeleider de vragenlijst weer hervat.';
+modalContent.innerHTML = 'De begeleider heeft de vragenlijst gepauzeerd. Wacht even tot de begeleider de vragenlijst weer hervat.';
 
 
 // Add the modal content to the modal

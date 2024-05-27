@@ -34,6 +34,7 @@ function enableCam(event?: Event) {
         const overlay: HTMLElement = document.getElementById('overlay') as HTMLElement;
         const timer: HTMLElement = document.getElementById('timer') as HTMLElement;
         const body: HTMLElement = document.querySelector('body') as HTMLElement;
+        
         body.classList.add('overflow-hidden');
 
         // Hide the question text and answer options
@@ -54,6 +55,8 @@ function enableCam(event?: Event) {
 
 
         let gridSide: number;
+        const numRows = Math.floor(Math.sqrt(parseInt(numQuestions.value)));
+        const numCols = Math.ceil(parseInt(numQuestions.value) / numRows);
         if (questionType.value === 'Range') {
             gridSide = parseInt(numQuestions.value);
         } else {
@@ -64,8 +67,8 @@ function enableCam(event?: Event) {
         for (let i = 0; i < parseInt(numQuestions.value); i++) {
             const split = document.createElement('div');
             split.classList.add('split');
-            split.style.width = (screenWidth / gridSide) + 'px'; // Divide the container's width by the grid side
-            split.style.height = (screenHeight / gridSide) + 'px'; // Divide the container's height by the grid side
+            split.style.width = (screenWidth / numCols) + 'px'; // Divide the container's width by the grid side
+            split.style.height = (screenHeight / numRows) + 'px'; // Divide the container's height by the grid side
 
             // Calculate the position of the split element
             const row = Math.floor(i / gridSide);
@@ -74,7 +77,7 @@ function enableCam(event?: Event) {
             split.style.left = (col * parseInt(split.style.width)) + 'px';
 
             // Clone the question text and answer options and append them to the split
-
+            
             const answerOption = answerOptions[i];
             if (answerOption) {
 
@@ -82,20 +85,16 @@ function enableCam(event?: Event) {
                 answerOption.style.position = 'relative';
                 answerOption.style.width = '100%';
                 answerOption.style.height = '100%';
-                answerOption.classList.add('test' + i)
                 answerOption.classList.remove('d-flex');
                 const p = answerOption.querySelector('p') as HTMLParagraphElement;
                 if (p) {
                     p.style.backgroundColor = 'rgba(255,255,255,0.5)';
                     p.style.position = 'relative';
-                    p.style.left = '-15px';
-                    if (parseInt(numQuestions.value) / 2 < (i + 1)) {
-                        p.style.top = '150px';
-
-                    } else {
-                        p.style.top = '0';
-
-                    }
+                    p.style.left = '-1.5em';
+                    p.style.top = '2.5em';
+                    p.style.fontSize = '1.5em';
+                    p.className= 'border border-4 rounded-pill p-2 justify-content-center align-items-center';
+                    
                 }
 
                 split.appendChild(answerOption);
@@ -104,21 +103,14 @@ function enableCam(event?: Event) {
             overlay.appendChild(split);
 
         }
-
-        timer.style.left = (screenWidth / 2) - 30 + 'px';
-
+        
+        timer.style.top = (screenHeight/2) + 'px';
+        const timerAndQuestion = document.getElementById('timerAndQuestion') as HTMLElement;
+        timerAndQuestion.style.display = 'block';
         const clonedQuestionText = questionText as HTMLElement;
         clonedQuestionText.style.display = 'block';
-        overlay.appendChild(clonedQuestionText);
-
-
-        // const splits: NodeListOf<HTMLElement> = document.querySelectorAll('.split');
-        // splits.forEach(split => {
-        //     split.style.width = (video.videoWidth / 2) + 'px'; // Half of the container's width
-        //     split.style.height = (video.videoHeight / 2) + 'px'; // Half of the container's height
-        // });
-
-
+        clonedQuestionText.className = 'clonedQuestion-text';
+        timerAndQuestion.appendChild(clonedQuestionText);
     });
 
 
@@ -145,8 +137,12 @@ function captureScreenshot() {
     screenshotImg.style.width = screenWidth + 'px';
     screenshotImg.style.height = screenHeight + 'px';
 
+ 
+
     // Create a new overlay
+    const overlay: HTMLElement = document.getElementById('overlay') as HTMLElement;
     const newOverlay = document.createElement('div');
+    const timer = document.getElementById('timer') as HTMLElement;
     newOverlay.id = 'newOverlay';
     newOverlay.style.position = 'absolute';
     newOverlay.style.zIndex = '2'; // Set the z-index to be higher than the camera but lower than the split overlay
@@ -156,10 +152,15 @@ function captureScreenshot() {
     newOverlay.style.left = '0';
     newOverlay.style.objectFit = 'cover';
     newOverlay.style.backgroundImage = `url(${screenshotImg.src})`; // Set the background image to the screenshot
+    newOverlay.style.backgroundRepeat = 'no-repeat';
+    newOverlay.style.backgroundSize = 'cover';
+    newOverlay.style.transform = 'scaleX(-1)'; 
 
     // Append the new overlay to the body or a specific parent element
+   
     document.body.appendChild(newOverlay);
-    
+    newOverlay.insertAdjacentElement('afterend', overlay);
+    timer.style.display = 'none';
     detectInScreenshot();
 }
 
@@ -195,7 +196,6 @@ function startTimer(elementId: string, time: number = 15, hasElement: boolean = 
         if (modalContent && modalContent.classList.contains('pause-modal-content')) {
             
         } else {
-            // Otherwise, decrement the timer as usual
             time--;
             if (hasElement) {
                 const timerElement = document.getElementById(elementId);
@@ -226,17 +226,12 @@ function stopTimer() {
         timerInterval = undefined;
     }
     // Hide liveView and show screenshotContainer when timer reaches 0
-    liveView.style.display = 'none';
+    liveView.style.display = 'visible';
     liveView.style.margin = 'auto';
-    const screenshotContainer = document.getElementById('screenshotContainer');
-    if (screenshotContainer) {
-        screenshotContainer.style.display = 'block';
-        screenshotContainer.style.margin = 'auto';
-    }
+    
 }
 
 function detectInScreenshot() {
-    //As lang as this code works, we should be able to detect the quadrant in which the person is located in the screenshot, the main issue is with the predictcam function
     const screenshotImg = document.getElementById('screenshot') as HTMLImageElement;
     if (screenshotImg.complete && screenshotImg.naturalHeight !== 0) {
         model!.detect(screenshotImg).then(function (predictions) {
@@ -246,7 +241,7 @@ function detectInScreenshot() {
             const ctx = canvas.getContext('2d')!;
             ctx.drawImage(screenshotImg, 0, 0, screenshotImg.width, screenshotImg.height);
 
-            let quadrants: number[] = []; // Array to store quadrants where people are detected
+            let quadrants: number[] = []; 
 
             for (let n = 0; n < predictions.length; n++) {
                 if (predictions[n].score > 0.50 && predictions[n].class === 'person') {
@@ -282,6 +277,8 @@ function detectInScreenshot() {
             }
 
             screenshotImg.src = canvas.toDataURL('image/png');
+            const newOverlay = document.getElementById('newOverlay') as HTMLElement;
+            newOverlay.style.backgroundImage = `url(${screenshotImg.src})`;
 
             // Set the value of the selectedAnswers input field to the quadrants joined by a comma
             const selectedAnswersInput = document.getElementById('selectedAnswers') as HTMLInputElement;

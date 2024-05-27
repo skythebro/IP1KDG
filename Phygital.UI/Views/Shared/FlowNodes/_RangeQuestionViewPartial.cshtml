@@ -28,30 +28,42 @@
 }
 else
 {
-    <div class="mb-5">
-        <input type="hidden" id="answerOptionCount" value="@Model.Question.GetAnswerNodes().Count"/>
-        <input type="hidden" id="questionType" value="@Model.Question.Type.ToString()"/>
-        <h1 class="question-text">@Model.Question.GetQuestionText()</h1>
-    </div>
-
-    <div class="row">
-        <div class="col-4 text-end">@Model.MinValue</div>
-        <div class="col-4">
-            <input type="range" id="volume" name="volume" class="form-range" min="@Model.MinValue" max="@Model.MaxValue" value="@Model.MinValue" oninput="rangeValue.innerText = this.value"/>
-            <p id="rangeValue" class="text-center">@Model.MinValue</p>
+        <div class="d-flex justify-content-center align-items-center vh-100">
+            <div class="centered-content">
+                <input type="hidden" id="answerOptionCount" value="@Model.Question.GetAnswerNodes().Count"/> 
+                <input type="hidden" id="questionType" value="@Model.Question.Type.ToString()"/>
+                <h1 class="question-text">@Model.Question.GetQuestionText()</h1>
+                <div class="d-flex justify-content-center align-items-center">
+                    <div class="col-4">
+                        <input type="hidden" id="volume" name="volume" class="form-range" min="@Model.MinValue" max="@Model.MaxValue" value="@Model.MinValue" oninput="rangeValue.innerText = this.value"/>
+                        <div class="d-flex justify-content-center">
+                            @foreach (var label in Model.SplitLabels)
+                            {
+                                <div class="mb-3 answerOption-div">
+                                    <div class="form-check form-check-multi">
+                                        <label class="form-check-label btn answerOption-button fw-semibold m-1" style="font-size: 2em">
+                                            <input type="hidden" name="labelId" value="@label"/>
+                                            <p>@label</p>
+                                        </label>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+        
+                    <form class="question-form" asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
+                        <input type="hidden" name="openQuestionAnswers" id="openQuestionAnswers" value=""/>
+                        @foreach (var participation in Model.Participation)
+                        {
+                            <input type="hidden" name="participationIds" value="@participation.Id"/>
+                        }
+                        <input type="hidden" name="answerOptionId" value="@Model.Question.AnswerNodes.FirstOrDefault().Id"/>
+                        <input type="hidden" name="selectedAnswers" id="selectedAnswers" value=""/>
+                        <input type="hidden" name="nodeId" value="@Model.Question.Id"/>
+                    </form>
+                </div>
+            </div>
         </div>
-        <div class="col-4">@Model.MaxValue</div>
-        <form class="question-form" asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
-            <input type="hidden" name="openQuestionAnswers" id="openQuestionAnswers" value=""/>
-            @foreach (var participation in Model.Participation)
-            {
-                <input type="hidden" name="participationIds" value="@participation.Id"/>
-            }
-            <input type="hidden" name="answerOptionId" value="@Model.Question.AnswerNodes.FirstOrDefault().Id"/>
-            <input type="hidden" name="selectedAnswers" id="selectedAnswers" value=""/>
-            <input type="hidden" name="nodeId" value="@Model.Question.Id"/>
-        </form>
-    </div>
 }
 
 <script>

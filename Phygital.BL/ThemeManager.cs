@@ -78,6 +78,11 @@ public class ThemeManager: IThemeManager
         return _repo.ReadSubTheme(id);
     }
 
+    public IEnumerable<SubTheme> GetSubThemesLinkedToguide(string id)
+    {
+        return _repo.ReadSubthemesLinkedToGuide(id);
+    }
+
     public Task<IEnumerable<SubTheme>> GetAllSubThemes(int userPlatformId)
     {
         return _repo.ReadAllSubThemes(userPlatformId);

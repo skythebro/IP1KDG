@@ -1,6 +1,5 @@
-@model Phygital.Domain.Themes.SubTheme
+@model IEnumerable<Phygital.Domain.Themes.SubTheme>
 
-<!DOCTYPE html>
 @{
     ViewData["Title"] = "Guide Select Flow";
     string guideName = ViewBag.GuideName;
@@ -10,13 +9,13 @@
 <h2>Flow kiezen</h2>
 <label class="form-label" for="flowDropdown">Selecteer een vragenlijst:</label>
 <select name="flowId" class="form-select" id="flowDropdown">
-    @if (!Model.GetSubThemeFlows().Any())
+    @if (!Model.SelectMany(subTheme => subTheme.GetSubThemeFlows()).Any())
     {
         <option>Geen vragenlijsten beschikbaar</option>
     }
     else
     {
-        @foreach (var flow in Model.GetSubThemeFlows())
+        @foreach (var flow in Model.SelectMany(subTheme => subTheme.GetSubThemeFlows()))
         {
             <option value="@flow.Id">@flow.Name</option>
         }

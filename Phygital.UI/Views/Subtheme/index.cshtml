@@ -39,6 +39,9 @@
                             <td>@subTheme.Content</td>
                             <td>@subTheme.Theme.Name</td>
                             <td>
+                                <a class="btn btn-primary ms-2" id="EditGuidesForSubtheme" asp-controller="Subtheme" asp-action="EditGuidesForSubtheme" asp-route-id="@subTheme.Id">
+                                    <i class="bi bi-people"></i>
+                                </a>
                                 <a class="btn btn-primary ms-2" id="sendMail" asp-controller="UserFlow" asp-action="SendEmail" asp-route-id="@subTheme.Id">
                                     <i class="bi bi-envelope-paper"></i>
                                 </a>

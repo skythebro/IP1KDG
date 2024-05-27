@@ -20,6 +20,7 @@ public interface IThemeManager
     #region SubTheme
     
     public SubTheme GetSubTheme(int id);
+    public IEnumerable<SubTheme> GetSubThemesLinkedToguide(string id);
     Task<IEnumerable<SubTheme>> GetAllSubThemes(int userPlatformId);
     public Task AddSubTheme(SubTheme subTheme);
     public void ChangeSubTheme(SubTheme subTheme);

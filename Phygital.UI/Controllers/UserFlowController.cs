@@ -557,14 +557,7 @@ public class UserFlowController : Controller
         }
 
 
-        SubTheme subtheme = _themeManager.GetSubTheme(guide.SubTheme.Id);
-        if (subtheme == null)
-        {
-            subtheme = new SubTheme("Name",
-                "Description",
-                "Content");
-        }
-        //todo: remove failsafe
+        var subtheme = _themeManager.GetSubThemesLinkedToguide(guide.Id);
 
         ViewBag.GuideName = guide.UserName;
         return View(subtheme);

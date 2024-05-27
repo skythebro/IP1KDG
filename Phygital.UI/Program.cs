@@ -6,6 +6,7 @@ using Phygital.BL.Managers;
 using Phygital.BL.Validation;
 using Phygital.DAL;
 using Phygital.DAL.EF;
+using Phygital.Domain.Themes;
 using Phygital.Domain.Users;
 using Phygital.UI.Data;
 using Phygital.UI.Hubs;
@@ -28,6 +29,7 @@ builder.Services.AddScoped<IUsersManager, UsersManager>();
 builder.Services.AddScoped<IParticipantRepository, ParticipantRepository>();
 builder.Services.AddScoped<IParticipationManager, ParticipationManager>();
 builder.Services.AddScoped<IPlatformRepository, PlatformRepository>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ThemeValidator>();
 builder.Services.AddScoped<SubThemeValidator>();
 builder.Services.AddScoped<SubPlatformValidator>();
@@ -79,6 +81,7 @@ using (var scope = app.Services.CreateScope())
     var thememanager = scope.ServiceProvider.GetRequiredService<IThemeManager>();
     var platformManager = scope.ServiceProvider.GetRequiredService<IPlatformsManager>();
     var uow = scope.ServiceProvider.GetRequiredService<UnitOfWork>();
+    var dbContext = scope.ServiceProvider.GetRequiredService<FlowDbContext>();
 
     var subPlatform = platformManager.GetSubPlatform(1);
     
@@ -88,11 +91,17 @@ using (var scope = app.Services.CreateScope())
     
     await userManager.RegisterUser("Manager", "Mana123*", "manager@example.com", "Manager", subPlatform,true);
     Guide guide = (Guide)await DefaultuserManager.FindByNameAsync("Guide123");
-    
+    SubTheme subTheme = thememanager.GetSubTheme(1);
+
     uow.BeginTransaction();
-    guide.SetSubTheme(thememanager.GetSubTheme(1));
-    guide.SetSubPlatform(subPlatform);
-    flowManager.ChangeGuide(guide);
+    // Create a new instance of the middle table object
+    GuideSubTheme guideSubTheme = new GuideSubTheme
+    {
+        Guide = guide,
+        SubTheme = subTheme
+    };
+    // Add the new object to the DbSet
+    dbContext.GuideSubThemes.Add(guideSubTheme);
     uow.Commit();
 }
 

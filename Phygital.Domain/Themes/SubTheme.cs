@@ -15,6 +15,8 @@ public class SubTheme
     public List<Flow> subThemeFlows;
     public ICollection<ReactionPost> Reactions { get; set; }
     public ICollection<ParticipantEmail> ParticipantEmails { get; set; }
+    public ICollection<GuideSubTheme> GuideSubThemes { get; set; }
+
 
     public SubTheme(string name, string description, string content, Theme theme)
     {

@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Phygital.BL;
 using Phygital.Domain.Themes;
+using Phygital.Domain.Users;
 using Phygital.UI.Models;
 
 namespace Phygital.UI.Controllers
@@ -11,14 +13,15 @@ namespace Phygital.UI.Controllers
         private readonly UnitOfWork _uow;
         private readonly IThemeManager _themeManager;
         private readonly IUsersManager _usersManager;
+        private readonly UserManager<IdentityUser> _userManager;
 
-        public SubthemeController(UnitOfWork uow, IThemeManager themeManager, IUsersManager usersManager)
+        public SubthemeController(UnitOfWork uow, IThemeManager themeManager, IUsersManager usersManager, UserManager<IdentityUser> userManager)
         {
             _uow = uow;
             _themeManager = themeManager;
             _usersManager = usersManager;
+            _userManager = userManager;
         }
-
         [Authorize(Roles = "Manager")]
         public async Task<IActionResult> Index()
         {
@@ -104,7 +107,6 @@ namespace Phygital.UI.Controllers
         }
 
         
-        
         [Authorize(Roles = "Manager")]
         public IActionResult DeleteSubtheme(int id)
         {
@@ -116,5 +118,50 @@ namespace Phygital.UI.Controllers
 
             return RedirectToAction("Index", "Subtheme");
         }
+
+        [Authorize(Roles = "Manager")]
+        public async Task<IActionResult> EditGuidesForSubtheme(int id)
+        {
+            var subTheme = _themeManager.GetSubTheme(id);
+
+            var loggedInUser = await _userManager.GetUserAsync(User) as Manager;
+
+            var allNotLinkedGuides = _usersManager.GetGuidesNotLinkedToSubplatform(loggedInUser.SubPlatformId, id);
+            var allLinkedGuides = _usersManager.GetGuidesLinkedToSubplatform(loggedInUser.SubPlatformId, id);
+
+            var viewModel = new SubThemeGuideViewModel
+            {
+                SubThemeId = id,
+                SubTheme = subTheme,
+                AllNotLinkedGuides = allNotLinkedGuides,
+                AlreadyLinkedGuides = allLinkedGuides
+            };
+
+            return View(viewModel);
+        }
+        
+        [Authorize(Roles = "Manager")]
+        [HttpPost]
+        public IActionResult LinkGuide(SubThemeGuideViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                _uow.BeginTransaction();
+                _usersManager.LinkGuideToSubTheme(model.GuideId, model.SubThemeId);
+                _uow.Commit();
+                return RedirectToAction("EditGuidesForSubtheme", new {id = model.SubThemeId});
+            }
+
+            return RedirectToAction("EditGuidesForSubtheme", model.SubThemeId);
+        }
+
+        [Authorize(Roles = "Manager")]
+        public IActionResult UnlinkGuide(int subthemeId, string guideId)
+        {
+            _uow.BeginTransaction();
+            _usersManager.UnlinkGuideToSubTheme(guideId, subthemeId);
+            _uow.Commit();
+            return RedirectToAction("EditGuidesForSubtheme", new { id = subthemeId});
+    }
     }
 }

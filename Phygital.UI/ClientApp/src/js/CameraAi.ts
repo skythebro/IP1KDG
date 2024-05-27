@@ -228,7 +228,6 @@ function stopTimer() {
 }
 
 function detectInScreenshot() {
-    //As lang as this code works, we should be able to detect the quadrant in which the person is located in the screenshot, the main issue is with the predictcam function
     const screenshotImg = document.getElementById('screenshot') as HTMLImageElement;
     if (screenshotImg.complete && screenshotImg.naturalHeight !== 0) {
         model!.detect(screenshotImg).then(function (predictions) {
@@ -274,6 +273,8 @@ function detectInScreenshot() {
             }
 
             screenshotImg.src = canvas.toDataURL('image/png');
+            const newOverlay = document.getElementById('newOverlay') as HTMLElement;
+            newOverlay.style.backgroundImage = `url(${screenshotImg.src})`;
 
             // Set the value of the selectedAnswers input field to the quadrants joined by a comma
             const selectedAnswersInput = document.getElementById('selectedAnswers') as HTMLInputElement;
@@ -284,7 +285,7 @@ function detectInScreenshot() {
             startTimer('timerSubmitForm', 5, false)
         });
     } else {
-        setTimeout(detectInScreenshot, 500);
+        setTimeout(detectInScreenshot, 5000);
     }
 }
 

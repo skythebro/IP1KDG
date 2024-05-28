@@ -351,7 +351,7 @@ public class AccountController : Controller
         var guides = await _userManager.GetUsersInRoleAsync("Guide");
         return View(guides);
     }
-
+    
     [Authorize(Roles = "PlatformManager, Manager")]
     [HttpPost]
     public async Task<IActionResult> DeleteManagerOrGuide(string id)
@@ -368,6 +368,7 @@ public class AccountController : Controller
             {
                 var accountToDelete = userToDelete as Guide;
                 accountToDeleteSubPlatformId = accountToDelete.SubPlatformId;
+                
             }
 
             if (currentManager != null && currentManager.SubPlatformId != accountToDeleteSubPlatformId)
@@ -377,6 +378,7 @@ public class AccountController : Controller
         }
 
         _uow.BeginTransaction();
+        _customUsersManager.RemoveGuideSubThemes(id);
         if (userToDelete != null) await _userManager.DeleteAsync(userToDelete);
         _uow.Commit();
 

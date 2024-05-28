@@ -1,6 +1,13 @@
 import * as signalR from "@microsoft/signalr";
 
-
+const deleteGuideButton = document.getElementById('deleteGuideButton') as HTMLButtonElement;
+if (deleteGuideButton) {
+    deleteGuideButton.addEventListener('click', function(event) {
+        if (!confirm("Ben je zeker dat je deze begeleider wilt verwijderen?")) {
+            event.preventDefault();
+        }
+    });
+}
 function showNoteText(selectElement: HTMLSelectElement): void {
     const selectedOption = selectElement.options[selectElement.selectedIndex];
     const noteTextArea = document.getElementById('noteTextArea') as HTMLTextAreaElement;

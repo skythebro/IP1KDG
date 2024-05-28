@@ -220,5 +220,10 @@ namespace Phygital.BL
         {
             _userRepository.DeleteGuideSubTheme(guideId, subThemeId);
         }
+
+        public void RemoveGuideSubThemes(string id)
+        {
+            _userRepository.DeleteGuideSubThemesByGuideId(id);
+        }
     }
 }

@@ -9,4 +9,5 @@ public interface IUserRepository
     public IEnumerable<Guide> ReadGuideLinkedToSubplatform(int subplatformId, int subThemeId);
     public void CreateGuideSubTheme(GuideSubTheme gst);
     public void DeleteGuideSubTheme(string guideId, int subThemeId);
+    public void DeleteGuideSubThemesByGuideId(string guideId);
 }

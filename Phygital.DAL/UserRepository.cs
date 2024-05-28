@@ -38,15 +38,29 @@ public class UserRepository: IUserRepository
 
     public void DeleteGuideSubTheme(string guideId, int subThemeId)
     {
-        // Find the GuideSubTheme object in the database
+        
         var guideSubTheme = _dbContext.GuideSubThemes.FirstOrDefault(gst => gst.GuideId == guideId && gst.SubThemeId == subThemeId);
 
         if (guideSubTheme != null)
         {
-            // Remove the GuideSubTheme from the database
+          
             _dbContext.GuideSubThemes.Remove(guideSubTheme);
 
-            // Save changes to the database
+            
+            _dbContext.SaveChanges();
+        }
+    }
+    public void DeleteGuideSubThemesByGuideId(string guideId)
+    {
+        // Find the GuideSubTheme objects in the database
+        var guideSubThemes = _dbContext.GuideSubThemes.Where(gst => gst.GuideId == guideId);
+
+        if (guideSubThemes != null)
+        {
+            
+            _dbContext.GuideSubThemes.RemoveRange(guideSubThemes);
+
+            
             _dbContext.SaveChanges();
         }
     }

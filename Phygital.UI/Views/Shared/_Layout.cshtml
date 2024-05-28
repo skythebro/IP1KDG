@@ -104,7 +104,7 @@
 @RenderBody()
 @if (!isNonFooterPage)
 {
-    <footer class="border-top border-dark footer text-muted fw-semibold">
+    <footer class="border-top border-dark footer text-muted fw-semibold bg-dark-subtle align-bottom" style="height: 8%;">
         <div class="container">
             @{
                 if (ViewContext.RouteData.Values["action"]?.ToString()?.ToLower() == "privacy")

@@ -1,16 +1,16 @@
 ﻿@model SubThemeGuideViewModel
 
 @{
-    ViewData["Title"] = "Begeleider koppelen aan subthema";
+    ViewData["Title"] = "Begeleider koppelen aan een Subthema";
 }
 
 <div class="text-center">
-    <h2>Link begeleiders aan SubThema: @Model.SubTheme.Name</h2>
+    <h2>Koppel begeleiders aan SubThema: @Model.SubTheme.Name</h2>
 
     <div>
-        <h3>Nog niet gelinkte begeleiders</h3>
         @if (Model.AllNotLinkedGuides.Any())
         {
+            <h2>Nog niet gekoppelde Begeleiders</h2>
             <form method="post" asp-action="LinkGuide">
                 <input type="hidden" name="SubThemeId" value="@Model.SubThemeId"/>
                 <select name="GuideId">
@@ -21,10 +21,9 @@
                 </select>
                 <input type="submit" value="Link"/>
             </form>
-        }
-        else
+        }else
         {
-            <p>Er zijn geen begeleiders meer te linken.</p>
+            <h2>Alle Begeleiders zijn gekoppeld aan dit Subthema</h2>
         }
     </div>
 </div>
@@ -32,19 +31,20 @@
 <div class="container container-outline">
     <div class="row">
         <div class="col-md-12">
-            <table class="table">
-                <caption class="caption-top text-center">Reeds gelinkte begeleiders</caption>
+            <table class="table border border-dark border-opacity-25 rounded-3 p-3">
+                <caption class="caption-top text-center">Gekoppelde Begeleiders</caption>
                 <thead>
                 <tr>
                     <th>Begeleider</th>
+                    <th>Ontkoppelen</th>
                 </tr>
                 </thead>
                 @foreach (var guide in Model.AlreadyLinkedGuides)
                 {
                     <tr>
                         <td>@guide.UserName</td>
-                        <td>
-                            <a class="btn btn-danger ms-2" id="UnlinkGuide" asp-controller="Subtheme" asp-action="UnlinkGuide" asp-route-guideId="@guide.Id" asp-route-subthemeId="@Model.SubTheme.Id">
+                        <td class="justify-content-end">
+                            <a class="btn btn-danger ms-2" id="UnlinkGuide" asp-controller="Subtheme" asp-action="UnlinkGuide" asp-route-guideId="@guide.Id" asp-route-subthemeId="@Model.SubTheme.Id" title="Ontkoppel @guide.UserName">
                                 <i class="bi bi-person-dash-fill"></i>
                             </a>
                         </td>

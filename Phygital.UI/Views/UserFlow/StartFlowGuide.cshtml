@@ -9,11 +9,9 @@
         @foreach (var qrCodeUrl in Model)
         {
             <button type="submit" class="animate-on-load" style="background-color: #A4BFAB">
-                <img src="@qrCodeUrl" alt="qr code guide">
+                <img src="@qrCodeUrl" alt="qr code guide" style="width:70% ;height: 70%">
             </button>
         }
     </form>
-    <a class=" fw-semibold p-2 m-2 btn btn-info" type="button" href="/Home/Index">Ga naar het webplatform</a>
-
-
+    <a class=" fw-semibold p-2 m-3 btn btn-info" type="button" href="/Home/Index">Ga naar het webplatform</a>
 </div>

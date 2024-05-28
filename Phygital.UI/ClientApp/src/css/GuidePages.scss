@@ -6,8 +6,7 @@ body.guide-body {
   padding: 0;
   margin: 0;
 
-  h2 {
-    font-size: 4rem;
+  h3 {
     width: 100%;
     text-align: center;
     background-color: #5F946D;
@@ -33,13 +32,11 @@ body.guide-body {
   }
   
   .form-label {
-    font-size: 2.5rem;
+    font-size: 1.5rem;
     color: #fff;
   }
 
   .form-select {
-    font-size: 2.5rem;
-    width: 80%;
     background-color: #419155;
     color: #fff;
     padding: 10px;
@@ -60,30 +57,23 @@ body.guide-body {
   }
 
   button {
-    font-size: 2.5rem;
+    font-size: 2rem;
     background-color: #419155;
     color: #fff;
     border: #2b5738 2px solid;
     border-radius: 5px;
-    padding: 20px 20px;
-    margin: 20px 0;
     cursor: pointer;
     scale: 100%;
 
     &:hover {
-      scale: 120%;
+      scale: 110%;
       background-color: #2b5738;
       border: #419155 2px solid;
     }
   }
 
   #noteTextArea {
-    font-size: 2.5rem;
-    width: 80%;
-    padding: 10px;
-    margin: 20px 0;
-    border: 2px solid #2b5738;
-    border-radius: 5px;
+    font-size: 1.5rem;
     background-color: #419155;
     color: #fff;
 

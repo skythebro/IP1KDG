@@ -283,10 +283,11 @@ public class AccountController : Controller
 
         _tokenService.SaveToken(model.Mail, token);
 
+        var subplatformId = await _customUsersManager.GetSubplatformByUser(User);
         var link = Url.Action("ManagerAdd", "Account",
             new
             {
-                email = model.Mail, name = model.Name, role = model.Role, subplatformid = model.SubPlatformId,
+                email = model.Mail, name = model.Name, role = model.Role, subplatformid = subplatformId,
                 token
             }, Request.Scheme);
 

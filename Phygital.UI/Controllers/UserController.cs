@@ -123,9 +123,10 @@ public class UserController : Controller
         return View(subPlatforms);
     }
     [HttpGet]
-    public IActionResult FlowChart(int? flowId)
+    public async Task<IActionResult> FlowChart(int? flowId)
     {
-        var allParticipations = _flowManager.GetAllParticipations();
+        var subplatformId = await _usersManager.GetSubplatformByUser(User);
+        var allParticipations = _flowManager.GetAllParticipationsBySubplatform(subplatformId);
         if (flowId.HasValue)
         {
             allParticipations = allParticipations.Where(p => p.FlowId == flowId.Value).ToList();
@@ -140,7 +141,7 @@ public class UserController : Controller
             TotalParticipants = totalParticipants,
             ParticipantsPerFlow = participantsPerFlow
         };
-        var allFlows = _flowManager.GetAllFlows();
+        var allFlows = _flowManager.GetAllFlowsBySubplatform(subplatformId);
         ViewBag.Flows = allFlows;
 
         return View(viewModel);

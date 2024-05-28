@@ -18,7 +18,7 @@ public class ThemesController : Controller
     }
     
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<ThemeDto>>> GetAllThemes()
+    public async Task<ActionResult<IEnumerable<ThemeDto>>> GetAllThemesBySubplatformUser()
     {
         var subPlatFormId = await _userManager.GetSubplatformByUser(User);
         var themes = _themeManager.GetThemesBySubPlatform(subPlatFormId);

@@ -25,14 +25,9 @@ public class FlowManager : IFlowManager
         return _repo.ReadFlow(id);
     }
 
-    public IEnumerable<Flow> GetAllFlows()
+    public IEnumerable<Flow> GetAllFlowsBySubplatform(int subplatformId)
     {
-        return _repo.ReadAllFlows();
-    }
-
-    public void AddFlow(Flow flow)
-    {
-        _repo.CreateFlow(flow);
+        return _repo.ReadAllFlowsBySubplatform(subplatformId);
     }
 
     public Flow AddAndReturnFlow(int subThemeId, string flowName, string flowDescription, string createdBy, bool linearFlow = true)
@@ -64,48 +59,30 @@ public class FlowManager : IFlowManager
     {
         _repo.RemoveFlow(id);
     }
-
-
+    
     public string GetFlowTitle(int flowId)
     {
         return _repo.ReadFlow(flowId).Name;
     }
-
-
 
     public async Task<List<NoteDto>> GetNotesForGuideAsync(ClaimsPrincipal userPrincipal, int flowId)
     {
         return await _repo.ReadNotesForGuideAsync(userPrincipal, flowId);
     }
     
-
-    public Note GetNote(int id)
-    {
-        return _repo.ReadNote(id);
-    }
-
-    public IEnumerable<Note> GetAllNotes()
-    {
-        return _repo.ReadAllNotes();
-    }
-
     public void AddNote(string text, int flowNodeId, string userid, IdentityUser guide)
     {
         DateTime now = DateTime.Now;
         DateTime nowWithoutMilliseconds = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second,
             DateTimeKind.Local);
 
-        // Fetch the existing FlowNode entity from the database based on its ID
         FlowNode flowNode = _repo.ReadFlowNode(flowNodeId);
 
         if (flowNode == null)
         {
-            // Handle the case where the FlowNode with the specified ID is not found
-            // (e.g., throw an exception, log an error, or handle it based on your application logic)
             throw new ArgumentException($"FlowNode with ID {flowNodeId} not found.");
         }
 
-        // Create the Note entity with the retrieved FlowNode
         Note note = new Note
         {
             Text = text,
@@ -131,29 +108,14 @@ public class FlowManager : IFlowManager
         return _repo.ReadQuestion(id);
     }
 
-    public IEnumerable<Question> GetAllQuestions()
-    {
-        return _repo.ReadAllQuestions();
-    }
-
-    public void AddQuestion(QuestionType type)
-    {
-        _repo.CreateQuestion(new Question(type));
-    }
-
     public AnswerOption GetAnswerOption(int id)
     {
         return _repo.ReadAnswerOption(id);
     }
 
-    public IEnumerable<AnswerOption> GetAllAnswerOptions()
+    public IEnumerable<AnswerOption> GetAllAnswerOptionsByQuestion(int questionId)
     {
-        return _repo.ReadAllAnswerOptions();
-    }
-
-    public void AddAnswerOption(string answer)
-    {
-        _repo.CreateAnswerOption(new AnswerOption(answer));
+        return _repo.ReadAllAnswerOptionsByQuestion(questionId);
     }
 
     public Information GetInformation(int id)
@@ -161,42 +123,9 @@ public class FlowManager : IFlowManager
         return _repo.ReadInformation(id);
     }
 
-    public IEnumerable<Information> GetAllInformation()
-    {
-        return _repo.ReadAllInformation();
-    }
-
-    public void AddInformation(string text)
-    {
-        _repo.CreateInformation(new Information(text));
-    }
-
     public FlowNode GetFlowNode(int id)
     {
         return _repo.ReadFlowNode(id);
-    }
-
-    public IEnumerable<FlowNode> GetAllFlowNodes()
-    {
-        return _repo.ReadAllFlowNodes();
-    }
-
-    public void AddFlowNode(NodeTypes type)
-    {
-        switch (type)
-        {
-            case NodeTypes.Question:
-                _repo.CreateFlowNode(new Question());
-                break;
-            case NodeTypes.Information:
-                _repo.CreateFlowNode(new Information());
-                break;
-            case NodeTypes.Title:
-                _repo.CreateFlowNode(new Title());
-                break;
-            default:
-                throw new ArgumentOutOfRangeException(nameof(type), type, null);
-        }
     }
 
     public Participation GetParticipation(int id)
@@ -204,9 +133,14 @@ public class FlowManager : IFlowManager
         return _repo.ReadParticipation(id);
     }
 
-    public IEnumerable<Participation> GetAllParticipations()
+    public IEnumerable<Participation> GetAllParticipationsBySubplatform(int subplatformId)
     {
-        return _repo.ReadAllParticipations();
+        return _repo.ReadAllParticipationsBySubplatform(subplatformId);
+    }
+
+    public IEnumerable<Participation> GetAllParticipationsByFlow(int flowId)
+    {
+        return _repo.ReadAllParticipationsByFlow(flowId);
     }
 
     public void AddParticipation(Participation participation)
@@ -234,21 +168,6 @@ public class FlowManager : IFlowManager
         _repo.CreateParticipationQuestionAnswer(participationQuestionAnswer);
     }
 
-    public void ChangeParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer)
-    {
-        _repo.UpdateParticipationQuestionAnswer(participationQuestionAnswer);
-    }
-
-    public ParticipationQuestionAnswerOption GetParticipationQuestionAnswerOption(int id)
-    {
-        return _repo.ReadParticipationQuestionAnswerOption(id);
-    }
-
-    public IEnumerable<ParticipationQuestionAnswerOption> GetAllParticipationQuestionAnswerOptions()
-    {
-        return _repo.ReadAllParticipationQuestionAnswerOptions();
-    }
-
     public void AddParticipationQuestionAnswerOption(
         ParticipationQuestionAnswerOption participationQuestionAnswerOption)
     {
@@ -264,21 +183,6 @@ public class FlowManager : IFlowManager
     public Guide GetGuide(string id)
     {
         return _repo.ReadGuide(id);
-    }
-
-    public IEnumerable<Guide> GetAllGuides(string id)
-    {
-        return _repo.ReadAllGuides();
-    }
-
-    public void ChangeGuide(Guide guide)
-    {
-        _repo.UpdateGuide(guide);
-    }
-
-    public void ChangeManager(Manager manager)
-    {
-        _repo.UpdateManager(manager);
     }
 
     public void AddParticipantEmail(string email, int subThemeId)

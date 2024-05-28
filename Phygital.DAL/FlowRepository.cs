@@ -1,4 +1,3 @@
-using System.Linq.Expressions;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 using Phygital.Domain.Flows;
@@ -29,15 +28,14 @@ public class FlowRepository : IFlowNodeRepository
             .Include(f => f.Participants).SingleOrDefault(f => f.Id == id);
     }
 
-    public IEnumerable<Flow> ReadAllFlows()
+    public IEnumerable<Flow> ReadAllFlowsBySubplatform(int subplatformId)
     {
-        return _dbContext.FlowDb.Include(f => f.FlowNodes).Include(f => f.Participants);
-    }
-
-    public void CreateFlow(Flow flow)
-    {
-        _dbContext.FlowDb.Add(flow);
-        _dbContext.SaveChanges();
+        return _dbContext.FlowDb.Include(f => f.FlowNodes).Include(f => f.Participants)
+            .Where(p => _dbContext.ThemeDb
+                .Any(t =>
+                    t.SubPlatformId == subplatformId &&
+                    t.SubThemes.Any(st => st.subThemeFlows.Any())))
+            .ToList();
     }
 
     public void UpdateFlow(Flow flow)
@@ -78,8 +76,8 @@ public class FlowRepository : IFlowNodeRepository
         var theme = _dbContext.SubThemeDb.AsNoTracking()
             .SingleOrDefault(t => t.subThemeFlows.Any(f => f.Id == originalFlowId));
 
-        var themeId = theme != null ? theme.Id : 0;        
-        
+        var themeId = theme != null ? theme.Id : 0;
+
         // Step 1: Store old IDs and reset IDs for the new flow nodes
         foreach (var node in updatedFlow.FlowNodes)
         {
@@ -165,7 +163,8 @@ public class FlowRepository : IFlowNodeRepository
 
                     break;
                 case Information informationNode:
-                    if (informationNode.NextNodeId != null && idMapInfo.TryGetValue(informationNode.NextNodeId.Value, value: out var value))
+                    if (informationNode.NextNodeId != null &&
+                        idMapInfo.TryGetValue(informationNode.NextNodeId.Value, value: out var value))
                     {
                         informationNode.NextNodeId =
                             value; // Update reference with new ID
@@ -193,56 +192,11 @@ public class FlowRepository : IFlowNodeRepository
         return _dbContext.FlowNodeDb.SingleOrDefault(f => f.Id == id);
     }
 
-    public IEnumerable<FlowNode> ReadAllFlowNodes()
-    {
-        return _dbContext.FlowNodeDb;
-    }
-
     public void CreateFlowNode(FlowNode flowNode)
     {
         throw new NotImplementedException();
     }
-
-    public void CreateFlowNode(Flow existingFlow, FlowNode flowNode)
-    {
-        int oldId = flowNode.Id;
-        flowNode.Id = 0;
-
-        int id;
-        switch (flowNode.GetType().Name)
-        {
-            case nameof(Question):
-                Question questionNode = (Question)flowNode;
-                //Voeg toe aan DB
-                existingFlow.FlowNodes.Add(flowNode);
-                _dbContext.FlowNodeDb.Add(questionNode);
-                _dbContext.FlowDb.Update(existingFlow);
-                _dbContext.SaveChanges();
-
-
-                //Plaats aangepast ID in de changedIDs array;
-
-                //Verander de ga door elke answerOption
-                //indien het ID overeenkomt met een ID uit de changedIDs array
-                //verander het ID naar het nieuwe ID
-
-                ;
-                break;
-
-            case nameof(Information):
-                break;
-
-            case nameof(Title):
-                break;
-        }
-        //id = _dbContext.; //GET THE ID OF THE NEWLY ADDED NODE BY SEARCHING FOR A NODE THAT MATCHES ALL THE PROPERTIES OF THE NEWLY ADDED NODE
-
-        _dbContext.FlowDb.Update(existingFlow);
-
-        _dbContext.SaveChanges();
-    }
-
-
+    
     public void UpdateFlowNode(FlowNode flowNode)
     {
         _dbContext.FlowNodeDb.Update(flowNode);
@@ -258,15 +212,9 @@ public class FlowRepository : IFlowNodeRepository
         return _dbContext.AnswerOptionDb.Include(e => e.NextNode).SingleOrDefault(a => a.Id == id);
     }
 
-    public IEnumerable<AnswerOption> ReadAllAnswerOptions()
+    public IEnumerable<AnswerOption> ReadAllAnswerOptionsByQuestion(int questionId)
     {
-        return _dbContext.AnswerOptionDb;
-    }
-
-    public void CreateAnswerOption(AnswerOption answerOption)
-    {
-        _dbContext.AnswerOptionDb.Add(answerOption);
-        _dbContext.SaveChanges();
+        return _dbContext.AnswerOptionDb.Include(a => a.Question).Where(a => a.Question.Id == questionId);
     }
 
     public void UpdateAnswerOption(AnswerOption answerOption)
@@ -278,9 +226,9 @@ public class FlowRepository : IFlowNodeRepository
     #endregion
 
     #region Note
-    
+
     public async Task<List<NoteDto>> ReadNotesForGuideAsync(ClaimsPrincipal userPrincipal, int flowId)
-    { 
+    {
         var currentUser = await _userManager.GetUserAsync(userPrincipal);
         var notesData = await _dbContext.NoteDb
             .Join(_dbContext.FlowNodeDb,
@@ -305,15 +253,10 @@ public class FlowRepository : IFlowNodeRepository
 
         return noteDtos;
     }
-    
+
     public Note ReadNote(int id)
     {
         return _dbContext.NoteDb.Include(n => n.FlowNode).SingleOrDefault(q => q.Id == id);
-    }
-
-    public IEnumerable<Note> ReadAllNotes()
-    {
-        return _dbContext.NoteDb.Include(n => n.FlowNode);
     }
 
     public void CreateNote(Note note)
@@ -337,23 +280,6 @@ public class FlowRepository : IFlowNodeRepository
         return _dbContext.QuestionDb.Include(q => q.AnswerNodes).SingleOrDefault(q => q.Id == id);
     }
 
-    public IEnumerable<Question> ReadAllQuestions()
-    {
-        return _dbContext.QuestionDb.Include(q => q.AnswerNodes);
-    }
-
-    public void CreateQuestion(Question question)
-    {
-        _dbContext.QuestionDb.Add(question);
-        _dbContext.SaveChanges();
-    }
-
-    public void UpdateQuestion(Question question)
-    {
-        _dbContext.QuestionDb.Update(question);
-        _dbContext.SaveChanges();
-    }
-
     #endregion
 
     #region Information
@@ -361,23 +287,6 @@ public class FlowRepository : IFlowNodeRepository
     public Information ReadInformation(int id)
     {
         return _dbContext.InformationDb.SingleOrDefault(i => i.Id == id);
-    }
-
-    public IEnumerable<Information> ReadAllInformation()
-    {
-        return _dbContext.InformationDb;
-    }
-
-    public void CreateInformation(Information information)
-    {
-        _dbContext.InformationDb.Add(information);
-        _dbContext.SaveChanges();
-    }
-
-    public void UpdateInformation(Information information)
-    {
-        _dbContext.InformationDb.Update(information);
-        _dbContext.SaveChanges();
     }
 
     #endregion
@@ -390,14 +299,23 @@ public class FlowRepository : IFlowNodeRepository
             .SingleOrDefault(i => i.Id == id);
     }
 
-    public IEnumerable<Participation> ReadAllParticipations()
+    public IEnumerable<Participation> ReadAllParticipationsBySubplatform(int subplatformId)
     {
-        return _dbContext.ParticipationDb.Include(p => p.ParticipationQuestionAnswers);
+        return _dbContext.ParticipationDb
+            .Where(p => _dbContext.ThemeDb
+                .Any(t =>
+                    t.SubPlatformId == subplatformId &&
+                    t.SubThemes.Any(st => st.subThemeFlows.Any(stf => stf.Id == p.FlowId))))
+            .ToList();
+    }
+
+    public IEnumerable<Participation> ReadAllParticipationsByFlow(int flowId)
+    {
+        return _dbContext.ParticipationDb.Where(p => p.FlowId == flowId);
     }
 
     public void CreateParticipation(Participation participation)
     {
-        
         _dbContext.ParticipationDb.Add(participation);
         _dbContext.SaveChanges();
     }
@@ -429,25 +347,9 @@ public class FlowRepository : IFlowNodeRepository
         _dbContext.SaveChanges();
     }
 
-    public void UpdateParticipationQuestionAnswer(ParticipationQuestionAnswer participationQuestionAnswer)
-    {
-        _dbContext.ParticipationQuestionAnswerDb.Update(participationQuestionAnswer);
-        _dbContext.SaveChanges();
-    }
-
     #endregion
 
-    #region ParticipationQuestionAnswerOption
-
-    public ParticipationQuestionAnswerOption ReadParticipationQuestionAnswerOption(int id)
-    {
-        return _dbContext.ParticipationQuestionAnswerOptionDb.SingleOrDefault(i => i.Id == id);
-    }
-
-    public IEnumerable<ParticipationQuestionAnswerOption> ReadAllParticipationQuestionAnswerOptions()
-    {
-        return _dbContext.ParticipationQuestionAnswerOptionDb;
-    }
+    #region ParticipationQuestionAnswerOptio
 
     public void CreateParticipationQuestionAnswerOption(
         ParticipationQuestionAnswerOption participationQuestionAnswerOption)
@@ -469,35 +371,18 @@ public class FlowRepository : IFlowNodeRepository
     {
         return _dbContext.Guides.Include(g => g.GuideSubthemes).SingleOrDefault(g => g.Id == id);
     }
-    
-    public IEnumerable<Guide> ReadAllGuides()
-    {
-        return _dbContext.Guides;
-    }
-
-    public void UpdateGuide(Guide guide)
-    {
-        _dbContext.Guides.Update(guide);
-        _dbContext.SaveChanges();
-    }
-
-    public void UpdateManager(Manager manager)
-    {
-        _dbContext.Managers.Update(manager);
-        _dbContext.SaveChanges();
-    }
 
     public void CreateParticipantEmail(ParticipantEmail participantEmail)
     {
         _dbContext.ParticipantEmails.Add(participantEmail);
         _dbContext.SaveChanges();
     }
-    
+
     public bool ReadParticipantEmail(string mail, int subThemeId)
     {
         return _dbContext.ParticipantEmails.Any(pe => pe.Email == mail && pe.SubThemeId == subThemeId);
     }
-    
+
     public IEnumerable<string> ReadAllParticipantEmails(int subThemeId)
     {
         return _dbContext.ParticipantEmails.Where(pe => pe.SubThemeId == subThemeId).Select(pe => pe.Email);

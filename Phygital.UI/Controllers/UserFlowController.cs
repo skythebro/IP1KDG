@@ -227,7 +227,7 @@ public class UserFlowController : Controller
     private ViewResult HandleZeroAnswerOptionId(int nodeId, List<int> participationIds)
     {
         var viewModel = CreateViewModel(nodeId,
-            _flowManager.GetAllParticipations().Where(p => participationIds.Contains(p.Id)).ToList());
+            _flowManager.GetAllParticipationsByFlow(_flowManager.GetFlowNode(nodeId).FlowId).Where(p => participationIds.Contains(p.Id)).ToList());
 
 
         return View(viewModel);
@@ -240,7 +240,7 @@ public class UserFlowController : Controller
         {
             // Get the current viewModel
             var viewModelsame = CreateViewModel(nodeId,
-                _flowManager.GetAllParticipations().Where(p => participationIds.Contains(p.Id))
+                _flowManager.GetAllParticipationsByFlow(_flowManager.GetFlowNode(nodeId).FlowId).Where(p => participationIds.Contains(p.Id))
                     .ToList()); // Return the View with the current viewModel
             return View(viewModelsame);
         }
@@ -248,7 +248,7 @@ public class UserFlowController : Controller
         var answerOptionIds = ParseSelectedAnswers(selectedAnswers);
 
         // Get all the participations
-        var allParticipations = _flowManager.GetAllParticipations().ToList();
+        var allParticipations = _flowManager.GetAllParticipationsByFlow(_flowManager.GetFlowNode(nodeId).FlowId).ToList();
         _uow.BeginTransaction();
         // Stop the participation for the participants that have left
         foreach (var participation in allParticipations)
@@ -306,7 +306,7 @@ public class UserFlowController : Controller
             var majorityOption = GetMajorityAnswerOptions(answerOptionIds);
 
             var viewModel = CreateViewModel(majorityOption.NextNodeId,
-                _flowManager.GetAllParticipations().Where(p => participationIds.Contains(p.Id)).ToList());
+                _flowManager.GetAllParticipationsByFlow(_flowManager.GetFlowNode(nodeId).FlowId).Where(p => participationIds.Contains(p.Id)).ToList());
             return View(viewModel);
         }
         else
@@ -349,7 +349,7 @@ public class UserFlowController : Controller
             var majorityOption = GetMajorityAnswerOptions(answerOptionIds);
 
             var viewModel = CreateViewModel(majorityOption.NextNodeId,
-                _flowManager.GetAllParticipations().Where(p => participationIds.Contains(p.Id)).ToList());
+                _flowManager.GetAllParticipationsByFlow(_flowManager.GetFlowNode(nodeId).FlowId).Where(p => participationIds.Contains(p.Id)).ToList());
             return View(viewModel);
         }
     }
@@ -412,7 +412,7 @@ public class UserFlowController : Controller
     {
         int nextNodeId = answerOptionId;
         var nextNode = _flowManager.GetFlowNode(nextNodeId);
-        var viewModel = CreateViewModel(nextNode.Id, _flowManager.GetAllParticipations()
+        var viewModel = CreateViewModel(nextNode.Id, _flowManager.GetAllParticipationsByFlow(nextNode.FlowId)
             .Where(p => participationIds.Contains(p.Id))
             .ToList());
         return View(viewModel);
@@ -478,7 +478,7 @@ public class UserFlowController : Controller
 
     private AnswerOption GetMajorityAnswerOptions(List<int> answerOptionIds)
     {
-        return GetMajorityAnswer(_flowManager.GetAllAnswerOptions()
+        return GetMajorityAnswer(_flowManager.GetAllAnswerOptionsByQuestion(answerOptionIds.First())
             .Where(option => answerOptionIds.Contains(option.Id))
             .ToList());
     }

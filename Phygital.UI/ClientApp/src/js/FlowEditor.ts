@@ -474,7 +474,7 @@ function initializeContextMenu() {
                 myDiagram.model.addNodeData({
                     category: "Information",
                     name: "Nieuwe Informatie",
-                    bottomArray: [],
+                    bottomArray: [ {portColor: portColor, portId: "-", portText: "Antwoord 1"}],
                     loc: ""+ myDiagram.transformViewToDoc(e.viewPoint).x + " " + myDiagram.transformViewToDoc(e.viewPoint).x
                 })
             }),
@@ -482,7 +482,7 @@ function initializeContextMenu() {
                 myDiagram.model.addNodeData({
                     category: "Title",
                     name: "Nieuwe Titel",
-                    bottomArray: [],
+                    bottomArray: [ {portColor: portColor, portId: "-", portText: "Subtitel"}],
                     loc: ""+ myDiagram.transformViewToDoc(e.viewPoint).x + " " + myDiagram.transformViewToDoc(e.viewPoint).x
                 })
             }),
@@ -491,7 +491,7 @@ function initializeContextMenu() {
                         category: "Question",
                         name: "Nieuwe Vraag",
                         type: "SingleChoice",
-                        bottomArray: [],
+                        bottomArray: [ {portColor: portColor, portId: "-", portText: "Antwoord 1"}],
                         loc: ""+ myDiagram.transformViewToDoc(e.viewPoint).x + " " + myDiagram.transformViewToDoc(e.viewPoint).x
                     })
                 }

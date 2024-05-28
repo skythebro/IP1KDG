@@ -1,8 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Phygital.BL;
-using System.Security.Claims;
-using System.Threading.Tasks;
 
 namespace Phygital.UI.Controllers.Api
 {
@@ -23,10 +21,10 @@ namespace Phygital.UI.Controllers.Api
         public async Task<bool> IsEmailLinked(int subThemeId)
         {
             string email = null;
-            if (User.Identity.IsAuthenticated)
+            if (User.Identity!.IsAuthenticated)
             {
                 var user = await _userManager.GetUserAsync(User);
-                email = await _userManager.GetEmailAsync(user);
+                email = await _userManager.GetEmailAsync(user!);
             }
 
             if (string.IsNullOrEmpty(email))

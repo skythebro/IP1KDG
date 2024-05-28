@@ -5,14 +5,12 @@ function showNoteText(selectElement: HTMLSelectElement): void {
     const selectedOption = selectElement.options[selectElement.selectedIndex];
     const noteTextArea = document.getElementById('noteTextArea') as HTMLTextAreaElement;
 
-    // Find the index of the last occurrence of ' ('
     const delimiterIndex = selectedOption.text.lastIndexOf(' (');
 
-    // Extract the text before the delimiter index
     noteTextArea.value = selectedOption.text.slice(0, delimiterIndex).trim();
 }
 
-document.addEventListener('DOMContentLoaded', (event) => {
+document.addEventListener('DOMContentLoaded', () => {
     const selectElement = document.getElementById('noteDropdown') as HTMLSelectElement;
     if (selectElement) {
         selectElement.onchange = () => showNoteText(selectElement);
@@ -24,7 +22,6 @@ window.onload = function (): void {
     if (window.location.pathname.includes('GuideSelect')) {
         const flowDropdown = document.getElementById('flowDropdown') as HTMLSelectElement;
         const startFlowForm = document.getElementById('startFlowForm') as HTMLFormElement;
-        const editNoteForm = document.getElementById('editNoteForm') as HTMLFormElement;
 
         if (flowDropdown) {
             flowDropdown.addEventListener('change', () => setFlowId(flowDropdown.value));
@@ -33,10 +30,6 @@ window.onload = function (): void {
         if (startFlowForm) {
             startFlowForm.addEventListener('submit', (event) => joinGroupAndSubmit(event, 'startFlowForm'));
         }
-
-        // if (editNoteForm) {
-        //     editNoteForm.addEventListener('submit', (event) => joinGroupAndSubmit(event, 'editNoteForm'));
-        // }
 
         if (flowDropdown && flowDropdown.options.length > 0) {
             setFlowId(flowDropdown.options[flowDropdown.selectedIndex].value);
@@ -70,7 +63,7 @@ function joinGroupAndSubmit(event: Event, formId: string) {
     event.preventDefault();
 
     const form = document.getElementById(formId) as HTMLFormElement;
-    const flowId = (document.getElementById(formId + 'FlowId') as HTMLInputElement).value; // startFlowForm
+    const flowId = (document.getElementById(formId + 'FlowId') as HTMLInputElement).value;
     const guideName = (document.getElementById('guideName') as HTMLInputElement).value;
     const groupName = `${flowId}_${guideName}`;
 

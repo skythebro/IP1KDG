@@ -5,7 +5,6 @@ const demosSection: HTMLElement = document.getElementById('demos') as HTMLElemen
 let model: cocoSsd.ObjectDetection | undefined;
 const video: HTMLVideoElement = document.getElementById('webcam') as HTMLVideoElement;
 const liveView: HTMLElement = document.getElementById('liveView') as HTMLElement;
-let children: HTMLElement[] = [];
 
 function hasGetUserMedia() {
     return !!(navigator.mediaDevices &&
@@ -137,7 +136,6 @@ function captureScreenshot() {
     screenshotImg.style.width = screenWidth + 'px';
     screenshotImg.style.height = screenHeight + 'px';
 
- 
 
     // Create a new overlay
     const overlay: HTMLElement = document.getElementById('overlay') as HTMLElement;
@@ -154,38 +152,14 @@ function captureScreenshot() {
     newOverlay.style.backgroundImage = `url(${screenshotImg.src})`; // Set the background image to the screenshot
     newOverlay.style.backgroundRepeat = 'no-repeat';
     newOverlay.style.backgroundSize = 'cover';
-    newOverlay.style.transform = 'scaleX(-1)'; 
+    newOverlay.style.transform = 'scaleX(-1)';
 
     // Append the new overlay to the body or a specific parent element
-   
+
     document.body.appendChild(newOverlay);
     newOverlay.insertAdjacentElement('afterend', overlay);
     timer.style.display = 'none';
     detectInScreenshot();
-}
-
-function predictWebcam() {
-    model!.detect(video).then(function (predictions) {
-        for (let n = 0; n < predictions.length; n++) {
-            if (predictions[n].score > 0.50 && predictions[n].class === 'person') {
-                const p = document.createElement('p');
-                p.innerText = `${predictions[n].class} - with ${Math.round(parseFloat(predictions[n].score.toString()) * 100)}% confidence.`;
-                p.style.cssText = `left: ${predictions[n].bbox[0]}px; top: ${predictions[n].bbox[1]}px; width: ${predictions[n].bbox[2] - 10}px;`;
-
-                const highlighter = document.createElement('div');
-                highlighter.setAttribute('class', 'highlighter');
-                highlighter.style.cssText = `left: ${predictions[n].bbox[0]}px; top: ${predictions[n].bbox[1]}px; width: ${predictions[n].bbox[2]}px; height: ${predictions[n].bbox[3]}px;`;
-
-                liveView.appendChild(highlighter);
-                liveView.appendChild(p);
-
-                children.push(highlighter);
-                children.push(p);
-            }
-        }
-
-        window.requestAnimationFrame(predictWebcam);
-    });
 }
 
 let timerInterval: number | undefined;
@@ -285,7 +259,6 @@ function detectInScreenshot() {
             if (selectedAnswersInput) {
                 selectedAnswersInput.value = quadrants.join(',');
             }
-            const form: HTMLFormElement = document.querySelector('form') as HTMLFormElement
             startTimer('timerSubmitForm', 5, false)
         });
     } else {
@@ -347,6 +320,6 @@ function initializeModel() {
     }
 }
 
-window.addEventListener('DOMContentLoaded', (event) => {
+window.addEventListener('DOMContentLoaded', () => {
     initializeModel();
 });

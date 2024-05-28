@@ -133,8 +133,8 @@ public class UserFlowController : Controller
         string selectedAnswers, string openQuestionAnswers)
     {
         _hubContext.Clients.All.SendAsync("EndQuestion");
-        var kioskmode = false; //toggle kiosk mode
-        ViewBag.kioskMode = kioskmode;
+        //todo: add toggler for kiosk mode
+        ViewBag.kioskMode = false;
 
         if (answerOptionId == 0)
         {
@@ -153,7 +153,7 @@ public class UserFlowController : Controller
                 if (answerOption.NextNodeId != null)
                 {
                     FlowNode possibleNextNode = _flowManager.GetFlowNode(answerOption.NextNodeId.Value);
-                    var groupName = questionNode.FlowId + "_" + User.Identity.Name;
+                    var groupName = questionNode.FlowId + "_" + User.Identity!.Name;
                     if (possibleNextNode is Question nextQuestionNode && nextQuestionNode.Type == QuestionType.Open)
                     {
                         ViewBag.QrCodeUrl = GenerateQrCode(Url.Action("UserOpenQuestion", "UserFlow",
@@ -471,7 +471,7 @@ public class UserFlowController : Controller
 
     #region Parsing and Calculating majority answer
 
-    private List<int> ParseSelectedAnswers(string? selectedAnswers)
+    private List<int> ParseSelectedAnswers(string selectedAnswers)
     {
         return selectedAnswers?.Split(',').Select(int.Parse).ToList() ?? new List<int>();
     }
@@ -716,7 +716,7 @@ public class UserFlowController : Controller
         if (User.Identity!.IsAuthenticated)
         {
             var user = await _userManager.GetUserAsync(User);
-            var email = await _userManager.GetEmailAsync(user);
+            var email = await _userManager.GetEmailAsync(user!);
 
             bool subscriptionExists = _flowManager.CheckParticipantEmail(email, subThemeId);
             if (!subscriptionExists)

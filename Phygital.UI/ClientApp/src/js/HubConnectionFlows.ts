@@ -84,7 +84,7 @@ connection.on("EndQuestion", function () {
     }
 });
 
-connection.on("StartQuestion", function (question: string) {
+connection.on("StartQuestion", function () {
     if (window.location.pathname === '/UserFlow/UserOpenQuestion') {
         let textElement: HTMLTextAreaElement = document.getElementById('userAnswer') as HTMLTextAreaElement;
         textElement.value = "";

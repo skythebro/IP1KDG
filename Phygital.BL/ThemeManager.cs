@@ -1,5 +1,3 @@
-using Amazon.S3;
-using Amazon.S3.Transfer;
 using FluentValidation;
 using Microsoft.AspNetCore.Http;
 using Phygital.BL.Validation;

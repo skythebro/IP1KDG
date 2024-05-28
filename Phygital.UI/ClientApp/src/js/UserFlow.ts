@@ -1,7 +1,7 @@
 import '../css/UserFlowCustom.scss';
 
 
-window.addEventListener('DOMContentLoaded', (event: Event) => {
+window.addEventListener('DOMContentLoaded', () => {
     const textElement = document.getElementById('informationText') as HTMLElement;
     if (textElement) {
         const formElement: HTMLFormElement = document.querySelector('form.GoToNext') as HTMLFormElement;
@@ -9,20 +9,19 @@ window.addEventListener('DOMContentLoaded', (event: Event) => {
         if (textElement && formElement && timerElement) {
             const text = textElement.innerText;
             const words = text.split(' ').length;
-            const readingTime = words * 300; // Average reading speed is 1 word per 300ms
-            let timeLeft = Math.ceil(readingTime / 1000); // Convert to seconds and round up
+            const readingTime = words * 300; 
+            let timeLeft = Math.ceil(readingTime / 1000); 
             if (timeLeft < 8) {
-                timeLeft = 8; // Minimum time is 8 seconds
+                timeLeft = 8;
             }
             if (timerElement.innerText.length > 1) {
-                timeLeft = 120; // 120 seconds for open questions
+                timeLeft = 120; 
             }
-            // Update the timer text every second
             const timerInterval: NodeJS.Timeout = setInterval(function () {
-                // Check if the guide is paused
+                
                 const modalContent: HTMLDivElement = document.getElementById('modalContent') as HTMLDivElement;
                 if (modalContent && modalContent.classList.contains('pause-modal-content')) {
-                    // If the modalContent element has the pause-modal-content class, pause the timer
+                   
                 } else {
                     timeLeft--;
                     timerElement.innerText = `We gaan verder in: ${timeLeft} seconden`;
@@ -37,9 +36,32 @@ window.addEventListener('DOMContentLoaded', (event: Event) => {
     }
 });
 
+const answerNodesElement: HTMLInputElement = document.getElementById('answerNodesTS') as HTMLInputElement;
+if (answerNodesElement) {
+    let answerNodes: [] = JSON.parse(answerNodesElement.value);
+    const volume: HTMLInputElement = document.getElementById('volume') as HTMLInputElement;
+    if (volume) {
+        volume.addEventListener('input', function () {
+            updateAnswerOptionId(parseInt(this.value), answerNodes);
+        });
+    }
+}
+
+
+function updateAnswerOptionId(value: number, answerNodes: any[]) {
+    const answerOptionElement: HTMLInputElement = document.getElementById('answerOptionId') as HTMLInputElement;
+    const rangeValueElement: HTMLSpanElement = document.getElementById('rangeValue') as HTMLSpanElement;
+    if (answerOptionElement && rangeValueElement) {
+        answerOptionElement.value = answerNodes[value].Id;
+        rangeValueElement.innerText = answerNodes[value].Value;
+    }
+    
+}
+
+
 if (window.location.pathname.includes('/UserFlow/UserOpenQuestion')) {
     if (sessionStorage.getItem('formSubmitted')) {
-        // Disable the textarea
+       
         const userAnswer: HTMLTextAreaElement = document.getElementById('userAnswer') as HTMLTextAreaElement;
         if (userAnswer) {
             userAnswer.disabled = true;
@@ -47,19 +69,19 @@ if (window.location.pathname.includes('/UserFlow/UserOpenQuestion')) {
         
         const submitMessage: HTMLParagraphElement = document.getElementById('submitMessage') as HTMLParagraphElement;
         if (submitMessage) {
-            // Display the thank you message
+            
             submitMessage.style.display = 'block';
         }
     }
     const questionForm: HTMLFormElement = document.getElementById('questionForm') as HTMLFormElement;
     if (questionForm) {
         questionForm.addEventListener('submit', function(event) {
-            // Prevent the default form submission process
+            
             event.preventDefault();
             
             sessionStorage.setItem('formSubmitted', 'true');
 
-            // Submit the form programmatically
+            
             (event.target as HTMLFormElement).submit();
         });
     }

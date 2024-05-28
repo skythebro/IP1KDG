@@ -1,4 +1,3 @@
-@using Phygital.UI.Models.Interfaces.ViewModels
 @{
     ViewData["Title"] = "Alle Subthema's";
 }
@@ -48,7 +47,7 @@
                                 <a class="btn btn-secondary ms-2" id="editSubthemeButton" asp-controller="Subtheme" asp-action="EditSubtheme" asp-route-id="@subTheme.Id">
                                     <i class="bi bi-pencil"></i>
                                 </a>
-                                <a class="btn btn-danger ms-2" id="deleteSubthemeButton" asp-controller="Subtheme" asp-action="DeleteSubtheme" asp-route-id="@subTheme.Id" onclick="return confirm('Bent u er zeker van dat u dit Subthema wilt verwijderen?')">
+                                <a class="btn btn-danger ms-2" id="deleteSubthemeButton" asp-controller="Subtheme" asp-action="DeleteSubtheme" asp-route-id="@subTheme.Id">
                                     <i class="bi bi-trash3"></i>
                                 </a>
                             </td>

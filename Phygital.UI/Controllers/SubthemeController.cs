@@ -126,7 +126,7 @@ namespace Phygital.UI.Controllers
 
             var loggedInUser = await _userManager.GetUserAsync(User) as Manager;
 
-            var allNotLinkedGuides = _usersManager.GetGuidesNotLinkedToSubplatform(loggedInUser.SubPlatformId, id);
+            var allNotLinkedGuides = _usersManager.GetGuidesNotLinkedToSubplatform(loggedInUser!.SubPlatformId, id);
             var allLinkedGuides = _usersManager.GetGuidesLinkedToSubplatform(loggedInUser.SubPlatformId, id);
 
             var viewModel = new SubThemeGuideViewModel

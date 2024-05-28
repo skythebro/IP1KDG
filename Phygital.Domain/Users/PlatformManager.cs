@@ -2,7 +2,4 @@
 
 namespace Phygital.Domain.Users;
 
-public class PlatformManager : IdentityUser
-{
-    public PlatformManager(){}
-}
+public class PlatformManager : IdentityUser;

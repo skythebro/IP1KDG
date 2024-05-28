@@ -1,5 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Phygital.DAL.EF;
+﻿using Phygital.DAL.EF;
 using Phygital.Domain.Themes;
 using Phygital.Domain.Users;
 

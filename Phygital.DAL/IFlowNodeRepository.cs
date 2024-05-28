@@ -1,5 +1,4 @@
 using System.Security.Claims;
-using Microsoft.AspNetCore.Identity;
 using Phygital.Domain.Flows;
 using Phygital.Domain.Flows.FlowComponents;
 using Phygital.Domain.Users;

@@ -137,7 +137,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         builder.Entity<Flow>()
             .HasMany(flow => flow.Participants)
             .WithMany();
-        builder.Entity<Flow>().HasOne<SubTheme>().WithMany(st => st.subThemeFlows).OnDelete(DeleteBehavior.Cascade);
+        builder.Entity<Flow>().HasOne<SubTheme>().WithMany(st => st.SubThemeFlows).OnDelete(DeleteBehavior.Cascade);
 
         #endregion
 

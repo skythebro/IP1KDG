@@ -13,8 +13,5 @@ public abstract class FlowNode
     public int FlowId { get; set; }
     
     public Flow Flow { get; set; }
-
-    protected FlowNode()
-    {
-    }
+    
 }

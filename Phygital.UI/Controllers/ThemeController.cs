@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Phygital.Domain.Themes;
 using Microsoft.AspNetCore.Mvc;
 using Phygital.BL;

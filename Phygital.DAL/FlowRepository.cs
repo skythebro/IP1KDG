@@ -34,7 +34,7 @@ public class FlowRepository : IFlowNodeRepository
             .Where(p => _dbContext.ThemeDb
                 .Any(t =>
                     t.SubPlatformId == subplatformId &&
-                    t.SubThemes.Any(st => st.subThemeFlows.Any())))
+                    t.SubThemes.Any(st => st.SubThemeFlows.Any())))
             .ToList();
     }
 
@@ -62,7 +62,7 @@ public class FlowRepository : IFlowNodeRepository
             .SingleOrDefault(f => f.Id == flowId);
 
         Flow updatedFlow = currentFlow;
-        updatedFlow.FlowNodes = flowNodes.ToList();
+        updatedFlow!.FlowNodes = flowNodes.ToList();
         UpdateFlowChanges(updatedFlow, flowId);
     }
 
@@ -74,7 +74,7 @@ public class FlowRepository : IFlowNodeRepository
         Dictionary<int, int> idAnswerOption = new Dictionary<int, int>();
 
         var theme = _dbContext.SubThemeDb.AsNoTracking()
-            .SingleOrDefault(t => t.subThemeFlows.Any(f => f.Id == originalFlowId));
+            .SingleOrDefault(t => t.SubThemeFlows.Any(f => f.Id == originalFlowId));
 
         var themeId = theme != null ? theme.Id : 0;
 
@@ -154,10 +154,10 @@ public class FlowRepository : IFlowNodeRepository
                     foreach (var answerOption in questionNode.AnswerNodes)
                     {
                         if (answerOption.NextNodeId != null &&
-                            idAnswerOption.ContainsKey(answerOption.NextNodeId.Value))
+                            idAnswerOption.TryGetValue(answerOption.NextNodeId.Value, out var nextnodeid))
                         {
                             answerOption.NextNodeId =
-                                idAnswerOption[answerOption.NextNodeId.Value]; // Update reference with new ID
+                                nextnodeid; // Update reference with new ID
                         }
                     }
 
@@ -305,7 +305,7 @@ public class FlowRepository : IFlowNodeRepository
             .Where(p => _dbContext.ThemeDb
                 .Any(t =>
                     t.SubPlatformId == subplatformId &&
-                    t.SubThemes.Any(st => st.subThemeFlows.Any(stf => stf.Id == p.FlowId))))
+                    t.SubThemes.Any(st => st.SubThemeFlows.Any(stf => stf.Id == p.FlowId))))
             .ToList();
     }
 

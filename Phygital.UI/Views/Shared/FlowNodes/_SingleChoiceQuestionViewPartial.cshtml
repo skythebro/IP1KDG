@@ -10,10 +10,6 @@
             <div class="btn-group-md mb-2 row" data-toggle="buttons">
                 @foreach (var choice in Model.Question.GetAnswerNodes())
                 {
-                    @*<label class="btn btn-secondary fw-semibold row m-1" type="submit">
-                @choice.GetText()
-                @*<input class="" type="button" style="font-size: 150%"> @choice.GetText()
-            </label>*@
                     <div class="answerOption-div col-6 d-flex align-items-center justify-content-center">
                         <label class="btn answerOption-button fw-semibold m-1" style="font-size: 110%">
                             @foreach (var participation in Model.Participation)
@@ -28,21 +24,6 @@
                     </div>
                 }
             </div>
-            @* NON KIOSK MODE ANSWER NODES
-            <div class="row">
-                <!-- Hidden field for Question -->
-                <input type="hidden" name="QuestionText" value="@Model.GetQuestionText()" />
-                
-                @foreach (var answerOption in Model.GetAnswerOptionOptionNodes())
-                {
-                    <div class="answerOption-div col-md-6 d-flex justify-content-center">
-                        <!-- Hidden field for Selected AnswerOption -->
-                        <input type="hidden" name="id" value="@answerOption.NextNodeId" />
-                        <button type="submit" class="answerOption-button" name="button" value="@answerOption.NextNodeId">@answerOption._text</button>
-                    </div>
-                }
-            </div>
-        *@
         </div>
         </body>
     }

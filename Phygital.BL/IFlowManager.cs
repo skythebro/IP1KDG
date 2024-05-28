@@ -3,7 +3,6 @@ using System.Text.Json.Nodes;
 using Phygital.Domain.Flows;
 using Phygital.Domain.Flows.FlowComponents;
 using Microsoft.AspNetCore.Identity;
-using Phygital.Domain.Themes;
 using Phygital.Domain.Users;
 
 namespace Phygital.BL;

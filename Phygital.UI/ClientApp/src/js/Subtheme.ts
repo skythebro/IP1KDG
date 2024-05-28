@@ -1,65 +1,71 @@
+function searchFlows() {
 
-    function searchFlows() {
+    const searchInput = document.getElementById('searchInput');
 
-        const searchInput = document.getElementById('searchInput');
+    if (!searchInput) {
+        console.error('searchInput not found');
+        return;
+    }
 
-        if (!searchInput) {
-            console.error('searchInput not found');
+
+    const rows = document.querySelectorAll('table tbody tr');
+
+
+    const rowsArray = Array.from(rows);
+
+
+    const searchQuery = (searchInput as HTMLInputElement).value.toLowerCase();
+
+
+    rowsArray.forEach(row => {
+
+        const cell = row.querySelector('td:nth-child(1)');
+        if (!cell) {
+            console.error('Cell not found');
             return;
         }
 
-
-        const rows = document.querySelectorAll('table tbody tr');
-
-
-        const rowsArray = Array.from(rows);
-
-
-        const searchQuery = (searchInput as HTMLInputElement).value.toLowerCase();
-
-
-        rowsArray.forEach(row => {
-
-            const cell = row.querySelector('td:nth-child(1)');
-            if (!cell) {
-                console.error('Cell not found');
-                return;
-            }
-
         const flowName = cell.textContent?.toLowerCase() ?? '';
-        
+
         if (flowName.includes(searchQuery)) {
             // If it matches, display the row
             (row as HTMLElement).style.display = '';
         } else {
 
-                (row as HTMLElement).style.display = 'none';
-            }
-        });
-    }
-    
-    document.addEventListener('DOMContentLoaded', () => {
-        const currentUrl = window.location.href;
-        if (currentUrl.includes('/Subtheme')) {
-            const searchInput = document.getElementById('searchInput');
-            if (searchInput) {
-                searchInput.addEventListener('input', searchFlows);
-            } else {
-                console.error('searchInput not found');
-            }
-        }
-        if (currentUrl.includes('/Themes') || currentUrl.includes('/Subtheme/CreateSubtheme')) {
-            populateThemesSelect();
+            (row as HTMLElement).style.display = 'none';
         }
     });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const currentUrl = window.location.href;
+    if (currentUrl.includes('/Subtheme')) {
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('input', searchFlows);
+        } else {
+            console.error('searchInput not found');
+        }
+    }
+    if (currentUrl.includes('/Themes') || currentUrl.includes('/Subtheme/CreateSubtheme')) {
+        populateThemesSelect();
+    }
+});
+
+const deleteSubthemeButton: HTMLAnchorElement = document.getElementById('deleteSubthemeButton') as HTMLAnchorElement;
+if (deleteSubthemeButton) {
+    deleteSubthemeButton.addEventListener('click', confirmDelete);
+}
 
 function confirmDelete() {
-    return confirm("Are you sure you want to delete this subtheme?");
+    return confirm("Ben je zeker dat je dit subthema wilt verwijderen?");
 }
+
 interface Theme {
     id: number;
     name: string;
 }
+
 async function fetchThemes(): Promise<Theme[]> {
     const response = await fetch('/api/themes');
     if (!response.ok) {
@@ -85,48 +91,50 @@ async function populateThemesSelect(): Promise<void> {
         console.error('Error fetching themes:', error);
     }
 }
-    function validateFile(input: HTMLInputElement) {
-        if (!input.files || input.files.length === 0) {
-            alert('No file selected. Please select a file.');
-            return;
-        }
 
-        var file = input.files[0];
-        var maxSize = 5 * 1024 * 1024; // 5MB
-        var supportedTypes = ['image/jpeg', 'image/png', 'image/gif'];
-
-        if (file.size > maxSize) {
-            alert('The file size can\'t exceed 5MB.');
-            input.value = ''; // Clear the input
-            return;
-        }
-
-        if (!supportedTypes.includes(file.type)) {
-            alert('Invalid file type. Only jpg, png, and gif are allowed.');
-            input.value = ''; // Clear the input
-            return;
-        }
+function validateFile(input: HTMLInputElement) {
+    if (!input.files || input.files.length === 0) {
+        alert('No file selected. Please select a file.');
+        return;
     }
-    window.validateFile = function(input: HTMLInputElement) {
-        if (!input.files || input.files.length === 0) {
-            alert('No file selected. Please select a file.');
-            return;
-        }
 
-        var file = input.files[0];
-        var maxSize = 5 * 1024 * 1024; // 5MB
-        var supportedTypes = ['image/jpeg', 'image/png', 'image/gif'];
+    let file = input.files[0];
+    let maxSize = 5 * 1024 * 1024; // 5MB
+    let supportedTypes = ['image/jpeg', 'image/png', 'image/gif'];
 
-        if (file.size > maxSize) {
-            alert('The file size can\'t exceed 5MB.');
-            input.value = ''; // Clear the input
-            return;
-        }
-
-        if (!supportedTypes.includes(file.type)) {
-            alert('Invalid file type. Only jpg, png, and gif are allowed.');
-            input.value = ''; // Clear the input
-            return;
-        }
+    if (file.size > maxSize) {
+        alert('The file size can\'t exceed 5MB.');
+        input.value = ''; // Clear the input
+        return;
     }
+
+    if (!supportedTypes.includes(file.type)) {
+        alert('Invalid file type. Only jpg, png, and gif are allowed.');
+        input.value = ''; // Clear the input
+        return;
+    }
+}
+
+window.validateFile = function (input: HTMLInputElement) {
+    if (!input.files || input.files.length === 0) {
+        alert('No file selected. Please select a file.');
+        return;
+    }
+
+    let file = input.files[0];
+    let maxSize = 5 * 1024 * 1024; // 5MB
+    let supportedTypes = ['image/jpeg', 'image/png', 'image/gif'];
+
+    if (file.size > maxSize) {
+        alert('The file size can\'t exceed 5MB.');
+        input.value = ''; // Clear the input
+        return;
+    }
+
+    if (!supportedTypes.includes(file.type)) {
+        alert('Invalid file type. Only jpg, png, and gif are allowed.');
+        input.value = ''; // Clear the input
+        return;
+    }
+}
 

@@ -201,9 +201,8 @@ public class FlowManager : IFlowManager
     }
     
 
-    private static int Yspacing = 200;
-    private static int Xspacing = 50;
-    private static string color = "#6cafdb";
+    private static int _yspacing = 200;
+    private static string _color = "#6cafdb";
     private List<FlowNode> FlowNodes { get; set; }
 
     private string LinkDataArray { get; set; }
@@ -311,8 +310,8 @@ public class FlowManager : IFlowManager
             AddLink(node.Id, (int)node.NextNodeId, "1");
         }
 
-        return $"{{\"key\":{node.Id}, \"name\":\"{nodeText}\", \"loc\":\"{x} {y * Yspacing}\"," +
-               $"\"bottomArray\":[ {{\"portColor\":\"{color}\", \"portId\":\"1\", \"portText\":\"{node.GetType().Name} Node\"}} ]," +
+        return $"{{\"key\":{node.Id}, \"name\":\"{nodeText}\", \"loc\":\"{x} {y * _yspacing}\"," +
+               $"\"bottomArray\":[ {{\"portColor\":\"{_color}\", \"portId\":\"1\", \"portText\":\"{node.GetType().Name} Node\"}} ]," +
                $"\"category\": \"{node.GetType().Name}\" }}";
     }
 
@@ -325,13 +324,13 @@ public class FlowManager : IFlowManager
             if (firstAnswer)
             {
                 answerNodes +=
-                    $"{{\"portColor\":\"{color}\", \"portId\":\"{answer.Id}\", \"portText\":\"{answer.GetText()}\"}}";
+                    $"{{\"portColor\":\"{_color}\", \"portId\":\"{answer.Id}\", \"portText\":\"{answer.GetText()}\"}}";
                 firstAnswer = false;
             }
             else
             {
                 answerNodes +=
-                    $", {{\"portColor\":\"{color}\", \"portId\":\"{answer.Id}\", \"portText\":\"{answer.GetText()}\"}}";
+                    $", {{\"portColor\":\"{_color}\", \"portId\":\"{answer.Id}\", \"portText\":\"{answer.GetText()}\"}}";
             }
 
             if (answer.NextNodeId != null)
@@ -341,7 +340,7 @@ public class FlowManager : IFlowManager
         }
 
         string questionText = $"{{\"key\":{node.Id}, \"name\":\"{node.GetQuestionText()}\", " +
-                              $"\"loc\":\"{x} {y * Yspacing}\"," +
+                              $"\"loc\":\"{x} {y * _yspacing}\"," +
                               $"\"bottomArray\":[ {answerNodes} ]," +
                               $"\"category\": \"Question\"," +
                               $"\"type\": \"{node.GetQuestionType()}\"}}";
@@ -362,7 +361,7 @@ public class FlowManager : IFlowManager
         LinkDataArray += $"{{\"from\":{from}, \"to\":{to}, \"fromPort\":\"{fromPort}\", \"toPort\":\"\"}}";
     }
 
-    HashSet<int> visitedNodes = new HashSet<int>();
+    HashSet<int> _visitedNodes = new HashSet<int>();
 
     public void SaveFlow(int id, string json,string flowTitle)
     {
@@ -380,7 +379,7 @@ public class FlowManager : IFlowManager
             {
                 if (!flowNodes.Any(n => Equals(n.Id, node.GetProperty("key").GetInt32())))
                 {
-                    SaveFlowNode(node, false);
+                    SaveFlowNode(node);
                 }
             }
 
@@ -396,12 +395,12 @@ public class FlowManager : IFlowManager
 
                 foreach (JsonElement link in links)
                 {
-                    string fromPort = "empty";
+                    string fromPort;
 
                     fromPort = link.GetProperty("fromPort").GetString();
 
 
-                    int to = 0;
+                    int to;
 
                     to = link.GetProperty("to").GetInt32();
 
@@ -456,19 +455,19 @@ public class FlowManager : IFlowManager
             }
 
 
-            FlowNode SaveFlowNode(JsonElement node, bool updateNextNodeId = true)
+            void SaveFlowNode(JsonElement node)
             {
                 int nodeId = node.GetProperty("key").GetInt32();
                 string category = node.GetProperty("category").GetString();
 
                 // If the node has already been visited, return the visited node if updateNextNodeId is true
-                if (visitedNodes.Contains(nodeId))
+                if (_visitedNodes.Contains(nodeId))
                 {
-                    return updateNextNodeId ? flowNodes.Find(n => Equals(n.Id, nodeId)) : null;
+                    return;
                 }
 
                 // Mark the node as visited
-                visitedNodes.Add(nodeId);
+                _visitedNodes.Add(nodeId);
 
                 FlowNode newNode = null;
 
@@ -493,7 +492,7 @@ public class FlowManager : IFlowManager
                         foreach (JsonElement port in node.GetProperty("bottomArray").EnumerateArray())
                         {
                             AnswerOption newAnswer = new AnswerOption(port.GetProperty("portText").GetString());
-                            newAnswer.Id = Int32.Parse(port.GetProperty("portId").GetString());
+                            newAnswer.Id = Int32.Parse(port.GetProperty("portId").GetString()!);
                             newAnswer.QuestionId = newQuestion.Id;
                             newAnswer.Question = newQuestion;
                             newQuestion.AddAnswer(newAnswer);
@@ -507,8 +506,6 @@ public class FlowManager : IFlowManager
                 {
                     flowNodes.Add(newNode);
                 }
-
-                return newNode;
             }
 
             Console.WriteLine("Amount of flownodes after adding: " + flowNodes.Count);

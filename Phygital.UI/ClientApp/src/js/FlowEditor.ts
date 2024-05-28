@@ -3,7 +3,6 @@
 let myDiagram: go.Diagram;
 let defaultNode: go.Node;
 let portColor = "#6cafdb";
-let portMenu: go.Adornment;
 let nodeMenu: go.Adornment;
 const $ = go.GraphObject.make; //for conciseness in defining node templates
 
@@ -46,7 +45,7 @@ function makeButton(text: string,
 }
 
 function initializeManagers() {
-    myDiagram.addDiagramListener("Modified", e => {
+    myDiagram.addDiagramListener("Modified", _ => {
         const button = document.getElementById("SaveButton") as HTMLButtonElement
         button.disabled = !myDiagram.isModified;
         const idx = document.title.indexOf("*");
@@ -57,16 +56,18 @@ function initializeManagers() {
         }
     });
 }
+
 function fetchQuestionTypes(): Promise<Array<{ id: string, name: string }>> {
     // This is just a mock function, replace it with your actual data fetching logic
     return Promise.resolve([
-        { id: "SingleChoice", name: "Single Choice" },
-        { id: "MultipleChoice", name: "Multiple Choice" },
-        { id: "Range", name: "Range" },
-        { id: "Open", name: "Open" },
+        {id: "SingleChoice", name: "Single Choice"},
+        {id: "MultipleChoice", name: "Multiple Choice"},
+        {id: "Range", name: "Range"},
+        {id: "Open", name: "Open"},
         // Add more question types here
     ]);
 }
+
 function showNodeInfo(tempNode: go.GraphObject) {
     let node: go.Node | null;
     if (tempNode.part != null) {
@@ -107,8 +108,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
 
     if (node != null && node.data.category == "Question") {
         dropdownTypeSelection.className = "dropdown align-items-right col col-md-6";
-
-        //region
+        
         typeSelectionButton.className = "btn btn-secondary dropdown-toggle mb-2";
         typeSelectionButton.id = "dropdownMenuButton";
         typeSelectionButton.setAttribute("data-bs-toggle", "dropdown");
@@ -116,11 +116,10 @@ function showNodeInfo(tempNode: go.GraphObject) {
         typeSelectionButton.setAttribute("aria-expanded", "false");
         typeSelectionButton.type = "button";
         typeSelectionButton.textContent = "Selecteer Vraagtype";
-        typeSelectionButton.oninput = function () {
+        typeSelectionButton.addEventListener('input', function () {
             node.data.type = typeSelectionButton.textContent;
             node.updateTargetBindings();
-        };
-        //endregion
+        });
 
         dropdownTypeSelection.appendChild(typeSelectionButton);
 
@@ -143,12 +142,12 @@ function showNodeInfo(tempNode: go.GraphObject) {
         item.textContent = shownValue;
         item.id = type;
         item.href = "#";
-        item.onclick = function () {
+        item.addEventListener('click', function () {
             typeSelectionButton.textContent = shownValue;
             if (node != null) {
-                node.data.type = type; 
+                node.data.type = type;
             }
-        }
+        });
         listItem.appendChild(item);
         return listItem;
     }
@@ -166,7 +165,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
     popup.appendChild(headerDiv);
 
     const answers = document.createElement('div');
-    
+
     if (node?.data.category === "Question") {
         answers.id = "answers";
         const answerPorts = node ? node.data.bottomArray : [];
@@ -181,24 +180,25 @@ function showNodeInfo(tempNode: go.GraphObject) {
                             const answerdiv = document.createElement('div');
                             answerdiv.className = "col col-md-12";
                             answerdiv.id = "answer" + i;
-                            
+
                             const wrapperDiv = document.createElement('div');
                             wrapperDiv.style.display = 'flex';
                             wrapperDiv.style.justifyContent = 'space-between';
-                            
+
                             wrapperDiv.appendChild(createAnswerLabel("Answer " + i + ": "));
                             wrapperDiv.appendChild(createAnswerField(answer));
-                            
+
                             const delButton = document.createElement('button');
                             delButton.className = "btn btn-danger ms-2";
                             delButton.id = "deleteAnswerButton";
-                            delButton.onclick = function () {
+                            delButton.addEventListener('click', function () {
                                 answers.removeChild(answerdiv)
-                            };
+
+                            });
                             delButton.innerHTML = '<i class="bi bi-trash3"></i>';
-                            
+
                             wrapperDiv.appendChild(delButton);
-                            
+
                             answerdiv.appendChild(wrapperDiv);
 
                             answerdiv.appendChild(document.createElement('br'));
@@ -233,7 +233,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
         const addAnswerButton = document.createElement('button');
         addAnswerButton.textContent = 'Add Answer';
         addAnswerButton.className = 'btn btn-primary justify-content-center col col-md-3 m-4';
-        addAnswerButton.onclick = function () {
+        addAnswerButton.addEventListener('click', function () {
             answers.appendChild(createAnswerLabel("Answer " + i++ + ": "));
             const newAnswerField = createAnswerField({portText: "New Answer", portId: ""});
             answers.appendChild(newAnswerField);
@@ -244,7 +244,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
                     portText: newAnswerField.value
                 });
             }
-        }
+        });
         popup.appendChild(addAnswerButton);
         myDiagram.isModified = true;
     }
@@ -271,7 +271,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
     const saveButton = document.createElement('button');
     saveButton.textContent = 'Save';
     saveButton.className = 'btn btn-success justify-content-center col col-md-3 m-4';
-    saveButton.onclick = function () {
+    saveButton.addEventListener('click', function () {
         if (node != null) {
             node.data.name = text.value;
             let answerTexts: HTMLInputElement[] = [];
@@ -299,15 +299,16 @@ function showNodeInfo(tempNode: go.GraphObject) {
         if (saveButton) {
             saveButton.disabled = !myDiagram.isModified;
         }
-    }
+    });
     popup.appendChild(saveButton);
 
     const closeButton = document.createElement('button');
     closeButton.textContent = 'Close';
     closeButton.className = 'btn btn-danger justify-content-center col col-md-3 m-4';
-    closeButton.onclick = function () {
+    closeButton.addEventListener('click', function () {
         document.body.removeChild(popup);
-    };
+    });
+
     popup.appendChild(closeButton);
 
     document.body.prepend(popup);
@@ -413,7 +414,7 @@ function initializeContextMenu() {
     myDiagram.contextMenu =
         $("ContextMenu",
             makeButton("Paste",
-                (e, obj) =>
+                (e, _) =>
                     e.diagram.commandHandler.pasteSelection(e.diagram.toolManager.contextMenuTool.mouseDownPoint),
                 o => {
                     if (o.diagram) {
@@ -423,7 +424,7 @@ function initializeContextMenu() {
                 }),
 
             makeButton("Undo",
-                (e, obj) => e.diagram.commandHandler.undo(),
+                (e, _) => e.diagram.commandHandler.undo(),
                 o => {
                     if (o.diagram) {
                         o.diagram.commandHandler.canUndo();
@@ -431,7 +432,7 @@ function initializeContextMenu() {
                     } else return false;
                 }),
             makeButton("Redo",
-                (e, obj) => e.diagram.commandHandler.redo(),
+                (e, _) => e.diagram.commandHandler.redo(),
                 o => {
                     if (o.diagram) {
                         o.diagram.commandHandler.canRedo();
@@ -444,9 +445,9 @@ function initializeContextMenu() {
 function initializeNodeMenu() {
     nodeMenu =  // context menu for each Node
         $("ContextMenu",
-            makeButton("Copy", (e, obj) => e.diagram.commandHandler.copySelection()),
+            makeButton("Copy", (e, _) => e.diagram.commandHandler.copySelection()),
             makeButton("Delete",
-                (e, obj) => e.diagram.commandHandler.deleteSelection()),
+                (e, _) => e.diagram.commandHandler.deleteSelection()),
             $(go.Shape, "LineH", {strokeWidth: 2, height: 1, stretch: go.GraphObject.Horizontal})
         );
 }

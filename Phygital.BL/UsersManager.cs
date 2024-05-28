@@ -160,25 +160,25 @@ namespace Phygital.BL
             if (user != null)
             {
                 
-                return user.UserName; // Assuming a user can have only one role
+                return user.UserName;
             }
             else
             {
-                return null; // User not found or not logged in
+                return null;
             }
         }
         
         public async Task<string> GetCurrentRoleAsync()
         {
-            var user = await _userManager.GetUserAsync(_httpContextAccessor.HttpContext.User);
+            var user = await _userManager.GetUserAsync(_httpContextAccessor.HttpContext!.User);
             if (user != null)
             {
                 var roles = await _userManager.GetRolesAsync(user);
-                return roles.FirstOrDefault(); // Users will have only one role
+                return roles.FirstOrDefault(); 
             }
             else
             {
-                return null; // User not found or not logged in
+                return null; 
             }
         }
         

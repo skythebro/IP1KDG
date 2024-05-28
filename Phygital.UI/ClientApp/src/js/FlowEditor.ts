@@ -477,15 +477,21 @@ function initializeContextMenu() {
                         return true;
                     } else return false;
                 }),
-            makeButton("Nieuwe Informatie", (e) => myDiagram.toolManager.clickCreatingTool.archetypeNodeData = {
-                category: "Information",
-                name: "Nieuwe Informatie",
-                bottomArray: []
+            makeButton("Nieuwe Informatie", (e) => {
+                myDiagram.model.addNodeData({
+                    category: "Information",
+                    name: "Nieuwe Informatie",
+                    bottomArray: [],
+                    loc: ""+ myDiagram.transformViewToDoc(e.viewPoint).x + " " + myDiagram.transformViewToDoc(e.viewPoint).x
+                })
             }),
-            makeButton("Nieuwe Titel", (e) => myDiagram.toolManager.clickCreatingTool.archetypeNodeData = {
-                category: "Titel",
-                name: "Nieuwe Titel",
-                bottomArray: []
+            makeButton("Nieuwe Titel", (e) => {
+                myDiagram.model.addNodeData({
+                    category: "Title",
+                    name: "Nieuwe Titel",
+                    bottomArray: [],
+                    loc: ""+ myDiagram.transformViewToDoc(e.viewPoint).x + " " + myDiagram.transformViewToDoc(e.viewPoint).x
+                })
             }),
             makeButton("Nieuwe Vraag", (e) => {
                     myDiagram.model.addNodeData({
@@ -493,7 +499,7 @@ function initializeContextMenu() {
                         name: "Nieuwe Vraag",
                         type: "SingleChoice",
                         bottomArray: [],
-                        loc: e.viewPoint
+                        loc: ""+ myDiagram.transformViewToDoc(e.viewPoint).x + " " + myDiagram.transformViewToDoc(e.viewPoint).x
                     })
                 }
             )

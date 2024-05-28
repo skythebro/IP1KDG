@@ -35,10 +35,9 @@ builder.Services.AddScoped<ThemeValidator>();
 builder.Services.AddScoped<SubThemeValidator>();
 builder.Services.AddScoped<SubPlatformValidator>();
 
-/*builder.Services.AddDbContext<FlowDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));*/
-/*builder.Services.AddScoped<IFlowNodeRepository, FlowRepository>();
-builder.Services.AddScoped<IFlowManager,FlowManager>();*/
+builder.Services.AddDbContext<FlowDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
 
 
 builder.Services.AddControllersWithViews();

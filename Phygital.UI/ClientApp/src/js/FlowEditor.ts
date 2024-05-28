@@ -5,6 +5,7 @@ let defaultNode: go.Node;
 let portColor = "#6cafdb";
 let nodeMenu: go.Adornment;
 const $ = go.GraphObject.make; 
+let newNodeCounter = 0;
 
 export default function init() {
 
@@ -22,10 +23,11 @@ export default function init() {
     initializeNodeTemplates();
 
     myDiagram.toolManager.clickCreatingTool.archetypeNodeData = {
+        key:  "-"+ newNodeCounter++,
         category: "Question",
         name: "Nieuwe Vraag",
         type: "SingleChoice",
-        bottomArray: []
+        bottomArray: [ {portColor: portColor, portId: "-"+ newNodeCounter++ +"-1", portText: "Antwoord 1"}],
     };
 
     load();
@@ -146,6 +148,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
             typeSelectionButton.textContent = shownValue;
             if (node != null) {
                 node.data.type = type;
+                
             }
         });
         listItem.appendChild(item);
@@ -472,26 +475,29 @@ function initializeContextMenu() {
                 }),
             makeButton("Nieuwe Informatie", (e) => {
                 myDiagram.model.addNodeData({
+                    key:  "-"+ newNodeCounter++,
                     category: "Information",
                     name: "Nieuwe Informatie",
-                    bottomArray: [ {portColor: portColor, portId: "-", portText: "Antwoord 1"}],
+                    bottomArray: [ {portColor: portColor, portId: "-"+ newNodeCounter++ +"-1", portText: "Antwoord 1"}],
                     loc: ""+ myDiagram.transformViewToDoc(e.viewPoint).x + " " + myDiagram.transformViewToDoc(e.viewPoint).x
                 })
             }),
             makeButton("Nieuwe Titel", (e) => {
                 myDiagram.model.addNodeData({
+                    key:  "-"+ newNodeCounter++,
                     category: "Title",
                     name: "Nieuwe Titel",
-                    bottomArray: [ {portColor: portColor, portId: "-", portText: "Subtitel"}],
+                    bottomArray: [ {portColor: portColor, portId: "-"+ newNodeCounter++ +"-1", portText: "Antwoord 1"}],
                     loc: ""+ myDiagram.transformViewToDoc(e.viewPoint).x + " " + myDiagram.transformViewToDoc(e.viewPoint).x
                 })
             }),
             makeButton("Nieuwe Vraag", (e) => {
                     myDiagram.model.addNodeData({
+                        key:  "-"+ newNodeCounter++,
                         category: "Question",
                         name: "Nieuwe Vraag",
                         type: "SingleChoice",
-                        bottomArray: [ {portColor: portColor, portId: "-", portText: "Antwoord 1"}],
+                        bottomArray: [ {portColor: portColor, portId: "-"+ newNodeCounter++ +"-1", portText: "Antwoord 1"}],
                         loc: ""+ myDiagram.transformViewToDoc(e.viewPoint).x + " " + myDiagram.transformViewToDoc(e.viewPoint).x
                     })
                 }

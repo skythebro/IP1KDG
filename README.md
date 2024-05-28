@@ -50,6 +50,10 @@ Onze hiërarchie van platform tot de vragenlijst ziet er als volgt uit:
 
 ## Aanvullende informatie
 
+### Instructies voor het runnen van de applicatie
+
+- In Phygital.UI/ClientApp voer je `npm install` uit om de node_modules te installeren.
+
 ### Inloggegevens voor testgebruikers
 
 - **Hoofdadmin / Platformbeheerder**

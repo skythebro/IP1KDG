@@ -30,7 +30,7 @@ public class ThemeManager: IThemeManager
         return _repo.ReadTheme(id);
     }
     
-    public IEnumerable<Theme> GetAllThemes(int subPlatformId)
+    public IEnumerable<Theme> GetThemesBySubPlatform(int subPlatformId)
     {
         return _repo.ReadAllThemes(subPlatformId);
     }
@@ -83,7 +83,7 @@ public class ThemeManager: IThemeManager
         return _repo.ReadSubthemesLinkedToGuide(id);
     }
 
-    public Task<IEnumerable<SubTheme>> GetAllSubThemes(int userPlatformId)
+    public Task<IEnumerable<SubTheme>> GetSubThemesByUserPlatformId(int userPlatformId)
     {
         return _repo.ReadAllSubThemes(userPlatformId);
 

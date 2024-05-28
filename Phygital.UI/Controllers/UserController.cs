@@ -51,7 +51,7 @@ public class UserController : Controller
                 break;
         }
 
-        var subthemes = await _themeManager.GetAllSubThemes(platformId);
+        var subthemes = await _themeManager.GetSubThemesByUserPlatformId(platformId);
         var groupedSubTheme = subthemes.GroupBy(st => st.Theme.Name).ToList();
         return View(groupedSubTheme);
     }

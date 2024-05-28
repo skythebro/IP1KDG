@@ -9,7 +9,7 @@ public interface IThemeManager
     #region Theme
 
     public Theme GetTheme(int id);
-    public IEnumerable<Theme> GetAllThemes(int subPlatformId);
+    public IEnumerable<Theme> GetThemesBySubPlatform(int subPlatformId);
     public Task<Theme> GetThemeByName(string name, int subPlatformId);
     public Task AddTheme(Theme theme);
     public void ChangeTheme(Theme theme);
@@ -21,7 +21,7 @@ public interface IThemeManager
     
     public SubTheme GetSubTheme(int id);
     public IEnumerable<SubTheme> GetSubThemesLinkedToguide(string id);
-    Task<IEnumerable<SubTheme>> GetAllSubThemes(int userPlatformId);
+    Task<IEnumerable<SubTheme>> GetSubThemesByUserPlatformId(int userPlatformId);
     public Task AddSubTheme(SubTheme subTheme);
     public void ChangeSubTheme(SubTheme subTheme);
     public void DeleteSubTheme(SubTheme subTheme);

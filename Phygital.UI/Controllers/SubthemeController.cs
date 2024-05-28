@@ -26,7 +26,7 @@ namespace Phygital.UI.Controllers
         public async Task<IActionResult> Index()
         {
             var platformId = await _usersManager.GetSubplatformByUser(User);
-            var subThemes = await _themeManager.GetAllSubThemes(platformId);
+            var subThemes = await _themeManager.GetSubThemesByUserPlatformId(platformId);
             return View(subThemes);
         }
 

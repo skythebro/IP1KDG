@@ -29,7 +29,7 @@ public class FlowController : Controller
     public async Task<IActionResult> Index()
     {
         int platformId = await _usersManager.GetSubplatformByUser(User);
-        var subthemes = await _themeManager.GetAllSubThemes(platformId);
+        var subthemes = await _themeManager.GetSubThemesByUserPlatformId(platformId);
         return View(subthemes);
         
     }
@@ -45,7 +45,7 @@ public class FlowController : Controller
     public async Task<IActionResult> AddFlow()
     {
         int platformId = await _usersManager.GetSubplatformByUser(User);
-        var subthemes = await _themeManager.GetAllSubThemes(platformId);
+        var subthemes = await _themeManager.GetSubThemesByUserPlatformId(platformId);
         return View(subthemes);
     }
 

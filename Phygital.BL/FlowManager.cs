@@ -589,7 +589,13 @@ public class FlowManager : IFlowManager
                         foreach (JsonElement port in node.GetProperty("bottomArray").EnumerateArray())
                         {
                             AnswerOption newAnswer = new AnswerOption(port.GetProperty("portText").GetString());
-                            newAnswer.Id = Int32.Parse(port.GetProperty("portId").GetString());
+                            string portId = port.GetProperty("portId").GetString();
+                            if (portId.Contains('-'))
+                            {
+                                portId = "0";
+                            }
+                            newAnswer.Id = Int32.Parse(portId);
+                            
                             newAnswer.QuestionId = newQuestion.Id;
                             newAnswer.Question = newQuestion;
                             newQuestion.AddAnswer(newAnswer);

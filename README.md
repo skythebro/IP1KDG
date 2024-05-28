@@ -14,6 +14,40 @@ In dit project hebben we een webapplicatie ontwikkeld met behulp van .NET en HTM
 
 Leden van een organisatie of lokale overheid kunnen vragenlijsten creëren over bepaalde thema's en deze delen met de jongeren. De jongeren kunnen deze vragenlijsten beantwoorden door zich in een bepaald vakje te positioneren met behulp van een camera, die vervolgens hun antwoorden registreert.
 
+### Hiërarchie van het Platform
+
+Onze hiërarchie van platform tot de vragenlijst ziet er als volgt uit:
+
+**Platform**
+
+⬇️
+
+**Subplatform**
+
+⬇️
+
+**Thema**
+
+⬇️
+
+**Subthema**
+
+⬇️
+
+**Vragenlijst**
+
+### Functies en Rechten
+
+- **Hoofdadmin**
+  - Kan meerdere platformen aanmaken en managers hieraan toevoegen.
+
+- **Manager**
+  - Kan aan zijn subplatform andere managers en begeleiders toevoegen.
+  - Kan themas's aanmaken en hieraan subthema's linken. Een subthema kan een vragenlijst bevatten.
+
+- **Begeleider**
+  - Kan alleen een vragenlijst starten, pauzeren en stoppen.
+
 ## Aanvullende informatie
 
 ### Inloggegevens voor testgebruikers

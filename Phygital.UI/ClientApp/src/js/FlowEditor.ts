@@ -234,7 +234,8 @@ function showNodeInfo(tempNode: go.GraphObject) {
         const addAnswerButton = document.createElement('button');
         addAnswerButton.textContent = 'Add Answer';
         addAnswerButton.className = 'btn btn-primary justify-content-center col col-md-3 m-4';
-        addAnswerButton.onclick = function () {
+        addAnswerButton.addEventListener('click', function () {
+            
             const answerdiv = document.createElement('div');
             answerdiv.className = "col col-md-12";
             answerdiv.id = "answer" + i;
@@ -249,9 +250,9 @@ function showNodeInfo(tempNode: go.GraphObject) {
             const delButton = document.createElement('button');
             delButton.className = "btn btn-danger ms-2";
             delButton.id = "deleteAnswerButton";
-            delButton.onclick = function () {
+            delButton.addEventListener('click', function () {
                 answers.removeChild(answerdiv)
-            };
+            });
             delButton.innerHTML = '<i class="bi bi-trash3"></i>';
 
             wrapperDiv.appendChild(delButton);
@@ -260,7 +261,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
 
             answerdiv.appendChild(document.createElement('br'));
             answers.appendChild(answerdiv);
-        }
+        });
         popup.appendChild(addAnswerButton);
         myDiagram.isModified = true;
     }

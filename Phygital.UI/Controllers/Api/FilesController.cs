@@ -17,7 +17,7 @@ public class FilesController : ControllerBase
     }
 
     [HttpPost]
-    public ActionResult UploadFile(SubPlatformStyleViewModel file) 
+    public ActionResult UploadLogo([FromForm] SubPlatformStyleViewModel file) 
     {
         if (file == null)
         {
@@ -27,9 +27,30 @@ public class FilesController : ControllerBase
         using var memoryStream = new MemoryStream();
         var image = file.Image;
         image.CopyTo(memoryStream);
-        //file.CopyTo(memoryStream);
         var url = _cloudStorageManager.UploadFileToBucket(memoryStream, image.FileName, image.ContentType);
         _cloudStorageManager.StoreMediaLink(url);
         return Ok(new { url });
+    }
+
+    [HttpPost("UploadReaction")]
+    public ActionResult UploadReaction([FromForm] IFormFile file)
+    {
+        if (file == null || file.Length == 0)
+        {
+            return BadRequest("No file was uploaded.");
+        }
+
+        try
+        {
+            using var memoryStream = new MemoryStream();
+            file.CopyTo(memoryStream);
+            var url = _cloudStorageManager.UploadFileToBucket(memoryStream, file.FileName, file.ContentType);
+            _cloudStorageManager.StoreMediaLink(url);
+            return Ok(new { url });
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, $"Internal server error: {ex.Message}");
+        }
     }
 }

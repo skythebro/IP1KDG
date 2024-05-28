@@ -1,5 +1,4 @@
-﻿@using Phygital.Domain.Platforms
-@model IEnumerable<Phygital.Domain.Platforms.SubPlatform>
+﻿@model IEnumerable<Phygital.Domain.Platforms.SubPlatform>
 
 @{
     ViewData["Title"] = "Alle sub platformen";
@@ -27,7 +26,7 @@
                         <td>@subPlatform.Name</td>
                         <td>@subPlatform.Description</td>
                         <td>
-                            <a class="btn btn-danger ms-2" id="deleteThemeButton" asp-controller="SubPlatform" asp-action="Delete" asp-route-id="@subPlatform.Id" onclick="return confirm('Weet u zeker dat u dit subplatform en alles wat hieraan is gekoppeld wilt verwijderen?')">
+                            <a class="btn btn-danger ms-2" id="deleteSubPlatform" asp-controller="SubPlatform" asp-action="Delete" asp-route-id="@subPlatform.Id">
                                 <i class="bi bi-trash3"></i>
                             </a>
                         </td>

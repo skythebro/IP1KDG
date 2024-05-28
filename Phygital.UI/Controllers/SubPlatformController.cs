@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Phygital.BL;
 using Phygital.Domain.Platforms;
+using Phygital.Domain.Themes;
+using Phygital.Domain.Users;
 using Phygital.UI.Models;
 
 namespace Phygital.UI.Controllers;
@@ -57,7 +59,6 @@ public class SubPlatformController : Controller
     }
     
     [Authorize(Roles = "PlatformManager")]
-    [HttpDelete]
     public IActionResult Delete(int id)
     {
         _uow.BeginTransaction();

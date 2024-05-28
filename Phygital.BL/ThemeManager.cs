@@ -1,5 +1,3 @@
-using Amazon.S3;
-using Amazon.S3.Transfer;
 using FluentValidation;
 using Microsoft.AspNetCore.Http;
 using Phygital.BL.Validation;
@@ -30,7 +28,7 @@ public class ThemeManager: IThemeManager
         return _repo.ReadTheme(id);
     }
     
-    public IEnumerable<Theme> GetAllThemes(int subPlatformId)
+    public IEnumerable<Theme> GetThemesBySubPlatform(int subPlatformId)
     {
         return _repo.ReadAllThemes(subPlatformId);
     }
@@ -78,7 +76,12 @@ public class ThemeManager: IThemeManager
         return _repo.ReadSubTheme(id);
     }
 
-    public Task<IEnumerable<SubTheme>> GetAllSubThemes(int userPlatformId)
+    public IEnumerable<SubTheme> GetSubThemesLinkedToguide(string id)
+    {
+        return _repo.ReadSubthemesLinkedToGuide(id);
+    }
+
+    public Task<IEnumerable<SubTheme>> GetSubThemesByUserPlatformId(int userPlatformId)
     {
         return _repo.ReadAllSubThemes(userPlatformId);
 

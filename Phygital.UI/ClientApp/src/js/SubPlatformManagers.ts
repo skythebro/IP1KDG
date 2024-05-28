@@ -1,4 +1,13 @@
-﻿async function getSubPlatformName(subPlatformId: number, rowId: string): Promise<void> {
+﻿// noinspection ExceptionCaughtLocallyJS
+const deleteSubplatformButton = document.getElementById('deleteSubPlatform') as HTMLButtonElement;
+if (deleteSubplatformButton) {
+    deleteSubplatformButton.addEventListener('click', function(event) {
+        if (!confirm("Weet u zeker dat u dit Subplatform, en alles wat hieraan is gekoppeld, wilt verwijderen?")) {
+            event.preventDefault();
+        }
+    });
+}
+async function getSubPlatformName(subPlatformId: number, rowId: string): Promise<void> {
     try {
         const response = await fetch(`/Api/Subplatforms/${subPlatformId}`);
         if (!response.ok) {

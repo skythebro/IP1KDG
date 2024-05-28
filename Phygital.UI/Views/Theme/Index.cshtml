@@ -1,20 +1,19 @@
 @model IEnumerable<Phygital.Domain.Themes.Theme>
 
 @{
-    ViewData["Title"] = "Alle thema's";
+    ViewData["Title"] = "Alle Thema's";
 }
-<h1>Alle thema's</h1>
+<h1>@ViewData["Title"]</h1>
 <div class="text-center">
-    <a asp-controller="Theme" asp-action="Add" class="btn btn-primary">Voeg een thema toe</a>
+    <a asp-controller="Theme" asp-action="Add" class="btn btn-primary">Voeg een Thema toe</a>
 </div>
 <div class="container container-outline">
     <div class="row">
         <div class="col-md-12">
             <table class="table">
-                <caption class="caption-top text-center">Alle thema's</caption>
                 <thead>
                 <tr>
-                    <th>Thema naam</th>
+                    <th>Naam Thema</th>
                     <th>Uitleg</th>
                     <th>Status</th>
                     <th>Actions</th>
@@ -36,7 +35,7 @@
                             <a class="btn btn-secondary" id="editThemeButton" asp-controller="Theme" asp-action="Update" asp-route-id="@theme.Id">
                                 <i class="bi bi-pencil"></i>
                             </a>
-                            <a class="btn btn-danger ms-2" id="deleteThemeButton" asp-controller="Theme" asp-action="Delete" asp-route-id="@theme.Id" onclick="return confirm('Are you sure you want to delete this theme and every subtheme linked to this one?')">
+                            <a class="btn btn-danger ms-2" id="deleteThemeButton" asp-controller="Theme" asp-action="Delete" asp-route-id="@theme.Id">
                                 <i class="bi bi-trash3"></i>
                             </a>
                         </td>

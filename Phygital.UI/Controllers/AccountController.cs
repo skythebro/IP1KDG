@@ -68,9 +68,9 @@ public class AccountController : Controller
 
         var account = await _userManager.FindByEmailAsync(model.Email);
 
-        var token = await _userManager.GenerateEmailConfirmationTokenAsync(account);
+        var token = await _userManager.GenerateEmailConfirmationTokenAsync(account!);
         var verificationLink = Url.Action("Confirmation", "Account",
-            new { email = account.Email, token = token }, protocol: HttpContext.Request.Scheme);
+            new { email = account.Email, token }, protocol: HttpContext.Request.Scheme);
 
         await _emailSender.SendEmailAsync(model.Email, "Verify email",
             $"Please verify your email <a href='{verificationLink}'>link</a>");
@@ -283,11 +283,12 @@ public class AccountController : Controller
 
         _tokenService.SaveToken(model.Mail, token);
 
+        var subplatformId = await _customUsersManager.GetSubplatformByUser(User);
         var link = Url.Action("ManagerAdd", "Account",
             new
             {
-                email = model.Mail, name = model.Name, role = model.Role, subplatformid = model.SubPlatformId,
-                token = token
+                email = model.Mail, name = model.Name, role = model.Role, subplatformid = subplatformId,
+                token
             }, Request.Scheme);
 
         await _emailSender.SendEmailAsync(model.Mail!, "Maak je account aan",
@@ -351,7 +352,7 @@ public class AccountController : Controller
         var guides = await _userManager.GetUsersInRoleAsync("Guide");
         return View(guides);
     }
-
+    
     [Authorize(Roles = "PlatformManager, Manager")]
     [HttpPost]
     public async Task<IActionResult> DeleteManagerOrGuide(string id)
@@ -368,6 +369,7 @@ public class AccountController : Controller
             {
                 var accountToDelete = userToDelete as Guide;
                 accountToDeleteSubPlatformId = accountToDelete.SubPlatformId;
+                
             }
 
             if (currentManager != null && currentManager.SubPlatformId != accountToDeleteSubPlatformId)
@@ -377,6 +379,7 @@ public class AccountController : Controller
         }
 
         _uow.BeginTransaction();
+        _customUsersManager.RemoveGuideSubThemes(id);
         if (userToDelete != null) await _userManager.DeleteAsync(userToDelete);
         _uow.Commit();
 

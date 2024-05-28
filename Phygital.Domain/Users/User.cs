@@ -7,5 +7,4 @@ public class User : IdentityUser
 {
     public int SubPlatformId { get; set; }
     public SubPlatform SubPlatform { get; set; }
-    public User(){}
 }

@@ -13,7 +13,7 @@
             {
                 <input type="hidden" name="participationIds" value="@participation.Id"/>
             }
-            <input type="hidden" name="answerOptionId" value="@Model.Question.AnswerNodes.FirstOrDefault().Id"/>
+            <input type="hidden" name="answerOptionId" value="@Model.Question.AnswerNodes.FirstOrDefault()!.Id"/>
             <input type="hidden" name="nodeId" value="@Model.Question.Id"/>
             <input type="hidden" name="openQuestionAnswers" id="openQuestionAnswers" value=""/>
             <div class="answerOption-div col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
@@ -41,7 +41,7 @@ else
             {
                 <input type="hidden" name="participationIds" value="@participation.Id"/>
             }
-            <input type="hidden" name="answerOptionId" value="@Model.Question.AnswerNodes.FirstOrDefault().Id"/>
+            <input type="hidden" name="answerOptionId" value="@Model.Question.AnswerNodes.FirstOrDefault()!.Id"/>
             <input type="hidden" name="nodeId" value="@Model.Question.Id"/>
             <input type="hidden" name="selectedAnswers" id="selectedAnswers" value="1"/>
             <input type="hidden" name="openQuestionAnswers" id="openQuestionAnswers" value=""/>

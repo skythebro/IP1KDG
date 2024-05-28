@@ -1,50 +1,44 @@
-@model Phygital.Domain.Themes.SubTheme
+@model IEnumerable<Phygital.Domain.Themes.SubTheme>
 
-<!DOCTYPE html>
 @{
-    ViewData["Title"] = "Guide Select Flow";
+    ViewData["Title"] = "Selecteer een vragenlijst";
+    string guideName = ViewBag.GuideName;
 }
 
 <body class="guide-body">
-<h2>Flow kiezen</h2>
-<label class="form-label" for="flowDropdown">Selecteer een vragenlijst:</label>
-<select name="flowId" class="form-select" id="flowDropdown" onchange="setFlowId(this.value)">
-    @if (!Model.GetSubThemeFlows().Any())
-    {
-        <option>Geen vragenlijsten beschikbaar</option>
-    }
-    else
-    {
-        @foreach (var flow in Model.GetSubThemeFlows())
-        {
-            <option value="@flow.Id">@flow.Name</option>
-        }
-    }
-
-</select>
-
-<form id="startFlowForm" asp-action="GuideControl" asp-controller="UserFlow" method="get">
-    <input type="hidden" name="flowId" id="startFlowFormFlowId"/>
-    <input type="hidden" name="flowaction" value="start"/>
-    <button type="submit" class="btn btn-primary" id="startFlowBtn">Start de vragenlijst</button>
-</form>
-
-<form id="editNoteForm" asp-action="GuideEditNotes" asp-controller="UserFlow" method="get">
-    <input type="hidden" name="flowId" id="editNoteFormFlowId"/>
-    <button type="submit" class="btn btn-primary" id="editNoteforFlowBtn">Pas je notities aan. Voor de geselecteerde vragenlijst.</button>
-</form>
+<h3>Kies de vragenlijst die u wilt starten</h3>
+<div class="border border-3 border-dark border-opacity-25 rounded-3 p-3 mx-5 my-2 justify-content-center align-items-center w-60">
+    <label class="form-label text-dark" for="flowDropdown">Selecteer een vragenlijst:</label>
+    <span class="w-40">
+        <select name="flowId" class="form-select" id="flowDropdown">
+            @if (!Model.SelectMany(subTheme => subTheme.GetSubThemeFlows()).Any())
+            {
+                <option>Geen vragenlijsten beschikbaar</option>
+            }
+            else
+            {
+                @foreach (var flow in Model.SelectMany(subTheme => subTheme.GetSubThemeFlows()))
+                {
+                    <option value="@flow.Id">@flow.Name</option>
+                }
+            }
+        </select>
+    </span>
+    <input type="hidden" id="guideName" value="@guideName"/>
+</div>
+<div class="border border-3 border-dark border-opacity-25 rounded-3 p-3 mx-5 my-2 justify-content-center align-items-center align-content-center">
+    <span>
+        <form id="startFlowForm" asp-action="GuideControl" asp-controller="UserFlow" method="get">
+            <input type="hidden" name="flowId" id="startFlowFormFlowId"/>
+            <input type="hidden" name="flowaction" value="start"/>
+            <button type="submit" class="btn btn-primary" id="startFlowBtn">Start de vragenlijst</button>
+        </form>
+    </span>
+    <span>
+    <form id="editNoteForm" asp-action="GuideEditNotes" asp-controller="UserFlow" method="get">
+        <input type="hidden" name="flowId" id="editNoteFormFlowId"/>
+        <button type="submit" class="btn btn-primary" id="editNoteforFlowBtn">Notities aanpassen</button>
+    </form>
+    </span>
+</div>
 </body>
-
-<script>
-    function setFlowId(value) {
-        document.getElementById('startFlowFormFlowId').value = value;
-        document.getElementById('editNoteFormFlowId').value = value;
-    }
-
-    document.addEventListener('DOMContentLoaded', (event) => {
-        var flowDropdown = document.getElementById('flowDropdown');
-        if (flowDropdown.options.length > 0) {
-            setFlowId(flowDropdown.options[flowDropdown.selectedIndex].value);
-        }
-    });
-</script>

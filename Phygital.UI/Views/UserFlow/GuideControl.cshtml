@@ -1,11 +1,11 @@
 @model Phygital.Domain.Flows.Flow
 
 @{
-    ViewData["Title"] = "Guide Control";
+    ViewData["Title"] = "Bedieningspaneel Begeleider";
 }
 <body class="guide-body" id="flowControlSection">
-<h2>@Model.GetName()</h2>
-<form asp-action="GuideControl" asp-controller="UserFlow" method="get">
+<div class="centered-content w-60 border border-3 border-dark border-opacity-25 rounded-3 p-3">
+<form asp-action="GuideControl" asp-controller="UserFlow" method="get" class="m-2">
     <input type="hidden" name="flowId" value="@Model.Id"/>
     <input type="hidden" name="flowaction" value="pause"/>
     @if (Model.IsPaused())
@@ -17,14 +17,15 @@
         <button class="btn btn-primary" id="PauseBtn">Pause</button>
     }
 </form>
-<form asp-action="GuideControl" asp-controller="UserFlow" method="get">
+<form asp-action="GuideControl" asp-controller="UserFlow" method="get" class="m-2">
     <input type="hidden" name="flowId" value="@Model.Id"/>
     <input type="hidden" name="flowaction" value="stop"/>
     <button class="btn btn-primary" id="stopBtn">Stop</button>
 
 </form>
-<form asp-action="GuideNotes" asp-controller="UserFlow" method="get">
+<form asp-action="GuideNotes" asp-controller="UserFlow" method="get" class="m-2">
     <input type="hidden" name="flowId" value="@Model.Id"/>
     <button type="submit" class="btn btn-primary" id="takeNotesBtn">Take Notes</button>
 </form>
+</div>
 </body>

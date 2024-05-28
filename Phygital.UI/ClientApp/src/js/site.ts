@@ -2,24 +2,23 @@
 import "bootstrap/dist/css/bootstrap.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import '@popperjs/core';
-import * as bootstrap from 'bootstrap'
-import './HubConnectionFlows.ts'
-import './flow.ts'
-import './MultipleAnswerSelection.ts'
-import './Subtheme.ts'
-import './Guide.ts'
-import './UserFlow.ts'
-import './CameraAi.ts'
-import './ThemeState.ts'
-import './ChangeErrorPwd.ts'
-import './CustomStyle.ts'
-import './FluidImage.ts'
-import './SubPlatformManagers.ts'
-import './ChangeEmailBtn.ts'
+import './HubConnectionFlows'
+import './flow'
+import './MultipleAnswerSelection'
+import './Subtheme'
+import './Guide'
+import './UserFlow'
+import './CameraAi'
+import './ThemeState'
+import './ChangeErrorPwd'
+import './CustomStyle'
+import './FluidImage'
+import './SubPlatformManagers'
+import './ChangeEmailBtn'
 import './FlowChart.js'
 import './upload.ts'
 
-
+// jquery voor bootstrap
 import 'jquery'
 import 'jquery-validation'
 import 'jquery-validation-unobtrusive'

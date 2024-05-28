@@ -1,7 +1,7 @@
 ﻿@model Phygital.Domain.Themes.SubTheme
 
 @{
-    ViewData["Title"] = "Subtheme Details";
+    ViewData["Title"] = "Subthema Details";
 }
 
 
@@ -10,9 +10,9 @@
     <p>@Model.Description</p>
     <p>@Model.Content</p>
 
-    <div>
-        <a class="btn btn-primary" id="emailButton" data-subThemeId="@Model.Id" asp-action="CollectEmail" asp-controller="UserFlow" asp-route-subThemeId="@Model.Id">Hou me op de hoogte!</a>
-    </div>
+<div>
+        <a class="btn btn-primary" id="emailButton" data-subThemeId="@Model.Id" asp-action="CollectEmail" asp-controller="UserFlow" asp-route-subThemeId="@Model.Id">Ik wil op de hoogte gehouden worden!</a>
+</div>
     <div class="card my-4">
         <div class="card-header">
             <form class="back-section" asp-action="AllSubThemes" asp-controller="User" method="get">

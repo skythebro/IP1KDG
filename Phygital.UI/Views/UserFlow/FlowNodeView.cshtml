@@ -9,31 +9,26 @@
     case QuestionViewModel questionViewModel:
         if (!ViewBag.kioskMode)
         {
-            <div style="position: relative;">
-                <video id="webcam" autoplay="" style="width: 640px; height: 480px;">
-                    <!-- Your video source -->
-                </video>
-
-            </div>
+            <div>
             <div class="camera-flow">
                 <section id="demos" class="invisible">
                     <div id="liveView" class="videoView">
                         <div id="container">
                             <video id="webcam" autoplay>
-
                             </video>
                             <div id="overlay">
-                                <div id="timer" class="text-center p-2 rounded"></div>
-
+                                <div id="timerAndQuestion" >
+                                    <div id="timer" class="centered-content p-2 rounded "></div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </section>
                 <div id="screenshotContainer">
                     <p></p>
-                    <img id="screenshot"/>
+                    <img id="screenshot" alt="" src=""/>
                 </div>
-
+            
 
                 @switch (questionViewModel.Question.GetQuestionType())
                 {
@@ -54,6 +49,7 @@
                         break;
                 }
 
+                </div>
             </div>
         }
         else
@@ -78,7 +74,5 @@
             }
         }
 
-        break;
-    default:
         break;
 }

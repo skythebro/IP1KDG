@@ -1,6 +1,14 @@
 ﻿document.addEventListener('DOMContentLoaded', function() {
     const themeStateElements = document.querySelectorAll('.theme-state');
+    const deleteThemeButton = document.getElementById('deleteThemeButton') as HTMLAnchorElement;
 
+    if (deleteThemeButton) {
+        deleteThemeButton.addEventListener('click', function(event) {
+            if (!confirm("Ben je zeker dat je dit thema wilt verwijderen?")) {
+                event.preventDefault();
+            }
+        });
+    }
     themeStateElements.forEach((element) => {
         const inputElement = element as HTMLInputElement;
         inputElement.addEventListener('change', function() {

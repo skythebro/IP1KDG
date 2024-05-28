@@ -1,4 +1,4 @@
-window.addEventListener('DOMContentLoaded', (event) => {
+window.addEventListener('DOMContentLoaded', () => {
     if (window.location.pathname.includes(`/UserFlow/FlowNodeView`)) {
         const form: HTMLFormElement | null = document.querySelector('#multiQuestionForm');
         if (form !== null) {
@@ -12,14 +12,11 @@ window.addEventListener('DOMContentLoaded', (event) => {
                     selectedAnswers.push(checkbox.value);
                 });
 
-                // Set the value of the hidden input field to the selected choice IDs
                 const hiddenInput: HTMLInputElement | null = document.querySelector('#selectedAnswers');
-                console.log(hiddenInput);
                 if (hiddenInput !== null) {
                     hiddenInput.value = selectedAnswers.join(',');
                 }
 
-                // Submit the form
                 if ("" !== hiddenInput?.value) {
                     form.submit();
                 }

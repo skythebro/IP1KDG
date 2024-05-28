@@ -5,7 +5,6 @@ const demosSection: HTMLElement = document.getElementById('demos') as HTMLElemen
 let model: cocoSsd.ObjectDetection | undefined;
 const video: HTMLVideoElement = document.getElementById('webcam') as HTMLVideoElement;
 const liveView: HTMLElement = document.getElementById('liveView') as HTMLElement;
-let children: HTMLElement[] = [];
 
 function hasGetUserMedia() {
     return !!(navigator.mediaDevices &&
@@ -14,7 +13,6 @@ function hasGetUserMedia() {
 
 function enableCam(event?: Event) {
     if (!model) {
-        console.log('Wait! Model not loaded yet.')
         return;
     }
 
@@ -34,6 +32,10 @@ function enableCam(event?: Event) {
         const answerOptions: HTMLCollectionOf<HTMLElement> = document.getElementsByClassName('answerOption-div') as HTMLCollectionOf<HTMLElement>;
         const overlay: HTMLElement = document.getElementById('overlay') as HTMLElement;
         const timer: HTMLElement = document.getElementById('timer') as HTMLElement;
+        const body: HTMLElement = document.querySelector('body') as HTMLElement;
+        
+        body.classList.add('overflow-hidden');
+
         // Hide the question text and answer options
         overlay.style.width = '100%';
         overlay.style.height = 'auto';
@@ -49,9 +51,11 @@ function enableCam(event?: Event) {
         const questionType: HTMLInputElement = document.getElementById('questionType') as HTMLInputElement;
         video.style.width = screenWidth + 'px';
         video.style.height = screenHeight + 'px';
-        
+
 
         let gridSide: number;
+        const numRows = Math.floor(Math.sqrt(parseInt(numQuestions.value)));
+        const numCols = Math.ceil(parseInt(numQuestions.value) / numRows);
         if (questionType.value === 'Range') {
             gridSide = parseInt(numQuestions.value);
         } else {
@@ -62,17 +66,17 @@ function enableCam(event?: Event) {
         for (let i = 0; i < parseInt(numQuestions.value); i++) {
             const split = document.createElement('div');
             split.classList.add('split');
-            split.style.width = (screenWidth / gridSide) + 'px'; // Divide the container's width by the grid side
-            split.style.height = (screenHeight / gridSide) + 'px'; // Divide the container's height by the grid side
+            split.style.width = (screenWidth / numCols) + 'px'; // Divide the container's width by the grid side
+            split.style.height = (screenHeight / numRows) + 'px'; // Divide the container's height by the grid side
 
             // Calculate the position of the split element
             const row = Math.floor(i / gridSide);
             const col = i % gridSide;
             split.style.top = (row * parseInt(split.style.height)) + 32 + 'px';
             split.style.left = (col * parseInt(split.style.width)) + 'px';
-            
-            // Clone the question text and answer options and append them to the split
 
+            // Clone the question text and answer options and append them to the split
+            
             const answerOption = answerOptions[i];
             if (answerOption) {
 
@@ -80,20 +84,16 @@ function enableCam(event?: Event) {
                 answerOption.style.position = 'relative';
                 answerOption.style.width = '100%';
                 answerOption.style.height = '100%';
-                answerOption.classList.add('test' + i)
                 answerOption.classList.remove('d-flex');
                 const p = answerOption.querySelector('p') as HTMLParagraphElement;
                 if (p) {
                     p.style.backgroundColor = 'rgba(255,255,255,0.5)';
                     p.style.position = 'relative';
-                    p.style.left = '-15px';
-                    if (parseInt(numQuestions.value) / 2 < (i + 1)) {
-                        p.style.top = '150px';
-
-                    } else {
-                        p.style.top = '0';
-
-                    }
+                    p.style.left = '-1.5em';
+                    p.style.top = '2.5em';
+                    p.style.fontSize = '1.5em';
+                    p.className= 'border border-4 rounded-pill p-2 justify-content-center align-items-center';
+                    
                 }
 
                 split.appendChild(answerOption);
@@ -102,29 +102,21 @@ function enableCam(event?: Event) {
             overlay.appendChild(split);
 
         }
-
-        timer.style.left = (screenWidth / 2) - 30 + 'px';
-
+        
+        timer.style.top = (screenHeight/2) + 'px';
+        const timerAndQuestion = document.getElementById('timerAndQuestion') as HTMLElement;
+        timerAndQuestion.style.display = 'block';
         const clonedQuestionText = questionText as HTMLElement;
         clonedQuestionText.style.display = 'block';
-        overlay.appendChild(clonedQuestionText);
-
-
-        // const splits: NodeListOf<HTMLElement> = document.querySelectorAll('.split');
-        // splits.forEach(split => {
-        //     split.style.width = (video.videoWidth / 2) + 'px'; // Half of the container's width
-        //     split.style.height = (video.videoHeight / 2) + 'px'; // Half of the container's height
-        // });
-
-
+        clonedQuestionText.className = 'clonedQuestion-text';
+        timerAndQuestion.appendChild(clonedQuestionText);
     });
-    
+
 
     navigator.mediaDevices.getUserMedia(constraints).then(function (stream) {
         video.srcObject = stream;
         //video.addEventListener('loadeddata', predictWebcam);
-        startTimer();
-        setTimeout(captureScreenshot, 15000);
+        startTimer('timer', 20);
     });
 
 }
@@ -135,56 +127,70 @@ function captureScreenshot() {
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
     const ctx = canvas.getContext('2d')!;
-    
+
     ctx.drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
     const screenshotImg = document.getElementById('screenshot') as HTMLImageElement;
     screenshotImg.src = canvas.toDataURL('image/png');
+    const screenWidth = window.innerWidth;
+    const screenHeight = window.innerHeight;
+    screenshotImg.style.width = screenWidth + 'px';
+    screenshotImg.style.height = screenHeight + 'px';
 
+
+    // Create a new overlay
+    const overlay: HTMLElement = document.getElementById('overlay') as HTMLElement;
+    const newOverlay = document.createElement('div');
+    const timer = document.getElementById('timer') as HTMLElement;
+    newOverlay.id = 'newOverlay';
+    newOverlay.style.position = 'absolute';
+    newOverlay.style.zIndex = '2'; // Set the z-index to be higher than the camera but lower than the split overlay
+    newOverlay.style.width = screenWidth + 'px';
+    newOverlay.style.height = screenHeight + 'px';
+    newOverlay.style.top = '0';
+    newOverlay.style.left = '0';
+    newOverlay.style.objectFit = 'cover';
+    newOverlay.style.backgroundImage = `url(${screenshotImg.src})`; // Set the background image to the screenshot
+    newOverlay.style.backgroundRepeat = 'no-repeat';
+    newOverlay.style.backgroundSize = 'cover';
+    newOverlay.style.transform = 'scaleX(-1)';
+
+    // Append the new overlay to the body or a specific parent element
+
+    document.body.appendChild(newOverlay);
+    newOverlay.insertAdjacentElement('afterend', overlay);
+    timer.style.display = 'none';
     detectInScreenshot();
 }
 
-function predictWebcam() {
-    model!.detect(video).then(function (predictions) {
-        for (let i = 0; i < children.length; i++) {
-            liveView.removeChild(children[i]);
-        }
-        children.splice(0);
-
-        for (let n = 0; n < predictions.length; n++) {
-            if (predictions[n].score > 0.50 && predictions[n].class === 'person') {
-                const p = document.createElement('p');
-                p.innerText = `${predictions[n].class} - with ${Math.round(parseFloat(predictions[n].score.toString()) * 100)}% confidence.`;
-                p.style.cssText = `left: ${predictions[n].bbox[0]}px; top: ${predictions[n].bbox[1]}px; width: ${predictions[n].bbox[2] - 10}px;`;
-
-                const highlighter = document.createElement('div');
-                highlighter.setAttribute('class', 'highlighter');
-                highlighter.style.cssText = `left: ${predictions[n].bbox[0]}px; top: ${predictions[n].bbox[1]}px; width: ${predictions[n].bbox[2]}px; height: ${predictions[n].bbox[3]}px;`;
-
-                liveView.appendChild(highlighter);
-                liveView.appendChild(p);
-
-                children.push(highlighter);
-                children.push(p);
-            }
-        }
-
-        window.requestAnimationFrame(predictWebcam);
-    });
-}
-
-let timer = 15; // Set the initial time here
 let timerInterval: number | undefined;
 
-function startTimer() {
+function startTimer(elementId: string, time: number = 15, hasElement: boolean = true) {
     timerInterval = window.setInterval(() => {
-        timer--;
-        const timerElement = document.getElementById('timer');
-        if (timerElement) {
-            timerElement.innerText = timer.toString().padStart(2, '0');
+        const modalContent: HTMLDivElement = document.getElementById('modalContent') as HTMLDivElement;
+        if (modalContent && modalContent.classList.contains('pause-modal-content')) {
+            
+        } else {
+            time--;
+            if (hasElement) {
+                const timerElement = document.getElementById(elementId);
+                if (timerElement) {
+                    timerElement.innerText = time.toString().padStart(2, '0');
+                }
+            }
+            if (time <= 0) {
+                stopTimer();
+                if (elementId == 'timer') {
+                    captureScreenshot();
+                }
+                if (elementId == 'timerSubmitForm') {
+                    submitForm();
+                }
+                if (elementId == 'timerBeforeCamera') {
+                    enableCam();
+                }
+            }
         }
-        if (timer <= 0) {
-            stopTimer();
-        }
+        
     }, 1000);
 }
 
@@ -194,17 +200,12 @@ function stopTimer() {
         timerInterval = undefined;
     }
     // Hide liveView and show screenshotContainer when timer reaches 0
-    liveView.style.display = 'none';
+    liveView.style.display = 'visible';
     liveView.style.margin = 'auto';
-    const screenshotContainer = document.getElementById('screenshotContainer');
-    if (screenshotContainer) {
-        screenshotContainer.style.display = 'block';
-        screenshotContainer.style.margin = 'auto';
-    }
+    
 }
 
 function detectInScreenshot() {
-    //As lang as this code works, we should be able to detect the quadrant in which the person is located in the screenshot, the main issue is with the predictcam function
     const screenshotImg = document.getElementById('screenshot') as HTMLImageElement;
     if (screenshotImg.complete && screenshotImg.naturalHeight !== 0) {
         model!.detect(screenshotImg).then(function (predictions) {
@@ -214,11 +215,10 @@ function detectInScreenshot() {
             const ctx = canvas.getContext('2d')!;
             ctx.drawImage(screenshotImg, 0, 0, screenshotImg.width, screenshotImg.height);
 
-            let quadrants: number[] = []; // Array to store quadrants where people are detected
+            let quadrants: number[] = []; 
 
             for (let n = 0; n < predictions.length; n++) {
                 if (predictions[n].score > 0.50 && predictions[n].class === 'person') {
-                    console.log(predictions[n])
                     const [x, y, width, height] = predictions[n].bbox;
 
                     ctx.strokeStyle = 'red';
@@ -230,42 +230,52 @@ function detectInScreenshot() {
                     let quadrant: number = 0;
 
                     const numQuestions: HTMLInputElement = document.getElementById('answerOptionCount') as HTMLInputElement;
-                    const gridSide = Math.ceil(Math.sqrt(parseInt(numQuestions.value)));
-                    const questionWidth = screenshotImg.width / gridSide;
-                    const questionHeight = screenshotImg.height / gridSide;
 
+                    const numRows = Math.floor(Math.sqrt(parseInt(numQuestions.value)));
+                    const numCols = Math.ceil(parseInt(numQuestions.value) / numRows);
+
+                    const cellWidth = screenshotImg.width / numCols;
+                    const cellHeight = screenshotImg.height / numRows;
+                    
                     // Calculate the row and column based on the mid-point
-                    const row = Math.floor(midY / questionHeight);
-                    const col = Math.floor(midX / questionWidth);
+                    const row = Math.floor(midY / cellHeight);
+                    const col = Math.floor((screenshotImg.width - midX) / cellWidth);
+
 
                     // Calculate the quadrant based on the row and column
-                    quadrant = row * gridSide + col + 1;
+                    
 
-                    console.log("Quadrant in screenshot: ", quadrant);
+                    quadrant = row * numCols + col + 1;
                     quadrants.push(quadrant); // Add quadrant to the array
                 }
             }
 
             screenshotImg.src = canvas.toDataURL('image/png');
+            const newOverlay = document.getElementById('newOverlay') as HTMLElement;
+            newOverlay.style.backgroundImage = `url(${screenshotImg.src})`;
 
             // Set the value of the selectedAnswers input field to the quadrants joined by a comma
             const selectedAnswersInput = document.getElementById('selectedAnswers') as HTMLInputElement;
             if (selectedAnswersInput) {
                 selectedAnswersInput.value = quadrants.join(',');
             }
-            const form: HTMLFormElement = document.querySelector('form') as HTMLFormElement
-            console.log(form)
-            form.submit();
+            startTimer('timerSubmitForm', 5, false)
         });
     } else {
         setTimeout(detectInScreenshot, 500);
     }
 }
 
+function submitForm() {
+    const form: HTMLFormElement = document.querySelector('form') as HTMLFormElement;
+    form.submit();
+}
+
 function initializeModel() {
     if (window.location.pathname.includes(`/UserFlow/FlowNodeView`)) {
         const questionType: HTMLInputElement = document.getElementById('questionType') as HTMLInputElement;
 
+        if (!questionType) return;
         // Disable the camera on open question pages
         if (questionType.value === 'Open') {
             return;
@@ -273,7 +283,6 @@ function initializeModel() {
 
         if (demosSection) {
             tf.setBackend('webgl').then(() => {
-                console.log('webgl backend initialized');
             });
             cocoSsd.load().then(function (loadedModel) {
                 model = loadedModel;
@@ -281,7 +290,26 @@ function initializeModel() {
 
                 // Start the webcam after the model is loaded
                 if (hasGetUserMedia()) {
-                    enableCam();
+                    const questionText: HTMLElement = document.querySelector('.question-text') as HTMLElement;
+
+                    // Create a timer element and timer time
+                    const timerValue: number = 20;
+                    const timerElement = document.createElement('p');
+                    timerElement.classList.add('timer');
+                    timerElement.id = 'timerBeforeCamera';
+                    timerElement.classList.add('centered-timer');
+                    timerElement.innerText = timerValue.toString(); // Initial timer value
+                    // Create a message element
+                    const messageElement = document.createElement('p');
+                    messageElement.innerText = 'Jullie kunnen de vraag beantwoorden binnen:';
+
+                    // Insert the message element before the timer element
+                    questionText.insertAdjacentElement('beforebegin', messageElement);
+
+                    // Insert the timer element after the message
+                    messageElement.insertAdjacentElement('afterend', timerElement);
+
+                    startTimer('timerBeforeCamera', timerValue)
                 } else {
                     console.warn('getUserMedia() is not supported by your browser');
                 }
@@ -291,6 +319,6 @@ function initializeModel() {
     }
 }
 
-window.addEventListener('DOMContentLoaded', (event) => {
+window.addEventListener('DOMContentLoaded', () => {
     initializeModel();
 });

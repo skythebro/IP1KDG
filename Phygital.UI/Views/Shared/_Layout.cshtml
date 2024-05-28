@@ -11,23 +11,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>@ViewData["Title"] - Expected on line 5</title>
     <script src="~/dist/site.entry.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/3.1.9/signalr.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
     <link rel="stylesheet" href="~/dist/site.css">
 </head>
 <body>
 @if (!isNonNavPage)
 {
-    <header class="border-bottom border-dark">
-
+    <header class="border-bottom border-2 border-dark box-shadow shadow-sm border-opacity-25 mb-3">
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light mb-2">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-controller="Home" asp-action="Index">Expected on line 5</a>
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    <img src="../images/Default_Logo.png" alt="Company logo" class="p-1 border border-2 border-dark border-opacity-50 rounded-circle" style="width: 50px; height: 50px; background-color: #a3cfbb; aspect-ratio: initial">
+                    Expected on line 5
+                </a>
+
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-start">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Home</a>
@@ -38,56 +40,57 @@
                                 <a class="nav-link text-dark" asp-controller="Account" asp-action="PlatformManagerIndex">Manager toevoegen</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="SubPlatform" asp-action="Index">Sub platforms</a>
+                                <a class="nav-link text-dark" asp-controller="SubPlatform" asp-action="Index">Subplatformen beheren</a>
                             </li>
                         }
                         @if (User.IsInRole("Manager"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="SubPlatform" asp-action="EditStyle">Jouw platform</a>
+                                <a class="nav-link text-dark" asp-controller="SubPlatform" asp-action="EditStyle">Jouw Platform</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Account" asp-action="ManagerIndex">Manager/begeleider toevoegen</a>
+                                <a class="nav-link text-dark" asp-controller="Account" asp-action="ManagerIndex">Manager/Begeleider toevoegen</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Theme" asp-action="Index">Thema's</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Subtheme" asp-action="Index">Subthema's</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-controller="Flow" asp-action="Index">Flows</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Theme" asp-action="Index">Themes</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Subtheme" asp-action="Index">Subtheme</a>
+                                <a class="nav-link" asp-controller="User" asp-action="FlowChart" asp-route-flowId="1">Statistieken</a>
                             </li>
                         }
                         @if (User.IsInRole("User"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="User" asp-action="AllSubThemes">Subthemes</a>
+                                <a class="nav-link text-dark" asp-controller="User" asp-action="AllSubThemes">Subthema's</a>
                             </li>
                         }
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="User" asp-action="AllSubPlatforms">Subplatforms</a>
-                        </li>
-                        @if (User.IsInRole("Manager"))
+                        @if (!User.IsInRole("PlatformManager") && !User.IsInRole("Manager"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link" asp-controller="User" asp-action="FlowChart" asp-route-flowId="1">Statistieken</a>
+                                <a class="nav-link text-dark" asp-controller="User" asp-action="AllSubPlatforms">Subplatformen</a>
                             </li>
                         }
-                        @if (!User.Identity.IsAuthenticated)
+                    </ul>
+                    <ul class="navbar-nav flex-grow-1 justify-content-end me-3">
+                        @if (!User.Identity!.IsAuthenticated)
                         {
-                            <li class="nav-item">
+                            <li class="nav-item align-self-end">
                                 <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Inloggen</a>
                             </li>
-                            <li class="nav-item">
+                            <li class="nav-item align-self-end">
                                 <a class="nav-link text-dark" asp-controller="Account" asp-action="Register">Registreren</a>
                             </li>
                         }
-
-                        @if (User.Identity.IsAuthenticated)
+                        else
                         {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Account" asp-action="Logout">Logout</a>
+                            <li class="nav-item align-self-end">
+                                <a class="nav-link text-dark" asp-controller="Account" asp-action="Logout">Uitloggen</a>
                             </li>
                         }
 
@@ -101,7 +104,7 @@
 @RenderBody()
 @if (!isNonFooterPage)
 {
-    <footer class="border-top border-dark footer text-muted fw-semibold">
+    <footer class="border-top border-dark footer text-muted fw-semibold bg-dark-subtle align-bottom" style="height: 8%;">
         <div class="container">
             @{
                 if (ViewContext.RouteData.Values["action"]?.ToString()?.ToLower() == "privacy")

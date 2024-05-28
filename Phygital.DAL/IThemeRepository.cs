@@ -19,6 +19,7 @@ public interface IThemeRepository
     #region SubTheme
     
     public SubTheme ReadSubTheme(int id);
+    public IEnumerable<SubTheme> ReadSubthemesLinkedToGuide(string id);
     Task<IEnumerable<SubTheme>> ReadAllSubThemes(int userPlatformId);
     public Task CreateSubTheme(SubTheme subTheme);
     public void UpdateSubTheme(SubTheme subTheme);

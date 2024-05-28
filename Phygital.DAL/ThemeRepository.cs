@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using Phygital.DAL.EF;
-using Phygital.Domain.Flows.FlowComponents;
 using Phygital.Domain.Posts;
 using Phygital.Domain.Themes;
 
@@ -10,12 +9,9 @@ namespace Phygital.DAL;
 public class ThemeRepository : IThemeRepository
 {
     private readonly FlowDbContext _dbContext;
-    private readonly IFlowNodeRepository _flowNodeRepository;
-
-    public ThemeRepository(FlowDbContext context, IFlowNodeRepository flowNodeRepository)
+    public ThemeRepository(FlowDbContext context)
     {
         _dbContext = context;
-        _flowNodeRepository = flowNodeRepository;
     }
 
     #region Theme
@@ -54,16 +50,25 @@ public class ThemeRepository : IThemeRepository
 
     public SubTheme ReadSubTheme(int id)
     {
-        return _dbContext.SubThemeDb.Include(s => s.subThemeFlows).Include(s => s.Reactions)
+        return _dbContext.SubThemeDb.Include(s => s.SubThemeFlows).Include(s => s.Reactions)
             .SingleOrDefault(f => f.Id == id);
+    }
+
+    public IEnumerable<SubTheme> ReadSubthemesLinkedToGuide(string id)
+    {
+        return _dbContext.GuideSubThemes
+            .Include(gst => gst.SubTheme)
+            .ThenInclude(st => st.SubThemeFlows)
+            .Where(gst => gst.GuideId == id)
+            .Select(gst => gst.SubTheme)
+            .ToList();
     }
 
     public async Task<IEnumerable<SubTheme>> ReadAllSubThemes(int userPlatformId)
     {
-        Console.WriteLine("PLATFORMID"+userPlatformId);
-        return await _dbContext.SubThemeDb.Include(s => s.Theme)
-            .Where(s => s.Theme.SubPlatformId == userPlatformId)
-            .Include(s => s.subThemeFlows)
+            return await _dbContext.SubThemeDb.Include(s => s.Theme)
+            .Where(s => s.Theme.SubPlatformId == userPlatformId && s.Theme.State)
+            .Include(s => s.SubThemeFlows)
             .ToListAsync();
     }
 
@@ -91,22 +96,19 @@ public class ThemeRepository : IThemeRepository
         _dbContext.ParticipantEmails.RemoveRange(mails);
         _dbContext.SaveChanges();
 
-        foreach (var flow in subTheme.subThemeFlows.ToList())
+        foreach (var flow in subTheme.SubThemeFlows.ToList())
         {
             // Now remove the flow
             _dbContext.FlowDb.Remove(flow);
         }
         _dbContext.SaveChanges();
-
         
-        // Retrieve all Guides that reference the subTheme
-        var guides = _dbContext.Guides.Where(g => g.SubThemeId == subTheme.Id).ToList();
-
         // Set SubPlatformId to null for each Guide
-        foreach (var guide in guides)
-        {
-            guide.SubThemeId = null;
-        }
+        var guideSubThemes = _dbContext.GuideSubThemes
+            .Where(gst => gst.SubThemeId == subTheme.Id)
+            .ToList();
+
+        _dbContext.GuideSubThemes.RemoveRange(guideSubThemes);
         _dbContext.SaveChanges();
 
         _dbContext.SubThemeDb.Remove(subTheme);

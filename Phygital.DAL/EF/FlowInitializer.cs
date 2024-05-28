@@ -3,31 +3,29 @@ using Phygital.Domain.Flows.FlowComponents;
 using Phygital.Domain.Themes;
 using Microsoft.EntityFrameworkCore;
 using Phygital.Domain.Platforms;
+using Phygital.Domain.Users;
 using Phygital.Domain.Util;
 
 namespace Phygital.DAL.EF;
 
 public static class FlowInitializer
 {
-    private static bool _isDatabaseCreated = false;
+    private static bool _isDatabaseCreated;
 
     public static void Initialize(FlowDbContext context, bool recreateDatabase)
     {
         if (_isDatabaseCreated) return;
         if (recreateDatabase)
         {
-            Console.WriteLine("delete database...");
             context.Database.EnsureDeleted();
         }
 
         if (context.Database.EnsureCreated())
         {
-            Console.WriteLine("Seeding database...");
             Seed(context);
         }
 
         _isDatabaseCreated = true;
-        Console.WriteLine("database created");
     }
 
     private static void Seed(FlowDbContext context)
@@ -41,9 +39,7 @@ public static class FlowInitializer
             "Deze flow stelt enkele vragen over de europese verkiezingen", "testAccount");
         context.FlowDb.Add(flow);
         context.SaveChanges();
-        // Define questions, answers, and information nodes as before
-
-        // Add questions, answers, and information nodes to the context
+       
         Question question1 = new Question
         {
             Active = false,
@@ -85,11 +81,11 @@ public static class FlowInitializer
                 "De lokale verkiezingen komen er aan! \n                 Om je te helpen om een keuze te maken,  \n                 en een algemeen beeld te krijgen over de mening van de gemiddelde Antwerpenaar,  \n                hebben wij deze vragenlijst opgesteld.  \n                 Deze vragenlijst is volledig anoniem en zal ongeveer 5 minuten van je tijd in beslag nemen.  \n                 Alvast bedankt voor je medewerking!",
             Order = 1,
         };
-        AnswerOption q1answer1 = new AnswerOption("Er moet meer geïnvesteerd worden in het openbaar vervoer");
-        AnswerOption q1answer2 = new AnswerOption("Ik heb het gevoel dat de politiek niet naar mij luistert");
-        AnswerOption q1answer3 =
+        AnswerOption q1Answer1 = new AnswerOption("Er moet meer geïnvesteerd worden in het openbaar vervoer");
+        AnswerOption q1Answer2 = new AnswerOption("Ik heb het gevoel dat de politiek niet naar mij luistert");
+        AnswerOption q1Answer3 =
             new AnswerOption("Het budget van Vlaanderen moet beter verdeeld worden over de verschillende doeleinden");
-        AnswerOption q1answer4 = new AnswerOption("Er is geen enkele partij die mijn belangen behartigt");
+        AnswerOption q1Answer4 = new AnswerOption("Er is geen enkele partij die mijn belangen behartigt");
         AnswerOption a1 = new AnswerOption("Vooruit");
         AnswerOption a2 = new AnswerOption("Groen");
         AnswerOption a3 = new AnswerOption("CD&V");
@@ -97,12 +93,13 @@ public static class FlowInitializer
         AnswerOption a5 = new AnswerOption("NVA");
         AnswerOption a6 = new AnswerOption("Vlaams Belang");
         AnswerOption minValue = new AnswerOption(1.ToString());
+        AnswerOption midValue = new AnswerOption(3.ToString());
         AnswerOption maxValue = new AnswerOption(5.ToString());
         AnswerOption empty = new AnswerOption("");
-        question1.AddAnswer(q1answer1);
-        question1.AddAnswer(q1answer2);
-        question1.AddAnswer(q1answer3);
-        question1.AddAnswer(q1answer4);
+        question1.AddAnswer(q1Answer1);
+        question1.AddAnswer(q1Answer2);
+        question1.AddAnswer(q1Answer3);
+        question1.AddAnswer(q1Answer4);
         question2.AddAnswer(a1);
         question2.AddAnswer(a2);
         question2.AddAnswer(a3);
@@ -111,6 +108,7 @@ public static class FlowInitializer
         question2.AddAnswer(a6);
         question3.AddAnswer(empty);
         question4.AddAnswer(maxValue);
+        question4.AddAnswer(midValue);
         question4.AddAnswer(minValue);
 
         context.QuestionDb.AddRange(question1, question2, question3, question4);

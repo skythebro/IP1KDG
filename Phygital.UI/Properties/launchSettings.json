@@ -15,7 +15,8 @@
       "launchBrowser": true,
       "applicationUrl": "http://localhost:5420",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_app_credentials.json"
       }
     },
     "https": {
@@ -24,7 +25,8 @@
       "launchBrowser": true,
       "applicationUrl": "https://localhost:7231;http://localhost:5420",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "GOOGLE_APPLICATION_CREDENTIALS": "google_app_credentials.json"
       }
     },
     "IIS Express": {

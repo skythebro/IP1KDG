@@ -21,6 +21,8 @@ builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlite
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddScoped<IFlowManager, FlowManager>();
 builder.Services.AddScoped<IFlowNodeRepository, FlowRepository>();
+builder.Services.AddScoped<ICloudManager, CloudManager>();
+builder.Services.AddScoped<IMediaRepository, MediaRepository>();
 builder.Services.AddScoped<IThemeManager, ThemeManager>();
 builder.Services.AddScoped<IThemeRepository, ThemeRepository>();
 builder.Services.AddScoped<IPlatformsManager, PlatformsManager>();

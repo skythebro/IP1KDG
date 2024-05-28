@@ -4,6 +4,7 @@
     ViewData["Title"] = "Subthema Details";
 }
 
+
 <div class="container pb-5 pt-1">
     <h2>@Model.Name</h2>
     <p>@Model.Description</p>
@@ -14,7 +15,6 @@
 </div>
     <div class="card my-4">
         <div class="card-header">
-
             <form class="back-section" asp-action="AllSubThemes" asp-controller="User" method="get">
                 <input type="hidden" name="id" value="@Model.ThemeId"/>
                 <button type="submit" class="btn btn-primary">
@@ -24,8 +24,8 @@
             <div class="back-section">
                 <h3>Jullie ideeën</h3>
             </div>
-
         </div>
+        <form asp-action="AddReaction" id="upload-form" asp-controller="User" method="post" enctype="multipart/form-data">
         <div class="card-body">
             @if (Model.Reactions != null && Model.Reactions.Any())
             {
@@ -35,7 +35,7 @@
                         <p class="reaction-content">@reaction.Content</p>
                         @if (!string.IsNullOrEmpty(reaction.ImageUrl))
                         {
-                            <img src="@reaction.ImageUrl" alt="Reaction image" class="img-fluid reaction-image"/>
+                            <img src="@reaction.ImageUrl" id="uploaded-image" alt="Reaction image" class="img-fluid reaction-image"/>
                         }
                         <small class="text-muted">Posted by @reaction.UserName on @reaction.Date.ToString("yyyy-MM-dd HH:mm")</small>
                     </div>
@@ -49,19 +49,23 @@
             }
 
             <h3>Laat een idee achter</h3>
-            <form asp-action="AddReaction" asp-controller="User" method="post" enctype="multipart/form-data">
-                <input type="hidden" name="id" value="@Model.Id"/>
-                <input type="hidden" name="IsIdea" value="true"/>
-                <div class="form-group">
-                    <label for="reaction">Jouw idee:</label>
-                    <textarea class="form-control" id="reaction" name="reaction" rows="3" required></textarea>
-                </div>
-                <div class="form-group">
-                    <label for="image">Voeg een afbeelding toe:</label>
-                    <input type="file" class="form-control-file" id="image" name="image" onchange="validateFile(this);">
-                </div>
-                <button type="submit" class="btn btn-primary mt-3">Post idee</button>
-            </form>
+            
+            <input type="hidden" name="id" value="@Model.Id"/>
+            <input type="hidden" name="IsIdea" value="true"/>
+            <div class="form-group">
+                <label for="reaction">Jouw idee:</label>
+                <textarea class="form-control" id="reaction" name="reaction" rows="3" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="image">Voeg een afbeelding toe:</label>
+                <input type="file" class="form-control-file" id="upload-input" name="image" accept="image/*">
+            </div>
+            <button type="submit" id="upload-button" class="btn btn-primary mt-3">Post idee</button>
+            <div class="mt-4">
+                <output name="result"></output>
+            </div>
+            
         </div>
+        </form>
     </div>
 </div>

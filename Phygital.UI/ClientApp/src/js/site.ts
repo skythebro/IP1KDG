@@ -16,6 +16,7 @@ import './FluidImage'
 import './SubPlatformManagers'
 import './ChangeEmailBtn'
 import './FlowChart.js'
+import './upload.ts'
 
 // jquery voor bootstrap
 import 'jquery'

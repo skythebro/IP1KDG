@@ -46,7 +46,7 @@ Onze hiërarchie van platform tot de vragenlijst ziet er als volgt uit:
   - Kan themas's aanmaken en hieraan subthema's linken. Een subthema kan een vragenlijst bevatten.
 
 - **Begeleider**
-  - Kan alleen een vragenlijst starten, pauzeren en stoppen.
+  - Kan alleen een vragenlijst starten, pauzeren en stoppen. En hij kan ook notities aanmaken per vraag en deze later bekijken of eventueel aanpassen.
 
 ## Aanvullende informatie
 

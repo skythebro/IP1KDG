@@ -1,4 +1,12 @@
+@using System.Text.Json
+@using System.Text.Json.Serialization
 @model Phygital.UI.Models.Interfaces.ViewModels.QuestionViewModel
+@{
+    var options = new JsonSerializerOptions
+    {
+        ReferenceHandler = ReferenceHandler.Preserve
+    };
+}
 @if (ViewBag.kioskMode)
 {
     <div class="mb-5">
@@ -30,7 +38,8 @@ else
 {
     <div class="d-flex justify-content-center align-items-center vh-100">
         <div class="centered-content">
-            <input type="hidden" id="answerNodesTS" value='@Html.Raw(Json.Serialize(Model.Question.AnswerNodes.OrderBy(a => a.Id).ToList()))'/> <input type="hidden" id="answerOptionCount" value="@Model.Question.GetAnswerNodes().Count"/>
+            <input type="hidden" id="answerNodesTS" value='@Html.Raw(JsonSerializer.Serialize(Model.Question.AnswerNodes.OrderBy(a => a.Id).ToList(), options))'/>
+            <input type="hidden" id="answerOptionCount" value="@Model.Question.GetAnswerNodes().Count"/>
             <input type="hidden" id="questionType" value="@Model.Question.Type.ToString()"/>
             <h1 class="question-text">@Model.Question.GetQuestionText()</h1>
             <div class="d-flex justify-content-center align-items-center">

@@ -16,15 +16,26 @@ body.guide-body {
 
   #startFlowForm {
     display: flex;
-    flex-direction: column; /* Stack elements vertically */
-    justify-content: center; /* Horizontally center */
-    align-items: center; /* Vertically center */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     > * {
-      display: block; /* Make elements block-level */
-      margin: 10px 0; /* Add some vertical spacing between elements */
+      display: block;
+      margin: 10px 0;
     }
   }
 
+  #ToggleKioskModeForm, #editNoteForm {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    > * {
+      display: block;
+      margin: 10px 0;
+    }
+  }
+  
   .longDropdown {
     option {
       font-size: 1.5rem !important;

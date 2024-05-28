@@ -8,14 +8,13 @@
         <p class="display-6"> @Model.Question.GetQuestionText()</p>
 
         <form asp-controller="UserFlow" asp-action="FlowNodeView" method="get">
-            <textarea name="openQuestionAnswer" id="openQuestionAnswer" cols="50" rows="7"></textarea>
+            <textarea name="openQuestionAnswers" id="openQuestionAnswers" value="" cols="50" rows="7"></textarea>
             @foreach (var participation in Model.Participation)
             {
                 <input type="hidden" name="participationIds" value="@participation.Id"/>
             }
             <input type="hidden" name="answerOptionId" value="@Model.Question.AnswerNodes.FirstOrDefault()!.Id"/>
             <input type="hidden" name="nodeId" value="@Model.Question.Id"/>
-            <input type="hidden" name="openQuestionAnswers" id="openQuestionAnswers" value=""/>
             <div class="answerOption-div col-md-12 d-flex flex-wrap justify-content-center px-4 py-2">
                 <input type="submit" class="answerOption-button btn btn-primary btn-primary-create-flow" value="Beantwoord"/>
             </div>

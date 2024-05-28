@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.IdentityModel.Tokens;
 using Phygital.BL;
 using Phygital.Domain.Themes;
@@ -27,11 +28,31 @@ public class UserFlowController : Controller
     private readonly IWebHostEnvironment _environment;
     private readonly IHubContext<FlowHub> _hubContext;
     private readonly IEmailSender _emailSender;
+    private readonly IMemoryCache _cache;
+    private bool? _kioskMode;
 
+    #region KioskModeGetter&Setter
+
+    private bool KioskMode
+    {
+        get
+        {
+            if (!_cache.TryGetValue("KioskMode", out bool kioskMode))
+            {
+                kioskMode = false;
+                _cache.Set("KioskMode", kioskMode);
+            }
+
+            return kioskMode;
+        }
+        set { _cache.Set("KioskMode", value); }
+    }
+
+    #endregion
 
     public UserFlowController(IFlowManager flowManager, UnitOfWork uow,
         UserManager<IdentityUser> userManager, IThemeManager themeManager, IWebHostEnvironment environment,
-        IHubContext<FlowHub> hubContext, IEmailSender emailSender)
+        IHubContext<FlowHub> hubContext, IEmailSender emailSender, IMemoryCache cache)
     {
         _flowManager = flowManager;
         _uow = uow;
@@ -40,6 +61,7 @@ public class UserFlowController : Controller
         _environment = environment;
         _hubContext = hubContext;
         _emailSender = emailSender;
+        _cache = cache;
     }
 
     private IFlowViewModel CreateViewModel(int? id, List<Participation> participations)
@@ -133,8 +155,8 @@ public class UserFlowController : Controller
         string selectedAnswers, string openQuestionAnswers)
     {
         _hubContext.Clients.All.SendAsync("EndQuestion");
-        //todo: add toggler for kiosk mode
-        ViewBag.kioskMode = false;
+        ViewBag.kioskMode = KioskMode;
+
 
         if (answerOptionId == 0)
         {
@@ -196,6 +218,14 @@ public class UserFlowController : Controller
                 }
             }
 
+            if (selectedAnswers.IsNullOrEmpty())
+            {
+                var flowNode = _flowManager.GetFlowNode(nodeId);
+                List<Participation> participations = _flowManager.GetAllParticipationsByFlow(flowNode.FlowId).ToList();
+                var viewModel = CreateViewModel(flowNode.Id, participations);
+                return View(viewModel);
+            }
+
             // Get the next node based on the answerOptionId
             var nextNode = _flowManager.GetAnswerOption(answerOptionId).NextNodeId;
 
@@ -206,7 +236,7 @@ public class UserFlowController : Controller
             }
 
             // If the answerOptionId is positive, the user has selected a single answer
-            // If this statement is reached in non kiosk mode something went wrong. THis is only for kios mode when a single user selects a single answer
+            // If this statement is reached in non kiosk mode something went wrong. This is only for kiosk mode when a single user selects a single answer
             return HandlePositiveAnswerOptionId(participationIds, nodeId, answerOptionId, selectedAnswers);
         }
 
@@ -227,7 +257,8 @@ public class UserFlowController : Controller
     private ViewResult HandleZeroAnswerOptionId(int nodeId, List<int> participationIds)
     {
         var viewModel = CreateViewModel(nodeId,
-            _flowManager.GetAllParticipationsByFlow(_flowManager.GetFlowNode(nodeId).FlowId).Where(p => participationIds.Contains(p.Id)).ToList());
+            _flowManager.GetAllParticipationsByFlow(_flowManager.GetFlowNode(nodeId).FlowId)
+                .Where(p => participationIds.Contains(p.Id)).ToList());
 
 
         return View(viewModel);
@@ -240,7 +271,8 @@ public class UserFlowController : Controller
         {
             // Get the current viewModel
             var viewModelsame = CreateViewModel(nodeId,
-                _flowManager.GetAllParticipationsByFlow(_flowManager.GetFlowNode(nodeId).FlowId).Where(p => participationIds.Contains(p.Id))
+                _flowManager.GetAllParticipationsByFlow(_flowManager.GetFlowNode(nodeId).FlowId)
+                    .Where(p => participationIds.Contains(p.Id))
                     .ToList()); // Return the View with the current viewModel
             return View(viewModelsame);
         }
@@ -248,7 +280,8 @@ public class UserFlowController : Controller
         var answerOptionIds = ParseSelectedAnswers(selectedAnswers);
 
         // Get all the participations
-        var allParticipations = _flowManager.GetAllParticipationsByFlow(_flowManager.GetFlowNode(nodeId).FlowId).ToList();
+        var allParticipations =
+            _flowManager.GetAllParticipationsByFlow(_flowManager.GetFlowNode(nodeId).FlowId).ToList();
         _uow.BeginTransaction();
         // Stop the participation for the participants that have left
         foreach (var participation in allParticipations)
@@ -263,6 +296,21 @@ public class UserFlowController : Controller
         // Commit the changes to the database
         _uow.Commit();
 
+        if (KioskMode && answerOptionIds.Count == 0)
+        {
+            var nextnodeId = _flowManager.GetQuestion(nodeId).AnswerNodes.First().NextNodeId;
+            var participation = _flowManager.GetParticipation(participationIds.First());
+            var participationQuestionAnswer = CreateParticipationQuestionAnswer(participationIds.First(), nodeId,
+                openQuestionAnswers.FirstOrDefault());
+            participation.ParticipationQuestionAnswers.Add(participationQuestionAnswer);
+            _uow.BeginTransaction();
+            _flowManager.ChangeParticipation(participation);
+            _uow.Commit();
+            var viewModel = CreateViewModel(nextnodeId,
+                _flowManager.GetAllParticipationsByFlow(_flowManager.GetFlowNode(nodeId).FlowId)
+                    .Where(p => participationIds.Contains(p.Id)).ToList());
+            return View(viewModel);
+        }
 
         // Check if the number of answers is less than the number of participants
         if (answerOptionIds.Count < participationIds.Count)
@@ -306,7 +354,8 @@ public class UserFlowController : Controller
             var majorityOption = GetMajorityAnswerOptions(answerOptionIds);
 
             var viewModel = CreateViewModel(majorityOption.NextNodeId,
-                _flowManager.GetAllParticipationsByFlow(_flowManager.GetFlowNode(nodeId).FlowId).Where(p => participationIds.Contains(p.Id)).ToList());
+                _flowManager.GetAllParticipationsByFlow(_flowManager.GetFlowNode(nodeId).FlowId)
+                    .Where(p => participationIds.Contains(p.Id)).ToList());
             return View(viewModel);
         }
         else
@@ -349,7 +398,8 @@ public class UserFlowController : Controller
             var majorityOption = GetMajorityAnswerOptions(answerOptionIds);
 
             var viewModel = CreateViewModel(majorityOption.NextNodeId,
-                _flowManager.GetAllParticipationsByFlow(_flowManager.GetFlowNode(nodeId).FlowId).Where(p => participationIds.Contains(p.Id)).ToList());
+                _flowManager.GetAllParticipationsByFlow(_flowManager.GetFlowNode(nodeId).FlowId)
+                    .Where(p => participationIds.Contains(p.Id)).ToList());
             return View(viewModel);
         }
     }
@@ -478,7 +528,8 @@ public class UserFlowController : Controller
 
     private AnswerOption GetMajorityAnswerOptions(List<int> answerOptionIds)
     {
-        return GetMajorityAnswer(_flowManager.GetAllAnswerOptionsByQuestion(answerOptionIds.First())
+        int answerQuestionId = _flowManager.GetAnswerOption(answerOptionIds.First()).QuestionId;
+        return GetMajorityAnswer(_flowManager.GetAllAnswerOptionsByQuestion(answerQuestionId)
             .Where(option => answerOptionIds.Contains(option.Id))
             .ToList());
     }
@@ -550,6 +601,7 @@ public class UserFlowController : Controller
     [Authorize(Roles = "Guide")]
     public IActionResult GuideSelect()
     {
+        ViewBag.kioskMode = KioskMode;
         Guide guide = _flowManager.GetGuide(_userManager.GetUserId(User));
         if (guide == null)
         {
@@ -561,6 +613,22 @@ public class UserFlowController : Controller
 
         ViewBag.GuideName = guide.UserName;
         return View(subtheme);
+    }
+
+    [HttpGet]
+    [Authorize(Roles = "Guide")]
+    public IActionResult ToggleKioskMode(string kioskMode)
+    {
+        KioskMode = kioskMode switch
+        {
+            "true" => true,
+            "false" => false,
+            _ => KioskMode
+        };
+
+        ViewBag.kioskMode = KioskMode;
+
+        return RedirectToAction("GuideSelect");
     }
 
     [HttpGet]
@@ -627,7 +695,6 @@ public class UserFlowController : Controller
             {
                 Id = -1
             };
-            //return View(emptyQuestion);
         }
         else
         {
@@ -638,10 +705,10 @@ public class UserFlowController : Controller
     }
 
     [HttpPost]
-    public async Task SubmitOpenQuestionAnswer(string userAnswer)
+    public async Task<IActionResult> SubmitOpenQuestionAnswer(string userAnswer)
     {
         await _hubContext.Clients.All.SendAsync("ReceiveAnswer", userAnswer);
-        RedirectToAction("UserOpenQuestion", new { questionId = -1 });
+        return RedirectToAction("UserOpenQuestion", new { questionId = -1 });
     }
 
 
@@ -707,7 +774,7 @@ public class UserFlowController : Controller
             url.Add(GenerateQrCode(Url.Action("Login", "Account", new { ReturnUrl = "/UserFlow/GuideSelect/" },
                 Request.Scheme, Request.Host.Value)));
         }
-        
+
         return View(url);
     }
 

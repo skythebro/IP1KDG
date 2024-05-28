@@ -1,8 +1,9 @@
 @model IEnumerable<Phygital.Domain.Themes.SubTheme>
 
 @{
-    ViewData["Title"] = "Selecteer een vragenlijst";
+    ViewData["Title"] = "Guide Select Flow";
     string guideName = ViewBag.GuideName;
+    bool kioskMode = ViewBag.kioskMode;
 }
 
 <body class="guide-body">
@@ -35,10 +36,26 @@
         </form>
     </span>
     <span>
-    <form id="editNoteForm" asp-action="GuideEditNotes" asp-controller="UserFlow" method="get">
-        <input type="hidden" name="flowId" id="editNoteFormFlowId"/>
-        <button type="submit" class="btn btn-primary" id="editNoteforFlowBtn">Notities aanpassen</button>
-    </form>
+        <form id="editNoteForm" asp-action="GuideEditNotes" asp-controller="UserFlow" method="get">
+            <input type="hidden" name="flowId" id="editNoteFormFlowId"/>
+            <button type="submit" class="btn btn-primary" id="editNoteforFlowBtn">Notities aanpassen</button>
+        </form>
+    </span>
+    <span>
+        @if (!kioskMode)
+        {
+            <form id="ToggleKioskModeForm" asp-action="ToggleKioskMode" asp-controller="UserFlow" method="get">
+                <input type="hidden" name="kioskMode" value="true"/>
+                <button type="submit" class="btn btn-primary" id="ToggleKioskModeBtn">Zet KioskMode aan</button>
+            </form>
+        }
+        else
+        {
+            <form id="ToggleKioskModeForm" asp-action="ToggleKioskMode" asp-controller="UserFlow" method="get">
+                <input type="hidden" name="kioskMode" value="false"/>
+                <button type="submit" class="btn btn-primary" id="ToggleKioskModeBtn">Zet KioskMode af</button>
+            </form>
+        }
     </span>
 </div>
 </body>

@@ -23,7 +23,7 @@ export default function init() {
 
     myDiagram.toolManager.clickCreatingTool.archetypeNodeData = {
         category: "Question",
-        name: "New Node",
+        name: "Nieuwe Vraag",
         type: "SingleChoice",
         bottomArray: []
     };
@@ -157,6 +157,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
     text.value = node != null ? node.data.name : "No node found";
     text.className = "col col-md-12";
     text.style.marginBottom = "10px";
+    text.id = "nodeText";
 
     headerDiv.appendChild(cat);
     headerDiv.appendChild(dropdownTypeSelection);
@@ -233,18 +234,33 @@ function showNodeInfo(tempNode: go.GraphObject) {
         const addAnswerButton = document.createElement('button');
         addAnswerButton.textContent = 'Add Answer';
         addAnswerButton.className = 'btn btn-primary justify-content-center col col-md-3 m-4';
-        addAnswerButton.addEventListener('click', function () {
-            answers.appendChild(createAnswerLabel("Answer " + i++ + ": "));
-            const newAnswerField = createAnswerField({portText: "New Answer", portId: ""});
-            answers.appendChild(newAnswerField);
-            if (node != null) {
-                node.data.bottomArray.push({
-                    portColor: getPortColor(),
-                    portId: newAnswerField.id,
-                    portText: newAnswerField.value
-                });
-            }
-        });
+        addAnswerButton.onclick = function () {
+            const answerdiv = document.createElement('div');
+            answerdiv.className = "col col-md-12";
+            answerdiv.id = "answer" + i;
+
+            const wrapperDiv = document.createElement('div');
+            wrapperDiv.style.display = 'flex';
+            wrapperDiv.style.justifyContent = 'space-between';
+
+            wrapperDiv.appendChild(createAnswerLabel("Answer " + i + ": "));
+            wrapperDiv.appendChild(createAnswerField({portText: "New Answer", portId: (node?.data.key + "-" + i)}));
+
+            const delButton = document.createElement('button');
+            delButton.className = "btn btn-danger ms-2";
+            delButton.id = "deleteAnswerButton";
+            delButton.onclick = function () {
+                answers.removeChild(answerdiv)
+            };
+            delButton.innerHTML = '<i class="bi bi-trash3"></i>';
+
+            wrapperDiv.appendChild(delButton);
+
+            answerdiv.appendChild(wrapperDiv);
+
+            answerdiv.appendChild(document.createElement('br'));
+            answers.appendChild(answerdiv);
+        }
         popup.appendChild(addAnswerButton);
         myDiagram.isModified = true;
     }
@@ -262,10 +278,24 @@ function showNodeInfo(tempNode: go.GraphObject) {
         answerElement.type = 'text';
         answerElement.value = answer.portText.length > 0 ? answer.portText : "No answer found";
         answerElement.className = "row col col-mb-12 mx-4";
-        answerElement.id = answer.id;
-
+        answerElement.id = answer.portId;
 
         return answerElement;
+    }
+
+    function findInputElement(e: Element | null) {
+        console.log(e);
+        if (e != null) {
+            let children = e.children;
+            for (let i = 0; i < children.length; i++) {
+                let item = children.item(i)
+                if (item instanceof HTMLInputElement) {
+                    return item;
+                } else if (item instanceof HTMLDivElement) {
+                    return findInputElement(item);
+                }
+            }
+        }
     }
 
     const saveButton = document.createElement('button');
@@ -276,18 +306,25 @@ function showNodeInfo(tempNode: go.GraphObject) {
             node.data.name = text.value;
             let answerTexts: HTMLInputElement[] = [];
             if (node.data.bottomArray.length > 0) {
-                answers.childNodes.forEach((element) => {
-                    if (element instanceof HTMLInputElement) {
-                        answerTexts.push(element);
+                for (let i = 0; i < answers.children.length; i++) {
+                    let e = findInputElement(answers.children.item(i))
+                    if (e != null) {
+                        answerTexts.push(e);
                     }
-                });
+                }
                 let standardPortColor = node.data.bottomArray[0].portColor;
+                node.data.bottomArray = [];
+                //TODO: REMOVE
+                console.log(answerTexts);
+                //--------------------------------
+                //node.data.bottomArray = [];
                 for (let j = 0; j < answerTexts.length; j++) {
-                    node.data.bottomArray[j] = {
-                        portColor: standardPortColor,
-                        portId: answerTexts[j].id,
-                        portText: answerTexts[j].value
-                    }
+                    node.data.bottomArray.push({
+                            portColor: standardPortColor,
+                            portId: answerTexts[j].id,
+                            portText: answerTexts[j].value
+                        }
+                    )
                 }
             }
             node.updateTargetBindings();
@@ -438,7 +475,33 @@ function initializeContextMenu() {
                         o.diagram.commandHandler.canRedo();
                         return true;
                     } else return false;
+                }),
+            makeButton("Nieuwe Informatie", (e) => {
+                myDiagram.model.addNodeData({
+                    category: "Information",
+                    name: "Nieuwe Informatie",
+                    bottomArray: [],
+                    loc: ""+ myDiagram.transformViewToDoc(e.viewPoint).x + " " + myDiagram.transformViewToDoc(e.viewPoint).x
                 })
+            }),
+            makeButton("Nieuwe Titel", (e) => {
+                myDiagram.model.addNodeData({
+                    category: "Title",
+                    name: "Nieuwe Titel",
+                    bottomArray: [],
+                    loc: ""+ myDiagram.transformViewToDoc(e.viewPoint).x + " " + myDiagram.transformViewToDoc(e.viewPoint).x
+                })
+            }),
+            makeButton("Nieuwe Vraag", (e) => {
+                    myDiagram.model.addNodeData({
+                        category: "Question",
+                        name: "Nieuwe Vraag",
+                        type: "SingleChoice",
+                        bottomArray: [],
+                        loc: ""+ myDiagram.transformViewToDoc(e.viewPoint).x + " " + myDiagram.transformViewToDoc(e.viewPoint).x
+                    })
+                }
+            )
         );
 }
 
@@ -450,145 +513,6 @@ function initializeNodeMenu() {
                 (e, _) => e.diagram.commandHandler.deleteSelection()),
             $(go.Shape, "LineH", {strokeWidth: 2, height: 1, stretch: go.GraphObject.Horizontal})
         );
-}
-
-class CustomLink extends go.Link {
-    constructor() {
-        super();
-    }
-
-    findSidePortIndexAndCount(node: go.Node, port: go.Panel) {
-        const nodedata = node.data;
-        const portdata = port.data;
-        let side;
-        if ('_side' in port) {
-            side = port._side;
-        }
-        const arr = nodedata[side + "Array"];
-        const len = arr.length;
-        if (nodedata !== null) {
-            for (let i = 0; i < len; i++) {
-                if (arr[i] === portdata) return [i, len];
-            }
-        }
-        return [-1, len];
-    }
-
-
-    computeEndSegmentLength(node: go.Node, port: go.Panel, spot: go.Spot, from: boolean) {
-        const esl = super.computeEndSegmentLength(node, port, spot, from);
-        const other = this.getOtherPort(port);
-        if (port !== null && other !== null) {
-            const thispt = port.getDocumentPoint(this.computeSpot(from));
-            const otherpt = other.getDocumentPoint(this.computeSpot(!from));
-            if (Math.abs(thispt.x - otherpt.x) > 20 || Math.abs(thispt.y - otherpt.y) > 20) {
-                const info = this.findSidePortIndexAndCount(node, port);
-                const idx = info[0];
-                const count = info[1];
-                if ('_side' in port) {
-                    if (port._side == "top" || port._side == "bottom") {
-                        if (otherpt.x < thispt.x) {
-                            return esl + 4 + idx * 8;
-                        } else {
-                            return esl + (count - idx - 1) * 8;
-                        }
-                    } else {  // left or right
-                        if (otherpt.y < thispt.y) {
-                            return esl + 4 + idx * 8;
-                        } else {
-                            return esl + (count - idx - 1) * 8;
-                        }
-                    }
-                }
-            }
-        }
-        return esl;
-    }
-
-    hasCurviness() {
-        if (isNaN(this.curviness)) return true;
-        return super.hasCurviness();
-    }
-
-    computeCurviness() {
-        if (isNaN(this.curviness)) {
-            const fromnode = this.fromNode;
-            const fromport = this.fromPort;
-            const fromspot = this.computeSpot(true);
-            const frompt = fromport?.getDocumentPoint(fromspot);
-            const tonode = this.toNode;
-            const toport = this.toPort;
-            const tospot = this.computeSpot(false);
-            const topt = toport?.getDocumentPoint(tospot);
-            if (frompt && topt && fromnode && tonode && fromport instanceof go.Panel && toport instanceof go.Panel) {
-                if (Math.abs(frompt.x - topt.x) > 20 || Math.abs(frompt.y - topt.y) > 20) {
-                    if ((fromspot.equals(go.Spot.Left) || fromspot.equals(go.Spot.Right)) &&
-                        (tospot.equals(go.Spot.Left) || tospot.equals(go.Spot.Right))) {
-                        const fromseglen = this.computeEndSegmentLength(fromnode, fromport, fromspot, true);
-                        const toseglen = this.computeEndSegmentLength(tonode, toport, tospot, false);
-                        const c = (fromseglen - toseglen) / 2;
-                        if (frompt.x + fromseglen >= topt.x - toseglen) {
-                            if (frompt.y < topt.y) return c;
-                            if (frompt.y > topt.y) return -c;
-                        }
-                    } else if ((fromspot.equals(go.Spot.Top) || fromspot.equals(go.Spot.Bottom)) &&
-                        (tospot.equals(go.Spot.Top) || tospot.equals(go.Spot.Bottom))) {
-                        const fromseglen = this.computeEndSegmentLength(fromnode, fromport, fromspot, true);
-                        const toseglen = this.computeEndSegmentLength(tonode, toport, tospot, false);
-                        const c = (fromseglen - toseglen) / 2;
-                        if (frompt.x + fromseglen >= topt.x - toseglen) {
-                            if (frompt.y < topt.y) return c;
-                            if (frompt.y > topt.y) return -c;
-                        }
-                    }
-                }
-            }
-        }
-        return super.computeCurviness();
-    }
-
-}
-
-function addPort(side: string) {
-    myDiagram.startTransaction("addPort");
-    myDiagram.selection.each(node => {
-        // skip any selected Links
-        if (!(node instanceof go.Node)) return;
-        // compute the next available index number for the side
-        let i = 0;
-        while (node.findPort(side + i.toString()) !== node) i++;
-        // now this new port name is unique within the whole Node because of the side prefix
-        const name = side + i.toString();
-        // get the Array of port data to be modified
-        const arr = node.data[side + "Array"];
-        if (arr) {
-            // create a new port data object
-            const newportdata = {
-                portId: name,
-                portColor: getPortColor()
-            };
-            // and add it to the Array of port data
-            myDiagram.model.insertArrayItem(arr, -1, newportdata);
-        }
-    });
-    myDiagram.commitTransaction("addPort");
-}
-
-function removePort(port: go.Part) {
-    myDiagram.startTransaction("removePort");
-    const pid = port.portId;
-    if (port.panel) {
-        let arr = port.panel.itemArray;
-        if (arr != null && arr.length >= 2 && port.part != null) {
-            for (let i = 0; i < arr.length; i++) {
-                if (arr[i].portId === pid) {
-                    myDiagram.model.removeArrayItem(arr, i);
-                    break;
-                }
-            }
-        }
-        myDiagram.commitTransaction("removePort");
-    }
 }
 
 function getPortColor() {

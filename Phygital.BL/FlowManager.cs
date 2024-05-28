@@ -387,7 +387,6 @@ public class FlowManager : IFlowManager
             {
                 int nodeId = node.GetProperty("key").GetInt32();
                 string category = node.GetProperty("category").GetString();
-                Console.WriteLine($"Node ID: {nodeId}, Category: {category}");
 
                 JsonElement[] links = linkDataArray.Where(l => l.GetProperty("from").GetInt32() == nodeId)
                     .ToArray();
@@ -403,9 +402,7 @@ public class FlowManager : IFlowManager
                     int to;
 
                     to = link.GetProperty("to").GetInt32();
-
-
-                    Console.WriteLine($"  Link from port {fromPort} to node {to}");
+                    
                 }
             }
 
@@ -513,37 +510,13 @@ public class FlowManager : IFlowManager
                     flowNodes.Add(newNode);
                 }
             }
-
-            Console.WriteLine("Amount of flownodes after adding: " + flowNodes.Count);
-            foreach (var flownode in flowNodes)
-            {
-                switch (flownode)
-                {
-                    case Question questionNode:
-                        Console.WriteLine("Question node: " + questionNode.GetQuestionText());
-                        foreach (var answer in questionNode.GetAnswerNodes())
-                        {
-                            Console.WriteLine("Answer: " + answer.GetText());
-                            Console.WriteLine("NextNodeId: " + answer.NextNodeId);
-                        }
-
-                        break;
-                    case Information informationNode:
-                        Console.WriteLine("information node: " + informationNode.GetText() + " nextnodeid: " +
-                                          informationNode.NextNodeId);
-
-                        break;
-                }
-            }
-
-            Console.WriteLine("Saving flownodes to database");
+            
+            
             _repo.SetFlowNodes(id, flowNodes);
         }
         catch (InvalidOperationException e)
         {
             Console.WriteLine(e);
         }
-
-        Console.WriteLine("Finished (Json -> Flow) parsing");
     }
 }

@@ -283,7 +283,6 @@ function initializeModel() {
 
         if (demosSection) {
             tf.setBackend('webgl').then(() => {
-                console.log('webgl backend initialized');
             });
             cocoSsd.load().then(function (loadedModel) {
                 model = loadedModel;

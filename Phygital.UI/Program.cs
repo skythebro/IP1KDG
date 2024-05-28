@@ -146,7 +146,7 @@ void OnApplicationStopping()
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Error deleting GeneratedQrCode directory: {ex.Message}");
+            Console.WriteLine(ex.Message);
         }
     }
 }

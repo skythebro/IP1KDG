@@ -18,13 +18,11 @@ public class FlowEditorViewModel
     
     public JsonNode GetJsonFlow()
     {
-        Console.WriteLine(JsonFlow);
         return JsonFlow;
     }
     
     public int GetFlowId()
     {
-        Console.WriteLine(FlowId);
         return FlowId;
     }
 }

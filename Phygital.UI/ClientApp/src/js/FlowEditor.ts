@@ -4,17 +4,17 @@ let myDiagram: go.Diagram;
 let defaultNode: go.Node;
 let portColor = "#6cafdb";
 let nodeMenu: go.Adornment;
-const $ = go.GraphObject.make; //for conciseness in defining node templates
+const $ = go.GraphObject.make; 
 
 export default function init() {
 
     myDiagram =
-        new go.Diagram("myDiagramDiv",  //Diagram refers to its DIV HTML element by id
+        new go.Diagram("myDiagramDiv",  
             {
                 "undoManager.isEnabled": true,
                 "linkingTool.direction": go.LinkingDirection.ForwardsOnly
             });
-    //Init Listeners
+
     initializeManagers();
 
     initializeContextMenu();
@@ -40,7 +40,7 @@ function makeButton(text: string,
     return $("ContextMenuButton",
         $(go.TextBlock, text),
         {click: action},
-        // don't bother with binding GraphObject.visible if there's no predicate
+
         visiblePredicate ? new go.Binding("visible", "", (o, e) => o.diagram ? visiblePredicate(o, e) : false).ofObject() : {});
 }
 
@@ -58,13 +58,13 @@ function initializeManagers() {
 }
 
 function fetchQuestionTypes(): Promise<Array<{ id: string, name: string }>> {
-    // This is just a mock function, replace it with your actual data fetching logic
+
     return Promise.resolve([
         {id: "SingleChoice", name: "Single Choice"},
         {id: "MultipleChoice", name: "Multiple Choice"},
         {id: "Range", name: "Range"},
         {id: "Open", name: "Open"},
-        // Add more question types here
+
     ]);
 }
 
@@ -77,7 +77,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
     }
     const popup = document.createElement('div');
 
-    //region
+
     popup.id = 'popup';
     popup.style.position = 'fixed';
     popup.style.top = '50%';
@@ -94,7 +94,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
     popup.style.margin = '10px';
     popup.style.padding = '10px';
     popup.style.zIndex = '1000';
-    //endregion
+
 
     const headerDiv = document.createElement('div');
     headerDiv.className = "col-md-12";
@@ -220,7 +220,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
                         }
                         break;
                     default:
-                        //Open Question
+
                         answers.appendChild(createAnswerLabel("Open Answer:"));
                         const af = createAnswerField({portText: "Open Question", portId: answerPorts[0]});
                         af.disabled = true;
@@ -285,7 +285,6 @@ function showNodeInfo(tempNode: go.GraphObject) {
     }
 
     function findInputElement(e: Element | null) {
-        console.log(e);
         if (e != null) {
             let children = e.children;
             for (let i = 0; i < children.length; i++) {
@@ -315,10 +314,6 @@ function showNodeInfo(tempNode: go.GraphObject) {
                 }
                 let standardPortColor = node.data.bottomArray[0].portColor;
                 node.data.bottomArray = [];
-                //TODO: REMOVE
-                console.log(answerTexts);
-                //--------------------------------
-                //node.data.bottomArray = [];
                 for (let j = 0; j < answerTexts.length; j++) {
                     node.data.bottomArray.push({
                             portColor: standardPortColor,
@@ -369,7 +364,6 @@ function initializeNodeTemplates() {
             }
         },
         new go.Binding("location", "loc", go.Point.parse).makeTwoWay(go.Point.stringify),
-        // Node Body
         $(go.Panel, "Auto", {
                 row: 1,
                 column: 1,
@@ -401,9 +395,8 @@ function initializeNodeTemplates() {
                     font: "bold 13px Segoe UI,sans-serif",
                     stroke: "#484848",
                     editable: false
-                }, new go.Binding("text", "name").makeTwoWay()))), // end Auto Panel body
-
-        // Bottom ports
+                }, new go.Binding("text", "name").makeTwoWay()))), 
+        
         $(go.Panel, "Horizontal",
             new go.Binding("itemArray", "bottomArray"), {
                 row: 2,
@@ -434,7 +427,7 @@ function initializeNodeTemplates() {
     myDiagram.nodeTemplate = defaultNode;
 
     myDiagram.linkTemplate =
-        $(go.Link,  // TODO: Revert toCustomLink
+        $(go.Link,  
             {
                 routing: go.Routing.AvoidsNodes,
                 corner: 4,
@@ -507,7 +500,7 @@ function initializeContextMenu() {
 }
 
 function initializeNodeMenu() {
-    nodeMenu =  // context menu for each Node
+    nodeMenu =  
         $("ContextMenu",
             makeButton("Copy", (e, _) => e.diagram.commandHandler.copySelection()),
             makeButton("Delete",
@@ -524,7 +517,6 @@ function save() {
     let savedModel = document.getElementById("mySavedModel") as HTMLInputElement;
     savedModel.value = myDiagram.model.toJson();
     myDiagram.isModified = false;
-    console.log('Saved model:', myDiagram.model.toJson()); // This line will print the saved model to the console
     return myDiagram.model.toJson();
 }
 
@@ -534,7 +526,7 @@ function load() {
 }
 
 document.querySelector('form')?.addEventListener('submit', function (event: Event) {
-    event.preventDefault(); // Prevent the form from submitting normally
+    event.preventDefault(); 
     const form: HTMLFormElement = document.querySelector('form') as HTMLFormElement;
     save();
     form.submit()

@@ -17,18 +17,15 @@ public static class FlowInitializer
         if (_isDatabaseCreated) return;
         if (recreateDatabase)
         {
-            Console.WriteLine("delete database...");
             context.Database.EnsureDeleted();
         }
 
         if (context.Database.EnsureCreated())
         {
-            Console.WriteLine("Seeding database...");
             Seed(context);
         }
 
         _isDatabaseCreated = true;
-        Console.WriteLine("database created");
     }
 
     private static void Seed(FlowDbContext context)

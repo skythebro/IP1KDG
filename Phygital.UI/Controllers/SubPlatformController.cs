@@ -59,7 +59,6 @@ public class SubPlatformController : Controller
     }
     
     [Authorize(Roles = "PlatformManager")]
-    [HttpDelete]
     public IActionResult Delete(int id)
     {
         _uow.BeginTransaction();

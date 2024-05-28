@@ -18,4 +18,5 @@ public interface IUsersManager
     IEnumerable<Guide> GetGuidesLinkedToSubplatform(int subplatformId, int subThemeId);
     public void LinkGuideToSubTheme(string guideId, int subThemeId);
     public void UnlinkGuideToSubTheme(string guideId, int subThemeId);
+    public void RemoveGuideSubThemes(string id);
 }

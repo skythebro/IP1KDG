@@ -23,9 +23,9 @@ async function fetchUserPreferences(id: number): Promise<UserPreferences> {
 }
 
 function getContrastColor(hexColor: string) {
-    let r = parseInt(hexColor.substr(1, 2), 16);
-    let g = parseInt(hexColor.substr(3, 2), 16);
-    let b = parseInt(hexColor.substr(5, 2), 16);
+    let r = parseInt(hexColor.substring(1, 2), 16);
+    let g = parseInt(hexColor.substring(3, 2), 16);
+    let b = parseInt(hexColor.substring(5, 2), 16);
 
     let brightness = (r * 299 + g * 587 + b * 114) / 1000;
     

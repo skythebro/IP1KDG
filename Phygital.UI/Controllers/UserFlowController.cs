@@ -133,8 +133,8 @@ public class UserFlowController : Controller
         string selectedAnswers, string openQuestionAnswers)
     {
         _hubContext.Clients.All.SendAsync("EndQuestion");
-        var kioskmode = false; //toggle kiosk mode
-        ViewBag.kioskMode = kioskmode;
+        //todo: add toggler for kiosk mode
+        ViewBag.kioskMode = false;
 
         if (answerOptionId == 0)
         {
@@ -153,7 +153,7 @@ public class UserFlowController : Controller
                 if (answerOption.NextNodeId != null)
                 {
                     FlowNode possibleNextNode = _flowManager.GetFlowNode(answerOption.NextNodeId.Value);
-                    var groupName = questionNode.FlowId + "_" + User.Identity.Name;
+                    var groupName = questionNode.FlowId + "_" + User.Identity!.Name;
                     if (possibleNextNode is Question nextQuestionNode && nextQuestionNode.Type == QuestionType.Open)
                     {
                         ViewBag.QrCodeUrl = GenerateQrCode(Url.Action("UserOpenQuestion", "UserFlow",
@@ -227,7 +227,7 @@ public class UserFlowController : Controller
     private ViewResult HandleZeroAnswerOptionId(int nodeId, List<int> participationIds)
     {
         var viewModel = CreateViewModel(nodeId,
-            _flowManager.GetAllParticipations().Where(p => participationIds.Contains(p.Id)).ToList());
+            _flowManager.GetAllParticipationsByFlow(_flowManager.GetFlowNode(nodeId).FlowId).Where(p => participationIds.Contains(p.Id)).ToList());
 
 
         return View(viewModel);
@@ -240,7 +240,7 @@ public class UserFlowController : Controller
         {
             // Get the current viewModel
             var viewModelsame = CreateViewModel(nodeId,
-                _flowManager.GetAllParticipations().Where(p => participationIds.Contains(p.Id))
+                _flowManager.GetAllParticipationsByFlow(_flowManager.GetFlowNode(nodeId).FlowId).Where(p => participationIds.Contains(p.Id))
                     .ToList()); // Return the View with the current viewModel
             return View(viewModelsame);
         }
@@ -248,7 +248,7 @@ public class UserFlowController : Controller
         var answerOptionIds = ParseSelectedAnswers(selectedAnswers);
 
         // Get all the participations
-        var allParticipations = _flowManager.GetAllParticipations().ToList();
+        var allParticipations = _flowManager.GetAllParticipationsByFlow(_flowManager.GetFlowNode(nodeId).FlowId).ToList();
         _uow.BeginTransaction();
         // Stop the participation for the participants that have left
         foreach (var participation in allParticipations)
@@ -306,7 +306,7 @@ public class UserFlowController : Controller
             var majorityOption = GetMajorityAnswerOptions(answerOptionIds);
 
             var viewModel = CreateViewModel(majorityOption.NextNodeId,
-                _flowManager.GetAllParticipations().Where(p => participationIds.Contains(p.Id)).ToList());
+                _flowManager.GetAllParticipationsByFlow(_flowManager.GetFlowNode(nodeId).FlowId).Where(p => participationIds.Contains(p.Id)).ToList());
             return View(viewModel);
         }
         else
@@ -349,7 +349,7 @@ public class UserFlowController : Controller
             var majorityOption = GetMajorityAnswerOptions(answerOptionIds);
 
             var viewModel = CreateViewModel(majorityOption.NextNodeId,
-                _flowManager.GetAllParticipations().Where(p => participationIds.Contains(p.Id)).ToList());
+                _flowManager.GetAllParticipationsByFlow(_flowManager.GetFlowNode(nodeId).FlowId).Where(p => participationIds.Contains(p.Id)).ToList());
             return View(viewModel);
         }
     }
@@ -412,7 +412,7 @@ public class UserFlowController : Controller
     {
         int nextNodeId = answerOptionId;
         var nextNode = _flowManager.GetFlowNode(nextNodeId);
-        var viewModel = CreateViewModel(nextNode.Id, _flowManager.GetAllParticipations()
+        var viewModel = CreateViewModel(nextNode.Id, _flowManager.GetAllParticipationsByFlow(nextNode.FlowId)
             .Where(p => participationIds.Contains(p.Id))
             .ToList());
         return View(viewModel);
@@ -471,14 +471,14 @@ public class UserFlowController : Controller
 
     #region Parsing and Calculating majority answer
 
-    private List<int> ParseSelectedAnswers(string? selectedAnswers)
+    private List<int> ParseSelectedAnswers(string selectedAnswers)
     {
         return selectedAnswers?.Split(',').Select(int.Parse).ToList() ?? new List<int>();
     }
 
     private AnswerOption GetMajorityAnswerOptions(List<int> answerOptionIds)
     {
-        return GetMajorityAnswer(_flowManager.GetAllAnswerOptions()
+        return GetMajorityAnswer(_flowManager.GetAllAnswerOptionsByQuestion(answerOptionIds.First())
             .Where(option => answerOptionIds.Contains(option.Id))
             .ToList());
     }
@@ -557,14 +557,7 @@ public class UserFlowController : Controller
         }
 
 
-        SubTheme subtheme = _themeManager.GetSubTheme(guide.SubTheme.Id);
-        if (subtheme == null)
-        {
-            subtheme = new SubTheme("Name",
-                "Description",
-                "Content");
-        }
-        //todo: remove failsafe
+        var subtheme = _themeManager.GetSubThemesLinkedToguide(guide.Id);
 
         ViewBag.GuideName = guide.UserName;
         return View(subtheme);
@@ -723,7 +716,7 @@ public class UserFlowController : Controller
         if (User.Identity!.IsAuthenticated)
         {
             var user = await _userManager.GetUserAsync(User);
-            var email = await _userManager.GetEmailAsync(user);
+            var email = await _userManager.GetEmailAsync(user!);
 
             bool subscriptionExists = _flowManager.CheckParticipantEmail(email, subThemeId);
             if (!subscriptionExists)

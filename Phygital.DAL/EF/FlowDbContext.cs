@@ -36,6 +36,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
     public DbSet<PlatformManager> PlatformManagers { get; set; }
     public new DbSet<User> Users { get; set; }
     public DbSet<ParticipantEmail> ParticipantEmails { get; set; }
+    public DbSet<GuideSubTheme> GuideSubThemes { get; set; }
     
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -136,7 +137,7 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
         builder.Entity<Flow>()
             .HasMany(flow => flow.Participants)
             .WithMany();
-        builder.Entity<Flow>().HasOne<SubTheme>().WithMany(st => st.subThemeFlows).OnDelete(DeleteBehavior.Cascade);
+        builder.Entity<Flow>().HasOne<SubTheme>().WithMany(st => st.SubThemeFlows).OnDelete(DeleteBehavior.Cascade);
 
         #endregion
 
@@ -248,6 +249,12 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
             .HasForeignKey(pe => pe.SubThemeId)
             .OnDelete(DeleteBehavior.Cascade);
         
+        #endregion
+
+        #region GuideSubTheme
+
+        builder.Entity<GuideSubTheme>().ToTable("tblGuideSubThemes");
+
         #endregion
     }
 }

@@ -12,9 +12,11 @@ public class SubTheme
     public int ThemeId { get; set; }
     public Theme Theme { get; set; }
 
-    public List<Flow> subThemeFlows;
+    public List<Flow> SubThemeFlows;
     public ICollection<ReactionPost> Reactions { get; set; }
     public ICollection<ParticipantEmail> ParticipantEmails { get; set; }
+    public ICollection<GuideSubTheme> GuideSubThemes { get; set; }
+
 
     public SubTheme(string name, string description, string content, Theme theme)
     {
@@ -23,7 +25,7 @@ public class SubTheme
         Content = content;
         Theme = theme;
         ThemeId = theme.Id;
-        subThemeFlows = new List<Flow>();
+        SubThemeFlows = new List<Flow>();
     }
     
     public SubTheme(string name, string description, string content)
@@ -32,12 +34,12 @@ public class SubTheme
         Description = description;
         Content = content;
         Theme = null;
-        subThemeFlows = new List<Flow>();
+        SubThemeFlows = new List<Flow>();
     }
 
     public SubTheme()
     {
-        subThemeFlows = new List<Flow>();
+        SubThemeFlows = new List<Flow>();
     }
 
     public string GetName() => Name;
@@ -49,16 +51,16 @@ public class SubTheme
 
     public List<Flow> GetSubThemeFlows()
     {
-        return subThemeFlows;
+        return SubThemeFlows;
     }
 
     public bool IsAnyFlowActive()
     {
-        return subThemeFlows.Exists(f => f.GetStatus() == StatusType.Active);
+        return SubThemeFlows.Exists(f => f.GetStatus() == StatusType.Active);
     }
 
     public void AddFlow(Flow flow)
     {
-        subThemeFlows.Add(flow);
+        SubThemeFlows.Add(flow);
     }
 }

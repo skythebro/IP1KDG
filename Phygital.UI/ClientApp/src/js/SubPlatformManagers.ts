@@ -1,4 +1,6 @@
-﻿async function getSubPlatformName(subPlatformId: number, rowId: string): Promise<void> {
+﻿// noinspection ExceptionCaughtLocallyJS
+
+async function getSubPlatformName(subPlatformId: number, rowId: string): Promise<void> {
     try {
         const response = await fetch(`/Api/Subplatforms/${subPlatformId}`);
         if (!response.ok) {

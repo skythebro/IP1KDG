@@ -1,10 +1,7 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Phygital.BL;
 using Microsoft.AspNetCore.Mvc;
-using Phygital.Domain.Flows;
-using Phygital.Domain.Themes;
 using Phygital.UI.Models;
 
 namespace Phygital.UI.Controllers;
@@ -16,7 +13,7 @@ public class FlowController : Controller
     private readonly IThemeManager _themeManager;
     private readonly UnitOfWork _uow;
 
-    public FlowController(ILogger<FlowController> logger, IFlowManager flowManager,
+    public FlowController(IFlowManager flowManager,
         IUsersManager usersManager, IThemeManager themeManager, UnitOfWork uow)
     {
         _flowManager = flowManager;
@@ -29,7 +26,7 @@ public class FlowController : Controller
     public async Task<IActionResult> Index()
     {
         int platformId = await _usersManager.GetSubplatformByUser(User);
-        var subthemes = await _themeManager.GetAllSubThemes(platformId);
+        var subthemes = await _themeManager.GetSubThemesByUserPlatformId(platformId);
         return View(subthemes);
         
     }
@@ -45,7 +42,7 @@ public class FlowController : Controller
     public async Task<IActionResult> AddFlow()
     {
         int platformId = await _usersManager.GetSubplatformByUser(User);
-        var subthemes = await _themeManager.GetAllSubThemes(platformId);
+        var subthemes = await _themeManager.GetSubThemesByUserPlatformId(platformId);
         return View(subthemes);
     }
 
@@ -53,7 +50,7 @@ public class FlowController : Controller
     [HttpPost]
     public IActionResult AddAndEditFlow(int subThemeId ,string flowName, string flowDescription, bool linearFlow = false)
     {
-        var flow = _flowManager.AddAndReturnFlow(subThemeId, flowName, flowDescription, User.Identity.Name, linearFlow);
+        var flow = _flowManager.AddAndReturnFlow(subThemeId, flowName, flowDescription, User.Identity!.Name, linearFlow);
         return RedirectToAction("FlowEditor", new { flowId = flow.Id });
     }
 

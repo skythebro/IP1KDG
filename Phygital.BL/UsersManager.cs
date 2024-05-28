@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Http;
 using Phygital.DAL;
 using Phygital.Domain.Platforms;
+using Phygital.Domain.Themes;
 
 namespace Phygital.BL
 {
@@ -14,15 +15,17 @@ namespace Phygital.BL
         private readonly SignInManager<IdentityUser> _signInManager;
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly ILookupNormalizer _normalizer;
+        private readonly IUserRepository _userRepository;
 
         public UsersManager(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager,
-            SignInManager<IdentityUser> signInManager,IHttpContextAccessor httpContextAccessor, ILookupNormalizer normalizer)
+            SignInManager<IdentityUser> signInManager,IHttpContextAccessor httpContextAccessor, ILookupNormalizer normalizer, IUserRepository userRepository)
         {
             _userManager = userManager;
             _roleManager = roleManager;
             _signInManager = signInManager;
             _httpContextAccessor = httpContextAccessor;
             _normalizer = normalizer;
+            _userRepository = userRepository;
         }
         
         public async Task<bool> RegisterUser(string userName, string password, string email, string role, SubPlatform subPlatform,bool seeding = false, bool autoVerify = false)
@@ -157,25 +160,25 @@ namespace Phygital.BL
             if (user != null)
             {
                 
-                return user.UserName; // Assuming a user can have only one role
+                return user.UserName;
             }
             else
             {
-                return null; // User not found or not logged in
+                return null;
             }
         }
         
         public async Task<string> GetCurrentRoleAsync()
         {
-            var user = await _userManager.GetUserAsync(_httpContextAccessor.HttpContext.User);
+            var user = await _userManager.GetUserAsync(_httpContextAccessor.HttpContext!.User);
             if (user != null)
             {
                 var roles = await _userManager.GetRolesAsync(user);
-                return roles.FirstOrDefault(); // Users will have only one role
+                return roles.FirstOrDefault(); 
             }
             else
             {
-                return null; // User not found or not logged in
+                return null; 
             }
         }
         
@@ -195,6 +198,31 @@ namespace Phygital.BL
             }
             return 0;
         }
+
+        public IEnumerable<Guide> GetGuidesNotLinkedToSubplatform(int subplatformId, int subThemeId)
+        {
+            return _userRepository.ReadGuideNotLinkedToSubplatform(subplatformId, subThemeId);
+        }
         
+        public IEnumerable<Guide> GetGuidesLinkedToSubplatform(int subplatformId, int subThemeId)
+        {
+            return _userRepository.ReadGuideLinkedToSubplatform(subplatformId, subThemeId);
+        }
+
+        public void LinkGuideToSubTheme(string guideId, int subThemeId)
+        {
+            GuideSubTheme gst = new GuideSubTheme
+            {
+                GuideId = guideId,
+                SubThemeId = subThemeId
+            };
+            
+            _userRepository.CreateGuideSubTheme(gst);
+        }
+
+        public void UnlinkGuideToSubTheme(string guideId, int subThemeId)
+        {
+            _userRepository.DeleteGuideSubTheme(guideId, subThemeId);
+        }
     }
 }

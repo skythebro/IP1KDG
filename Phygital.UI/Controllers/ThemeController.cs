@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Phygital.Domain.Themes;
 using Microsoft.AspNetCore.Mvc;
 using Phygital.BL;
@@ -26,7 +25,7 @@ public class ThemeController : Controller
     public async Task<IActionResult> Index()
     {
         var subPlatFormId = await _userManager.GetSubplatformByUser(User);
-        var themes = _themeManager.GetAllThemes(subPlatFormId);
+        var themes = _themeManager.GetThemesBySubPlatform(subPlatFormId);
         return View(themes);
     }
 

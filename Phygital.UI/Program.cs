@@ -2,10 +2,10 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Phygital.BL;
-using Phygital.BL.Managers;
 using Phygital.BL.Validation;
 using Phygital.DAL;
 using Phygital.DAL.EF;
+using Phygital.Domain.Themes;
 using Phygital.Domain.Users;
 using Phygital.UI.Data;
 using Phygital.UI.Hubs;
@@ -28,6 +28,7 @@ builder.Services.AddScoped<IUsersManager, UsersManager>();
 builder.Services.AddScoped<IParticipantRepository, ParticipantRepository>();
 builder.Services.AddScoped<IParticipationManager, ParticipationManager>();
 builder.Services.AddScoped<IPlatformRepository, PlatformRepository>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ThemeValidator>();
 builder.Services.AddScoped<SubThemeValidator>();
 builder.Services.AddScoped<SubPlatformValidator>();
@@ -62,6 +63,7 @@ builder.Services.AddSignalR();
 //     options.ClientTimeoutInterval = TimeSpan.FromMinutes(5);
 //     options.HandshakeTimeout = TimeSpan.FromMinutes(1);
 // }
+//todo: is this needed?
 
 builder.Services.AddScoped<UnitOfWork>();
 builder.Services.AddTransient<IEmailSender, EmailSender>();
@@ -74,11 +76,11 @@ app.Lifetime.ApplicationStopping.Register(OnApplicationStopping);
 using (var scope = app.Services.CreateScope())
 {
     var userManager = scope.ServiceProvider.GetRequiredService<IUsersManager>();
-    var DefaultuserManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
-    var flowManager = scope.ServiceProvider.GetRequiredService<IFlowManager>();
-    var thememanager = scope.ServiceProvider.GetRequiredService<IThemeManager>();
+    var defaultUserManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+    var themeManager = scope.ServiceProvider.GetRequiredService<IThemeManager>();
     var platformManager = scope.ServiceProvider.GetRequiredService<IPlatformsManager>();
     var uow = scope.ServiceProvider.GetRequiredService<UnitOfWork>();
+    var dbContext = scope.ServiceProvider.GetRequiredService<FlowDbContext>();
 
     var subPlatform = platformManager.GetSubPlatform(1);
     
@@ -87,12 +89,18 @@ using (var scope = app.Services.CreateScope())
     await userManager.RegisterUser("HeadMan", "Admin123*", "Head.manager@example.com", "PlatformManager", subPlatform,true);
     
     await userManager.RegisterUser("Manager", "Mana123*", "manager@example.com", "Manager", subPlatform,true);
-    Guide guide = (Guide)await DefaultuserManager.FindByNameAsync("Guide123");
-    
+    Guide guide = (Guide)await defaultUserManager.FindByNameAsync("Guide123");
+    SubTheme subTheme = themeManager.GetSubTheme(1);
+
     uow.BeginTransaction();
-    guide.SetSubTheme(thememanager.GetSubTheme(1));
-    guide.SetSubPlatform(subPlatform);
-    flowManager.ChangeGuide(guide);
+    // Create a new instance of the middle table object
+    GuideSubTheme guideSubTheme = new GuideSubTheme
+    {
+        Guide = guide,
+        SubTheme = subTheme
+    };
+    // Add the new object to the DbSet
+    dbContext.GuideSubThemes.Add(guideSubTheme);
     uow.Commit();
 }
 
@@ -126,23 +134,18 @@ app.Run();
 
 void OnApplicationStopping()
 {
-    // Access the wwwroot directory
     var webRootPath = app.Environment.WebRootPath;
 
-    // Construct the path to the GeneratedQrCode folder
     string generatedQrCodePath = Path.Combine(webRootPath, "GeneratedQrCode");
 
-    // Check if the directory exists
     if (Directory.Exists(generatedQrCodePath))
     {
         try
         {
-            // Delete the GeneratedQrCode directory and all its contents
             Directory.Delete(generatedQrCodePath, true);
         }
         catch (Exception ex)
         {
-            // Handle any errors, e.g., logging
             Console.WriteLine($"Error deleting GeneratedQrCode directory: {ex.Message}");
         }
     }

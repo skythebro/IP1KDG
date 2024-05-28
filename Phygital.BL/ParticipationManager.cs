@@ -1,10 +1,7 @@
 using Phygital.DAL;
-using Phygital.Domain.Posts;
-using System.Collections.Generic;
-using System.Linq;
 using Phygital.Domain.Flows;
 
-namespace Phygital.BL.Managers
+namespace Phygital.BL
 {
     public class ParticipationManager : IParticipationManager
     {

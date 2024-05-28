@@ -8,5 +8,4 @@ public class Manager : IdentityUser
     public int SubPlatformId { get; set; }
     public SubPlatform SubPlatform { get; set; }
     
-    public Manager(){}
 }

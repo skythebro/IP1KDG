@@ -46,15 +46,25 @@ Onze hiërarchie van platform tot de vragenlijst ziet er als volgt uit:
   - Kan themas's aanmaken en hieraan subthema's linken. Een subthema kan een vragenlijst bevatten.
 
 - **Begeleider**
-  - Kan alleen een vragenlijst starten, pauzeren en stoppen. En hij kan ook notities aanmaken per vraag en deze later bekijken of eventueel aanpassen.
+  - Kan alleen een vragenlijst starten, pauzeren en stoppen.
+  - Kan notities aanmaken per vraag en deze later bekijken of aanpassen.
 
 ## Aanvullende informatie
 
-### Instructies voor het runnen van de applicatie
+### Instructies voor het Runnen van de Applicatie
 
-- In Phygital.UI/ClientApp voer je `npm install` uit om de node_modules te installeren.
+- In `Phygital.UI/ClientApp` voer je `npm install` uit om de node_modules te installeren.
 
-### Inloggegevens voor testgebruikers
+### Starten van de Vragenlijst met Camera
+
+- Om de camera te laten werken, moet je de app 'Droidcam' downloaden op je smartphone en op het apparaat dat je gaat gebruiken voor de camera. Om de verbinding tussen de twee apparaten te starten, kun je een wifi-netwerk gebruiken. Als dit niet werkt, kun je je smartphone met een kabel verbinden met je apparaat. Dit vereist wel meer werk om alles in orde te zetten.
+
+- [Link naar Droidcam](https://droidcam.app/)
+
+- [Link om Developer Mode aan te zetten op Android](https://www.delasign.com/blog/how-to-enable-developer-mode-on-an-android-phone-or-tablet/)
+- [Link om Developer Mode aan te zetten op iOS](https://www.wikihow.com/Enable-Developer-Mode-on-an-iPhone)
+
+### Inloggegevens voor Testgebruikers
 
 - **Hoofdadmin / Platformbeheerder**
   - Gebruikersnaam: `HeadMan`

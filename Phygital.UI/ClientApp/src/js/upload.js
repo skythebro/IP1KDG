@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const fileError = document.getElementById("file-error");
     const imageElement = document.getElementById("uploaded-image");
     const resultElement = document.querySelector("output[name='result']");
-
+    console.log("upload.js loaded");
     form.addEventListener("submit", function (event) {
         event.preventDefault(); // Always prevent default form submission
 

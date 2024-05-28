@@ -57,7 +57,7 @@ Onze hiërarchie van platform tot de vragenlijst ziet er als volgt uit:
 
 ### Starten van de Vragenlijst met Camera
 
-- Om de camera te laten werken, moet je de app 'Droidcam' downloaden op je smartphone en op het apparaat dat je gaat gebruiken voor de camera. Om de verbinding tussen de twee apparaten te starten, kun je een wifi-netwerk gebruiken. Als dit niet werkt, kun je je smartphone met een kabel verbinden met je apparaat. Dit vereist wel meer werk om alles in orde te zetten.
+- Je kunt de ingebouwde camera van je apparaat gebruiken of een camera die via USB is aangesloten. Om je smartphone als camera te gebruiken, moet je de app 'Droidcam' downloaden op zowel je smartphone als het apparaat dat je wilt gebruiken. Voor de verbinding tussen de twee apparaten kun je een wifi-netwerk gebruiken. Als dit niet werkt, kun je je smartphone met een kabel verbinden met je apparaat, hoewel dit meer werk vereist om alles goed in te stellen.
 
 - [Link naar Droidcam](https://droidcam.app/)
 

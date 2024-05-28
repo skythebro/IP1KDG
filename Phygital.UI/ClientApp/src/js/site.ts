@@ -17,6 +17,7 @@ import './FluidImage.ts'
 import './SubPlatformManagers.ts'
 import './ChangeEmailBtn.ts'
 import './FlowChart.js'
+import './upload.ts'
 
 
 import 'jquery'

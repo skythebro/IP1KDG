@@ -4,9 +4,12 @@
     ViewBag.Title = "Statistieken";
 }
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    var chartData = @Html.Raw(Json.Serialize(Model.ParticipantsPerFlow));
+</script>
 <div class="container d-flex justify-content-center align-items-center ">
     <div class="row ">
-        <input type="hidden" id="chartData" value="@Html.Raw(Json.Serialize(Model.ParticipantsPerFlow))" />
         <div class="col-md-12 text-center">
             <h1>@ViewBag.Title</h1>
         </div>

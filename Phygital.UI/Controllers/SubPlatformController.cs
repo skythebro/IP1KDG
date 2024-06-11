@@ -69,6 +69,7 @@ public class SubPlatformController : Controller
     }
     
     [Authorize(Roles = "Manager")]
+    [HttpGet]
     public async Task<IActionResult> EditStyle()
     {
         var subplatformId = await _usermanager.GetSubplatformByUser(User);

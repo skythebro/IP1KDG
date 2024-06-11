@@ -6,6 +6,11 @@ namespace Phygital.UI.Hubs;
 public class FlowHub : Hub
 {
     private static readonly Dictionary<string, string> GroupConnections = new Dictionary<string, string>();
+    
+    public Task Ping()
+    {
+        return Task.CompletedTask;
+    }
     public async Task JoinGroup(string groupName)
     {
         GroupConnections[Context.ConnectionId] = groupName;

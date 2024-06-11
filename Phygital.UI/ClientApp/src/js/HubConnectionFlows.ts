@@ -116,6 +116,9 @@ if (window.location.pathname.includes('/UserFlow/UserOpenQuestion') || window.lo
     });
 } else if (groupNameGlobal !== '' && (window.location.pathname.includes('/UserFlow/StartFlowGuide') || window.location.pathname === '/')) {
     connection.start().then(function () {
+        setInterval(() => {
+            connection.send("Ping");
+        }, 5000);
         connection.invoke("JoinGroup", groupNameGlobal).catch(function (err) {
             return console.error(err.toString());
         });
@@ -123,11 +126,19 @@ if (window.location.pathname.includes('/UserFlow/UserOpenQuestion') || window.lo
         return console.error(err.toString());
     });
 } else if (window.location.pathname.includes('GuideSelect')) {
-    connection.start().catch(function (err) {
+    connection.start().then(function() {
+        setInterval(() => {
+            connection.send("Ping");
+        }, 5000);
+    }).catch(function (err) {
         return console.error(err.toString());
     });
 } else {
-    connection.start().catch(function (err) {
+    connection.start().then(function() {
+        setInterval(() => {
+            connection.send("Ping");
+        }, 5000);
+    }).catch(function (err) {
         return console.error(err.toString());
     });
     if (window.location.pathname.includes('/UserFlow/StartFlowGuide') || window.location.pathname === '/') {

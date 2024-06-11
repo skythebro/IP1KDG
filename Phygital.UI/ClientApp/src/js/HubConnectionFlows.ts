@@ -107,6 +107,9 @@ connection.on("ReceiveFlowSelection", (groupName: string) => {
 
 if (window.location.pathname.includes('/UserFlow/UserOpenQuestion') || window.location.pathname.includes('StartFlowGuide')) {
     connection.start().then(function () {
+        setInterval(() => {
+            connection.send("Ping");
+        }, 5000);
         const groupName: HTMLInputElement = document.getElementById('groupName') as HTMLInputElement
         connection.invoke("JoinGroup", groupName.value).catch(function (err) {
             return console.error(err.toString());

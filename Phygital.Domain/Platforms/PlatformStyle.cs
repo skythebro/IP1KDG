@@ -23,4 +23,13 @@ public class PlatformStyle
         Font = font;
         MediaId = mediaId;
     }
+    
+    public PlatformStyle(int subPlatformId)
+    {
+        SubPlatformId = subPlatformId;
+        PrimaryColor = "#BFD6FF";
+        SecondaryColor = "#BFF6FF";
+        Font = "Arial";
+        MediaId = 0;
+    }
 }

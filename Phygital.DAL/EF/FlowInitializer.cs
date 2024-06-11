@@ -181,7 +181,9 @@ public static class FlowInitializer
         context.MediaDb.Add(media);
         context.SaveChanges();
         
-        PlatformStyle platformStyle = new PlatformStyle(subPlatform.Id, "#007bff", "#6c757d", "Roboto", media.Id);
+        PlatformStyle platformStyle = new PlatformStyle(subPlatform.Id);
+        platformStyle.Logo = media;
+        platformStyle.Font = "Roboto";
         
         context.PlatformStyleDb.Add(platformStyle);
         context.SaveChanges();

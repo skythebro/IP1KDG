@@ -63,7 +63,7 @@ public class PlatformsManager: IPlatformsManager
     {
         var media = new Media();
         _platformRepository.CreateMedia(media);
-        PlatformStyle platformStyle = new PlatformStyle(subPlatformId, "#007bff", "#6c757d","Roboto", media.Id);
+        PlatformStyle platformStyle = new PlatformStyle(subPlatformId, "#BFD6FF", "#BFF6FF","Roboto", media.Id);
         _platformRepository.CreatePlatformStyle(platformStyle);
     }
     

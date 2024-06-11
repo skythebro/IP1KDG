@@ -207,7 +207,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
 
                             answerdiv.appendChild(document.createElement('br'));
                             answers.appendChild(answerdiv);
-                            i++;
+                            i += 1;
                         }
                         break;
                     case "Range":
@@ -216,10 +216,29 @@ function showNodeInfo(tempNode: go.GraphObject) {
                             const answerdiv = document.createElement('div');
                             answerdiv.className = "col col-md-12";
                             answerdiv.id = "answer" + i;
-                            answerdiv.appendChild(createAnswerLabel("Range " + i + ": "));
-                            answerdiv.appendChild(createAnswerField(answer));
+
+                            const wrapperDiv = document.createElement('div');
+                            wrapperDiv.style.display = 'flex';
+                            wrapperDiv.style.justifyContent = 'space-between';
+
+                            wrapperDiv.appendChild(createAnswerLabel("Option " + i + ": "));
+                            wrapperDiv.appendChild(createAnswerField(answer));
+
+                            const delButton = document.createElement('button');
+                            delButton.className = "btn btn-danger ms-2";
+                            delButton.id = "deleteAnswerButton";
+                            delButton.addEventListener('click', function () {
+                                answers.removeChild(answerdiv)
+                            });
+                            delButton.innerHTML = '<i class="bi bi-trash3"></i>';
+
+                            wrapperDiv.appendChild(delButton);
+
+                            answerdiv.appendChild(wrapperDiv);
+
+                            answerdiv.appendChild(document.createElement('br'));
                             answers.appendChild(answerdiv);
-                            i++;
+                            i += 1;
                         }
                         break;
                     default:
@@ -238,7 +257,6 @@ function showNodeInfo(tempNode: go.GraphObject) {
         addAnswerButton.textContent = 'Add Answer';
         addAnswerButton.className = 'btn btn-primary justify-content-center col col-md-3 m-4';
         addAnswerButton.addEventListener('click', function () {
-            
             const answerdiv = document.createElement('div');
             answerdiv.className = "col col-md-12";
             answerdiv.id = "answer" + i;
@@ -247,8 +265,8 @@ function showNodeInfo(tempNode: go.GraphObject) {
             wrapperDiv.style.display = 'flex';
             wrapperDiv.style.justifyContent = 'space-between';
 
-            wrapperDiv.appendChild(createAnswerLabel("Answer " + i + ": "));
-            wrapperDiv.appendChild(createAnswerField({portText: "New Answer", portId: (node?.data.key + "-" + i)}));
+            wrapperDiv.appendChild(createAnswerLabel("Option " + i + ": "));
+            wrapperDiv.appendChild(createAnswerField(null,i));
 
             const delButton = document.createElement('button');
             delButton.className = "btn btn-danger ms-2";
@@ -264,6 +282,7 @@ function showNodeInfo(tempNode: go.GraphObject) {
 
             answerdiv.appendChild(document.createElement('br'));
             answers.appendChild(answerdiv);
+            i += 1;
         });
         popup.appendChild(addAnswerButton);
         myDiagram.isModified = true;
@@ -276,14 +295,18 @@ function showNodeInfo(tempNode: go.GraphObject) {
         return answerLabel;
     }
 
-    function createAnswerField(answer: any) {
+    function createAnswerField(answer?: any, i?: number) {
 
         const answerElement = document.createElement('input');
         answerElement.type = 'text';
-        answerElement.value = answer.portText.length > 0 ? answer.portText : "No answer found";
         answerElement.className = "row col col-mb-12 mx-4";
-        answerElement.id = answer.portId;
-
+        if(answer != null) {
+            answerElement.value = answer.portText.length > 0 ? answer.portText : "No answer found";
+            answerElement.id = answer.portId;
+        }else{
+            answerElement.value = "";
+            answerElement.id = node?.key + "-" + i;
+        }
         return answerElement;
     }
 

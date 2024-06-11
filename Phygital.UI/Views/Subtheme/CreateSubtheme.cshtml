@@ -3,29 +3,30 @@
 @{
     ViewData["Title"] = "Nieuw Subthema";
 }
-
-<div class="container py-5">
+<div class="container">
     <h1 class="text-center mb-4">@ViewData["Title"]</h1>
-
     <div class="row justify-content-center">
         <div class="col-lg-6 border border-dark border-opacity-25 rounded-3 p-3">
             <form asp-action="CreateSubtheme" asp-controller="Subtheme" method="post">
-                <div class="form-group mb-2">
+                <div class="form-group mb-1">
                     <label for="name">Naam</label>
                     <input type="text" class="form-control" id="name" name="Name">
+                    <p class="text-light-emphasis" style="font-size: 75%">Lengte: 3 - 30 tekens</p>
                     <span asp-validation-for="Name" class="text-danger"></span>
                 </div>
-                <div class="form-group mb-2">
+                <div class="form-group mb-1">
                     <label for="description">Beschrijving</label>
                     <input type="text" class="form-control" id="description" name="Description">
+                    <p class="text-light-emphasis" style="font-size: 75%">Lengte: 3 - 100 tekens</p>
                     <span asp-validation-for="Description" class="text-danger"></span>
                 </div>
-                <div class="form-group mb-2">
+                <div class="form-group mb-1">
                     <label for="content">Inhoud</label>
                     <textarea class="form-control" id="content" name="Content"></textarea>
+                    <p class="text-light-emphasis" style="font-size: 75%">Lengte: 3 - 500 tekens</p>
                     <span asp-validation-for="Content" class="text-danger"></span>
                 </div>
-                <div class="mb-2">
+                <div class="mb-1">
                     <label for="theme">Kies bijhorend thema</label>
                     <select id="theme" name="ThemeId" class="form-control">
                         

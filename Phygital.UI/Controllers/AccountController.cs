@@ -72,8 +72,11 @@ public class AccountController : Controller
         var verificationLink = Url.Action("Confirmation", "Account",
             new { email = account.Email, token }, protocol: HttpContext.Request.Scheme);
 
-        await _emailSender.SendEmailAsync(model.Email, "Verify email",
-            $"Please verify your email <a href='{verificationLink}'>link</a>");
+        await _emailSender.SendEmailAsync(model.Email, "Verifieer email",
+            $"Gelieve uw nieuwe account te verifiëren door op onderstaand link te klikken." +
+            $"<br><a href='{verificationLink}'>{verificationLink}</a>" +
+            $"<br>Indien de link niet werkt, kopieer en plak deze in uw browser.");
+
 
         return RedirectToAction("EmailVerification", "Account");
     }
@@ -192,8 +195,11 @@ public class AccountController : Controller
         var token = await _userManager.GeneratePasswordResetTokenAsync(user);
         var link = Url.Action("ResetPassword", "Account", new { token, email = user.Email }, Request.Scheme);
 
-        await _emailSender.SendEmailAsync(user.Email!, "Reset jouw wachtwoord",
-            $"Klik op de <a href='{link}'>link</a> om je wachtwoord te resetten");
+        await _emailSender.SendEmailAsync(user.Email!, "Reset uw wachtwoord",
+            $"Gelieve op onderstaande link te klikken om uw wachtwoord te veranderen." +
+            $"<br><a href='{link}'>{link}</a>" +
+            $"<br>Indien de link niet werkt, kopieer en plak deze in uw browser.");
+
 
         return RedirectToAction("Login");
     }
@@ -295,8 +301,12 @@ public class AccountController : Controller
             }, Request.Scheme);
 
         await _emailSender.SendEmailAsync(model.Mail!, "Maak je account aan",
-            $"Beste {model.Name} <br> Je account is aangemaakt maar er moetten nog een paar stappen gebeuren <br> Klik op de <a href='{link}'>link</a> om je account in orde te brengen");
-
+            $"Beste {model.Name}" +
+            $"<br>Uw account is aangemaakt, maar er moeten nog een paar stappen gebeuren voor U deze kan gebruiken." +
+            $"<br>Klik op onderstaande link om de info van uw account te vervolledigen en deze gebruiksklaar te maken." +
+            $"<br><a href='{link}'>{link}</a>" +
+            $"<br>Indien de link niet werkt, kopieer en plak deze in uw browser.");
+        
         if (User.IsInRole("Manager"))
         {
             return RedirectToAction("ManagerIndex", "Account");

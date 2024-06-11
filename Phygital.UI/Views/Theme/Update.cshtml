@@ -4,7 +4,7 @@
     ViewData["Title"] = "Thema aanpassen";
 }
 
-<h1>Voeg thema toe</h1>
+<h1>Thema aanpassen</h1>
 <div class="centered-content border border-dark border-opacity-25 rounded-3 p-3">
     <form asp-action="Update" asp-controller="Theme" method="post">
         <input type="hidden" name="Id" value="@Model.Id">
@@ -30,6 +30,6 @@
             <span asp-validation-for="Description" class="text-danger"></span>
         </div>
 
-        <button type="submit" class="btn btn-primary" id="submitButton">Opslagen</button>
+        <button type="submit" class="btn btn-primary" id="submitButton">Opslaan</button>
     </form>
 </div>

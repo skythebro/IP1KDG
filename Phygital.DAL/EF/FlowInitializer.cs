@@ -167,14 +167,14 @@ public static class FlowInitializer
 
         info1.NextNode = question1;
 
-        SubPlatform subPlatform = new SubPlatform("Antwerpen", "Deze subplatform bevat alles te maken met Antwerpen");
+        SubPlatform subPlatform = new SubPlatform("Antwerpen", "Door Stad Antwerpen, Voor U!");
         context.SubPlatformDb.Add(subPlatform);
         context.SaveChanges();
         
-        Theme theme = new Theme("Verkiezingen", "Dit thema bevat alles te maken met verkiezingen", true, subPlatform);
+        Theme theme = new Theme("Verkiezingen", "Belgische verkiezingen", true, subPlatform);
         
         SubTheme subTheme =
-            new SubTheme("Verkiezingen", "deze subtheme bevat alles te maken met verkiezingen", "Content", theme);
+            new SubTheme("Vlaams, Federaal, Europees - 2024", "Dit subthema bevat enkele vragenlijsten over de Vlaamse, Federale en Europese verkiezingen van 2024", "Content", theme);
         
         Media media = new Media();
         

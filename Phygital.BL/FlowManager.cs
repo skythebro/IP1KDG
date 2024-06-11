@@ -30,17 +30,21 @@ public class FlowManager : IFlowManager
         return _repo.ReadAllFlowsBySubplatform(subplatformId);
     }
 
-    public Flow AddAndReturnFlow(int subThemeId, string flowName, string flowDescription, string createdBy, bool linearFlow = true)
+    public Flow AddAndReturnFlow(int subThemeId, string flowName, string flowDescription, string createdBy,
+        bool linearFlow = true)
     {
         Flow flow;
         if (linearFlow)
         {
-            flow  = new LinearFlow(flowName, flowDescription, createdBy);
-        }else
+            flow = new LinearFlow(flowName, flowDescription, createdBy);
+        }
+        else
         {
             flow = new CircularFlow(flowName, flowDescription, createdBy);
         }
-        flow.AddFlowNode(new Information("Dit is de start van de flow pas deze tekst aan zodat het past bij de flow die je wilt maken."));
+
+        flow.AddFlowNode(new Information(
+            "Dit is de start van de flow pas deze tekst aan zodat het past bij de flow die je wilt maken."));
 
         var subTheme = _themeManager.GetSubTheme(subThemeId);
         subTheme.AddFlow(flow);
@@ -59,7 +63,7 @@ public class FlowManager : IFlowManager
     {
         _repo.RemoveFlow(id);
     }
-    
+
     public string GetFlowTitle(int flowId)
     {
         return _repo.ReadFlow(flowId).Name;
@@ -69,7 +73,7 @@ public class FlowManager : IFlowManager
     {
         return await _repo.ReadNotesForGuideAsync(userPrincipal, flowId);
     }
-    
+
     public void AddNote(string text, int flowNodeId, string userid, IdentityUser guide)
     {
         DateTime now = DateTime.Now;
@@ -194,12 +198,12 @@ public class FlowManager : IFlowManager
     {
         return _repo.ReadParticipantEmail(mail, subThemeId);
     }
-    
+
     public IEnumerable<string> GetParticipantEmailsFromSubTheme(int subThemeId)
     {
         return _repo.ReadAllParticipantEmails(subThemeId);
     }
-    
+
 
     private static int _yspacing = 200;
     private static string _color = "#6cafdb";
@@ -243,7 +247,7 @@ public class FlowManager : IFlowManager
                 _firstNode = false;
             }
         }
-        
+
         switch (node)
         {
             case Information value:
@@ -363,7 +367,7 @@ public class FlowManager : IFlowManager
 
     HashSet<int> _visitedNodes = new HashSet<int>();
 
-    public void SaveFlow(int id, string json,string flowTitle)
+    public void SaveFlow(int id, string json, string flowTitle)
     {
         Flow flow = GetFlow(id);
         flow.Name = flowTitle;
@@ -377,52 +381,134 @@ public class FlowManager : IFlowManager
             List<FlowNode> flowNodes = new List<FlowNode>();
             foreach (JsonElement node in nodeDataArray)
             {
-                if (!flowNodes.Any(n => Equals(n.Id, node.GetProperty("key").GetInt32())))
+                if (node.GetProperty("key").ValueKind == JsonValueKind.Number)
                 {
-                    SaveFlowNode(node);
+                    if (!flowNodes.Any(n => Equals(n.Id, node.GetProperty("key").GetInt32())))
+                    {
+                        SaveFlowNode(node);
+                    }
                 }
-            }
-
-            foreach (JsonElement node in nodeDataArray)
-            {
-                int nodeId = node.GetProperty("key").GetInt32();
-                string category = node.GetProperty("category").GetString();
-
-                JsonElement[] links = linkDataArray.Where(l => l.GetProperty("from").GetInt32() == nodeId)
-                    .ToArray();
-
-
-                foreach (JsonElement link in links)
+                else if (node.GetProperty("key").ValueKind == JsonValueKind.String)
                 {
-                    string fromPort;
+                    string nodeIdString = node.GetProperty("key").GetString();
+                    if (nodeIdString.Length > 2)
+                    {
+                        nodeIdString = nodeIdString.Substring(0, 2); // Only take the first two characters
+                    }
 
-                    fromPort = link.GetProperty("fromPort").GetString();
-
-
-                    int to;
-
-                    to = link.GetProperty("to").GetInt32();
-                    
+                    int nodeId = int.Parse(nodeIdString);
+                    if (!flowNodes.Any(n => Equals(n.Id, nodeId)))
+                    {
+                        SaveFlowNode(node);
+                    }
                 }
             }
 
             int[] FindNextNodeIds(int arrayId)
             {
-                JsonElement[] links =
-                    linkDataArray.Where(l =>
-                            Equals(l.GetProperty("from").GetInt32(),
-                                nodeDataArray[arrayId].GetProperty("key").GetInt32()))
-                        .ToArray();
-                return links.Select(l => l.GetProperty("to").GetInt32()).ToArray();
+                JsonElement[] links = linkDataArray.Where(l =>
+                {
+                    if (l.GetProperty("from").ValueKind == JsonValueKind.Number)
+                    {
+                        if (nodeDataArray[arrayId].GetProperty("key").ValueKind == JsonValueKind.Number)
+                        {
+                            return l.GetProperty("from").GetInt32() == nodeDataArray[arrayId].GetProperty("key").GetInt32();
+                        }else if (nodeDataArray[arrayId].GetProperty("key").ValueKind == JsonValueKind.String)
+                        {
+                            string keyIdString = nodeDataArray[arrayId].GetProperty("key").GetString();
+                            if (keyIdString.Length > 2)
+                            {
+                                keyIdString = keyIdString.Substring(0, 2); // Only take the first two characters
+                            }
+
+                            int keyId = int.Parse(keyIdString);
+                            return l.GetProperty("from").GetInt32() == keyId;
+                        }
+                    }
+                    else if (l.GetProperty("from").ValueKind == JsonValueKind.String)
+                    {
+                        string fromIdString = l.GetProperty("from").GetString();
+                        if (fromIdString.Length > 2)
+                        {
+                            fromIdString = fromIdString.Substring(0, 2); // Only take the first two characters
+                        }
+
+                        int fromId = int.Parse(fromIdString);
+                        if (nodeDataArray[arrayId].GetProperty("key").ValueKind == JsonValueKind.Number)
+                        {
+                            return fromId == nodeDataArray[arrayId].GetProperty("key").GetInt32();
+                        }
+                        else if (nodeDataArray[arrayId].GetProperty("key").ValueKind == JsonValueKind.String)
+                        {
+                            string keyIdString = nodeDataArray[arrayId].GetProperty("key").GetString();
+                            if (keyIdString.Length > 2)
+                            {
+                                keyIdString = keyIdString.Substring(0, 2); // Only take the first two characters
+                            }
+
+                            int keyId = int.Parse(keyIdString);
+                            return fromId == keyId;
+                        }
+                        return false;
+                    }
+
+                    return false;
+                }).ToArray();
+                return links.Select(l =>
+                {
+                    if (l.GetProperty("to").ValueKind == JsonValueKind.String)
+                    {
+                        string str = l.GetProperty("to").GetString();
+                        return str.Length >= 2 ? int.Parse(str.Substring(0, 2)) : int.Parse(str);
+                    }
+                    else
+                    {
+                        return l.GetProperty("to").GetInt32();
+                    }
+                }).ToArray();
             }
 
             foreach (JsonElement nodeElement in nodeDataArray)
             {
-                FlowNode node = flowNodes.Find(n => n.Id == nodeElement.GetProperty("key").GetInt32());
+                FlowNode node = null;
+                if (nodeElement.GetProperty("key").ValueKind == JsonValueKind.Number)
+                {
+                    node = flowNodes.Find(n => n.Id == nodeElement.GetProperty("key").GetInt32());
+                }
+                else if (nodeElement.GetProperty("key").ValueKind == JsonValueKind.String)
+                {
+                    string nodeIdString = nodeElement.GetProperty("key").GetString();
+                    if (nodeIdString.Length > 2)
+                    {
+                        nodeIdString = nodeIdString.Substring(0, 2); // Only take the first two characters
+                    }
+
+                    int nodeId = int.Parse(nodeIdString);
+                    node = flowNodes.Find(n => n.Id == nodeId);
+                }
+
                 if (node != null)
                 {
-                    JsonElement[] links = linkDataArray.Where(l => l.GetProperty("from").GetInt32() == node.Id)
-                        .ToArray();
+                    JsonElement[] links = linkDataArray.Where(l =>
+                    {
+                        if (l.GetProperty("from").ValueKind == JsonValueKind.Number)
+                        {
+                            return l.GetProperty("from").GetInt32() == node.Id;
+                        }
+                        else if (l.GetProperty("from").ValueKind == JsonValueKind.String)
+                        {
+                            string fromIdString = l.GetProperty("from").GetString();
+                            if (fromIdString.Length > 2)
+                            {
+                                fromIdString = fromIdString.Substring(0, 2); // Only take the first two characters
+                            }
+
+                            int fromId = int.Parse(fromIdString);
+                            return fromId == node.Id;
+                        }
+
+                        return false;
+                    }).ToArray();
                     switch (node)
                     {
                         case Question question:
@@ -430,7 +516,20 @@ public class FlowManager : IFlowManager
                             int i = 0;
                             foreach (JsonElement link in links)
                             {
-                                int to = link.GetProperty("to").GetInt32();
+                                int to = 0;
+                                if (link.GetProperty("to").ValueKind == JsonValueKind.Number)
+                                {
+                                    to = link.GetProperty("to").GetInt32();
+                                }
+                                else if (link.GetProperty("to").ValueKind == JsonValueKind.String)
+                                {
+                                    string toIdString = link.GetProperty("to").GetString();
+                                    if (toIdString.Length > 2)
+                                    {
+                                        toIdString = toIdString.Substring(0, 2); // Only take the first two characters
+                                    }
+                                    to = int.Parse(toIdString);
+                                }
                                 answernodes[i].NextNode = flowNodes.Find(n => Equals(n.Id, to));
                                 answernodes[i].NextNodeId = to;
                                 i++;
@@ -454,7 +553,27 @@ public class FlowManager : IFlowManager
 
             void SaveFlowNode(JsonElement node)
             {
-                int nodeId = node.GetProperty("key").GetInt32();
+                string nodeIdString;
+                int nodeId;
+                if (node.GetProperty("key").ValueKind == JsonValueKind.Number)
+                {
+                    nodeIdString = node.GetProperty("key").GetInt32().ToString();
+                    nodeId = int.Parse(nodeIdString);
+                }
+                else
+                {
+                    nodeIdString = node.GetProperty("key").GetString();
+                    if (nodeIdString.Length > 2)
+                    {
+                        nodeIdString = nodeIdString.Substring(0, 2); // Only take the first two characters
+                        nodeId = int.Parse(nodeIdString);
+                    }
+                    else
+                    {
+                        nodeId = int.Parse(nodeIdString);
+                    }
+                }
+
                 string category = node.GetProperty("category").GetString();
 
                 // If the node has already been visited, return the visited node if updateNextNodeId is true
@@ -510,8 +629,8 @@ public class FlowManager : IFlowManager
                     flowNodes.Add(newNode);
                 }
             }
-            
-            
+
+
             _repo.SetFlowNodes(id, flowNodes);
         }
         catch (InvalidOperationException e)

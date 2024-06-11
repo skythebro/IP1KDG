@@ -128,7 +128,6 @@ public class FlowDbContext : IdentityDbContext<IdentityUser>
 
         #region Flow
 
-        //TODO: aanpassen an dat een flow kan aangemaakt worden en uit de seed verwijderen
         builder.Entity<Flow>()
             .ToTable("tblFlows");
         builder.Entity<Flow>()

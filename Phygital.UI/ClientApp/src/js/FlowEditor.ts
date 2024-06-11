@@ -482,15 +482,15 @@ function initializeContextMenu() {
                     loc: ""+ myDiagram.transformViewToDoc(e.viewPoint).x + " " + myDiagram.transformViewToDoc(e.viewPoint).x
                 })
             }),
-            makeButton("Nieuwe Titel", (e) => {
-                myDiagram.model.addNodeData({
-                    key:  "-"+ newNodeCounter++,
-                    category: "Title",
-                    name: "Nieuwe Titel",
-                    bottomArray: [ {portColor: portColor, portId: "-"+ newNodeCounter++ +"-1", portText: "Antwoord 1"}],
-                    loc: ""+ myDiagram.transformViewToDoc(e.viewPoint).x + " " + myDiagram.transformViewToDoc(e.viewPoint).x
-                })
-            }),
+            // makeButton("Nieuwe Titel", (e) => {
+            //     myDiagram.model.addNodeData({
+            //         key:  "-"+ newNodeCounter++,
+            //         category: "Title",
+            //         name: "Nieuwe Titel",
+            //         bottomArray: [ {portColor: portColor, portId: "-"+ newNodeCounter++ +"-1", portText: "Antwoord 1"}],
+            //         loc: ""+ myDiagram.transformViewToDoc(e.viewPoint).x + " " + myDiagram.transformViewToDoc(e.viewPoint).x
+            //     })
+            // }),
             makeButton("Nieuwe Vraag", (e) => {
                     myDiagram.model.addNodeData({
                         key:  "-"+ newNodeCounter++,

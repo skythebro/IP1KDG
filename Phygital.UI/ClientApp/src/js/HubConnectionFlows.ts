@@ -37,7 +37,6 @@ document.body.appendChild(modal);
 connection.on("ReceiveFlowStatus", async (flowId: string, status: string) => {
     switch (status) {
         case "Active":
-            // todo: remove window.location.pathname === '/' as this will prob not be the main page
             if (window.location.pathname === '/UserFlow/StartFlowGuide' || window.location.pathname === '/') {
                 await new Promise(resolve => setTimeout(resolve, 500));
                 window.location.href = `/UserFlow/Index?flowId=${flowId}`;

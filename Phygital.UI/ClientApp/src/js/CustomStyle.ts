@@ -28,7 +28,7 @@ function getContrastColor(hexColor: string) {
     let b = parseInt(hexColor.substring(5, 2), 16);
 
     let brightness = (r * 299 + g * 587 + b * 114) / 1000;
-    
+
     return brightness > 155 ? '#000000' : '#FFFFFF';
 }
 
@@ -39,43 +39,40 @@ function updateUserStyles(): void {
         const path = url.pathname;
         if (path.includes('AllSubThemes')) {
             fetchUserPreferences(Number(id))
-                .then((userPreferences: UserPreferences) => {
-                    let primaryColor = userPreferences.primaryColor;
-                    let secondaryColor = userPreferences.secondaryColor;
-                    let primaryTextColor = getContrastColor(primaryColor);
-                    let secondaryTextColor = getContrastColor(secondaryColor);
+                .then((userPreferences: UserPreferences | null) => {
+                    if (userPreferences) {
+                        let primaryColor = userPreferences.primaryColor;
+                        let secondaryColor = userPreferences.secondaryColor;
+                        let primaryTextColor = getContrastColor(primaryColor);
+                        let secondaryTextColor = getContrastColor(secondaryColor);
 
-                    document.documentElement.style.setProperty('--primary-color', primaryColor);
-                    document.documentElement.style.setProperty('--text-color', primaryTextColor);
-                    document.documentElement.style.setProperty('--secondary-color', secondaryColor);
-                    document.documentElement.style.setProperty('--secondary-text-color', secondaryTextColor);
-                    document.documentElement.style.setProperty('--font-family', userPreferences.font);
-                })
-                .catch((error: Error) => {
-                    console.error('Error updating user styles:', error);
+                        document.documentElement.style.setProperty('--primary-color', primaryColor);
+                        document.documentElement.style.setProperty('--text-color', primaryTextColor);
+                        document.documentElement.style.setProperty('--secondary-color', secondaryColor);
+                        document.documentElement.style.setProperty('--secondary-text-color', secondaryTextColor);
+                        document.documentElement.style.setProperty('--font-family', userPreferences.font);
+                    }
                 });
         } else if (path.includes('SubTheme')) {
             getSubplatformIdBySubtheme(Number(id))
-                .then((subplatformId: number) => {
-                    fetchUserPreferences(subplatformId)
-                        .then((userPreferences: UserPreferences) => {
-                            let primaryColor = userPreferences.primaryColor;
-                            let secondaryColor = userPreferences.secondaryColor;
-                            let primaryTextColor = getContrastColor(primaryColor);
-                            let secondaryTextColor = getContrastColor(secondaryColor);
+                .then((subplatformId: number | null) => {
+                    if (subplatformId) {
+                        fetchUserPreferences(subplatformId)
+                            .then((userPreferences: UserPreferences | null) => {
+                                if (userPreferences) {
+                                    let primaryColor = userPreferences.primaryColor;
+                                    let secondaryColor = userPreferences.secondaryColor;
+                                    let primaryTextColor = getContrastColor(primaryColor);
+                                    let secondaryTextColor = getContrastColor(secondaryColor);
 
-                            document.documentElement.style.setProperty('--primary-color', primaryColor);
-                            document.documentElement.style.setProperty('--secondary-color', secondaryColor);
-                            document.documentElement.style.setProperty('--text-color', primaryTextColor);
-                            document.documentElement.style.setProperty('--secondary-text-color', secondaryTextColor);
-                            document.documentElement.style.setProperty('--font-family', userPreferences.font);
-                        })
-                        .catch((error: Error) => {
-                            console.error('Error updating user styles:', error);
-                        });
-                })
-                .catch((error: Error) => {
-                    console.error('Error getting subplatform ID:', error);
+                                    document.documentElement.style.setProperty('--primary-color', primaryColor);
+                                    document.documentElement.style.setProperty('--secondary-color', secondaryColor);
+                                    document.documentElement.style.setProperty('--text-color', primaryTextColor);
+                                    document.documentElement.style.setProperty('--secondary-text-color', secondaryTextColor);
+                                    document.documentElement.style.setProperty('--font-family', userPreferences.font);
+                                }
+                            });
+                    }
                 });
         }
     }

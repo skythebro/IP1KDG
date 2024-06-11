@@ -80,7 +80,7 @@ async function populateThemesSelect(): Promise<void> {
         const selectElement = document.getElementById('theme') as HTMLSelectElement;
         selectElement.required = true;
         selectElement.innerHTML = '';
-        const defaultOption = new Option('Select a theme', '');
+        const defaultOption = new Option('Selecteer een Thema', '');
         defaultOption.disabled = true;
         defaultOption.selected = true;
         selectElement.appendChild(defaultOption);
@@ -94,7 +94,7 @@ async function populateThemesSelect(): Promise<void> {
 
 function validateFile(input: HTMLInputElement) {
     if (!input.files || input.files.length === 0) {
-        alert('No file selected. Please select a file.');
+        alert('Geen bestand geselcteerd. Selecteer een bestand.');
         return;
     }
 
@@ -103,13 +103,13 @@ function validateFile(input: HTMLInputElement) {
     let supportedTypes = ['image/jpeg', 'image/png', 'image/gif'];
 
     if (file.size > maxSize) {
-        alert('The file size can\'t exceed 5MB.');
+        alert('De bestandsgrootte kan niet groter zijn dan 5MB.');
         input.value = ''; // Clear the input
         return;
     }
 
     if (!supportedTypes.includes(file.type)) {
-        alert('Invalid file type. Only jpg, png, and gif are allowed.');
+        alert('Bestandstype niet toegestaan. Enkel jpg, png, en gif zijn toegestaan.');
         input.value = ''; // Clear the input
         return;
     }
@@ -117,7 +117,7 @@ function validateFile(input: HTMLInputElement) {
 
 window.validateFile = function (input: HTMLInputElement) {
     if (!input.files || input.files.length === 0) {
-        alert('No file selected. Please select a file.');
+        alert('Geen bestand geselcteerd. Selecteer een bestand.');
         return;
     }
 
@@ -126,13 +126,13 @@ window.validateFile = function (input: HTMLInputElement) {
     let supportedTypes = ['image/jpeg', 'image/png', 'image/gif'];
 
     if (file.size > maxSize) {
-        alert('The file size can\'t exceed 5MB.');
+        alert('De bestandsgrootte kan niet groter zijn dan 5MB.');
         input.value = ''; // Clear the input
         return;
     }
 
     if (!supportedTypes.includes(file.type)) {
-        alert('Invalid file type. Only jpg, png, and gif are allowed.');
+        alert('Bestandstype niet toegestaan. Enkel jpg, png, en gif zijn toegestaan.');
         input.value = ''; // Clear the input
         return;
     }

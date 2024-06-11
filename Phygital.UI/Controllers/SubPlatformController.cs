@@ -88,8 +88,8 @@ public class SubPlatformController : Controller
         }
         else
         {
-            subPlatformStyle.PrimaryColor = "#007BFF";
-            subPlatformStyle.SecondaryColor = "#6C757D";
+            subPlatformStyle.PrimaryColor = "#BFD6FF";
+            subPlatformStyle.SecondaryColor = "#BFF6FF";
             subPlatformStyle.Font = "Arial";
         }
 

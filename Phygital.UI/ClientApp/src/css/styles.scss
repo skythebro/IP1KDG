@@ -1,4 +1,12 @@
-﻿@import "variables";
+﻿@import './_variables.scss';
+
+:root {
+  --primary-color: #{$primary-color};
+  --secondary-color: #{$secondary-color};
+  --font-family: #{$font-family};
+  --text-color: #000000; // Default text color
+  --secondary-text-color: #FFFFFF; // Default secondary text color
+}
 
 body {
   background-color: var(--primary-color);
@@ -6,7 +14,7 @@ body {
   color: var(--text-color);
 }
 
- .navbar, .navbar a, .navbar li a, .footer, .table, .card {
-  background-color: var(--secondary-color) !important;
-  color: var(--secondary-text-color) !important;
+header, .navbar, .navbar li .footer, .table, .card {
+  background-color: var(--secondary-color);
+  color: var(--secondary-text-color);
 }

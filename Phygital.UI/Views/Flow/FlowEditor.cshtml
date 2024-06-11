@@ -18,24 +18,21 @@
             <form asp-action="SaveFlow" method="post" class="form-group">
                 <div class="d-flex justify-content-center m-2">
                     <h1>
-                        <label for="flowTitle">Pas hier de titel aan: </label> 
+                        <label for="flowTitle">Pas hier de titel aan: </label>
                         <input type="text" id="flowTitle" name="flowTitle" value="@Model.FlowTitle" class="mx-2">
                     </h1>
 
                 </div>
                 <div id="myDiagramDiv" style="width:600px; height:500px; background-color: #e6ffff" class="w-100 border border-2 rounded-2 border-black"></div>
-                <p>
-                    Dubbelklik op de achtergrond van het diagram om daar een nieuw knooppunt toe te voegen.
-                    In dit voorbeeld kun je poorten toevoegen aan een geselecteerd knooppunt door op de bovenstaande knoppen te klikken of door het contextmenu te gebruiken.
-                    Teken verbindingen tussen poorten door te slepen tussen poorten.
-                    Als je een verbinding selecteert, kun je deze opnieuw koppelen of van vorm veranderen.
-                    Rechtsklik of houd ingedrukt op een poort om een contextmenu te openen waarmee je deze kunt verwijderen of van kleur kunt veranderen.
-                </p>
-                <p>
-                    Het diagram gebruikt ook een aangepaste link om speciale routering mogelijk te maken, zodat parallelle links elkaar kunnen ontwijken door gebruik
-                    te maken van aangepaste functies zoals
-                    <a>Link.computeEndSegmentLength</a>, <a>Link.hasCurviness</a>, en <a>Link.computeCurviness</a>.
-                </p>
+                <pre>
+Met deze editor kan U uw eigen vragenlijsten opstellen. 
+U zal telkens beginnen met een informatieblok, deze kan u aanpassen of verwijderen maar is handig als startpunt.
+U kan zo veel vragen of informatie toevoegen als u wilt, deze kan u verbinden door het blauwe blokje onderaan vast te nemen en naar een andere blok te slepen.
+Vragen kunnen van verschillende types zijn: Single, Range, Multi of Open. Het aantal antwoorden bepaalt het aantal blokjes dat onderaan verschijnt.
+Zo kan U zelf bepalen hoe de vragenlijst verloopt naargelang de antwoorden die er gegeven worden.
+
+Om uw vragenlijst op te slaan, klikt u op de knop `Schema opslaan` waarna U op de knop `Opslaan Flow` klikt.
+                </pre>
                 <div class="row m-3 mb-5 d-flex justify-content-center">
                     <button id="SaveButton" class="col col-sm-1 m-2 flex-grow-1">Schema opslaan</button>
                     <button id="LoadButton" class="col col-sm-1 m-2 flex-grow-1">Load</button>
